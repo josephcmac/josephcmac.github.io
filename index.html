@@ -1,74 +1,695 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of José Manuel Rodriguez Caballero - Accredited Statistician and Mathematician.">
-    <title>José Manuel Rodriguez Caballero | Statistician & Mathematician</title>
-    
+    <title>José Manuel Rodríguez Caballero | PhD candidate, statistician (A.Stat.) and mathematician</title>
+    <meta name="description" content="Academic homepage of José Manuel Rodríguez Caballero – PhD candidate in Informatics Engineering at FEUP (University of Porto), Accredited Associate Statistician (A.Stat.) and researcher in computational statistics, statistical design of experiments, formal verification and machine learning.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <link rel="canonical" href="https://josephcmac.github.io/">
+
+    <!-- Open Graph and social sharing -->
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="José Manuel Rodríguez Caballero | Statistician (A.Stat.) and mathematician">
+    <meta property="og:description" content="PhD candidate at FEUP (Software Reliability Lab), Associate Statistician (A.Stat.) and researcher in computational statistics, statistical design of experiments, formal verification and machine learning.">
+    <meta property="og:url" content="https://josephcmac.github.io/">
+    <meta property="og:image" content="https://josephcmac.github.io/photo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#040d1a">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
+    <script src="brownian.js" defer></script>
+
+    <!-- Structured data (Schema.org Person) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "José Manuel Rodríguez Caballero",
+        "url": "https://josephcmac.github.io/",
+        "image": "https://josephcmac.github.io/photo.png",
+        "jobTitle": "PhD candidate in Informatics Engineering and Associate Statistician (A.Stat.)",
+        "affiliation": {
+            "@type": "Organization",
+            "name": "Software Reliability Lab, DEI, FEUP, University of Porto",
+            "url": "https://sr-lab.github.io/author/Jose-Caballero/"
+        },
+        "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Université Laval" },
+            { "@type": "CollegeOrUniversity", "name": "Université du Québec à Montréal" },
+            { "@type": "CollegeOrUniversity", "name": "Université de Montréal" }
+        ],
+        "knowsAbout": [
+            "Computational statistics",
+            "Design of experiments",
+            "Causal inference",
+            "Formal verification",
+            "Interactive theorem proving",
+            "Machine learning",
+            "Probabilistic modelling",
+            "Applied category theory",
+            "Quantum cryptography",
+            "Number theory"
+        ],
+        "email": "mailto:josemrcaballeropublic@gmail.com",
+        "sameAs": [
+            "https://orcid.org/0000-0002-3100-1722",
+            "https://scholar.google.com/citations?hl=en&user=D8zDZ7IAAAAJ&view_op=list_works&sortby=pubdate",
+            "https://www.scopus.com/authid/detail.uri?authorId=57197727062",
+            "https://www.cienciavitae.pt/portal/0717-2B10-0D55",
+            "https://mathscinet.ams.org/mathscinet/MRAuthorID/1230788",
+            "https://www.etis.ee/CV/Jose_Manuel_Rodriguez_Caballero/eng/",
+            "https://www.researchgate.net/profile/Jose-Manuel-Rodriguez-Caballero-2",
+            "https://arxiv.org/search/physics?searchtype=author&query=Caballero,+J+M+R",
+            "https://ssc.ca/en/accreditation/directory/contact/13499",
+            "https://sr-lab.github.io/author/Jose-Caballero/",
+            "https://isa-afp.org/authors/caballero/",
+            "https://kodu.ut.ee/~unruh/cerqus/people.html",
+            "https://github.com/josephcmac",
+            "https://cryptohack.org/user/josephcmac",
+            "https://www.hackerrank.com/profile/josephcmac",
+            "https://mathstodon.xyz/@josephcmac",
+            "https://www.instagram.com/josemrodriguezcaballero",
+            "https://www.facebook.com/profile.php?id=61589570578105"
+        ]
+    }
+    </script>
 </head>
 <body>
-    
-    <div class="ocean-background" aria-hidden="true">
-        <div class="fish small fast"></div>
-        <div class="fish medium slow delay-1"></div>
-        <div class="fish small medium-speed delay-2 reverse"></div>
-        <div class="fish large slow delay-3"></div>
-        <div class="fish medium fast delay-4 reverse"></div>
-        <div class="fish small slow delay-5"></div>
-    </div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <main class="ocean-container">
-        <article class="profile-card">
-            
-            <header class="profile-header">
-                <img src="photo.png" alt="Portrait of José Manuel Rodriguez Caballero" class="profile-img">
-                <h1>José Manuel Rodríguez Caballero</h1>
-                <ul class="credentials">
-                    <p>Associate Statistician (A.Stat.)</p>
-                    <p>M.Sc. Statistics</p>
-                    <p>M.Sc. Mathematics</p>
+    <canvas
+        id="brownian-canvas"
+        class="brownian-background"
+        aria-hidden="true"
+    ></canvas>
+
+    <div class="page-wrapper">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a href="#about" class="nav-brand">J M Rodríguez Caballero</a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#profiles">Accounts</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
-            </header>
+            </nav>
+        </header>
 
-            <section>
-                <h2 class="section-title">Official Accounts</h2>
-                <nav class="official-links-grid">
-                    <a href="https://cryptohack.org/user/josephcmac" target="_blank" rel="noopener noreferrer">CryptoHack</a>
-                    <a href="https://www.hackerrank.com/profile/josephcmac" target="_blank" rel="noopener noreferrer">HackerRank</a>
-                    <a href="https://github.com/josephcmac" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://orcid.org/0000-0002-3100-1722" target="_blank" rel="noopener noreferrer">ORCID</a>
-                    <a href="https://scholar.google.ca/citations?hl=en&user=D8zDZ7IAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
-                    <a href="https://www.researchgate.net/profile/Jose-Manuel-Rodriguez-Caballero-2" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-                    <a href="https://www.instagram.com/josemrodriguezcaballero" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a href="https://www.facebook.com/profile.php?id=61589570578105" target="_blank" rel="noopener noreferrer">Facebook</a>
-                </nav>
-            </section>
-            
-            <section id="contact">
-                <h2 class="section-title">Contact Me</h2>
-                <p>Public email to contact me: <a href="mailto:josemrcaballeropublic@gmail.com">josemrcaballeropublic@gmail.com</a></p>
-            </section>
+        <main id="main-content" class="content-container">
+            <article class="profile-card">
 
-            <section>
-                <h2 class="section-title">Security Protocol</h2>
-                <div class="warning-box">
-                    <p>Treat any contact from unlisted accounts as <strong>UNVERIFIED</strong>:</p>
-                    <ul class="protocol-list">
-                        <li>Do not click links or download attachments.</li>
-                        <li>Never share passwords or personal information.</li>
-                        <li>Verify the account using the official links above.</li>
-                        <li>If you suspect impersonation, notify me via this site.</li>
+                <!-- Hero and identity -->
+                <header id="about" class="profile-header">
+                    <img
+                        src="photo.png"
+                        alt="Portrait of José Manuel Rodríguez Caballero"
+                        class="profile-img"
+                        width="140"
+                        height="140"
+                        decoding="async"
+                        loading="eager"
+                        fetchpriority="high"
+                    >
+                    <div class="hero-copy">
+                        <h1>José Manuel Rodríguez Caballero</h1>
+                        <p class="role-subtitle">
+                            PhD candidate in Informatics Engineering (FEUP, University of Porto)
+                            <span aria-hidden="true">·</span>
+                            Associate Statistician (A.Stat.)
+                        </p>
+                        <p class="affiliation-line">
+                            <a href="https://sr-lab.github.io/author/Jose-Caballero/" target="_blank" rel="noopener noreferrer">Software Reliability Lab</a>,
+                            DEI – Faculty of Engineering, University of Porto (FEUP)
+                        </p>
+                        <ul class="credentials-badges" aria-label="Credentials and degrees">
+                            <li>A.Stat. (SSC, 2026)</li>
+                            <li>MSc Statistics</li>
+                            <li>MSc Mathematics (CS specialisation)</li>
+                            <li>MSc Mathematics</li>
+                        </ul>
+                    </div>
+                </header>
+
+                <!-- Research profile -->
+                <section aria-labelledby="profile-heading" class="content-section">
+                    <h2 id="profile-heading" class="section-title">Research profile</h2>
+                    <p class="lead-text">
+                        Doctoral researcher in Informatics Engineering at the Faculty of Engineering of the University of Porto
+                        (PRODEI–FEUP) and accredited Associate Statistician (<strong>A.Stat.</strong>, Statistical Society of Canada, 2026),
+                        holding three master's degrees in statistics, mathematics (computer science specialisation) and mathematics.
+                    </p>
+                    <p class="body-text">
+                        My research lies at the intersection of <strong>computational statistics</strong>,
+                        <strong>statistical design of experiments</strong>, <strong>formal verification</strong> and
+                        <strong>machine learning</strong>. I investigate how mathematical structure – drawing on probability
+                        theory, causal inference, interactive theorem proving and applied category theory – can strengthen
+                        the reliability, transparency and reproducibility of data-driven analyses and scientific software.
+                    </p>
+                    <p class="body-text">
+                        My published work spans formalised functional analysis for quantum cryptography in Isabelle/HOL,
+                        combinatorial and analytic number theory, predictive modelling and interdisciplinary statistical
+                        consulting. Across both theoretical and applied work, I am committed to open-source scientific
+                        tooling, empirical rigour and mathematically grounded research with lasting impact in software
+                        reliability, public health and climate resilience.
+                    </p>
+                    <dl class="metrics-bar" aria-label="Research summary">
+                        <div class="metric-item">
+                            <dt>Peer-reviewed papers</dt>
+                            <dd>12</dd>
+                        </div>
+                        <div class="metric-item">
+                            <dt>Archive of Formal Proofs</dt>
+                            <dd>3 entries</dd>
+                        </div>
+                        <div class="metric-item">
+                            <dt>Master's degrees</dt>
+                            <dd>3 MSc</dd>
+                        </div>
+                        <div class="metric-item">
+                            <dt>Accreditation</dt>
+                            <dd>A.Stat. (SSC)</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <!-- Official accounts and online references -->
+                <section id="profiles" aria-labelledby="profiles-heading" class="content-section">
+                    <h2 id="profiles-heading" class="section-title">Official accounts and online references</h2>
+
+                    <div class="link-category">
+                        <h3 class="category-label">Research identifiers and indexes</h3>
+                        <nav class="official-links-grid" aria-label="Research identifiers and indexes">
+                            <a href="https://orcid.org/0000-0002-3100-1722" target="_blank" rel="me noopener noreferrer">ORCID</a>
+                            <a href="https://scholar.google.com/citations?hl=en&amp;user=D8zDZ7IAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="me noopener noreferrer">Google Scholar</a>
+                            <a href="https://www.scopus.com/authid/detail.uri?authorId=57197727062" target="_blank" rel="noopener noreferrer">Scopus</a>
+                            <a href="https://www.cienciavitae.pt/portal/0717-2B10-0D55" target="_blank" rel="me noopener noreferrer">Ciência ID (CIÊNCIAVITAE)</a>
+                            <a href="https://mathscinet.ams.org/mathscinet/MRAuthorID/1230788" target="_blank" rel="noopener noreferrer">MathSciNet (AMS)</a>
+                            <a href="https://www.etis.ee/CV/Jose_Manuel_Rodriguez_Caballero/eng/" target="_blank" rel="noopener noreferrer">ETIS (Estonia)</a>
+                            <a href="https://www.researchgate.net/profile/Jose-Manuel-Rodriguez-Caballero-2" target="_blank" rel="me noopener noreferrer">ResearchGate</a>
+                            <a href="https://arxiv.org/search/physics?searchtype=author&amp;query=Caballero,+J+M+R" target="_blank" rel="noopener noreferrer">arXiv</a>
+                        </nav>
+                    </div>
+
+                    <div class="link-category">
+                        <h3 class="category-label">Academic affiliations and formal archives</h3>
+                        <nav class="official-links-grid" aria-label="Academic affiliations and formal archives">
+                            <a href="https://ssc.ca/en/accreditation/directory/contact/13499" target="_blank" rel="noopener noreferrer">SSC Directory (A.Stat.)</a>
+                            <a href="https://sr-lab.github.io/author/Jose-Caballero/" target="_blank" rel="noopener noreferrer">SR-Lab (FEUP)</a>
+                            <a href="https://isa-afp.org/authors/caballero/" target="_blank" rel="noopener noreferrer">Archive of Formal Proofs</a>
+                            <a href="https://kodu.ut.ee/~unruh/cerqus/people.html" target="_blank" rel="noopener noreferrer">CerQuS (University of Tartu)</a>
+                        </nav>
+                    </div>
+
+                    <div class="link-category">
+                        <h3 class="category-label">Code and cryptography</h3>
+                        <nav class="official-links-grid" aria-label="Code and cryptography">
+                            <a href="https://github.com/josephcmac" target="_blank" rel="me noopener noreferrer">GitHub</a>
+                            <a href="https://cryptohack.org/user/josephcmac" target="_blank" rel="me noopener noreferrer">CryptoHack</a>
+                            <a href="https://www.hackerrank.com/profile/josephcmac" target="_blank" rel="me noopener noreferrer">HackerRank</a>
+                        </nav>
+                    </div>
+
+                    <div class="link-category">
+                        <h3 class="category-label">Social accounts</h3>
+                        <nav class="official-links-grid" aria-label="Social accounts">
+                            <a href="https://mathstodon.xyz/@josephcmac" target="_blank" rel="me noopener noreferrer">Mathstodon</a>
+                            <a href="https://www.instagram.com/josemrodriguezcaballero" target="_blank" rel="me noopener noreferrer">Instagram</a>
+                            <a href="https://www.facebook.com/profile.php?id=61589570578105" target="_blank" rel="me noopener noreferrer">Facebook</a>
+                        </nav>
+                    </div>
+                </section>
+
+                <!-- Peer-reviewed publications -->
+                <section id="publications" aria-labelledby="publications-heading" class="content-section">
+                    <h2 id="publications-heading" class="section-title">Peer-reviewed publications</h2>
+                    <p class="section-note">
+                        Listed in reverse chronological order (excluding preprints). Full citation metrics are available on
+                        <a href="https://scholar.google.com/citations?hl=en&amp;user=D8zDZ7IAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                        and <a href="https://orcid.org/0000-0002-3100-1722" target="_blank" rel="noopener noreferrer">ORCID</a>.
+                    </p>
+
+                    <h3 class="subsection-title">Journal and conference articles (12)</h3>
+                    <ol class="pub-list" reversed>
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2026">2026</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.4230/LIPIcs.ITP.2026.3" target="_blank" rel="noopener noreferrer">
+                                        Complex bounded operators in Isabelle/HOL
+                                    </a>
+                                </p>
+                                <p class="pub-authors">Dominique Unruh, <strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue">
+                                    <em>17th International Conference on Interactive Theorem Proving (ITP 2026)</em>,
+                                    Leibniz International Proceedings in Informatics (LIPIcs), vol 382, pp 3:1–3:19.
+                                </p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.4230/LIPIcs.ITP.2026.3" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2026.3" target="_blank" rel="noopener noreferrer">Proceedings (LIPIcs / Dagstuhl)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2023">2023</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.46298/hrj.2023.10908" target="_blank" rel="noopener noreferrer">
+                                        A <em>q</em>-analogue of Jacobi's two squares formula and its applications
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>Hardy-Ramanujan Journal</em>, vol 45.</p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.46298/hrj.2023.10908" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://hrj.episciences.org/" target="_blank" rel="noopener noreferrer">Journal website</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2022">2022</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.12958/adm1597" target="_blank" rel="noopener noreferrer">
+                                        The Thue–Morse substitutions and self-similar groups and algebras
+                                    </a>
+                                </p>
+                                <p class="pub-authors">Laurent Bartholdi, <strong>José Manuel Rodríguez Caballero</strong>, Tanbir Ahmed</p>
+                                <p class="pub-venue"><em>Algebra and Discrete Mathematics</em>, vol 34, no 1.</p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.12958/adm1597" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/1597" target="_blank" rel="noopener noreferrer">Journal article</a>
+                                    <a href="https://admjournal.luguniv.edu.ua/" target="_blank" rel="noopener noreferrer">Journal website</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2020">2020</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.5281/zenodo.10717323" target="_blank" rel="noopener noreferrer">
+                                        Jordan's expansion of the reciprocal of theta functions and 2-densely divisible numbers
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 20, article A2.</p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.5281/zenodo.10717323" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://math.colgate.edu/~integers/vol20.html" target="_blank" rel="noopener noreferrer">Journal volume</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2019">2019</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.1016/j.jnt.2018.06.018" target="_blank" rel="noopener noreferrer">
+                                        On a function introduced by Erdős and Nicolas
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>Journal of Number Theory</em>, vol 194, pp 381–9.</p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.1016/j.jnt.2018.06.018" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://www.sciencedirect.com/journal/journal-of-number-theory" target="_blank" rel="noopener noreferrer">Journal website (Elsevier)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2019">2019</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.1080/00029890.2019.1530555" target="_blank" rel="noopener noreferrer">
+                                        A characterisation of the hypotenuses of primitive Pythagorean triangles using partitions into consecutive parts
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>The American Mathematical Monthly</em>, vol 126, no 1, pp 74–7.</p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.1080/00029890.2019.1530555" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://www.tandfonline.com/journals/uamm20" target="_blank" rel="noopener noreferrer">Journal website (Taylor &amp; Francis)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2019">2019</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.5281/zenodo.10705210" target="_blank" rel="noopener noreferrer">
+                                        Integers which cannot be partitioned into an even number of consecutive parts
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 19, article A20.</p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.5281/zenodo.10705210" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://math.colgate.edu/~integers/vol19.html" target="_blank" rel="noopener noreferrer">Journal volume</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2019">2019</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557" target="_blank" rel="noopener noreferrer">
+                                        A family of doubly stochastic matrices involving Chebyshev polynomials
+                                    </a>
+                                </p>
+                                <p class="pub-authors">Tanbir Ahmed, <strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>Algebra and Discrete Mathematics</em>, vol 27, no 2, pp 155–64.</p>
+                                <div class="pub-links">
+                                    <a href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557" target="_blank" rel="noopener noreferrer">Journal article</a>
+                                    <a href="https://admjournal.luguniv.edu.ua/" target="_blank" rel="noopener noreferrer">Journal website</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2018">2018</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.1016/j.ffa.2018.01.010" target="_blank" rel="noopener noreferrer">
+                                        On Kassel–Reutenauer <em>q</em>-analogue of the sum of divisors and the ring &#x1D53D;<sub>3</sub>[X]/X<sup>2</sup>&#x1D53D;<sub>3</sub>[X]
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>Finite Fields and Their Applications</em>, vol 51, pp 183–90.</p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.1016/j.ffa.2018.01.010" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://www.sciencedirect.com/journal/finite-fields-and-their-applications" target="_blank" rel="noopener noreferrer">Journal website (Elsevier)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2018">2018</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.5281/zenodo.10677917" target="_blank" rel="noopener noreferrer">
+                                        On a set of fixed points related to both Fermat and Mersenne primes
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 18, article A62.</p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.5281/zenodo.10677917" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://math.colgate.edu/~integers/vol18.html" target="_blank" rel="noopener noreferrer">Journal volume</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2017">2017</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html" target="_blank" rel="noopener noreferrer">
+                                        Divisors on overlapped intervals and multiplicative functions
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>Journal of Integer Sequences</em>, vol 20, article 17.9.7.</p>
+                                <div class="pub-links">
+                                    <a href="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html" target="_blank" rel="noopener noreferrer">Journal article</a>
+                                    <a href="https://cs.uwaterloo.ca/journals/JIS/" target="_blank" rel="noopener noreferrer">Journal website</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2017">2017</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://doi.org/10.1007/978-3-319-66396-8_23" target="_blank" rel="noopener noreferrer">
+                                        Symmetric Dyck paths and Hooley's &Delta;-function
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue">
+                                    <em>Combinatorics on Words (WORDS 2017)</em>, Lecture Notes in Computer Science (LNCS),
+                                    vol 10432, pp 252–61, Springer.
+                                </p>
+                                <div class="pub-links">
+                                    <a href="https://doi.org/10.1007/978-3-319-66396-8_23" target="_blank" rel="noopener noreferrer">DOI</a>
+                                    <a href="https://link.springer.com/book/10.1007/978-3-319-66396-8" target="_blank" rel="noopener noreferrer">Proceedings (Springer LNCS)</a>
+                                </div>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <h3 class="subsection-title">Archive of Formal Proofs – peer-reviewed formalisations (three)</h3>
+                    <ol class="pub-list" reversed>
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2021">2021</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://isa-afp.org/entries/Complex_Bounded_Operators.html" target="_blank" rel="noopener noreferrer">
+                                        Complex bounded operators
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong>, Dominique Unruh</p>
+                                <p class="pub-venue"><em>Archive of Formal Proofs</em>, September 2021.</p>
+                                <div class="pub-links">
+                                    <a href="https://isa-afp.org/entries/Complex_Bounded_Operators.html" target="_blank" rel="noopener noreferrer">AFP entry</a>
+                                    <a href="https://isa-afp.org/" target="_blank" rel="noopener noreferrer">Journal website (AFP)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2020">2020</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://isa-afp.org/entries/Banach_Steinhaus.html" target="_blank" rel="noopener noreferrer">
+                                        Banach–Steinhaus theorem
+                                    </a>
+                                </p>
+                                <p class="pub-authors">Dominique Unruh, <strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>Archive of Formal Proofs</em>, May 2020.</p>
+                                <div class="pub-links">
+                                    <a href="https://isa-afp.org/entries/Banach_Steinhaus.html" target="_blank" rel="noopener noreferrer">AFP entry</a>
+                                    <a href="https://isa-afp.org/" target="_blank" rel="noopener noreferrer">Journal website (AFP)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="pub-item">
+                            <time class="pub-year" datetime="2020">2020</time>
+                            <div class="pub-body">
+                                <p class="pub-title">
+                                    <a href="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html" target="_blank" rel="noopener noreferrer">
+                                        Arithmetic progressions and relative primes
+                                    </a>
+                                </p>
+                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
+                                <p class="pub-venue"><em>Archive of Formal Proofs</em>, February 2020.</p>
+                                <div class="pub-links">
+                                    <a href="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html" target="_blank" rel="noopener noreferrer">AFP entry</a>
+                                    <a href="https://isa-afp.org/" target="_blank" rel="noopener noreferrer">Journal website (AFP)</a>
+                                </div>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- Research and academic experience -->
+                <section id="experience" aria-labelledby="experience-heading" class="content-section">
+                    <h2 id="experience-heading" class="section-title">Research and academic experience</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <h3>Doctoral researcher</h3>
+                                <span class="timeline-date">2026 to present</span>
+                            </div>
+                            <p class="timeline-org">Software Reliability Lab, FEUP – University of Porto, Portugal</p>
+                            <ul class="detail-list">
+                                <li>Developing formal and probabilistic foundations for software reliability, statistical experimentation and quantitative risk analysis.</li>
+                                <li>Integrating interactive theorem proving, statistical methodology, probabilistic modelling and empirical analysis in scientific software systems.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <h3>Statistical consultant</h3>
+                                <span class="timeline-date">2023–25</span>
+                            </div>
+                            <p class="timeline-org">Université Laval, Canada</p>
+                            <ul class="detail-list">
+                                <li>Advised interdisciplinary research teams on statistical modelling, experimental design and structured data architecture.</li>
+                                <li>Translated complex mathematical and computational problems into reproducible data pipelines and predictive analyses.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <h3>Junior research fellow in quantum cryptography</h3>
+                                <span class="timeline-date">2019–21</span>
+                            </div>
+                            <p class="timeline-org">University of Tartu, Estonia</p>
+                            <ul class="detail-list">
+                                <li>Conducted research within the international <em>Verification of Quantum Cryptography</em> project (funded by the Air Force Office of Scientific Research and the EU Horizon 2020 programme).</li>
+                                <li>Used interactive theorem provers (Isabelle/HOL) for the formal verification of quantum communication protocols, bridging theoretical physics and software engineering.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <h3>Lecturer and teaching assistant</h3>
+                                <span class="timeline-date">2013–18, 2022</span>
+                            </div>
+                            <p class="timeline-org">Université du Québec à Montréal (UQAM) and Université de Montréal, Canada</p>
+                            <ul class="detail-list">
+                                <li>Taught and supported courses in advanced mathematics and computer science applications for engineering and mathematics students.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Education and specialised training -->
+                <section id="education" aria-labelledby="education-heading" class="content-section">
+                    <h2 id="education-heading" class="section-title">Education and specialised training</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <h3>PhD in Informatics Engineering (PRODEI)</h3>
+                                <span class="timeline-date">September 2026 to present</span>
+                            </div>
+                            <p class="timeline-org">Faculty of Engineering, University of Porto (FEUP), Portugal</p>
+                            <p class="timeline-desc">
+                                Research at the Software Reliability Lab on software reliability under uncertainty, combining
+                                statistical experimentation, probabilistic modelling, empirical software engineering, applied
+                                category theory and formal proof engineering.
+                            </p>
+                            <p class="timeline-meta">
+                                <strong>Coursework (2026/27):</strong> Methodologies for Scientific Research (PRODEI032),
+                                Research Planning (PRODEI036), Social Simulation and Complex Analysis Systems (PRODEI041).
+                            </p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <h3>MSc in Statistics</h3>
+                                <span class="timeline-date">2025</span>
+                            </div>
+                            <p class="timeline-org">Université Laval, Canada</p>
+                            <p class="timeline-desc">
+                                Specialised in advanced predictive modelling, computational data analysis, experimental design and statistical inference.
+                            </p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <h3>MSc in Mathematics (Computer Science specialisation)</h3>
+                                <span class="timeline-date">2018</span>
+                            </div>
+                            <p class="timeline-org">Université du Québec à Montréal (UQAM), Canada</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-header">
+                                <h3>MSc in Mathematics</h3>
+                                <span class="timeline-date">2015</span>
+                            </div>
+                            <p class="timeline-org">Université de Montréal, Canada</p>
+                        </div>
+                    </div>
+
+                    <h3 class="subsection-title">Specialised training and fellowships (2018–21)</h3>
+                    <ul class="compact-list">
+                        <li><strong>Advanced Data Science Specialization</strong>, IBM (2021) – Enterprise machine learning pipelines and big data infrastructure.</li>
+                        <li><strong>Quantum Information Training (Winter School)</strong>, Hebrew University of Jerusalem (2019) – Mathematical foundations of quantum computing.</li>
+                        <li><strong>Research Fellowship in Computational Mathematics</strong>, LaBRI, Université de Bordeaux, France (2018) – Algorithmic mathematics and computer engineering applications.</li>
                     </ul>
-                </div>
-            </section>
+                </section>
 
-        </article>
-    </main>
+                <!-- Technical skills, languages and honours -->
+                <section id="skills" aria-labelledby="skills-heading" class="content-section">
+                    <h2 id="skills-heading" class="section-title">Technical skills, languages and honours</h2>
+
+                    <div class="skills-grid">
+                        <div class="skill-card">
+                            <h3>Statistics, causal inference and machine learning</h3>
+                            <p>Statistical design of experiments, causal inference, predictive modelling, probabilistic programming, quantitative risk analysis and large-scale data processing.</p>
+                        </div>
+                        <div class="skill-card">
+                            <h3>Formal methods and symbolic computation</h3>
+                            <p>Interactive theorem proving (Isabelle/HOL, Coq and Lean), SMT solving (Z3), formal verification and symbolic mathematics.</p>
+                        </div>
+                        <div class="skill-card">
+                            <h3>Programming and software engineering</h3>
+                            <p>Python, R, TypeScript, Scala, Haskell, C++ and Mathematica; scientific software engineering and reproducible data pipelines.</p>
+                        </div>
+                        <div class="skill-card">
+                            <h3>Mathematical foundations</h3>
+                            <p>Computational statistics, probability theory, applied category theory, classical and quantum cryptography, and number theory.</p>
+                        </div>
+                    </div>
+
+                    <div class="two-col-sub">
+                        <div class="sub-panel">
+                            <h3 class="subsection-title">Languages</h3>
+                            <ul class="language-pills">
+                                <li><strong>Spanish</strong> <span>Native</span></li>
+                                <li><strong>English</strong> <span>Fluent</span></li>
+                                <li><strong>French</strong> <span>Fluent</span></li>
+                                <li><strong>Portuguese</strong> <span>Learning</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="sub-panel">
+                            <h3 class="subsection-title">Awards, fellowships and accreditations</h3>
+                            <ul class="compact-list">
+                                <li><strong>Associate Statistician (A.Stat.)</strong>, Statistical Society of Canada (2026) – Professional accreditation in statistics.</li>
+                                <li><strong>Charles-Brindamour Scholarship</strong> – Awarded for data-driven, socially impactful research on the statistical effects of climate change on public health.</li>
+                                <li><strong>ERASMUS+ Fellowship</strong> – Competitive European academic mobility and collaborative research grant.</li>
+                                <li><strong>AARMS–CMS Student Poster Award</strong> – Recognition for research on formal mathematical foundations of scientific publications.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact and security protocol -->
+                <section id="contact" aria-labelledby="contact-heading" class="content-section">
+                    <h2 id="contact-heading" class="section-title">Contact and verification</h2>
+                    <p class="body-text">
+                        Public email for academic enquiries and collaboration:
+                        <a href="mailto:josemrcaballeropublic@gmail.com" class="contact-link">josemrcaballeropublic@gmail.com</a>
+                    </p>
+
+                    <div class="warning-box" role="note" aria-label="Security protocol">
+                        <p><strong>Security protocol:</strong> treat any contact from unlisted accounts as <strong>unverified</strong>:</p>
+                        <ul class="protocol-list">
+                            <li>Do not click links or download attachments from unverified accounts.</li>
+                            <li>Never share passwords or personal information.</li>
+                            <li>Verify the identity using the official accounts listed above.</li>
+                            <li>If you suspect impersonation, please notify me via the public email on this site.</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · Hosted at <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#about" class="back-to-top">Back to top &uarr;</a>
+        </footer>
+    </div>
 </body>
 </html>
