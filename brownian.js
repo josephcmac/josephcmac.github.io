@@ -8,14 +8,19 @@
  *  2. Violent inter-particle dielectric breakdown arcs crackling between nearby
  *     ionised particles.
  *  3. Recursive fractal lightning bolts with jagged midpoint displacement,
- *     multi-layer plasma bloom (ultraviolet, electric magenta, searing cyan and
- *     white-hot core), realistic double-strike flicker and sheet-lightning cloud
- *     flashes.
+ *     multi-layer plasma bloom and smoothly fading lightning.
  *
  * Compiled as a classic browser script so it runs directly on static hosts and
  * local file:// URLs without requiring a bundler.
  */
 (() => {
+    const SPEED_SETTINGS = [
+        { label: 'Paused', multiplier: 0 },
+        { label: 'Slow', multiplier: 0.35 },
+        { label: 'Medium', multiplier: 1 },
+        { label: 'Fast', multiplier: 2.5 },
+        { label: 'Extremely fast', multiplier: 6 },
+    ];
     const DEFAULT_CONFIG = {
         densityPer100kPx: 8.5,
         minParticles: 60,
@@ -25,8 +30,8 @@
         warmupSteps: 18,
         arcDistance: 128,
         maxParticleArcs: 34,
-        minBoltInterval: 0.35,
-        maxBoltInterval: 1.35,
+        minBoltInterval: 1.4,
+        maxBoltInterval: 2.5,
         maxConcurrentBolts: 4,
         maxDevicePixelRatio: 2,
         maxDeltaSeconds: 0.05,
@@ -38,28 +43,28 @@
             corona: 'rgba(154, 24, 255, ',
             plasma: 'rgba(54, 232, 255, ',
             core: 'rgba(242, 252, 255, ',
-            flashHue: 272,
+            hue: 272,
         },
         // Searing electric magenta -> ultraviolet -> blinding white
         {
             corona: 'rgba(255, 22, 185, ',
             plasma: 'rgba(182, 84, 255, ',
             core: 'rgba(255, 240, 255, ',
-            flashHue: 298,
+            hue: 298,
         },
         // High-voltage cobalt -> neon cyan -> arc white
         {
             corona: 'rgba(20, 92, 255, ',
             plasma: 'rgba(0, 242, 255, ',
             core: 'rgba(235, 255, 255, ',
-            flashHue: 205,
+            hue: 205,
         },
         // Arc violet -> electric blue -> stark white
         {
             corona: 'rgba(116, 16, 255, ',
             plasma: 'rgba(92, 178, 255, ',
             core: 'rgba(246, 250, 255, ',
-            flashHue: 254,
+            hue: 254,
         },
     ];
     /**
@@ -126,7 +131,7 @@
         return points;
     }
     class ElectricStormBackground {
-        constructor(canvas, context, toggle, partialConfig = {}) {
+        constructor(canvas, context, speedInput, speedValue, partialConfig = {}) {
             this.particles = [];
             this.bolts = [];
             this.sparks = [];
@@ -135,11 +140,8 @@
             this.rafId = null;
             this.lastTimestamp = null;
             this.resizeTimer = null;
-            this.nextBoltCountdown = 0.25;
-            this.sheetFlashIntensity = 0;
-            this.sheetFlashHue = 272;
+            this.nextBoltCountdown = 1.4;
             this.isDestroyed = false;
-            this.isPlaying = false;
             this.onWindowResize = () => {
                 if (this.resizeTimer !== null) {
                     window.clearTimeout(this.resizeTimer);
@@ -147,35 +149,28 @@
                 this.resizeTimer = window.setTimeout(() => {
                     this.resizeTimer = null;
                     this.handleResize();
-                    if (!this.isPlaying) {
-                        this.spawnStaticStormSnapshot();
+                    if (this.rafId === null) {
                         this.renderFrame();
                     }
                 }, 120);
             };
-            this.onVisibilityChange = () => {
-                if (document.hidden) {
+            this.onSpeedChange = () => {
+                this.speedIndex = this.speedInput.valueAsNumber;
+                this.syncPlayback();
+            };
+            this.syncPlayback = () => {
+                const reducedMotion = this.reducedMotionQuery.matches;
+                const setting = SPEED_SETTINGS[this.speedIndex];
+                const label = reducedMotion ? 'Paused (reduced motion)' : setting.label;
+                this.speedInput.disabled = reducedMotion;
+                this.speedInput.value = String(reducedMotion ? 0 : this.speedIndex);
+                this.speedInput.setAttribute('aria-valuetext', label);
+                this.speedValue.textContent = label;
+                if (document.hidden || reducedMotion || setting.multiplier === 0) {
                     this.stop();
                 }
                 else {
                     this.start();
-                }
-            };
-            this.onToggle = () => {
-                if (this.isPlaying) {
-                    this.pauseAnimation();
-                    return;
-                }
-                this.isPlaying = true;
-                this.toggle.textContent = 'Pause background animation';
-                this.bolts = [];
-                this.sheetFlashIntensity = 0;
-                this.nextBoltCountdown = 0.25;
-                this.start();
-            };
-            this.onReducedMotionChange = (event) => {
-                if (event.matches && this.isPlaying) {
-                    this.pauseAnimation();
                 }
             };
             this.tick = (timestamp) => {
@@ -193,17 +188,19 @@
             };
             this.canvas = canvas;
             this.ctx = context;
-            this.toggle = toggle;
+            this.speedInput = speedInput;
+            this.speedValue = speedValue;
+            this.speedIndex = Number(speedInput.defaultValue);
             this.config = { ...DEFAULT_CONFIG, ...partialConfig };
             this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
             this.handleResize();
             this.spawnStaticStormSnapshot();
             this.renderFrame();
             this.bindEvents();
-            this.toggle.hidden = false;
+            this.syncPlayback();
         }
         start() {
-            if (this.isDestroyed || this.rafId !== null || document.hidden || !this.isPlaying) {
+            if (this.isDestroyed || this.rafId !== null) {
                 return;
             }
             this.lastTimestamp = null;
@@ -226,24 +223,17 @@
                 window.clearTimeout(this.resizeTimer);
                 this.resizeTimer = null;
             }
-            this.toggle.hidden = true;
-            this.toggle.removeEventListener('click', this.onToggle);
             window.removeEventListener('resize', this.onWindowResize);
-            document.removeEventListener('visibilitychange', this.onVisibilityChange);
-            this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionChange);
+            document.removeEventListener('visibilitychange', this.syncPlayback);
+            this.reducedMotionQuery.removeEventListener('change', this.syncPlayback);
+            this.speedInput.removeEventListener('input', this.onSpeedChange);
+            this.speedInput.disabled = true;
         }
         bindEvents() {
-            this.toggle.addEventListener('click', this.onToggle);
             window.addEventListener('resize', this.onWindowResize, { passive: true });
-            document.addEventListener('visibilitychange', this.onVisibilityChange);
-            this.reducedMotionQuery.addEventListener('change', this.onReducedMotionChange);
-        }
-        pauseAnimation() {
-            this.isPlaying = false;
-            this.toggle.textContent = 'Play background animation';
-            this.stop();
-            this.spawnStaticStormSnapshot();
-            this.renderFrame();
+            document.addEventListener('visibilitychange', this.syncPlayback);
+            this.reducedMotionQuery.addEventListener('change', this.syncPlayback);
+            this.speedInput.addEventListener('input', this.onSpeedChange);
         }
         handleResize() {
             const dpr = Math.min(window.devicePixelRatio || 1, this.config.maxDevicePixelRatio);
@@ -301,8 +291,6 @@
         spawnStaticStormSnapshot() {
             this.bolts = [];
             this.sparks = [];
-            this.sheetFlashIntensity = 0.14;
-            this.sheetFlashHue = 272;
             const leftBolt = this.createBolt(this.width * 0.12, 0, this.width * 0.06, this.height * 0.82);
             leftBolt.age = leftBolt.duration * 0.25;
             const rightBolt = this.createBolt(this.width * 0.88, 0, this.width * 0.94, this.height * 0.86);
@@ -359,13 +347,10 @@
                     }
                 }
             }
-            const duration = randomRange(0.34, 0.62);
             return {
                 segments,
                 palette,
-                flashOrigin: { x: startX, y: Math.max(startY, this.height * 0.14) },
-                duration,
-                restrikeAt: duration * randomRange(0.28, 0.44),
+                duration: randomRange(0.75, 1.15),
                 age: 0,
             };
         }
@@ -405,8 +390,6 @@
             }
             const bolt = this.createBolt(startX, startY, endX, endY);
             this.bolts.push(bolt);
-            this.sheetFlashIntensity = Math.min(0.42, this.sheetFlashIntensity + randomRange(0.2, 0.34));
-            this.sheetFlashHue = bolt.palette.flashHue;
             const trunk = bolt.segments[0];
             if (trunk) {
                 const sparkCount = Math.min(140 - this.sparks.length, Math.floor(randomRange(10, 20)));
@@ -423,23 +406,24 @@
                         vx: Math.cos(angle) * speed,
                         vy: Math.sin(angle) * speed,
                         radius: randomRange(1.0, 2.4),
-                        hue: bolt.palette.flashHue + randomRange(-22, 22),
+                        hue: bolt.palette.hue + randomRange(-22, 22),
                         life: randomRange(0.25, 0.65),
                         age: 0,
                     });
                 }
             }
         }
-        stepSimulation(dt) {
+        stepSimulation(elapsed) {
+            const speed = SPEED_SETTINGS[this.speedIndex].multiplier;
+            const particleDelta = elapsed * speed;
             for (const p of this.particles) {
-                this.advanceParticle(p, dt);
+                this.advanceParticle(p, particleDelta);
             }
+            // Keep lightning and sparks at their original pace or slower.
+            const dt = elapsed * Math.min(speed, 1);
             this.nextBoltCountdown -= dt;
             if (this.nextBoltCountdown <= 0) {
                 this.spawnLightningBolt();
-                if (Math.random() < 0.32) {
-                    this.spawnLightningBolt();
-                }
                 this.nextBoltCountdown = randomRange(this.config.minBoltInterval, this.config.maxBoltInterval);
             }
             for (let i = this.bolts.length - 1; i >= 0; i--) {
@@ -451,10 +435,6 @@
                 if (bolt.age >= bolt.duration) {
                     this.bolts.splice(i, 1);
                 }
-            }
-            this.sheetFlashIntensity *= Math.exp(-7.5 * dt);
-            if (this.sheetFlashIntensity < 0.004) {
-                this.sheetFlashIntensity = 0;
             }
             const drag = Math.exp(-3.4 * dt);
             for (let i = this.sparks.length - 1; i >= 0; i--) {
@@ -507,11 +487,7 @@
             if (t >= 1) {
                 return 0;
             }
-            const primary = Math.exp(-5.2 * t);
-            const restrikeDelta = (bolt.age - bolt.restrikeAt) / (bolt.duration * 0.14);
-            const restrike = 0.85 * Math.exp(-restrikeDelta * restrikeDelta);
-            const crackle = 0.84 + 0.16 * Math.sin(bolt.age * 95);
-            return Math.min(1, (primary + restrike) * crackle * (1 - t * 0.35));
+            return 0.65 * Math.sin(Math.PI * t);
         }
         strokePolyline(points) {
             const first = points[0];
@@ -528,28 +504,6 @@
                 }
             }
             ctx.stroke();
-        }
-        renderSheetFlash() {
-            if (this.sheetFlashIntensity <= 0.004) {
-                return;
-            }
-            const ctx = this.ctx;
-            const alpha = this.sheetFlashIntensity;
-            ctx.fillStyle = `hsla(${this.sheetFlashHue}, 95%, 56%, ${(alpha * 0.24).toFixed(3)})`;
-            ctx.fillRect(0, 0, this.width, this.height);
-            for (const bolt of this.bolts) {
-                const intensity = this.computeBoltIntensity(bolt);
-                if (intensity <= 0.05) {
-                    continue;
-                }
-                const radius = Math.max(this.width, this.height) * 0.48;
-                const grad = ctx.createRadialGradient(bolt.flashOrigin.x, bolt.flashOrigin.y, 0, bolt.flashOrigin.x, bolt.flashOrigin.y, radius);
-                grad.addColorStop(0, `hsla(${bolt.palette.flashHue}, 100%, 72%, ${(intensity * 0.32).toFixed(3)})`);
-                grad.addColorStop(0.45, `hsla(${bolt.palette.flashHue - 24}, 100%, 54%, ${(intensity * 0.14).toFixed(3)})`);
-                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, this.width, this.height);
-            }
         }
         renderParticlesAndArcs() {
             const ctx = this.ctx;
@@ -658,7 +612,6 @@
             ctx.clearRect(0, 0, this.width, this.height);
             ctx.save();
             ctx.globalCompositeOperation = 'lighter';
-            this.renderSheetFlash();
             this.renderParticlesAndArcs();
             this.renderLightningBolts();
             this.renderSparks();
@@ -667,12 +620,20 @@
     }
     function initElectricStormBackground(canvasId = 'brownian-canvas', config) {
         const element = document.getElementById(canvasId);
-        const toggle = document.getElementById('storm-toggle');
-        if (!(element instanceof HTMLCanvasElement) || !(toggle instanceof HTMLButtonElement)) {
+        const speedControl = document.getElementById('animation-speed');
+        const speedInput = document.getElementById('animation-speed-slider');
+        const speedValue = document.getElementById('animation-speed-value');
+        if (!(element instanceof HTMLCanvasElement) || !speedControl ||
+            !(speedInput instanceof HTMLInputElement) || !(speedValue instanceof HTMLElement)) {
             return null;
         }
         const context = element.getContext('2d', { alpha: true });
-        return context ? new ElectricStormBackground(element, context, toggle, config) : null;
+        if (!context) {
+            return null;
+        }
+        const background = new ElectricStormBackground(element, context, speedInput, speedValue, config);
+        speedControl.hidden = false;
+        return background;
     }
     const scheduleStormInit = () => {
         if (typeof window.requestIdleCallback === 'function') {
