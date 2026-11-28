@@ -56,7 +56,6 @@
         radial-gradient(ellipse 70% 50% at 85% 18%, rgba(0, 145, 255, 0.22) 0%, transparent 62%),
         radial-gradient(ellipse 90% 65% at 50% 100%, rgba(45, 12, 92, 0.32) 0%, var(--storm-void) 75%);
     --canvas-opacity: 0.6;
-    --canvas-filter: none;
     --electric-cyan: #24f0ff;
     --electric-cyan-soft: rgba(36, 240, 255, 0.14);
     --electric-cyan-border: rgba(36, 240, 255, 0.3);
@@ -103,7 +102,6 @@
         radial-gradient(ellipse 75% 55% at 88% 15%, #ceeaf3 0%, transparent 68%),
         radial-gradient(ellipse 90% 60% at 50% 100%, #e3dff5 0%, var(--storm-void) 80%);
     --canvas-opacity: 0.48;
-    --canvas-filter: saturate(1.3) brightness(0.72);
     --electric-cyan: #075d67;
     --electric-cyan-soft: #e2f3f4;
     --electric-cyan-border: #6e9da4;
@@ -182,7 +180,8 @@ summary:focus-visible,
     height: 100%;
     pointer-events: none;
     opacity: var(--canvas-opacity);
-    filter: var(--canvas-filter);
+    contain: strict;
+    will-change: auto;
 }
 
 /* --- Page shell and sticky navigation --- */

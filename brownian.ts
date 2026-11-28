@@ -45,8 +45,22 @@ interface StormConfig {
     readonly minBoltInterval: number;
     /** Maximum time (seconds) between major lightning bolts. */
     readonly maxBoltInterval: number;
-    /** Maximum concurrent lightning bolts. */
+    /** Maximum concurrent lightning bolts (desktop / compact). */
     readonly maxConcurrentBolts: number;
+    readonly compactMaxConcurrentBolts: number;
+    /** Bolt fractal subdivision & branching complexity (desktop / compact). */
+    readonly boltTrunkGenerations: number;
+    readonly compactBoltTrunkGenerations: number;
+    readonly boltMinBranches: number;
+    readonly boltMaxBranches: number;
+    readonly compactBoltMinBranches: number;
+    readonly compactBoltMaxBranches: number;
+    readonly boltBranchGenerations: number;
+    readonly compactBoltBranchGenerations: number;
+    readonly boltSubBranchGenerations: number;
+    readonly compactBoltSubBranchGenerations: number;
+    /** Minimum interval (ms) between rendered frames on compact viewports (~30 FPS). */
+    readonly compactFrameIntervalMs: number;
     /** Maximum device pixel ratio for HiDPI rendering on desktop viewports. */
     readonly maxDevicePixelRatio: number;
     /** Maximum integration step (seconds) to avoid jumps after tab pauses. */
@@ -73,10 +87,11 @@ interface BrownianParticle {
     readonly haloDiameter: number;
     readonly alpha: number;
     readonly hue: number;
-    readonly sprite: HTMLCanvasElement;
+    readonly roundedHue: number;
+    sprite: HTMLCanvasElement;
     readonly diffusivity: number;
     readonly trailWidth: number;
-    readonly trailStyles: readonly [string, string, string];
+    trailStyles: readonly [string, string, string];
     readonly trailX: Float64Array;
     readonly trailY: Float64Array;
     readonly trailWrapped: Uint8Array;
@@ -92,7 +107,7 @@ interface BoltSegment {
 
 interface LightningBolt {
     readonly segments: readonly BoltSegment[];
-    readonly palette: ElectricPalette;
+    readonly paletteIndex: number;
     readonly duration: number;
     age: number;
 }
@@ -103,7 +118,8 @@ interface DischargeSpark {
     vx: number;
     vy: number;
     readonly radius: number;
-    readonly sprite: HTMLCanvasElement;
+    readonly hue: number;
+    sprite: HTMLCanvasElement;
     readonly life: number;
     age: number;
 }
@@ -121,19 +137,31 @@ interface DischargeSpark {
         densityPer100kPx: 8.5,
         minParticles: 60,
         maxParticles: 135,
-        compactMinParticles: 32,
-        compactMaxParticles: 54,
+        compactMinParticles: 20,
+        compactMaxParticles: 34,
         baseDiffusivity: 1150,
         trailLength: 22,
-        compactTrailLength: 14,
+        compactTrailLength: 10,
         warmupSteps: 10,
-        compactWarmupSteps: 6,
+        compactWarmupSteps: 4,
         arcDistance: 128,
         maxParticleArcs: 34,
-        compactMaxParticleArcs: 16,
+        compactMaxParticleArcs: 10,
         minBoltInterval: 1.4,
         maxBoltInterval: 2.5,
         maxConcurrentBolts: 4,
+        compactMaxConcurrentBolts: 2,
+        boltTrunkGenerations: 6,
+        compactBoltTrunkGenerations: 4,
+        boltMinBranches: 3,
+        boltMaxBranches: 6,
+        compactBoltMinBranches: 1,
+        compactBoltMaxBranches: 2,
+        boltBranchGenerations: 5,
+        compactBoltBranchGenerations: 3,
+        boltSubBranchGenerations: 4,
+        compactBoltSubBranchGenerations: 0,
+        compactFrameIntervalMs: 31,
         maxDevicePixelRatio: 2,
         maxDeltaSeconds: 0.05,
     };
@@ -141,13 +169,13 @@ interface DischargeSpark {
     /** Quantised hue palette range for pre-rendered halo+core sprite caching. */
     const HUE_MIN = 184;
     const HUE_MAX = 324;
-    const HUE_BUCKET_COUNT = 18;
-    const PARTICLE_SPRITE_LOGICAL = 40;
+    const HUE_BUCKET_COUNT = 12;
+    const PARTICLE_SPRITE_LOGICAL = 36;
     const PARTICLE_SPRITE_SCALE = 2;
     const SPARK_SPRITE_SIZE = 16;
 
-    /** Violent high-voltage colour palettes for lightning discharges. */
-    const BOLT_PALETTES: readonly ElectricPalette[] = [
+    /** Violent high-voltage colour palettes for dark-mode lightning discharges. */
+    const BOLT_PALETTES_DARK: readonly ElectricPalette[] = [
         // Ultraviolet plasma -> electric cyan -> white-hot core
         {
             corona: 'rgba(154, 24, 255, ',
@@ -178,8 +206,46 @@ interface DischargeSpark {
         },
     ];
 
-    const particleSprites: (HTMLCanvasElement | undefined)[] = new Array(HUE_BUCKET_COUNT);
-    const sparkSprites: (HTMLCanvasElement | undefined)[] = new Array(HUE_BUCKET_COUNT);
+    /** High-contrast saturated electric palettes rendered natively on light backgrounds. */
+    const BOLT_PALETTES_LIGHT: readonly ElectricPalette[] = [
+        // Deep ultraviolet -> vivid cyan-teal -> dark electric indigo core
+        {
+            corona: 'rgba(108, 18, 214, ',
+            plasma: 'rgba(8, 130, 184, ',
+            core: 'rgba(18, 32, 92, ',
+            hue: 272,
+        },
+        // Deep magenta -> vivid violet -> dark plum core
+        {
+            corona: 'rgba(188, 14, 132, ',
+            plasma: 'rgba(122, 34, 210, ',
+            core: 'rgba(64, 12, 78, ',
+            hue: 298,
+        },
+        // Deep cobalt -> rich cyan-blue -> midnight navy core
+        {
+            corona: 'rgba(16, 64, 204, ',
+            plasma: 'rgba(0, 128, 178, ',
+            core: 'rgba(10, 38, 112, ',
+            hue: 205,
+        },
+        // Deep indigo -> royal blue -> dark slate-indigo core
+        {
+            corona: 'rgba(82, 16, 198, ',
+            plasma: 'rgba(42, 108, 214, ',
+            core: 'rgba(16, 26, 84, ',
+            hue: 254,
+        },
+    ];
+
+    const darkParticleSprites: (HTMLCanvasElement | undefined)[] = new Array(HUE_BUCKET_COUNT);
+    const lightParticleSprites: (HTMLCanvasElement | undefined)[] = new Array(HUE_BUCKET_COUNT);
+    const darkSparkSprites: (HTMLCanvasElement | undefined)[] = new Array(HUE_BUCKET_COUNT);
+    const lightSparkSprites: (HTMLCanvasElement | undefined)[] = new Array(HUE_BUCKET_COUNT);
+
+    function isDocumentLightTheme(): boolean {
+        return document.documentElement.dataset.theme === 'light';
+    }
 
     function clampHueBucket(hue: number): number {
         const clamped = Math.min(HUE_MAX, Math.max(HUE_MIN, hue));
@@ -191,9 +257,10 @@ interface DischargeSpark {
         return Math.round(HUE_MIN + (bucket / (HUE_BUCKET_COUNT - 1)) * (HUE_MAX - HUE_MIN));
     }
 
-    function getParticleSprite(hue: number): HTMLCanvasElement {
+    function getParticleSprite(hue: number, lightTheme: boolean): HTMLCanvasElement {
         const bucket = clampHueBucket(hue);
-        const cached = particleSprites[bucket];
+        const cache = lightTheme ? lightParticleSprites : darkParticleSprites;
+        const cached = cache[bucket];
         if (cached) {
             return cached;
         }
@@ -207,26 +274,34 @@ interface DischargeSpark {
             const center = pxSize * 0.5;
             const bucketHue = bucketToHue(bucket);
             const grad = sctx.createRadialGradient(center, center, 0, center, center, center);
-            grad.addColorStop(0, `hsla(${bucketHue}, 100%, 74%, 0.55)`);
-            grad.addColorStop(1, `hsla(${bucketHue}, 100%, 55%, 0)`);
+            if (lightTheme) {
+                grad.addColorStop(0, `hsla(${bucketHue}, 95%, 42%, 0.48)`);
+                grad.addColorStop(1, `hsla(${bucketHue}, 90%, 38%, 0)`);
+            } else {
+                grad.addColorStop(0, `hsla(${bucketHue}, 100%, 74%, 0.55)`);
+                grad.addColorStop(1, `hsla(${bucketHue}, 100%, 55%, 0)`);
+            }
             sctx.fillStyle = grad;
             sctx.beginPath();
             sctx.arc(center, center, center, 0, Math.PI * 2);
             sctx.fill();
 
-            sctx.fillStyle = `hsla(${bucketHue}, 100%, 92%, 1)`;
+            sctx.fillStyle = lightTheme
+                ? `hsla(${bucketHue}, 95%, 28%, 0.95)`
+                : `hsla(${bucketHue}, 100%, 92%, 1)`;
             sctx.beginPath();
             sctx.arc(center, center, center / 4.2, 0, Math.PI * 2);
             sctx.fill();
         }
 
-        particleSprites[bucket] = sprite;
+        cache[bucket] = sprite;
         return sprite;
     }
 
-    function getSparkSprite(hue: number): HTMLCanvasElement {
+    function getSparkSprite(hue: number, lightTheme: boolean): HTMLCanvasElement {
         const bucket = clampHueBucket(hue);
-        const cached = sparkSprites[bucket];
+        const cache = lightTheme ? lightSparkSprites : darkSparkSprites;
+        const cached = cache[bucket];
         if (cached) {
             return cached;
         }
@@ -238,14 +313,35 @@ interface DischargeSpark {
         if (sctx) {
             const center = SPARK_SPRITE_SIZE * 0.5;
             const bucketHue = bucketToHue(bucket);
-            sctx.fillStyle = `hsla(${bucketHue}, 100%, 84%, 1)`;
+            sctx.fillStyle = lightTheme
+                ? `hsla(${bucketHue}, 95%, 36%, 0.95)`
+                : `hsla(${bucketHue}, 100%, 84%, 1)`;
             sctx.beginPath();
             sctx.arc(center, center, center - 1, 0, Math.PI * 2);
             sctx.fill();
         }
 
-        sparkSprites[bucket] = sprite;
+        cache[bucket] = sprite;
         return sprite;
+    }
+
+    function buildTrailStyles(
+        roundedHue: number,
+        alpha: number,
+        lightTheme: boolean,
+    ): readonly [string, string, string] {
+        if (lightTheme) {
+            return [
+                `hsla(${roundedHue}, 92%, 38%, ${(alpha * 0.16).toFixed(3)})`,
+                `hsla(${roundedHue}, 92%, 38%, ${(alpha * 0.30).toFixed(3)})`,
+                `hsla(${roundedHue}, 92%, 38%, ${(alpha * 0.46).toFixed(3)})`,
+            ];
+        }
+        return [
+            `hsla(${roundedHue}, 100%, 66%, ${(alpha * 0.14).toFixed(3)})`,
+            `hsla(${roundedHue}, 100%, 66%, ${(alpha * 0.28).toFixed(3)})`,
+            `hsla(${roundedHue}, 100%, 66%, ${(alpha * 0.42).toFixed(3)})`,
+        ];
     }
 
     /**
@@ -339,14 +435,19 @@ interface DischargeSpark {
         private width = 0;
         private height = 0;
         private isCompact = false;
+        private isLightTheme: boolean;
+        private targetParticleCount = 0;
         private activeTrailLength: number;
         private activeWarmupSteps: number;
         private activeMaxParticleArcs: number;
+        private activeMaxConcurrentBolts: number;
         private rafId: number | null = null;
         private lastTimestamp: number | null = null;
         private resizeTimer: number | null = null;
+        private staticFillTimer: number | null = null;
         private nextBoltCountdown = 1.4;
         private isDestroyed = false;
+        private readonly themeObserver: MutationObserver;
 
         public constructor(
             canvas: HTMLCanvasElement,
@@ -361,16 +462,22 @@ interface DischargeSpark {
             this.speedValue = speedValue;
             this.speedIndex = Number(speedInput.defaultValue);
             this.config = { ...DEFAULT_CONFIG, ...partialConfig };
+            this.isLightTheme = isDocumentLightTheme();
             this.activeTrailLength = this.config.trailLength;
             this.activeWarmupSteps = this.config.warmupSteps;
             this.activeMaxParticleArcs = this.config.maxParticleArcs;
+            this.activeMaxConcurrentBolts = this.config.maxConcurrentBolts;
             this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            this.themeObserver = new MutationObserver(this.onThemeMutate);
 
-            this.handleResize();
+            this.handleResize(true);
             this.spawnStaticStormSnapshot();
             this.renderFrame();
             this.bindEvents();
             this.syncPlayback();
+            if (this.rafId === null && this.particles.length < this.targetParticleCount) {
+                this.scheduleStaticParticleTopUp();
+            }
         }
 
         private start(): void {
@@ -400,7 +507,12 @@ interface DischargeSpark {
                 window.clearTimeout(this.resizeTimer);
                 this.resizeTimer = null;
             }
+            if (this.staticFillTimer !== null) {
+                window.clearTimeout(this.staticFillTimer);
+                this.staticFillTimer = null;
+            }
 
+            this.themeObserver.disconnect();
             window.removeEventListener('resize', this.onWindowResize);
             document.removeEventListener('visibilitychange', this.syncPlayback);
             this.reducedMotionQuery.removeEventListener('change', this.syncPlayback);
@@ -409,11 +521,33 @@ interface DischargeSpark {
         }
 
         private bindEvents(): void {
+            this.themeObserver.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme'],
+            });
             window.addEventListener('resize', this.onWindowResize, { passive: true });
             document.addEventListener('visibilitychange', this.syncPlayback);
             this.reducedMotionQuery.addEventListener('change', this.syncPlayback);
             this.speedInput.addEventListener('input', this.onSpeedChange);
         }
+
+        private readonly onThemeMutate = (): void => {
+            const nextLight = isDocumentLightTheme();
+            if (nextLight === this.isLightTheme) {
+                return;
+            }
+            this.isLightTheme = nextLight;
+            for (const p of this.particles) {
+                p.sprite = getParticleSprite(p.hue, nextLight);
+                p.trailStyles = buildTrailStyles(p.roundedHue, p.alpha, nextLight);
+            }
+            for (const s of this.sparks) {
+                s.sprite = getSparkSprite(s.hue, nextLight);
+            }
+            if (this.rafId === null) {
+                this.renderFrame();
+            }
+        };
 
         private readonly onWindowResize = (): void => {
             if (this.resizeTimer !== null) {
@@ -421,7 +555,7 @@ interface DischargeSpark {
             }
             this.resizeTimer = window.setTimeout(() => {
                 this.resizeTimer = null;
-                this.handleResize();
+                this.handleResize(false);
                 if (this.rafId === null) {
                     this.renderFrame();
                 }
@@ -435,7 +569,7 @@ interface DischargeSpark {
 
         private readonly syncPlayback = (): void => {
             const reducedMotion = this.reducedMotionQuery.matches;
-            const setting = SPEED_SETTINGS[this.speedIndex];
+            const setting = SPEED_SETTINGS[this.speedIndex] ?? SPEED_SETTINGS[2];
             const label = reducedMotion ? 'Paused (reduced motion)' : setting.label;
             this.speedInput.disabled = reducedMotion;
             this.speedInput.value = String(reducedMotion ? 0 : this.speedIndex);
@@ -449,7 +583,7 @@ interface DischargeSpark {
             }
         };
 
-        private handleResize(): void {
+        private handleResize(isInitial = false): void {
             this.width = this.canvas.clientWidth;
             this.height = this.canvas.clientHeight;
             this.isCompact = this.width <= 640 || Math.min(this.width, this.height) < 600;
@@ -468,13 +602,41 @@ interface DischargeSpark {
             this.activeMaxParticleArcs = this.isCompact
                 ? this.config.compactMaxParticleArcs
                 : this.config.maxParticleArcs;
+            this.activeMaxConcurrentBolts = this.isCompact
+                ? this.config.compactMaxConcurrentBolts
+                : this.config.maxConcurrentBolts;
 
             this.canvas.width = Math.max(1, Math.floor(this.width * dpr));
             this.canvas.height = Math.max(1, Math.floor(this.height * dpr));
             this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            const targetCount = this.computeTargetParticleCount();
-            this.syncParticleCount(targetCount);
+            this.targetParticleCount = this.computeTargetParticleCount();
+            const initialLimit = isInitial
+                ? Math.min(this.targetParticleCount, this.isCompact ? 6 : 18)
+                : this.targetParticleCount;
+            this.syncParticleCount(initialLimit);
+        }
+
+        private scheduleStaticParticleTopUp(): void {
+            if (this.isDestroyed || this.staticFillTimer !== null ||
+                this.particles.length >= this.targetParticleCount) {
+                return;
+            }
+            this.staticFillTimer = window.setTimeout(() => {
+                this.staticFillTimer = null;
+                if (this.isDestroyed) {
+                    return;
+                }
+                const batch = this.isCompact ? 4 : 8;
+                const nextLimit = Math.min(this.targetParticleCount, this.particles.length + batch);
+                this.syncParticleCount(nextLimit);
+                if (this.rafId === null) {
+                    this.renderFrame();
+                }
+                if (this.particles.length < this.targetParticleCount && this.rafId === null) {
+                    this.scheduleStaticParticleTopUp();
+                }
+            }, 24);
         }
 
         private computeTargetParticleCount(): number {
@@ -532,14 +694,11 @@ interface DischargeSpark {
                 haloDiameter: haloRadius * 2,
                 alpha,
                 hue,
-                sprite: getParticleSprite(hue),
+                roundedHue,
+                sprite: getParticleSprite(hue, this.isLightTheme),
                 diffusivity,
                 trailWidth: Math.max(0.9, radius * 0.42),
-                trailStyles: [
-                    `hsla(${roundedHue}, 100%, 66%, ${(alpha * 0.14).toFixed(3)})`,
-                    `hsla(${roundedHue}, 100%, 66%, ${(alpha * 0.28).toFixed(3)})`,
-                    `hsla(${roundedHue}, 100%, 66%, ${(alpha * 0.42).toFixed(3)})`,
-                ],
+                trailStyles: buildTrailStyles(roundedHue, alpha, this.isLightTheme),
                 trailX,
                 trailY,
                 trailWrapped,
@@ -560,18 +719,36 @@ interface DischargeSpark {
             this.sparks = [];
             const leftBolt = this.createBolt(this.width * 0.12, 0, this.width * 0.06, this.height * 0.82);
             leftBolt.age = leftBolt.duration * 0.25;
-            const rightBolt = this.createBolt(this.width * 0.88, 0, this.width * 0.94, this.height * 0.86);
-            rightBolt.age = rightBolt.duration * 0.35;
-            this.bolts.push(leftBolt, rightBolt);
+            this.bolts.push(leftBolt);
+            if (!this.isCompact) {
+                const rightBolt = this.createBolt(this.width * 0.88, 0, this.width * 0.94, this.height * 0.86);
+                rightBolt.age = rightBolt.duration * 0.35;
+                this.bolts.push(rightBolt);
+            }
         }
 
         private createBolt(startX: number, startY: number, endX: number, endY: number): LightningBolt {
-            const palette =
-                BOLT_PALETTES[Math.floor(Math.random() * BOLT_PALETTES.length)] ?? BOLT_PALETTES[0]!;
+            const paletteIndex = Math.floor(Math.random() * BOLT_PALETTES_DARK.length);
+            const trunkGens = this.isCompact
+                ? this.config.compactBoltTrunkGenerations
+                : this.config.boltTrunkGenerations;
+            const branchGens = this.isCompact
+                ? this.config.compactBoltBranchGenerations
+                : this.config.boltBranchGenerations;
+            const subBranchGens = this.isCompact
+                ? this.config.compactBoltSubBranchGenerations
+                : this.config.boltSubBranchGenerations;
+            const minBranches = this.isCompact
+                ? this.config.compactBoltMinBranches
+                : this.config.boltMinBranches;
+            const maxBranches = this.isCompact
+                ? this.config.compactBoltMaxBranches
+                : this.config.boltMaxBranches;
+
             const trunk = buildJaggedPath(
                 { x: startX, y: startY },
                 { x: endX, y: endY },
-                6,
+                trunkGens,
                 0.24,
             );
 
@@ -583,7 +760,7 @@ interface DischargeSpark {
                 },
             ];
 
-            const branchCount = Math.floor(randomRange(3, 7));
+            const branchCount = Math.floor(randomRange(minBranches, maxBranches + 1));
             for (let b = 0; b < branchCount; b++) {
                 const idx = Math.floor(randomRange(trunk.length * 0.14, trunk.length * 0.82));
                 const origin = trunk[idx];
@@ -601,14 +778,14 @@ interface DischargeSpark {
                     x: origin.x + Math.cos(branchAngle) * branchLength,
                     y: origin.y + Math.sin(branchAngle) * branchLength,
                 };
-                const branchPoints = buildJaggedPath(origin, branchEnd, 5, 0.26);
+                const branchPoints = buildJaggedPath(origin, branchEnd, branchGens, 0.26);
                 segments.push({
                     points: branchPoints,
                     width: randomRange(1.0, 1.8),
                     alphaScale: 0.82,
                 });
 
-                if (Math.random() < 0.55 && branchPoints.length > 6) {
+                if (subBranchGens > 0 && Math.random() < 0.55 && branchPoints.length > 6) {
                     const subIdx = Math.floor(branchPoints.length * randomRange(0.3, 0.7));
                     const subOrigin = branchPoints[subIdx];
                     if (subOrigin) {
@@ -619,7 +796,7 @@ interface DischargeSpark {
                             y: subOrigin.y + Math.sin(subAngle) * subLen,
                         };
                         segments.push({
-                            points: buildJaggedPath(subOrigin, subEnd, 4, 0.28),
+                            points: buildJaggedPath(subOrigin, subEnd, subBranchGens, 0.28),
                             width: 0.8,
                             alphaScale: 0.62,
                         });
@@ -629,14 +806,14 @@ interface DischargeSpark {
 
             return {
                 segments,
-                palette,
+                paletteIndex,
                 duration: randomRange(0.75, 1.15),
                 age: 0,
             };
         }
 
         private spawnLightningBolt(): void {
-            if (this.bolts.length >= this.config.maxConcurrentBolts) {
+            if (this.bolts.length >= this.activeMaxConcurrentBolts) {
                 return;
             }
 
@@ -674,8 +851,14 @@ interface DischargeSpark {
 
             const trunk = bolt.segments[0];
             if (trunk) {
-                const sparkCap = this.isCompact ? 70 : 140;
-                const sparkCount = Math.min(sparkCap - this.sparks.length, Math.floor(randomRange(10, 20)));
+                const palette = BOLT_PALETTES_DARK[bolt.paletteIndex] ?? BOLT_PALETTES_DARK[0]!;
+                const sparkCap = this.isCompact ? 32 : 140;
+                const minSparks = this.isCompact ? 5 : 10;
+                const maxSparks = this.isCompact ? 10 : 20;
+                const sparkCount = Math.min(
+                    sparkCap - this.sparks.length,
+                    Math.floor(randomRange(minSparks, maxSparks)),
+                );
                 for (let s = 0; s < sparkCount; s++) {
                     const pt = trunk.points[Math.floor(Math.random() * trunk.points.length)];
                     if (!pt) {
@@ -683,13 +866,15 @@ interface DischargeSpark {
                     }
                     const angle = Math.random() * Math.PI * 2;
                     const speed = randomRange(45, 220);
+                    const hue = palette.hue + randomRange(-22, 22);
                     this.sparks.push({
                         x: pt.x,
                         y: pt.y,
                         vx: Math.cos(angle) * speed,
                         vy: Math.sin(angle) * speed,
                         radius: randomRange(1.0, 2.4),
-                        sprite: getSparkSprite(bolt.palette.hue + randomRange(-22, 22)),
+                        hue,
+                        sprite: getSparkSprite(hue, this.isLightTheme),
                         life: randomRange(0.25, 0.65),
                         age: 0,
                     });
@@ -699,6 +884,12 @@ interface DischargeSpark {
 
         private readonly tick = (timestamp: number): void => {
             if (this.isDestroyed) {
+                return;
+            }
+
+            if (this.isCompact && this.lastTimestamp !== null &&
+                timestamp - this.lastTimestamp < this.config.compactFrameIntervalMs) {
+                this.rafId = window.requestAnimationFrame(this.tick);
                 return;
             }
 
@@ -714,7 +905,15 @@ interface DischargeSpark {
         };
 
         private stepSimulation(elapsed: number): void {
-            const speed = SPEED_SETTINGS[this.speedIndex].multiplier;
+            if (this.particles.length < this.targetParticleCount) {
+                const batch = this.isCompact ? 3 : 8;
+                const limit = Math.min(this.targetParticleCount, this.particles.length + batch);
+                while (this.particles.length < limit) {
+                    this.particles.push(this.createParticle());
+                }
+            }
+
+            const speed = (SPEED_SETTINGS[this.speedIndex] ?? SPEED_SETTINGS[2]).multiplier;
             const particleDelta = elapsed * speed;
             for (const p of this.particles) {
                 this.advanceParticle(p, particleDelta);
@@ -972,11 +1171,15 @@ interface DischargeSpark {
                     const avgHue = Math.round((a.hue + b.hue) * 0.5);
 
                     ctx.lineWidth = 3.2 * proximity + 1.0;
-                    ctx.strokeStyle = `hsla(${avgHue}, 100%, 62%, ${(proximity * 0.36).toFixed(3)})`;
+                    ctx.strokeStyle = this.isLightTheme
+                        ? `hsla(${avgHue}, 92%, 44%, ${(proximity * 0.32).toFixed(3)})`
+                        : `hsla(${avgHue}, 100%, 62%, ${(proximity * 0.36).toFixed(3)})`;
                     this.strokeArcScratch();
 
                     ctx.lineWidth = 1.0 * proximity + 0.45;
-                    ctx.strokeStyle = `hsla(${avgHue - 18}, 100%, 90%, ${(proximity * 0.85).toFixed(3)})`;
+                    ctx.strokeStyle = this.isLightTheme
+                        ? `hsla(${avgHue - 18}, 95%, 28%, ${(proximity * 0.82).toFixed(3)})`
+                        : `hsla(${avgHue - 18}, 100%, 90%, ${(proximity * 0.85).toFixed(3)})`;
                     this.strokeArcScratch();
 
                     arcsDrawn++;
@@ -988,26 +1191,28 @@ interface DischargeSpark {
             const ctx = this.ctx;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
+            const palettes = this.isLightTheme ? BOLT_PALETTES_LIGHT : BOLT_PALETTES_DARK;
 
             for (const bolt of this.bolts) {
                 const intensity = this.computeBoltIntensity(bolt);
                 if (intensity <= 0.02) {
                     continue;
                 }
+                const palette = palettes[bolt.paletteIndex] ?? palettes[0]!;
 
                 for (const seg of bolt.segments) {
                     const alpha = intensity * seg.alphaScale;
 
                     ctx.lineWidth = seg.width * 7.5;
-                    ctx.strokeStyle = `${bolt.palette.corona}${(alpha * 0.18).toFixed(3)})`;
+                    ctx.strokeStyle = `${palette.corona}${(alpha * 0.18).toFixed(3)})`;
                     this.strokePolyline(seg.points);
 
                     ctx.lineWidth = seg.width * 3.1;
-                    ctx.strokeStyle = `${bolt.palette.plasma}${(alpha * 0.56).toFixed(3)})`;
+                    ctx.strokeStyle = `${palette.plasma}${(alpha * 0.56).toFixed(3)})`;
                     this.strokePolyline(seg.points);
 
                     ctx.lineWidth = Math.max(0.8, seg.width * 0.95);
-                    ctx.strokeStyle = `${bolt.palette.core}${Math.min(1, alpha * 1.15).toFixed(3)})`;
+                    ctx.strokeStyle = `${palette.core}${Math.min(1, alpha * 1.15).toFixed(3)})`;
                     this.strokePolyline(seg.points);
                 }
             }
@@ -1030,7 +1235,7 @@ interface DischargeSpark {
             ctx.clearRect(0, 0, this.width, this.height);
 
             ctx.save();
-            ctx.globalCompositeOperation = 'lighter';
+            ctx.globalCompositeOperation = this.isLightTheme ? 'source-over' : 'lighter';
 
             this.renderParticlesAndArcs();
             this.renderLightningBolts();
@@ -1064,16 +1269,19 @@ interface DischargeSpark {
     }
 
     const scheduleStormInit = (): void => {
-        if (typeof window.requestIdleCallback === 'function') {
-            window.requestIdleCallback(() => initElectricStormBackground(), { timeout: 500 });
-        } else {
-            globalThis.setTimeout(() => initElectricStormBackground(), 300);
-        }
+        const startInit = (): void => {
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(() => initElectricStormBackground(), { timeout: 1000 });
+            } else {
+                globalThis.setTimeout(() => initElectricStormBackground(), 150);
+            }
+        };
+        globalThis.setTimeout(startInit, 120);
     };
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', scheduleStormInit, { once: true });
-    } else {
+    if (document.readyState === 'complete') {
         scheduleStormInit();
+    } else {
+        window.addEventListener('load', scheduleStormInit, { once: true });
     }
 })();
