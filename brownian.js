@@ -126,7 +126,7 @@
         return points;
     }
     class ElectricStormBackground {
-        constructor(canvas, partialConfig = {}) {
+        constructor(canvas, context, toggle, partialConfig = {}) {
             this.particles = [];
             this.bolts = [];
             this.sparks = [];
@@ -139,13 +139,15 @@
             this.sheetFlashIntensity = 0;
             this.sheetFlashHue = 272;
             this.isDestroyed = false;
+            this.isPlaying = false;
             this.onWindowResize = () => {
                 if (this.resizeTimer !== null) {
                     window.clearTimeout(this.resizeTimer);
                 }
                 this.resizeTimer = window.setTimeout(() => {
+                    this.resizeTimer = null;
                     this.handleResize();
-                    if (this.reducedMotionQuery.matches) {
+                    if (!this.isPlaying) {
                         this.spawnStaticStormSnapshot();
                         this.renderFrame();
                     }
@@ -155,20 +157,25 @@
                 if (document.hidden) {
                     this.stop();
                 }
-                else if (!this.reducedMotionQuery.matches) {
+                else {
                     this.start();
                 }
             };
-            this.onReducedMotionChange = (event) => {
-                if (event.matches) {
-                    this.stop();
-                    this.spawnStaticStormSnapshot();
-                    this.renderFrame();
+            this.onToggle = () => {
+                if (this.isPlaying) {
+                    this.pauseAnimation();
+                    return;
                 }
-                else if (!document.hidden) {
-                    this.bolts = [];
-                    this.sparks = [];
-                    this.start();
+                this.isPlaying = true;
+                this.toggle.textContent = 'Pause background animation';
+                this.bolts = [];
+                this.sheetFlashIntensity = 0;
+                this.nextBoltCountdown = 0.25;
+                this.start();
+            };
+            this.onReducedMotionChange = (event) => {
+                if (event.matches && this.isPlaying) {
+                    this.pauseAnimation();
                 }
             };
             this.tick = (timestamp) => {
@@ -184,27 +191,19 @@
                 this.renderFrame();
                 this.rafId = window.requestAnimationFrame(this.tick);
             };
-            const context = canvas.getContext('2d', { alpha: true });
-            if (context === null) {
-                throw new Error('Could not acquire 2D rendering context for storm canvas.');
-            }
             this.canvas = canvas;
             this.ctx = context;
+            this.toggle = toggle;
             this.config = { ...DEFAULT_CONFIG, ...partialConfig };
             this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
             this.handleResize();
+            this.spawnStaticStormSnapshot();
+            this.renderFrame();
             this.bindEvents();
-            if (this.reducedMotionQuery.matches) {
-                this.spawnStaticStormSnapshot();
-                this.renderFrame();
-            }
-            else {
-                this.spawnLightningBolt();
-                this.start();
-            }
+            this.toggle.hidden = false;
         }
         start() {
-            if (this.isDestroyed || this.rafId !== null || this.reducedMotionQuery.matches) {
+            if (this.isDestroyed || this.rafId !== null || document.hidden || !this.isPlaying) {
                 return;
             }
             this.lastTimestamp = null;
@@ -227,19 +226,29 @@
                 window.clearTimeout(this.resizeTimer);
                 this.resizeTimer = null;
             }
+            this.toggle.hidden = true;
+            this.toggle.removeEventListener('click', this.onToggle);
             window.removeEventListener('resize', this.onWindowResize);
             document.removeEventListener('visibilitychange', this.onVisibilityChange);
             this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionChange);
         }
         bindEvents() {
+            this.toggle.addEventListener('click', this.onToggle);
             window.addEventListener('resize', this.onWindowResize, { passive: true });
             document.addEventListener('visibilitychange', this.onVisibilityChange);
             this.reducedMotionQuery.addEventListener('change', this.onReducedMotionChange);
         }
+        pauseAnimation() {
+            this.isPlaying = false;
+            this.toggle.textContent = 'Play background animation';
+            this.stop();
+            this.spawnStaticStormSnapshot();
+            this.renderFrame();
+        }
         handleResize() {
             const dpr = Math.min(window.devicePixelRatio || 1, this.config.maxDevicePixelRatio);
-            this.width = window.innerWidth;
-            this.height = window.innerHeight;
+            this.width = this.canvas.clientWidth;
+            this.height = this.canvas.clientHeight;
             this.canvas.width = Math.max(1, Math.floor(this.width * dpr));
             this.canvas.height = Math.max(1, Math.floor(this.height * dpr));
             this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -399,8 +408,8 @@
             this.sheetFlashIntensity = Math.min(0.42, this.sheetFlashIntensity + randomRange(0.2, 0.34));
             this.sheetFlashHue = bolt.palette.flashHue;
             const trunk = bolt.segments[0];
-            if (trunk && this.sparks.length < 140) {
-                const sparkCount = Math.floor(randomRange(10, 20));
+            if (trunk) {
+                const sparkCount = Math.min(140 - this.sparks.length, Math.floor(randomRange(10, 20)));
                 for (let s = 0; s < sparkCount; s++) {
                     const pt = trunk.points[Math.floor(Math.random() * trunk.points.length)];
                     if (!pt) {
@@ -658,17 +667,25 @@
     }
     function initElectricStormBackground(canvasId = 'brownian-canvas', config) {
         const element = document.getElementById(canvasId);
-        if (!(element instanceof HTMLCanvasElement)) {
+        const toggle = document.getElementById('storm-toggle');
+        if (!(element instanceof HTMLCanvasElement) || !(toggle instanceof HTMLButtonElement)) {
             return null;
         }
-        return new ElectricStormBackground(element, config);
+        const context = element.getContext('2d', { alpha: true });
+        return context ? new ElectricStormBackground(element, context, toggle, config) : null;
     }
+    const scheduleStormInit = () => {
+        if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(() => initElectricStormBackground(), { timeout: 500 });
+        }
+        else {
+            globalThis.setTimeout(() => initElectricStormBackground(), 300);
+        }
+    };
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            initElectricStormBackground();
-        }, { once: true });
+        document.addEventListener('DOMContentLoaded', scheduleStormInit, { once: true });
     }
     else {
-        initElectricStormBackground();
+        scheduleStormInit();
     }
 })();

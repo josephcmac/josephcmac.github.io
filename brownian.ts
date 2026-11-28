@@ -223,6 +223,7 @@ interface DischargeSpark {
         private readonly canvas: HTMLCanvasElement;
         private readonly ctx: CanvasRenderingContext2D;
         private readonly config: StormConfig;
+        private readonly toggle: HTMLButtonElement;
         private readonly reducedMotionQuery: MediaQueryList;
 
         private particles: BrownianParticle[] = [];
@@ -237,42 +238,36 @@ interface DischargeSpark {
         private sheetFlashIntensity = 0;
         private sheetFlashHue = 272;
         private isDestroyed = false;
+        private isPlaying = false;
 
         public constructor(
             canvas: HTMLCanvasElement,
+            context: CanvasRenderingContext2D,
+            toggle: HTMLButtonElement,
             partialConfig: Partial<StormConfig> = {},
         ) {
-            const context = canvas.getContext('2d', { alpha: true });
-            if (context === null) {
-                throw new Error('Could not acquire 2D rendering context for storm canvas.');
-            }
-
             this.canvas = canvas;
             this.ctx = context;
+            this.toggle = toggle;
             this.config = { ...DEFAULT_CONFIG, ...partialConfig };
             this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
             this.handleResize();
+            this.spawnStaticStormSnapshot();
+            this.renderFrame();
             this.bindEvents();
-
-            if (this.reducedMotionQuery.matches) {
-                this.spawnStaticStormSnapshot();
-                this.renderFrame();
-            } else {
-                this.spawnLightningBolt();
-                this.start();
-            }
+            this.toggle.hidden = false;
         }
 
-        public start(): void {
-            if (this.isDestroyed || this.rafId !== null || this.reducedMotionQuery.matches) {
+        private start(): void {
+            if (this.isDestroyed || this.rafId !== null || document.hidden || !this.isPlaying) {
                 return;
             }
             this.lastTimestamp = null;
             this.rafId = window.requestAnimationFrame(this.tick);
         }
 
-        public stop(): void {
+        private stop(): void {
             if (this.rafId !== null) {
                 window.cancelAnimationFrame(this.rafId);
                 this.rafId = null;
@@ -292,12 +287,15 @@ interface DischargeSpark {
                 this.resizeTimer = null;
             }
 
+            this.toggle.hidden = true;
+            this.toggle.removeEventListener('click', this.onToggle);
             window.removeEventListener('resize', this.onWindowResize);
             document.removeEventListener('visibilitychange', this.onVisibilityChange);
             this.reducedMotionQuery.removeEventListener('change', this.onReducedMotionChange);
         }
 
         private bindEvents(): void {
+            this.toggle.addEventListener('click', this.onToggle);
             window.addEventListener('resize', this.onWindowResize, { passive: true });
             document.addEventListener('visibilitychange', this.onVisibilityChange);
             this.reducedMotionQuery.addEventListener('change', this.onReducedMotionChange);
@@ -308,8 +306,9 @@ interface DischargeSpark {
                 window.clearTimeout(this.resizeTimer);
             }
             this.resizeTimer = window.setTimeout(() => {
+                this.resizeTimer = null;
                 this.handleResize();
-                if (this.reducedMotionQuery.matches) {
+                if (!this.isPlaying) {
                     this.spawnStaticStormSnapshot();
                     this.renderFrame();
                 }
@@ -319,27 +318,43 @@ interface DischargeSpark {
         private readonly onVisibilityChange = (): void => {
             if (document.hidden) {
                 this.stop();
-            } else if (!this.reducedMotionQuery.matches) {
+            } else {
                 this.start();
             }
+        };
+
+        private readonly onToggle = (): void => {
+            if (this.isPlaying) {
+                this.pauseAnimation();
+                return;
+            }
+
+            this.isPlaying = true;
+            this.toggle.textContent = 'Pause background animation';
+            this.bolts = [];
+            this.sheetFlashIntensity = 0;
+            this.nextBoltCountdown = 0.25;
+            this.start();
         };
 
         private readonly onReducedMotionChange = (event: MediaQueryListEvent): void => {
-            if (event.matches) {
-                this.stop();
-                this.spawnStaticStormSnapshot();
-                this.renderFrame();
-            } else if (!document.hidden) {
-                this.bolts = [];
-                this.sparks = [];
-                this.start();
+            if (event.matches && this.isPlaying) {
+                this.pauseAnimation();
             }
         };
 
+        private pauseAnimation(): void {
+            this.isPlaying = false;
+            this.toggle.textContent = 'Play background animation';
+            this.stop();
+            this.spawnStaticStormSnapshot();
+            this.renderFrame();
+        }
+
         private handleResize(): void {
             const dpr = Math.min(window.devicePixelRatio || 1, this.config.maxDevicePixelRatio);
-            this.width = window.innerWidth;
-            this.height = window.innerHeight;
+            this.width = this.canvas.clientWidth;
+            this.height = this.canvas.clientHeight;
 
             this.canvas.width = Math.max(1, Math.floor(this.width * dpr));
             this.canvas.height = Math.max(1, Math.floor(this.height * dpr));
@@ -525,8 +540,8 @@ interface DischargeSpark {
             this.sheetFlashHue = bolt.palette.flashHue;
 
             const trunk = bolt.segments[0];
-            if (trunk && this.sparks.length < 140) {
-                const sparkCount = Math.floor(randomRange(10, 20));
+            if (trunk) {
+                const sparkCount = Math.min(140 - this.sparks.length, Math.floor(randomRange(10, 20)));
                 for (let s = 0; s < sparkCount; s++) {
                     const pt = trunk.points[Math.floor(Math.random() * trunk.points.length)];
                     if (!pt) {
@@ -858,17 +873,25 @@ interface DischargeSpark {
         config?: Partial<StormConfig>,
     ): ElectricStormBackground | null {
         const element = document.getElementById(canvasId);
-        if (!(element instanceof HTMLCanvasElement)) {
+        const toggle = document.getElementById('storm-toggle');
+        if (!(element instanceof HTMLCanvasElement) || !(toggle instanceof HTMLButtonElement)) {
             return null;
         }
-        return new ElectricStormBackground(element, config);
+        const context = element.getContext('2d', { alpha: true });
+        return context ? new ElectricStormBackground(element, context, toggle, config) : null;
     }
 
+    const scheduleStormInit = (): void => {
+        if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(() => initElectricStormBackground(), { timeout: 500 });
+        } else {
+            globalThis.setTimeout(() => initElectricStormBackground(), 300);
+        }
+    };
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            initElectricStormBackground();
-        }, { once: true });
+        document.addEventListener('DOMContentLoaded', scheduleStormInit, { once: true });
     } else {
-        initElectricStormBackground();
+        scheduleStormInit();
     }
 })();
