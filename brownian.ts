@@ -11,32 +11,43 @@
  *
  * Compiled as a classic browser script so it runs directly on static hosts and
  * local file:// URLs without requiring a bundler.
+ *
+ * Rebuild command:
+ *   npx tsc --noEmit --strict --target es2020 brownian.ts && npx esbuild brownian.ts --minify --target=es2020 --outfile=brownian.js
  */
 
 interface StormConfig {
     /** Charged Brownian particle density per 100,000 square CSS pixels. */
     readonly densityPer100kPx: number;
-    /** Minimum number of Brownian plasma particles. */
+    /** Minimum number of Brownian plasma particles on desktop viewports. */
     readonly minParticles: number;
-    /** Maximum number of Brownian plasma particles. */
+    /** Maximum number of Brownian plasma particles on desktop viewports. */
     readonly maxParticles: number;
+    /** Minimum number of Brownian plasma particles on compact/mobile viewports. */
+    readonly compactMinParticles: number;
+    /** Maximum number of Brownian plasma particles on compact/mobile viewports. */
+    readonly compactMaxParticles: number;
     /** Base diffusion coefficient D_0 (px^2 / s) for a 1 px particle. */
     readonly baseDiffusivity: number;
-    /** Number of recent points kept for each Brownian particle trail. */
+    /** Number of recent points kept for each particle trail on desktop viewports. */
     readonly trailLength: number;
-    /** Warm-up diffusion steps on particle creation. */
+    /** Number of recent points kept for each particle trail on compact viewports. */
+    readonly compactTrailLength: number;
+    /** Warm-up diffusion steps on particle creation (desktop / compact). */
     readonly warmupSteps: number;
+    readonly compactWarmupSteps: number;
     /** Maximum distance (CSS px) for violent inter-particle electrical arcing. */
     readonly arcDistance: number;
-    /** Hard cap on inter-particle arcs per frame for steady 60 FPS performance. */
+    /** Hard cap on inter-particle arcs per frame (desktop / compact). */
     readonly maxParticleArcs: number;
+    readonly compactMaxParticleArcs: number;
     /** Minimum time (seconds) between major lightning bolts. */
     readonly minBoltInterval: number;
     /** Maximum time (seconds) between major lightning bolts. */
     readonly maxBoltInterval: number;
     /** Maximum concurrent lightning bolts. */
     readonly maxConcurrentBolts: number;
-    /** Maximum device pixel ratio for HiDPI rendering. */
+    /** Maximum device pixel ratio for HiDPI rendering on desktop viewports. */
     readonly maxDevicePixelRatio: number;
     /** Maximum integration step (seconds) to avoid jumps after tab pauses. */
     readonly maxDeltaSeconds: number;
@@ -45,10 +56,6 @@ interface StormConfig {
 interface Point2D {
     readonly x: number;
     readonly y: number;
-}
-
-interface TrailPoint extends Point2D {
-    readonly wrapped: boolean;
 }
 
 interface ElectricPalette {
@@ -62,10 +69,19 @@ interface BrownianParticle {
     x: number;
     y: number;
     readonly radius: number;
+    readonly haloRadius: number;
+    readonly haloDiameter: number;
     readonly alpha: number;
     readonly hue: number;
+    readonly sprite: HTMLCanvasElement;
     readonly diffusivity: number;
-    readonly trail: TrailPoint[];
+    readonly trailWidth: number;
+    readonly trailStyles: readonly [string, string, string];
+    readonly trailX: Float64Array;
+    readonly trailY: Float64Array;
+    readonly trailWrapped: Uint8Array;
+    trailHead: number;
+    trailCount: number;
 }
 
 interface BoltSegment {
@@ -87,7 +103,7 @@ interface DischargeSpark {
     vx: number;
     vy: number;
     readonly radius: number;
-    readonly hue: number;
+    readonly sprite: HTMLCanvasElement;
     readonly life: number;
     age: number;
 }
@@ -105,17 +121,30 @@ interface DischargeSpark {
         densityPer100kPx: 8.5,
         minParticles: 60,
         maxParticles: 135,
+        compactMinParticles: 32,
+        compactMaxParticles: 54,
         baseDiffusivity: 1150,
-        trailLength: 26,
-        warmupSteps: 18,
+        trailLength: 22,
+        compactTrailLength: 14,
+        warmupSteps: 10,
+        compactWarmupSteps: 6,
         arcDistance: 128,
         maxParticleArcs: 34,
+        compactMaxParticleArcs: 16,
         minBoltInterval: 1.4,
         maxBoltInterval: 2.5,
         maxConcurrentBolts: 4,
         maxDevicePixelRatio: 2,
         maxDeltaSeconds: 0.05,
     };
+
+    /** Quantised hue palette range for pre-rendered halo+core sprite caching. */
+    const HUE_MIN = 184;
+    const HUE_MAX = 324;
+    const HUE_BUCKET_COUNT = 18;
+    const PARTICLE_SPRITE_LOGICAL = 40;
+    const PARTICLE_SPRITE_SCALE = 2;
+    const SPARK_SPRITE_SIZE = 16;
 
     /** Violent high-voltage colour palettes for lightning discharges. */
     const BOLT_PALETTES: readonly ElectricPalette[] = [
@@ -148,6 +177,76 @@ interface DischargeSpark {
             hue: 254,
         },
     ];
+
+    const particleSprites: (HTMLCanvasElement | undefined)[] = new Array(HUE_BUCKET_COUNT);
+    const sparkSprites: (HTMLCanvasElement | undefined)[] = new Array(HUE_BUCKET_COUNT);
+
+    function clampHueBucket(hue: number): number {
+        const clamped = Math.min(HUE_MAX, Math.max(HUE_MIN, hue));
+        const normalized = (clamped - HUE_MIN) / (HUE_MAX - HUE_MIN);
+        return Math.min(HUE_BUCKET_COUNT - 1, Math.round(normalized * (HUE_BUCKET_COUNT - 1)));
+    }
+
+    function bucketToHue(bucket: number): number {
+        return Math.round(HUE_MIN + (bucket / (HUE_BUCKET_COUNT - 1)) * (HUE_MAX - HUE_MIN));
+    }
+
+    function getParticleSprite(hue: number): HTMLCanvasElement {
+        const bucket = clampHueBucket(hue);
+        const cached = particleSprites[bucket];
+        if (cached) {
+            return cached;
+        }
+
+        const pxSize = PARTICLE_SPRITE_LOGICAL * PARTICLE_SPRITE_SCALE;
+        const sprite = document.createElement('canvas');
+        sprite.width = pxSize;
+        sprite.height = pxSize;
+        const sctx = sprite.getContext('2d');
+        if (sctx) {
+            const center = pxSize * 0.5;
+            const bucketHue = bucketToHue(bucket);
+            const grad = sctx.createRadialGradient(center, center, 0, center, center, center);
+            grad.addColorStop(0, `hsla(${bucketHue}, 100%, 74%, 0.55)`);
+            grad.addColorStop(1, `hsla(${bucketHue}, 100%, 55%, 0)`);
+            sctx.fillStyle = grad;
+            sctx.beginPath();
+            sctx.arc(center, center, center, 0, Math.PI * 2);
+            sctx.fill();
+
+            sctx.fillStyle = `hsla(${bucketHue}, 100%, 92%, 1)`;
+            sctx.beginPath();
+            sctx.arc(center, center, center / 4.2, 0, Math.PI * 2);
+            sctx.fill();
+        }
+
+        particleSprites[bucket] = sprite;
+        return sprite;
+    }
+
+    function getSparkSprite(hue: number): HTMLCanvasElement {
+        const bucket = clampHueBucket(hue);
+        const cached = sparkSprites[bucket];
+        if (cached) {
+            return cached;
+        }
+
+        const sprite = document.createElement('canvas');
+        sprite.width = SPARK_SPRITE_SIZE;
+        sprite.height = SPARK_SPRITE_SIZE;
+        const sctx = sprite.getContext('2d');
+        if (sctx) {
+            const center = SPARK_SPRITE_SIZE * 0.5;
+            const bucketHue = bucketToHue(bucket);
+            sctx.fillStyle = `hsla(${bucketHue}, 100%, 84%, 1)`;
+            sctx.beginPath();
+            sctx.arc(center, center, center - 1, 0, Math.PI * 2);
+            sctx.fill();
+        }
+
+        sparkSprites[bucket] = sprite;
+        return sprite;
+    }
 
     /**
      * Generates a pair of independent standard normal variates N(0, 1)
@@ -235,8 +334,14 @@ interface DischargeSpark {
         private particles: BrownianParticle[] = [];
         private bolts: LightningBolt[] = [];
         private sparks: DischargeSpark[] = [];
+        private readonly arcScratchX = new Float64Array(5);
+        private readonly arcScratchY = new Float64Array(5);
         private width = 0;
         private height = 0;
+        private isCompact = false;
+        private activeTrailLength: number;
+        private activeWarmupSteps: number;
+        private activeMaxParticleArcs: number;
         private rafId: number | null = null;
         private lastTimestamp: number | null = null;
         private resizeTimer: number | null = null;
@@ -256,6 +361,9 @@ interface DischargeSpark {
             this.speedValue = speedValue;
             this.speedIndex = Number(speedInput.defaultValue);
             this.config = { ...DEFAULT_CONFIG, ...partialConfig };
+            this.activeTrailLength = this.config.trailLength;
+            this.activeWarmupSteps = this.config.warmupSteps;
+            this.activeMaxParticleArcs = this.config.maxParticleArcs;
             this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
             this.handleResize();
@@ -342,9 +450,24 @@ interface DischargeSpark {
         };
 
         private handleResize(): void {
-            const dpr = Math.min(window.devicePixelRatio || 1, this.config.maxDevicePixelRatio);
             this.width = this.canvas.clientWidth;
             this.height = this.canvas.clientHeight;
+            this.isCompact = this.width <= 640 || Math.min(this.width, this.height) < 600;
+
+            // Cap compact/mobile DPR at 1 to keep background canvas commits fast on throttled CPUs.
+            const dpr = this.isCompact
+                ? 1
+                : Math.min(window.devicePixelRatio || 1, this.config.maxDevicePixelRatio);
+
+            this.activeTrailLength = this.isCompact
+                ? this.config.compactTrailLength
+                : this.config.trailLength;
+            this.activeWarmupSteps = this.isCompact
+                ? this.config.compactWarmupSteps
+                : this.config.warmupSteps;
+            this.activeMaxParticleArcs = this.isCompact
+                ? this.config.compactMaxParticleArcs
+                : this.config.maxParticleArcs;
 
             this.canvas.width = Math.max(1, Math.floor(this.width * dpr));
             this.canvas.height = Math.max(1, Math.floor(this.height * dpr));
@@ -357,18 +480,23 @@ interface DischargeSpark {
         private computeTargetParticleCount(): number {
             const area = this.width * this.height;
             const scaled = Math.round((area / 100_000) * this.config.densityPer100kPx);
-            return Math.min(this.config.maxParticles, Math.max(this.config.minParticles, scaled));
+            const minP = this.isCompact ? this.config.compactMinParticles : this.config.minParticles;
+            const maxP = this.isCompact ? this.config.compactMaxParticles : this.config.maxParticles;
+            return Math.min(maxP, Math.max(minP, scaled));
         }
 
         private syncParticleCount(targetCount: number): void {
             for (const p of this.particles) {
-                if (p.x > this.width) {
+                if (p.x > this.width || p.y > this.height) {
                     p.x = Math.random() * this.width;
-                    p.trail.length = 0;
-                }
-                if (p.y > this.height) {
                     p.y = Math.random() * this.height;
-                    p.trail.length = 0;
+                    p.trailHead = 0;
+                    p.trailCount = 1;
+                    p.trailX[0] = p.x;
+                    p.trailY[0] = p.y;
+                    p.trailWrapped[0] = 0;
+                } else if (p.trailCount > this.activeTrailLength) {
+                    p.trailCount = this.activeTrailLength;
                 }
             }
 
@@ -382,22 +510,45 @@ interface DischargeSpark {
 
         private createParticle(): BrownianParticle {
             const radius = 1.6 + Math.random() * 2.4;
+            const haloRadius = radius * 4.2;
             const diffusivity = this.config.baseDiffusivity / radius;
             const x = Math.random() * this.width;
             const y = Math.random() * this.height;
+            const alpha = 0.55 + Math.random() * 0.4;
+            const hue = pickElectricHue();
+            const capacity = Math.max(this.config.trailLength, this.config.compactTrailLength);
+            const trailX = new Float64Array(capacity);
+            const trailY = new Float64Array(capacity);
+            const trailWrapped = new Uint8Array(capacity);
+            trailX[0] = x;
+            trailY[0] = y;
 
+            const roundedHue = Math.round(hue);
             const particle: BrownianParticle = {
                 x,
                 y,
                 radius,
-                alpha: 0.55 + Math.random() * 0.4,
-                hue: pickElectricHue(),
+                haloRadius,
+                haloDiameter: haloRadius * 2,
+                alpha,
+                hue,
+                sprite: getParticleSprite(hue),
                 diffusivity,
-                trail: [{ x, y, wrapped: false }],
+                trailWidth: Math.max(0.9, radius * 0.42),
+                trailStyles: [
+                    `hsla(${roundedHue}, 100%, 66%, ${(alpha * 0.14).toFixed(3)})`,
+                    `hsla(${roundedHue}, 100%, 66%, ${(alpha * 0.28).toFixed(3)})`,
+                    `hsla(${roundedHue}, 100%, 66%, ${(alpha * 0.42).toFixed(3)})`,
+                ],
+                trailX,
+                trailY,
+                trailWrapped,
+                trailHead: 0,
+                trailCount: 1,
             };
 
             const warmupDt = 1 / 60;
-            for (let i = 0; i < this.config.warmupSteps; i++) {
+            for (let i = 0; i < this.activeWarmupSteps; i++) {
                 this.advanceParticle(particle, warmupDt);
             }
 
@@ -523,7 +674,8 @@ interface DischargeSpark {
 
             const trunk = bolt.segments[0];
             if (trunk) {
-                const sparkCount = Math.min(140 - this.sparks.length, Math.floor(randomRange(10, 20)));
+                const sparkCap = this.isCompact ? 70 : 140;
+                const sparkCount = Math.min(sparkCap - this.sparks.length, Math.floor(randomRange(10, 20)));
                 for (let s = 0; s < sparkCount; s++) {
                     const pt = trunk.points[Math.floor(Math.random() * trunk.points.length)];
                     if (!pt) {
@@ -537,7 +689,7 @@ interface DischargeSpark {
                         vx: Math.cos(angle) * speed,
                         vy: Math.sin(angle) * speed,
                         radius: randomRange(1.0, 2.4),
-                        hue: bolt.palette.hue + randomRange(-22, 22),
+                        sprite: getSparkSprite(bolt.palette.hue + randomRange(-22, 22)),
                         life: randomRange(0.25, 0.65),
                         age: 0,
                     });
@@ -591,6 +743,7 @@ interface DischargeSpark {
             }
 
             const drag = Math.exp(-3.4 * dt);
+            const sparkJitter = Math.sqrt(1800 * dt);
             for (let i = this.sparks.length - 1; i >= 0; i--) {
                 const spark = this.sparks[i];
                 if (!spark) {
@@ -604,8 +757,8 @@ interface DischargeSpark {
                 const [zx, zy] = sampleStandardNormalPair();
                 spark.vx *= drag;
                 spark.vy *= drag;
-                spark.x += spark.vx * dt + Math.sqrt(1800 * dt) * zx;
-                spark.y += spark.vy * dt + Math.sqrt(1800 * dt) * zy;
+                spark.x += spark.vx * dt + sparkJitter * zx;
+                spark.y += spark.vy * dt + sparkJitter * zy;
             }
         }
 
@@ -617,27 +770,32 @@ interface DischargeSpark {
             p.y += stepStd * zy;
 
             const margin = 16;
-            let wrapped = false;
+            let wrapped = 0;
 
             if (p.x < -margin) {
                 p.x = this.width + margin;
-                wrapped = true;
+                wrapped = 1;
             } else if (p.x > this.width + margin) {
                 p.x = -margin;
-                wrapped = true;
+                wrapped = 1;
             }
 
             if (p.y < -margin) {
                 p.y = this.height + margin;
-                wrapped = true;
+                wrapped = 1;
             } else if (p.y > this.height + margin) {
                 p.y = -margin;
-                wrapped = true;
+                wrapped = 1;
             }
 
-            p.trail.push({ x: p.x, y: p.y, wrapped });
-            if (p.trail.length > this.config.trailLength) {
-                p.trail.shift();
+            const capacity = p.trailX.length;
+            const nextHead = (p.trailHead + 1) % capacity;
+            p.trailHead = nextHead;
+            p.trailX[nextHead] = p.x;
+            p.trailY[nextHead] = p.y;
+            p.trailWrapped[nextHead] = wrapped;
+            if (p.trailCount < this.activeTrailLength) {
+                p.trailCount++;
             }
         }
 
@@ -666,80 +824,160 @@ interface DischargeSpark {
             ctx.stroke();
         }
 
+        /**
+         * Fills the 5-point scratch polyline for a 2-generation jagged arc without
+         * allocating intermediate Point2D objects or arrays each frame.
+         */
+        private populateTwoGenArc(ax: number, ay: number, bx: number, by: number): void {
+            const dx = bx - ax;
+            const dy = by - ay;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = -dy / len;
+            const ny = dx / len;
+            const offset1 = (Math.random() - 0.5) * 2 * len * 0.22;
+            const mx = (ax + bx) * 0.5 + nx * offset1;
+            const my = (ay + by) * 0.5 + ny * offset1;
+
+            const d1x = mx - ax;
+            const d1y = my - ay;
+            const len1 = Math.hypot(d1x, d1y) || 1;
+            const off2a = (Math.random() - 0.5) * 2 * len * 0.1188;
+            const p1x = (ax + mx) * 0.5 + (-d1y / len1) * off2a;
+            const p1y = (ay + my) * 0.5 + (d1x / len1) * off2a;
+
+            const d2x = bx - mx;
+            const d2y = by - my;
+            const len2 = Math.hypot(d2x, d2y) || 1;
+            const off2b = (Math.random() - 0.5) * 2 * len * 0.1188;
+            const p3x = (mx + bx) * 0.5 + (-d2y / len2) * off2b;
+            const p3y = (my + by) * 0.5 + (d2x / len2) * off2b;
+
+            this.arcScratchX[0] = ax;
+            this.arcScratchY[0] = ay;
+            this.arcScratchX[1] = p1x;
+            this.arcScratchY[1] = p1y;
+            this.arcScratchX[2] = mx;
+            this.arcScratchY[2] = my;
+            this.arcScratchX[3] = p3x;
+            this.arcScratchY[3] = p3y;
+            this.arcScratchX[4] = bx;
+            this.arcScratchY[4] = by;
+        }
+
+        private strokeArcScratch(): void {
+            const ctx = this.ctx;
+            const xs = this.arcScratchX;
+            const ys = this.arcScratchY;
+            ctx.beginPath();
+            ctx.moveTo(xs[0]!, ys[0]!);
+            ctx.lineTo(xs[1]!, ys[1]!);
+            ctx.lineTo(xs[2]!, ys[2]!);
+            ctx.lineTo(xs[3]!, ys[3]!);
+            ctx.lineTo(xs[4]!, ys[4]!);
+            ctx.stroke();
+        }
+
+        private renderParticleTrail(p: BrownianParticle): void {
+            const count = p.trailCount;
+            if (count <= 1) {
+                return;
+            }
+            const ctx = this.ctx;
+            const capacity = p.trailX.length;
+            const oldestIdx = (p.trailHead - count + 1 + capacity) % capacity;
+
+            ctx.lineWidth = p.trailWidth;
+            const segCount = count - 1;
+            const b1 = Math.max(1, Math.floor(segCount / 3));
+            const b2 = Math.max(b1 + 1, Math.floor((segCount * 2) / 3));
+            const bounds: readonly [number, number, number] = [b1, b2, segCount];
+
+            let startSeg = 0;
+            for (let pass = 0; pass < 3; pass++) {
+                const endSeg = bounds[pass]!;
+                if (startSeg >= endSeg) {
+                    continue;
+                }
+                ctx.strokeStyle = p.trailStyles[pass]!;
+                ctx.beginPath();
+                let penDown = false;
+                for (let s = startSeg; s < endSeg; s++) {
+                    const i0 = (oldestIdx + s) % capacity;
+                    const i1 = (oldestIdx + s + 1) % capacity;
+                    if (p.trailWrapped[i1]) {
+                        penDown = false;
+                        continue;
+                    }
+                    if (!penDown) {
+                        ctx.moveTo(p.trailX[i0]!, p.trailY[i0]!);
+                        penDown = true;
+                    }
+                    ctx.lineTo(p.trailX[i1]!, p.trailY[i1]!);
+                }
+                ctx.stroke();
+                startSeg = endSeg;
+            }
+        }
+
         private renderParticlesAndArcs(): void {
             const ctx = this.ctx;
-
-            for (const p of this.particles) {
-                const len = p.trail.length;
-                if (len > 1) {
-                    ctx.lineCap = 'round';
-                    ctx.lineJoin = 'round';
-                    ctx.lineWidth = Math.max(0.9, p.radius * 0.42);
-
-                    for (let i = 1; i < len; i++) {
-                        const prev = p.trail[i - 1];
-                        const curr = p.trail[i];
-                        if (!prev || !curr || curr.wrapped) {
-                            continue;
-                        }
-                        const progress = i / len;
-                        ctx.strokeStyle = `hsla(${p.hue}, 100%, 66%, ${(p.alpha * 0.42 * progress).toFixed(3)})`;
-                        ctx.beginPath();
-                        ctx.moveTo(prev.x, prev.y);
-                        ctx.lineTo(curr.x, curr.y);
-                        ctx.stroke();
-                    }
-                }
-
-                const haloRadius = p.radius * 4.2;
-                const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloRadius);
-                grad.addColorStop(0, `hsla(${p.hue}, 100%, 74%, ${(p.alpha * 0.55).toFixed(3)})`);
-                grad.addColorStop(1, `hsla(${p.hue}, 100%, 55%, 0)`);
-
-                ctx.fillStyle = grad;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, haloRadius, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = `hsla(${p.hue}, 100%, 92%, ${p.alpha.toFixed(3)})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            const maxDistSq = this.config.arcDistance * this.config.arcDistance;
-            let arcsDrawn = 0;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
 
-            for (let i = 0; i < this.particles.length && arcsDrawn < this.config.maxParticleArcs; i++) {
+            for (const p of this.particles) {
+                this.renderParticleTrail(p);
+            }
+
+            for (const p of this.particles) {
+                ctx.globalAlpha = p.alpha;
+                ctx.drawImage(
+                    p.sprite,
+                    p.x - p.haloRadius,
+                    p.y - p.haloRadius,
+                    p.haloDiameter,
+                    p.haloDiameter,
+                );
+            }
+            ctx.globalAlpha = 1;
+
+            const arcDist = this.config.arcDistance;
+            const maxDistSq = arcDist * arcDist;
+            let arcsDrawn = 0;
+
+            for (let i = 0; i < this.particles.length && arcsDrawn < this.activeMaxParticleArcs; i++) {
                 const a = this.particles[i];
                 if (!a) {
                     continue;
                 }
-                for (let j = i + 1; j < this.particles.length && arcsDrawn < this.config.maxParticleArcs; j++) {
+                for (let j = i + 1; j < this.particles.length && arcsDrawn < this.activeMaxParticleArcs; j++) {
                     const b = this.particles[j];
                     if (!b) {
                         continue;
                     }
                     const dx = b.x - a.x;
+                    if (dx > arcDist || dx < -arcDist) {
+                        continue;
+                    }
                     const dy = b.y - a.y;
+                    if (dy > arcDist || dy < -arcDist) {
+                        continue;
+                    }
                     const distSq = dx * dx + dy * dy;
                     if (distSq > maxDistSq || distSq < 16) {
                         continue;
                     }
 
-                    const proximity = 1 - Math.sqrt(distSq) / this.config.arcDistance;
-                    const arcPath = buildJaggedPath(a, b, 2, 0.22);
-                    const avgHue = (a.hue + b.hue) * 0.5;
+                    const proximity = 1 - Math.sqrt(distSq) / arcDist;
+                    this.populateTwoGenArc(a.x, a.y, b.x, b.y);
+                    const avgHue = Math.round((a.hue + b.hue) * 0.5);
 
                     ctx.lineWidth = 3.2 * proximity + 1.0;
                     ctx.strokeStyle = `hsla(${avgHue}, 100%, 62%, ${(proximity * 0.36).toFixed(3)})`;
-                    this.strokePolyline(arcPath);
+                    this.strokeArcScratch();
 
                     ctx.lineWidth = 1.0 * proximity + 0.45;
                     ctx.strokeStyle = `hsla(${avgHue - 18}, 100%, 90%, ${(proximity * 0.85).toFixed(3)})`;
-                    this.strokePolyline(arcPath);
+                    this.strokeArcScratch();
 
                     arcsDrawn++;
                 }
@@ -780,12 +1018,11 @@ interface DischargeSpark {
             for (const spark of this.sparks) {
                 const remaining = 1 - spark.age / spark.life;
                 const radius = spark.radius * (0.4 + 0.6 * remaining);
-
-                ctx.fillStyle = `hsla(${spark.hue}, 100%, 84%, ${(remaining * 0.92).toFixed(3)})`;
-                ctx.beginPath();
-                ctx.arc(spark.x, spark.y, radius, 0, Math.PI * 2);
-                ctx.fill();
+                const diameter = radius * 2;
+                ctx.globalAlpha = remaining * 0.92;
+                ctx.drawImage(spark.sprite, spark.x - radius, spark.y - radius, diameter, diameter);
             }
+            ctx.globalAlpha = 1;
         }
 
         private renderFrame(): void {
