@@ -28,37 +28,66 @@
 
     <!-- Structured data (Schema.org Person) -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "José Manuel Rodríguez Caballero",
-        "url": "https://josephcmac.github.io/",
-        "image": "https://josephcmac.github.io/photo.png",
-        "jobTitle": "PhD candidate in Informatics Engineering and Associate Statistician (A.Stat.)",
-        "affiliation": {
-            "@type": "Organization",
-            "name": "Software Reliability Lab, DEI, FEUP, University of Porto",
-            "url": "https://sr-lab.github.io/author/Jose-Caballero/"
+      "@type": "ProfilePage",
+      "@id": "https://josephcmac.github.io/#profilepage",
+      "url": "https://josephcmac.github.io/",
+      "name": "José Manuel Rodríguez Caballero – Academic Homepage",
+      "dateCreated": "2026-01-01",
+      "dateModified": "2026-11-28",
+      "inLanguage": "en-GB",
+      "mainEntity": { "@id": "https://josephcmac.github.io/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://josephcmac.github.io/#person",
+      "name": "José Manuel Rodríguez Caballero",
+      "givenName": "José Manuel",
+      "familyName": "Rodríguez Caballero",
+      "honorificSuffix": "A.Stat.",
+      "alternateName": [
+        "Jose Manuel Rodriguez Caballero",
+        "J. M. Rodríguez Caballero",
+        "J M Rodríguez Caballero",
+        "José M. Rodríguez Caballero",
+        "Jose Caballero",
+        "josephcmac"
+      ],
+      "url": "https://josephcmac.github.io/",
+      "image": "https://josephcmac.github.io/photo.png",
+      "jobTitle": "PhD Candidate in Informatics Engineering & Associate Statistician (A.Stat.)",
+      "knowsLanguage": ["es", "en", "fr", "pt"],
+      "identifier": [
+        { "@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0002-3100-1722" },
+        { "@type": "PropertyValue", "propertyID": "Scopus", "value": "57197727062" },
+        { "@type": "PropertyValue", "propertyID": "MRAuthorID", "value": "1230788" },
+        { "@type": "PropertyValue", "propertyID": "CienciaID", "value": "0717-2B10-0D55" }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Professional Accreditation",
+          "name": "Associate Statistician (A.Stat.)",
+          "recognizedBy": { "@type": "Organization", "name": "Statistical Society of Canada" }
         },
-        "alumniOf": [
-            { "@type": "CollegeOrUniversity", "name": "Université Laval" },
-            { "@type": "CollegeOrUniversity", "name": "Université du Québec à Montréal" },
-            { "@type": "CollegeOrUniversity", "name": "Université de Montréal" }
-        ],
-        "knowsAbout": [
-            "Computational statistics",
-            "Design of experiments",
-            "Causal inference",
-            "Formal verification",
-            "Interactive theorem proving",
-            "Machine learning",
-            "Probabilistic modelling",
-            "Applied category theory",
-            "Quantum cryptography",
-            "Number theory"
-        ],
-        "email": "mailto:josemrcaballeropublic@gmail.com",
-        "sameAs": [
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MSc in Statistics" },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MSc in Mathematics (Computer Science specialisation)" },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MSc in Mathematics" }
+      ],
+      "award": [
+        "Charles-Brindamour Scholarship",
+        "ERASMUS+ Fellowship",
+        "AARMS–CMS Student Poster Award"
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Software Reliability Lab, DEI, FEUP, University of Porto",
+        "url": "https://sr-lab.github.io/author/Jose-Caballero/"
+      },
+      "sameAs": [
             "https://orcid.org/0000-0002-3100-1722",
             "https://scholar.google.com/citations?hl=en&user=D8zDZ7IAAAAJ&view_op=list_works&sortby=pubdate",
             "https://www.scopus.com/authid/detail.uri?authorId=57197727062",
@@ -74,12 +103,15 @@
             "https://github.com/josephcmac",
             "https://cryptohack.org/user/josephcmac",
             "https://www.hackerrank.com/profile/josephcmac",
+            "https://www.linkedin.com/in/josé-manuel-rodríguez-caballero-7b2850452",
             "https://mathstodon.xyz/@josephcmac",
             "https://www.instagram.com/josemrodriguezcaballero",
             "https://www.facebook.com/profile.php?id=61589570578105"
         ]
     }
-    </script>
+  ]
+}
+</script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -219,10 +251,10 @@
                             <a href="https://www.hackerrank.com/profile/josephcmac" target="_blank" rel="me noopener noreferrer">HackerRank</a>
                         </nav>
                     </div>
-
                     <div class="link-category">
                         <h3 class="category-label">Social accounts</h3>
                         <nav class="official-links-grid" aria-label="Social accounts">
+                            <a href="https://www.linkedin.com/in/josé-manuel-rodríguez-caballero-7b2850452" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
                             <a href="https://mathstodon.xyz/@josephcmac" target="_blank" rel="me noopener noreferrer">Mathstodon</a>
                             <a href="https://www.instagram.com/josemrodriguezcaballero" target="_blank" rel="me noopener noreferrer">Instagram</a>
                             <a href="https://www.facebook.com/profile.php?id=61589570578105" target="_blank" rel="me noopener noreferrer">Facebook</a>
