@@ -632,7 +632,7 @@
             return null;
         }
         const background = new ElectricStormBackground(element, context, speedInput, speedValue, config);
-        speedControl.hidden = false;
+        speedControl.classList.remove('is-pending');
         return background;
     }
     const scheduleStormInit = () => {

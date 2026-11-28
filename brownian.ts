@@ -822,7 +822,7 @@ interface DischargeSpark {
         }
 
         const background = new ElectricStormBackground(element, context, speedInput, speedValue, config);
-        speedControl.hidden = false;
+        speedControl.classList.remove('is-pending');
         return background;
     }
 

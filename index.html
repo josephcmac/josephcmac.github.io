@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>José Manuel Rodríguez Caballero | Research &amp; Publications</title>
+    <title>José Manuel Rodríguez Caballero | Computational Statistics &amp; Formal Verification</title>
     <meta name="description" content="José Manuel Rodríguez Caballero, Associate Statistician and University of Porto PhD candidate. Research and publications in computational statistics and formal verification.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <meta name="robots" content="max-image-preview:large">
@@ -16,7 +16,7 @@
     <meta property="og:locale" content="en_GB">
     <meta property="profile:first_name" content="José Manuel">
     <meta property="profile:last_name" content="Rodríguez Caballero">
-    <meta property="og:title" content="José Manuel Rodríguez Caballero | Research &amp; Publications">
+    <meta property="og:title" content="José Manuel Rodríguez Caballero | Computational Statistics &amp; Formal Verification">
     <meta property="og:description" content="José Manuel Rodríguez Caballero, Associate Statistician and University of Porto PhD candidate. Research and publications in computational statistics and formal verification.">
     <meta property="og:url" content="https://josephcmac.github.io/">
     <meta property="og:image" content="https://josephcmac.github.io/profile-photo.jpg">
@@ -26,12 +26,68 @@
     <meta property="og:image:alt" content="Portrait of José Manuel Rodríguez Caballero">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#040d1a">
-    <script src="theme.js"></script>
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            let preference = 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // The selector still works when browser storage is unavailable.
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
     <script src="sections.js" defer></script>
@@ -53,7 +109,7 @@
                 "@type": "ProfilePage",
                 "@id": "https://josephcmac.github.io/#profilepage",
                 "url": "https://josephcmac.github.io/",
-                "name": "José Manuel Rodríguez Caballero | Research & Publications",
+                "name": "José Manuel Rodríguez Caballero | Computational Statistics & Formal Verification",
                 "dateModified": "2026-11-28",
                 "inLanguage": "en-GB",
                 "isPartOf": { "@id": "https://josephcmac.github.io/#website" },
@@ -162,7 +218,7 @@
             <nav class="site-nav" aria-label="Primary navigation">
                 <div class="nav-settings">
                     <a href="#about" class="nav-brand">J M Rodríguez Caballero</a>
-                    <div class="theme-picker" id="theme-picker" hidden>
+                    <div class="theme-picker is-pending" id="theme-picker">
                         <label for="theme-select">Theme</label>
                         <select id="theme-select">
                             <option value="light">Light</option>
@@ -189,15 +245,18 @@
 
                 <!-- Hero and identity -->
                 <header id="about" class="profile-header">
-                    <img
-                        src="profile-photo.jpg"
-                        alt="Portrait of José Manuel Rodríguez Caballero"
-                        class="profile-img"
-                        width="140"
-                        height="140"
-                        decoding="async"
-                        fetchpriority="high"
-                    >
+                    <picture>
+                        <source srcset="profile-photo.webp" type="image/webp">
+                        <img
+                            src="profile-photo.jpg"
+                            alt="Portrait of José Manuel Rodríguez Caballero"
+                            class="profile-img"
+                            width="140"
+                            height="140"
+                            decoding="async"
+                            fetchpriority="high"
+                        >
+                    </picture>
                     <div class="hero-copy">
                         <h1>José Manuel Rodríguez Caballero</h1>
                         <p class="role-subtitle">
@@ -209,7 +268,7 @@
                             <a href="https://sr-lab.github.io/author/Jose-Caballero/" rel="noreferrer">Software Reliability Lab</a>,
                             DEI – Faculty of Engineering, University of Porto (FEUP)
                         </p>
-                        <div class="animation-speed" id="animation-speed" hidden>
+                        <div class="animation-speed is-pending" id="animation-speed">
                             <label for="animation-speed-slider">Background animation speed</label>
                             <input id="animation-speed-slider" type="range" min="0" max="4" step="1" value="2"
                                 aria-valuetext="Medium" aria-describedby="animation-speed-value">
@@ -219,8 +278,11 @@
                 </header>
 
                 <!-- Research profile -->
-                <section id="research" class="content-section">
-                    <h2 id="profile-heading" class="section-title">Research profile</h2>
+                <details id="research" class="content-section" open>
+                    <summary class="section-toggle">
+                        <h2 id="profile-heading" class="section-title">Research profile</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
                     <div id="research-details" class="section-content">
                         <ul class="credentials-badges" role="list" aria-label="Credentials and degrees">
                             <li>A.Stat. (SSC, 2026)</li>
@@ -266,11 +328,14 @@
                             </div>
                         </dl>
                     </div>
-                </section>
+                </details>
 
                 <!-- Official accounts and online references -->
-                <section id="profiles" class="content-section">
-                    <h2 id="profiles-heading" class="section-title">Official accounts and online references</h2>
+                <details id="profiles" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 id="profiles-heading" class="section-title">Official accounts and online references</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
                     <div id="profiles-details" class="section-content">
 
                         <div class="link-category">
@@ -315,11 +380,14 @@
                             </nav>
                         </div>
                     </div>
-                </section>
+                </details>
 
                 <!-- Peer-reviewed publications -->
-                <section id="publications" class="content-section">
-                    <h2 id="publications-heading" class="section-title">Peer-reviewed publications</h2>
+                <details id="publications" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 id="publications-heading" class="section-title">Peer-reviewed publications</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
                     <div id="publications-details" class="section-content">
                         <p class="section-note">
                             Listed in reverse chronological order (excluding preprints). Full citation metrics are available on
@@ -697,11 +765,14 @@
                             </li>
                         </ol>
                     </div>
-                </section>
+                </details>
 
                 <!-- Research and academic experience -->
-                <section id="experience" class="content-section">
-                    <h2 id="experience-heading" class="section-title">Research and academic experience</h2>
+                <details id="experience" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 id="experience-heading" class="section-title">Research and academic experience</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
                     <div id="experience-details" class="section-content">
                         <div class="timeline">
                             <div class="timeline-item">
@@ -752,11 +823,14 @@
                             </div>
                         </div>
                     </div>
-                </section>
+                </details>
 
                 <!-- Education and specialised training -->
-                <section id="education" class="content-section">
-                    <h2 id="education-heading" class="section-title">Education and specialised training</h2>
+                <details id="education" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 id="education-heading" class="section-title">Education and specialised training</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
                     <div id="education-details" class="section-content">
                         <div class="timeline">
                             <div class="timeline-item">
@@ -811,11 +885,14 @@
                             <li><strong>Research Fellowship in Computational Mathematics</strong>, LaBRI, Université de Bordeaux, France (2018) – Algorithmic mathematics and computer engineering applications.</li>
                         </ul>
                     </div>
-                </section>
+                </details>
 
                 <!-- Technical skills, languages and honours -->
-                <section id="skills" class="content-section">
-                    <h2 id="skills-heading" class="section-title">Technical skills, languages and honours</h2>
+                <details id="skills" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 id="skills-heading" class="section-title">Technical skills, languages and honours</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
                     <div id="skills-details" class="section-content">
 
                         <div class="skills-grid">
@@ -859,11 +936,14 @@
                             </div>
                         </div>
                     </div>
-                </section>
+                </details>
 
                 <!-- Contact and security protocol -->
-                <section id="contact" class="content-section">
-                    <h2 id="contact-heading" class="section-title">Contact and verification</h2>
+                <details id="contact" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 id="contact-heading" class="section-title">Contact and verification</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
                     <div id="contact-details" class="section-content">
                         <p class="body-text">
                             Public email for academic enquiries and collaboration:
@@ -880,7 +960,7 @@
                             </ul>
                         </div>
                     </div>
-                </section>
+                </details>
 
             </article>
         </main>
