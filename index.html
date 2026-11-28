@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>José Manuel Rodríguez Caballero | Statistician (A.Stat.), PhD candidate</title>
-    <meta name="description" content="Academic homepage of José Manuel Rodríguez Caballero – PhD candidate at FEUP (University of Porto) and Associate Statistician (A.Stat.) in computational statistics and formal verification.">
+    <title>José Manuel Rodríguez Caballero | Research &amp; Publications</title>
+    <meta name="description" content="José Manuel Rodríguez Caballero, Associate Statistician and University of Porto PhD candidate. Research and publications in computational statistics and formal verification.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://josephcmac.github.io/">
-    <link rel="icon" href="photo.png" type="image/png">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 
     <!-- Open Graph and social sharing -->
     <meta property="og:type" content="profile">
@@ -15,10 +16,13 @@
     <meta property="og:locale" content="en_GB">
     <meta property="profile:first_name" content="José Manuel">
     <meta property="profile:last_name" content="Rodríguez Caballero">
-    <meta property="og:title" content="José Manuel Rodríguez Caballero | Statistician (A.Stat.), PhD candidate">
-    <meta property="og:description" content="PhD candidate at FEUP (Software Reliability Lab) and Associate Statistician (A.Stat.) in computational statistics, experimental design, formal verification and machine learning.">
+    <meta property="og:title" content="José Manuel Rodríguez Caballero | Research &amp; Publications">
+    <meta property="og:description" content="José Manuel Rodríguez Caballero, Associate Statistician and University of Porto PhD candidate. Research and publications in computational statistics and formal verification.">
     <meta property="og:url" content="https://josephcmac.github.io/">
-    <meta property="og:image" content="https://josephcmac.github.io/photo.png">
+    <meta property="og:image" content="https://josephcmac.github.io/profile-photo.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="424">
+    <meta property="og:image:height" content="424">
     <meta property="og:image:alt" content="Portrait of José Manuel Rodríguez Caballero">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#040d1a">
@@ -26,23 +30,31 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
     <script src="brownian.js" defer></script>
-<!-- Structured data (Schema.org ProfilePage + Person) -->
+
+    <!-- Structured data for the site and academic profile -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@graph": [
             {
+                "@type": "WebSite",
+                "@id": "https://josephcmac.github.io/#website",
+                "url": "https://josephcmac.github.io/",
+                "name": "José Manuel Rodríguez Caballero",
+                "inLanguage": "en-GB"
+            },
+            {
                 "@type": "ProfilePage",
                 "@id": "https://josephcmac.github.io/#profilepage",
                 "url": "https://josephcmac.github.io/",
-                "name": "José Manuel Rodríguez Caballero – Academic Homepage",
-                "dateCreated": "2026-01-01",
+                "name": "José Manuel Rodríguez Caballero | Research & Publications",
                 "dateModified": "2026-11-28",
                 "inLanguage": "en-GB",
+                "isPartOf": { "@id": "https://josephcmac.github.io/#website" },
                 "mainEntity": { "@id": "https://josephcmac.github.io/#person" }
             },
             {
@@ -57,11 +69,12 @@
                     "J. M. Rodríguez Caballero",
                     "J M Rodríguez Caballero",
                     "José M. Rodríguez Caballero",
-                    "Jose Caballero",
+                    "José Caballero",
                     "josephcmac"
                 ],
                 "url": "https://josephcmac.github.io/",
-                "image": "https://josephcmac.github.io/photo.png",
+                "image": "https://josephcmac.github.io/profile-photo.jpg",
+                "description": "Associate Statistician and University of Porto PhD candidate researching computational statistics and formal verification.",
                 "jobTitle": "PhD candidate in Informatics Engineering and Associate Statistician (A.Stat.)",
                 "knowsLanguage": ["es", "en", "fr", "pt"],
                 "identifier": [
@@ -86,11 +99,14 @@
                     "ERASMUS+ Fellowship",
                     "AARMS–CMS Student Poster Award"
                 ],
-                "affiliation": {
-                    "@type": "Organization",
-                    "name": "Software Reliability Lab, DEI, FEUP, University of Porto",
-                    "url": "https://sr-lab.github.io/author/Jose-Caballero/"
-                },
+                "affiliation": [
+                    {
+                        "@type": "ResearchOrganization",
+                        "name": "Software Reliability Lab",
+                        "url": "https://sr-lab.github.io/"
+                    },
+                    { "@type": "CollegeOrUniversity", "name": "University of Porto", "url": "https://www.up.pt/" }
+                ],
                 "alumniOf": [
                     { "@type": "CollegeOrUniversity", "name": "Université Laval" },
                     { "@type": "CollegeOrUniversity", "name": "Université du Québec à Montréal" },
@@ -117,15 +133,13 @@
                     "https://mathscinet.ams.org/mathscinet/MRAuthorID/1230788",
                     "https://www.etis.ee/CV/Jose_Manuel_Rodriguez_Caballero/eng/",
                     "https://www.researchgate.net/profile/Jose-Manuel-Rodriguez-Caballero-2",
-                    "https://arxiv.org/search/physics?searchtype=author&query=Caballero,+J+M+R",
                     "https://ssc.ca/en/accreditation/directory/contact/13499",
                     "https://sr-lab.github.io/author/Jose-Caballero/",
                     "https://isa-afp.org/authors/caballero/",
-                    "https://kodu.ut.ee/~unruh/cerqus/people.html",
                     "https://github.com/josephcmac",
                     "https://cryptohack.org/user/josephcmac",
                     "https://www.hackerrank.com/profile/josephcmac",
-                    "https://www.linkedin.com/in/josé-manuel-rodríguez-caballero-7b2850452",
+                    "https://www.linkedin.com/in/jos%C3%A9-manuel-rodr%C3%ADguez-caballero-7b2850452",
                     "https://mathstodon.xyz/@josephcmac",
                     "https://www.instagram.com/josemrodriguezcaballero",
                     "https://www.facebook.com/profile.php?id=61589570578105"
@@ -167,7 +181,7 @@
                 <!-- Hero and identity -->
                 <header id="about" class="profile-header">
                     <img
-                        src="photo.png"
+                        src="profile-photo.jpg"
                         alt="Portrait of José Manuel Rodríguez Caballero"
                         class="profile-img"
                         width="140"
@@ -278,7 +292,7 @@
                     <div class="link-category">
                         <h3 class="category-label">Social accounts</h3>
                         <nav class="official-links-grid" aria-label="Social accounts">
-                            <a href="https://www.linkedin.com/in/josé-manuel-rodríguez-caballero-7b2850452" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+                            <a href="https://www.linkedin.com/in/jos%C3%A9-manuel-rodr%C3%ADguez-caballero-7b2850452" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
                             <a href="https://mathstodon.xyz/@josephcmac" target="_blank" rel="me noopener noreferrer">Mathstodon</a>
                             <a href="https://www.instagram.com/josemrodriguezcaballero" target="_blank" rel="me noopener noreferrer">Instagram</a>
                             <a href="https://www.facebook.com/profile.php?id=61589570578105" target="_blank" rel="me noopener noreferrer">Facebook</a>
@@ -297,15 +311,23 @@
 
                     <h3 class="subsection-title">Journal and conference articles (12)</h3>
                     <ol class="pub-list" reversed>
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2026">2026</time>
+                        <li class="pub-item" id="itp-2026-complex-bounded-operators" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.4230/LIPIcs.ITP.2026.3">
+                            <time class="pub-year" itemprop="datePublished" datetime="2026-07-16">2026</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.4230/LIPIcs.ITP.2026.3" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.4230/LIPIcs.ITP.2026.3" target="_blank" rel="noopener noreferrer">
                                         Complex bounded operators in Isabelle/HOL
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Dominique Unruh</span></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors">Dominique Unruh, <strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue">
                                     <em>17th International Conference on Interactive Theorem Proving (ITP 2026)</em>,
                                     Leibniz International Proceedings in Informatics (LIPIcs), vol 382, pp 3:1–3:19.
@@ -317,15 +339,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2023">2023</time>
+                        <li class="pub-item" id="jacobi-two-squares" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.46298/hrj.2023.10908">
+                            <time class="pub-year" itemprop="datePublished" datetime="2023">2023</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.46298/hrj.2023.10908" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.46298/hrj.2023.10908" target="_blank" rel="noopener noreferrer">
                                         A <em>q</em>-analogue of Jacobi's two squares formula and its applications
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>Hardy-Ramanujan Journal</em>, vol 45.</p>
                                 <div class="pub-links">
                                     <a href="https://doi.org/10.46298/hrj.2023.10908" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -334,15 +362,25 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2022">2022</time>
+                        <li class="pub-item" id="thue-morse-substitutions" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.12958/adm1597">
+                            <time class="pub-year" itemprop="datePublished" datetime="2022">2022</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.12958/adm1597" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.12958/adm1597" target="_blank" rel="noopener noreferrer">
                                         The Thue–Morse substitutions and self-similar groups and algebras
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Laurent Bartholdi</span></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Tanbir Ahmed</span>
+                                    </span>
                                 </p>
-                                <p class="pub-authors">Laurent Bartholdi, <strong>José Manuel Rodríguez Caballero</strong>, Tanbir Ahmed</p>
                                 <p class="pub-venue"><em>Algebra and Discrete Mathematics</em>, vol 34, no 1.</p>
                                 <div class="pub-links">
                                     <a href="https://doi.org/10.12958/adm1597" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -352,15 +390,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2020">2020</time>
+                        <li class="pub-item" id="jordan-theta-expansion" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.5281/zenodo.10717323">
+                            <time class="pub-year" itemprop="datePublished" datetime="2020">2020</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.5281/zenodo.10717323" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.5281/zenodo.10717323" target="_blank" rel="noopener noreferrer">
                                         Jordan's expansion of the reciprocal of theta functions and 2-densely divisible numbers
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 20, article A2.</p>
                                 <div class="pub-links">
                                     <a href="https://doi.org/10.5281/zenodo.10717323" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -369,15 +413,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2019">2019</time>
+                        <li class="pub-item" id="erdos-nicolas-function" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.1016/j.jnt.2018.06.018">
+                            <time class="pub-year" itemprop="datePublished" datetime="2019">2019</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.1016/j.jnt.2018.06.018" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.1016/j.jnt.2018.06.018" target="_blank" rel="noopener noreferrer">
                                         On a function introduced by Erdős and Nicolas
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>Journal of Number Theory</em>, vol 194, pp 381–9.</p>
                                 <div class="pub-links">
                                     <a href="https://doi.org/10.1016/j.jnt.2018.06.018" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -386,15 +436,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2019">2019</time>
+                        <li class="pub-item" id="pythagorean-hypotenuses" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.1080/00029890.2019.1530555">
+                            <time class="pub-year" itemprop="datePublished" datetime="2019">2019</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.1080/00029890.2019.1530555" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.1080/00029890.2019.1530555" target="_blank" rel="noopener noreferrer">
                                         A characterisation of the hypotenuses of primitive Pythagorean triangles using partitions into consecutive parts
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>The American Mathematical Monthly</em>, vol 126, no 1, pp 74–7.</p>
                                 <div class="pub-links">
                                     <a href="https://doi.org/10.1080/00029890.2019.1530555" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -403,15 +459,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2019">2019</time>
+                        <li class="pub-item" id="partitions-even-consecutive-parts" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.5281/zenodo.10705210">
+                            <time class="pub-year" itemprop="datePublished" datetime="2019">2019</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.5281/zenodo.10705210" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.5281/zenodo.10705210" target="_blank" rel="noopener noreferrer">
                                         Integers which cannot be partitioned into an even number of consecutive parts
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 19, article A20.</p>
                                 <div class="pub-links">
                                     <a href="https://doi.org/10.5281/zenodo.10705210" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -420,15 +482,23 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2019">2019</time>
+                        <li class="pub-item" id="chebyshev-doubly-stochastic-matrices" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557">
+                            <time class="pub-year" itemprop="datePublished" datetime="2019">2019</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557" target="_blank" rel="noopener noreferrer">
                                         A family of doubly stochastic matrices involving Chebyshev polynomials
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Tanbir Ahmed</span></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors">Tanbir Ahmed, <strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>Algebra and Discrete Mathematics</em>, vol 27, no 2, pp 155–64.</p>
                                 <div class="pub-links">
                                     <a href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557" target="_blank" rel="noopener noreferrer">Journal article</a>
@@ -437,15 +507,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2018">2018</time>
+                        <li class="pub-item" id="kassel-reutenauer-divisor-sum" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.1016/j.ffa.2018.01.010">
+                            <time class="pub-year" itemprop="datePublished" datetime="2018">2018</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.1016/j.ffa.2018.01.010" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.1016/j.ffa.2018.01.010" target="_blank" rel="noopener noreferrer">
                                         On Kassel–Reutenauer <em>q</em>-analogue of the sum of divisors and the ring &#x1D53D;<sub>3</sub>[X]/X<sup>2</sup>&#x1D53D;<sub>3</sub>[X]
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>Finite Fields and Their Applications</em>, vol 51, pp 183–90.</p>
                                 <div class="pub-links">
                                     <a href="https://doi.org/10.1016/j.ffa.2018.01.010" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -454,15 +530,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2018">2018</time>
+                        <li class="pub-item" id="fermat-mersenne-fixed-points" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.5281/zenodo.10677917">
+                            <time class="pub-year" itemprop="datePublished" datetime="2018">2018</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.5281/zenodo.10677917" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.5281/zenodo.10677917" target="_blank" rel="noopener noreferrer">
                                         On a set of fixed points related to both Fermat and Mersenne primes
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 18, article A62.</p>
                                 <div class="pub-links">
                                     <a href="https://doi.org/10.5281/zenodo.10677917" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -471,15 +553,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2017">2017</time>
+                        <li class="pub-item" id="divisors-on-overlapped-intervals" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html">
+                            <time class="pub-year" itemprop="datePublished" datetime="2017">2017</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html" target="_blank" rel="noopener noreferrer">
                                         Divisors on overlapped intervals and multiplicative functions
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>Journal of Integer Sequences</em>, vol 20, article 17.9.7.</p>
                                 <div class="pub-links">
                                     <a href="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html" target="_blank" rel="noopener noreferrer">Journal article</a>
@@ -488,15 +576,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2017">2017</time>
+                        <li class="pub-item" id="symmetric-dyck-paths" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.1007/978-3-319-66396-8_23">
+                            <time class="pub-year" itemprop="datePublished" datetime="2017">2017</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://doi.org/10.1007/978-3-319-66396-8_23" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.1007/978-3-319-66396-8_23" target="_blank" rel="noopener noreferrer">
                                         Symmetric Dyck paths and Hooley's &Delta;-function
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue">
                                     <em>Combinatorics on Words (WORDS 2017)</em>, Lecture Notes in Computer Science (LNCS),
                                     vol 10432, pp 252–61, Springer.
@@ -511,15 +605,23 @@
 
                     <h3 class="subsection-title">Archive of Formal Proofs – peer-reviewed formalisations (three)</h3>
                     <ol class="pub-list" reversed>
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2021">2021</time>
+                        <li class="pub-item" id="afp-complex-bounded-operators" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://isa-afp.org/entries/Complex_Bounded_Operators.html">
+                            <time class="pub-year" itemprop="datePublished" datetime="2021">2021</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://isa-afp.org/entries/Complex_Bounded_Operators.html" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://isa-afp.org/entries/Complex_Bounded_Operators.html" target="_blank" rel="noopener noreferrer">
                                         Complex bounded operators
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Dominique Unruh</span>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong>, Dominique Unruh</p>
                                 <p class="pub-venue"><em>Archive of Formal Proofs</em>, September 2021.</p>
                                 <div class="pub-links">
                                     <a href="https://isa-afp.org/entries/Complex_Bounded_Operators.html" target="_blank" rel="noopener noreferrer">AFP entry</a>
@@ -528,15 +630,23 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2020">2020</time>
+                        <li class="pub-item" id="afp-banach-steinhaus" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://isa-afp.org/entries/Banach_Steinhaus.html">
+                            <time class="pub-year" itemprop="datePublished" datetime="2020">2020</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://isa-afp.org/entries/Banach_Steinhaus.html" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://isa-afp.org/entries/Banach_Steinhaus.html" target="_blank" rel="noopener noreferrer">
                                         Banach–Steinhaus theorem
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Dominique Unruh</span></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors">Dominique Unruh, <strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>Archive of Formal Proofs</em>, May 2020.</p>
                                 <div class="pub-links">
                                     <a href="https://isa-afp.org/entries/Banach_Steinhaus.html" target="_blank" rel="noopener noreferrer">AFP entry</a>
@@ -545,15 +655,21 @@
                             </div>
                         </li>
 
-                        <li class="pub-item">
-                            <time class="pub-year" datetime="2020">2020</time>
+                        <li class="pub-item" id="afp-arithmetic-progressions" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html">
+                            <time class="pub-year" itemprop="datePublished" datetime="2020">2020</time>
                             <div class="pub-body">
-                                <p class="pub-title">
-                                    <a href="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html" target="_blank" rel="noopener noreferrer">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html" target="_blank" rel="noopener noreferrer">
                                         Arithmetic progressions and relative primes
                                     </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
                                 </p>
-                                <p class="pub-authors"><strong>José Manuel Rodríguez Caballero</strong></p>
                                 <p class="pub-venue"><em>Archive of Formal Proofs</em>, February 2020.</p>
                                 <div class="pub-links">
                                     <a href="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html" target="_blank" rel="noopener noreferrer">AFP entry</a>
