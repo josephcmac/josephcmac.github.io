@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Software for Design of Experiments | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="A continuously updated directory of open-source libraries and commercial software for statistical design of experiments, with links to their official websites.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <link rel="canonical" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.html">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            let preference = 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep default preference when browser storage is unavailable.
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../brownian.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Software for Design of Experiments",
+        "description": "A continuously updated directory of open-source libraries and commercial software for statistical design of experiments, with links to their official websites.",
+        "inLanguage": "en-GB",
+        "datePublished": "2026-11-28",
+        "dateModified": "2026-11-28",
+        "url": "https://josephcmac.github.io/blog/software-for-design-of-experiments.html",
+        "author": {
+            "@type": "Person",
+            "@id": "https://josephcmac.github.io/#person",
+            "name": "José Manuel Rodríguez Caballero"
+        },
+        "isPartOf": {
+            "@id": "https://josephcmac.github.io/#website"
+        }
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Primary navigation">
+                <div class="nav-settings">
+                    <a href="../index.html" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">Theme</label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system" selected>System</option>
+                        </select>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#research">Research</a></li>
+                    <li><a href="../index.html#publications">Publications</a></li>
+                    <li><a href="../index.html#blog" aria-current="page">Blog</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card blog-article">
+                <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html#blog">&larr; Back to Scientific blog</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>Software for Design of Experiments</h1>
+                    <p class="article-meta">
+                        <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>Published <time datetime="2026-11-28">28 November 2026</time></span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>Last updated <time datetime="2026-11-28">28 November 2026</time></span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>Living directory (continuously updated)</span>
+                    </p>
+                </header>
+
+                <aside class="disclaimer-box" role="note" aria-label="Author's disclaimer">
+                    <p>
+                        <strong>Disclaimer:</strong> The selection and grouping of software and libraries listed on
+                        this page reflect the personal compilation of the author for educational and reference purposes
+                        and do not constitute an official endorsement by any institution, employer or professional body.
+                    </p>
+                </aside>
+
+                <p class="lead-text">
+                    A directory of open-source libraries, standalone packages and commercial suites for statistical
+                    design of experiments (DoE), paired with their official websites.
+                </p>
+
+                <h2>1. R libraries</h2>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="R libraries for Design of Experiments">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Library / Resource</th>
+                                <th scope="col">Website</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>CRAN Task View: ExperimentalDesign</strong></td>
+                                <td><a href="https://cran.r-project.org/view=ExperimentalDesign" target="_blank" rel="noopener noreferrer">cran.r-project.org/view=ExperimentalDesign</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>FrF2</code></td>
+                                <td><a href="https://cran.r-project.org/package=FrF2" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=FrF2</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>DoE.base</code></td>
+                                <td><a href="https://cran.r-project.org/package=DoE.base" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=DoE.base</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>DoE.wrapper</code></td>
+                                <td><a href="https://cran.r-project.org/package=DoE.wrapper" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=DoE.wrapper</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>skpr</code></td>
+                                <td><a href="https://cran.r-project.org/package=skpr" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=skpr</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>AlgDesign</code></td>
+                                <td><a href="https://cran.r-project.org/package=AlgDesign" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=AlgDesign</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>OptimalDesign</code></td>
+                                <td><a href="https://cran.r-project.org/package=OptimalDesign" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=OptimalDesign</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>rsm</code></td>
+                                <td><a href="https://cran.r-project.org/package=rsm" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=rsm</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>agricolae</code></td>
+                                <td><a href="https://cran.r-project.org/package=agricolae" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=agricolae</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>blocksdesign</code></td>
+                                <td><a href="https://cran.r-project.org/package=blocksdesign" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=blocksdesign</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>lhs</code></td>
+                                <td><a href="https://cran.r-project.org/package=lhs" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=lhs</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>DiceDesign</code></td>
+                                <td><a href="https://cran.r-project.org/package=DiceDesign" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=DiceDesign</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>MaxPro</code></td>
+                                <td><a href="https://cran.r-project.org/package=MaxPro" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=MaxPro</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>DeclareDesign</code></td>
+                                <td><a href="https://cran.r-project.org/package=DeclareDesign" target="_blank" rel="noopener noreferrer">cran.r-project.org/package=DeclareDesign</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>2. Python libraries</h2>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Python libraries for Design of Experiments">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Library</th>
+                                <th scope="col">Website</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>pyDOE3</code></td>
+                                <td><a href="https://pypi.org/project/pyDOE3/" target="_blank" rel="noopener noreferrer">pypi.org/project/pyDOE3</a></td>
+                            </tr>
+                            <tr>
+                                <td>SciPy (<code>scipy.stats.qmc</code>)</td>
+                                <td><a href="https://docs.scipy.org/doc/scipy/reference/stats.qmc.html" target="_blank" rel="noopener noreferrer">docs.scipy.org/doc/scipy/reference/stats.qmc.html</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>BoTorch</code></td>
+                                <td><a href="https://botorch.org/" target="_blank" rel="noopener noreferrer">botorch.org</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>Ax</code></td>
+                                <td><a href="https://ax.dev/" target="_blank" rel="noopener noreferrer">ax.dev</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>SMT</code> (Surrogate Modeling Toolbox)</td>
+                                <td><a href="https://smt.readthedocs.io/" target="_blank" rel="noopener noreferrer">smt.readthedocs.io</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>BayBE</code></td>
+                                <td><a href="https://github.com/emdgroup/baybe" target="_blank" rel="noopener noreferrer">github.com/emdgroup/baybe</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>dexpy</code></td>
+                                <td><a href="https://statease.github.io/dexpy/" target="_blank" rel="noopener noreferrer">statease.github.io/dexpy</a></td>
+                            </tr>
+                            <tr>
+                                <td><code>OpenTURNS</code></td>
+                                <td><a href="https://openturns.github.io/www/" target="_blank" rel="noopener noreferrer">openturns.github.io/www</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>3. Julia libraries</h2>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Julia libraries for Design of Experiments">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Library</th>
+                                <th scope="col">Website</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>Surrogates.jl</code></td>
+                                <td><a href="https://docs.sciml.ai/Surrogates/stable/" target="_blank" rel="noopener noreferrer">docs.sciml.ai/Surrogates/stable</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>4. Commercial and enterprise suites</h2>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Commercial software for Design of Experiments">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Software</th>
+                                <th scope="col">Website</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>JMP</strong></td>
+                                <td><a href="https://www.jmp.com/en/offers/design-of-experiments" target="_blank" rel="noopener noreferrer">jmp.com/en/offers/design-of-experiments</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Design-Expert</strong> (Stat-Ease)</td>
+                                <td><a href="https://www.statease.com/software/design-expert/" target="_blank" rel="noopener noreferrer">statease.com/software/design-expert</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Minitab</strong></td>
+                                <td><a href="https://www.minitab.com/en-us/products/minitab/" target="_blank" rel="noopener noreferrer">minitab.com/en-us/products/minitab</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>SAS</strong> (<code>SAS/QC</code>: <code>PROC FACTEX</code>, <code>PROC OPTEX</code>, <code>PROC PLAN</code>)</td>
+                                <td><a href="https://documentation.sas.com/doc/en/qcug/latest/qcug_factex_overview.htm" target="_blank" rel="noopener noreferrer">documentation.sas.com/doc/en/qcug/latest/qcug_factex_overview.htm</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>MATLAB</strong> (Statistics and Machine Learning Toolbox)</td>
+                                <td><a href="https://www.mathworks.com/help/stats/design-of-experiments.html" target="_blank" rel="noopener noreferrer">mathworks.com/help/stats/design-of-experiments.html</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>MODDE</strong> (Sartorius)</td>
+                                <td><a href="https://www.sartorius.com/en/products/data-analytics/modde" target="_blank" rel="noopener noreferrer">sartorius.com/en/products/data-analytics/modde</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Statgraphics</strong></td>
+                                <td><a href="https://www.statgraphics.com/design-of-experiments" target="_blank" rel="noopener noreferrer">statgraphics.com/design-of-experiments</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>5. Power and sample-size tools</h2>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Power and sample-size software">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Software</th>
+                                <th scope="col">Website</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>G*Power</strong></td>
+                                <td><a href="https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower" target="_blank" rel="noopener noreferrer">psychologie.hhu.de/.../gpower</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>nQuery</strong></td>
+                                <td><a href="https://www.statsols.com/" target="_blank" rel="noopener noreferrer">statsols.com</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>PASS</strong> (NCSS)</td>
+                                <td><a href="https://www.ncss.com/software/pass/" target="_blank" rel="noopener noreferrer">ncss.com/software/pass</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <nav class="article-footer-nav" aria-label="Blog navigation">
+                    <a href="../index.html#blog">&larr; All blog entries</a>
+                    <a href="erroneous-designs-of-experiments.html">Next: Published Erroneous Designs of Experiments &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · Hosted at <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">Back to top &uarr;</a>
+        </footer>
+    </div>
+</body>
+</html>

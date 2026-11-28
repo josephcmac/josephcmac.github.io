@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Published Erroneous Designs of Experiments | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="A continuously updated directory of published studies with documented design of experiments flaws, linking to each original source and a published correction or critique.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            let preference = 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep default preference when browser storage is unavailable.
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .page-wrapper.directory-wide {
+            max-width: min(1320px, 100%);
+        }
+
+        .directory-wide .content-container,
+        .directory-wide .profile-card.blog-article {
+            max-width: 100%;
+        }
+
+        .directory-wide .lead-text {
+            max-width: 75ch;
+        }
+
+        .directory-table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .directory-table {
+            width: 100%;
+            min-width: 1060px;
+            table-layout: auto;
+            border-collapse: collapse;
+        }
+
+        .directory-table th,
+        .directory-table td {
+            vertical-align: top;
+            word-break: normal;
+            overflow-wrap: break-word;
+            hyphens: none;
+        }
+
+        .directory-table thead th {
+            white-space: nowrap;
+        }
+
+        .directory-table .col-paper {
+            width: 28%;
+            min-width: 250px;
+        }
+
+        .directory-table .col-authors {
+            width: 18%;
+            min-width: 170px;
+        }
+
+        .directory-table .col-year {
+            width: 1%;
+            white-space: nowrap;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .directory-table .col-journal {
+            width: 18%;
+            min-width: 170px;
+        }
+
+        .directory-table .col-source {
+            width: 16%;
+            min-width: 165px;
+        }
+
+        .directory-table .col-critique {
+            width: 19%;
+            min-width: 205px;
+        }
+
+        .directory-table td.col-year {
+            white-space: nowrap;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .directory-table td.col-source a,
+        .directory-table td.col-critique a {
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+    </style>
+    <script src="../brownian.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Published Erroneous Designs of Experiments",
+        "description": "A continuously updated directory of published studies with documented design of experiments flaws, linking to each original source and a published correction or critique.",
+        "inLanguage": "en-GB",
+        "datePublished": "2026-11-28",
+        "dateModified": "2026-11-28",
+        "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
+        "author": {
+            "@type": "Person",
+            "@id": "https://josephcmac.github.io/#person",
+            "name": "José Manuel Rodríguez Caballero"
+        },
+        "isPartOf": {
+            "@id": "https://josephcmac.github.io/#website"
+        }
+    }
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper directory-wide" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Primary navigation">
+                <div class="nav-settings">
+                    <a href="../index.html" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">Theme</label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system" selected>System</option>
+                        </select>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../index.html#research">Research</a></li>
+                    <li><a href="../index.html#publications">Publications</a></li>
+                    <li><a href="../index.html#blog" aria-current="page">Blog</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card blog-article">
+                <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../index.html#blog">&larr; Back to Scientific blog</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>Published Erroneous Designs of Experiments</h1>
+                    <p class="article-meta">
+                        <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>Published <time datetime="2026-11-28">28 November 2026</time></span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>Last updated <time datetime="2026-11-28">28 November 2026</time></span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>Living directory (continuously updated)</span>
+                    </p>
+                </header>
+
+                <aside class="disclaimer-box" role="note" aria-label="Author's disclaimer">
+                    <p>
+                        <strong>Disclaimer:</strong> The selection of publications and methodological critiques listed
+                        on this page reflects the personal compilation of the author for scientific and pedagogical
+                        discussion and does not represent the official position of any institution, employer or
+                        professional body.
+                    </p>
+                </aside>
+
+                <p class="lead-text">
+                    A directory of published studies with documented flaws in their statistical design of experiments,
+                    paired with links to each original source and a published methodological critique or correction.
+                </p>
+
+                <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Directory of published erroneous Designs of Experiments">
+                    <table class="data-table directory-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-paper">Paper</th>
+                                <th scope="col" class="col-authors">Authors</th>
+                                <th scope="col" class="col-year">Year</th>
+                                <th scope="col" class="col-journal">Journal / Publisher</th>
+                                <th scope="col" class="col-source">Original source</th>
+                                <th scope="col" class="col-critique">Correction / Critique</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="col-paper"><strong>Milk Consumption and the Growth of School Children: Report on an Investigation in Lanarkshire Schools</strong></td>
+                                <td class="col-authors">G. Leighton &amp; P. L. McKinlay</td>
+                                <td class="col-year"><time datetime="1930">1930</time></td>
+                                <td class="col-journal">Department of Health for Scotland (HMSO)</td>
+                                <td class="col-source"><a href="https://jhanley.biostat.mcgill.ca/bios601/CaseStudies/LanarkshireMilkExptLeightonMcKinlayReport1930.pdf" target="_blank" rel="noopener noreferrer">Original report (PDF)</a></td>
+                                <td class="col-critique"><a href="https://www.jstor.org/stable/2332424" target="_blank" rel="noopener noreferrer">&ldquo;Student&rdquo; [W. S. Gosset] (1931), <em>Biometrika</em></a></td>
+                            </tr>
+                            <tr>
+                                <td class="col-paper"><strong>Management and the Worker: An Account of a Research Program Conducted by the Western Electric Company, Hawthorne Works, Chicago</strong></td>
+                                <td class="col-authors">F. J. Roethlisberger &amp; W. J. Dickson</td>
+                                <td class="col-year"><time datetime="1939">1939</time></td>
+                                <td class="col-journal">Harvard University Press</td>
+                                <td class="col-source"><a href="https://archive.org/details/managementworker00roet" target="_blank" rel="noopener noreferrer">Internet Archive</a></td>
+                                <td class="col-critique"><a href="https://doi.org/10.1257/app.3.1.224" target="_blank" rel="noopener noreferrer">Levitt &amp; List (2011), <em>AEJ: Applied Economics</em></a></td>
+                            </tr>
+                            <tr>
+                                <td class="col-paper"><strong>Product improvement by application of Taguchi methods</strong></td>
+                                <td class="col-authors">J. Quinlan</td>
+                                <td class="col-year"><time datetime="1985">1985</time></td>
+                                <td class="col-journal"><em>Third Supplier Symposium on Taguchi Methods</em> (American Supplier Institute)</td>
+                                <td class="col-source"><a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">Original paper (PDF)</a></td>
+                                <td class="col-critique"><a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">Box (1988), <em>Technometrics</em></a></td>
+                            </tr>
+                            <tr>
+                                <td class="col-paper"><strong>Common genetic variants account for differences in gene expression among ethnic groups</strong></td>
+                                <td class="col-authors">R. S. Spielman, L. A. Bastone, J. T. Burdick, M. Morley, W. J. Ewens &amp; V. G. Cheung</td>
+                                <td class="col-year"><time datetime="2007">2007</time></td>
+                                <td class="col-journal"><em>Nature Genetics</em></td>
+                                <td class="col-source"><a href="https://doi.org/10.1038/ng1955" target="_blank" rel="noopener noreferrer">DOI: 10.1038/ng1955</a></td>
+                                <td class="col-critique"><a href="https://doi.org/10.1038/ng0707-807" target="_blank" rel="noopener noreferrer">Akey et al. (2007), <em>Nature Genetics</em></a></td>
+                            </tr>
+                            <tr>
+                                <td class="col-paper"><strong>Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect</strong></td>
+                                <td class="col-authors">D. J. Bem</td>
+                                <td class="col-year"><time datetime="2011">2011</time></td>
+                                <td class="col-journal"><em>Journal of Personality and Social Psychology</em></td>
+                                <td class="col-source"><a href="https://doi.org/10.1037/a0021524" target="_blank" rel="noopener noreferrer">DOI: 10.1037/a0021524</a></td>
+                                <td class="col-critique"><a href="https://doi.org/10.1037/a0022790" target="_blank" rel="noopener noreferrer">Wagenmakers et al. (2011), <em>JPSP</em></a></td>
+                            </tr>
+                            <tr>
+                                <td class="col-paper"><strong>Long term toxicity of a Roundup herbicide and a Roundup-tolerant genetically modified maize</strong> (retracted 2013)</td>
+                                <td class="col-authors">G.-É. Séralini, E. Clair, R. Mesnage, S. Gress, N. Defarge, M. Malatesta, D. Hennequin &amp; J. Spiroux de Vendômois</td>
+                                <td class="col-year"><time datetime="2012">2012</time></td>
+                                <td class="col-journal"><em>Food and Chemical Toxicology</em></td>
+                                <td class="col-source"><a href="https://doi.org/10.1016/j.fct.2012.08.005" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.fct.2012.08.005</a></td>
+                                <td class="col-critique"><a href="https://doi.org/10.2903/j.efsa.2012.2986" target="_blank" rel="noopener noreferrer">EFSA (2012), <em>EFSA Journal</em></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <nav class="article-footer-nav" aria-label="Blog navigation">
+                    <a href="software-for-design-of-experiments.html">&larr; Previous: Software for Design of Experiments</a>
+                    <a href="../index.html#blog">All blog entries &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · Hosted at <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">Back to top &uarr;</a>
+        </footer>
+    </div>
+</body>
+</html>
