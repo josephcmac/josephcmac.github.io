@@ -1,0 +1,806 @@
+:root {
+    --game-red: #d55e00;
+    --game-green: #009e73;
+    --game-blue: #0072b2;
+    --game-gold: #ffd166;
+    --game-line: rgba(190, 210, 240, 0.28);
+    --game-vertex-empty: #0b1430;
+    --game-vertex-stroke: #9fb6df;
+    --game-vertex-hover: rgba(36, 240, 255, 0.16);
+    --game-board-bg: rgba(5, 10, 26, 0.55);
+    --game-gold-soft: rgba(255, 209, 102, 0.24);
+}
+
+:root[data-theme="light"] {
+    --game-gold: #7a5200;
+    --game-line: rgba(35, 55, 90, 0.24);
+    --game-vertex-empty: #ffffff;
+    --game-vertex-stroke: #33415c;
+    --game-vertex-hover: rgba(7, 93, 103, 0.12);
+    --game-board-bg: rgba(245, 248, 255, 0.9);
+    --game-gold-soft: rgba(160, 108, 0, 0.18);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.game-page-wrapper {
+    max-width: min(1240px, 100%);
+    margin-inline: auto;
+}
+
+.game-page-wrapper .content-container {
+    max-width: 100%;
+}
+
+.game-page {
+    padding: 2.25rem 2.25rem 2rem;
+}
+
+.game-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--divider-color);
+}
+
+.game-header h1 {
+    margin-bottom: 0.7rem;
+    color: var(--text-main);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    line-height: 1.15;
+    text-shadow: 0 0 22px rgba(36, 240, 255, 0.16);
+}
+
+.game-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    list-style: none;
+}
+
+.game-meta li {
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-pill);
+    background: var(--badge-gradient);
+    color: var(--text-main);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.65rem;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    align-items: start;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.game-board-panel {
+    min-width: 0;
+}
+
+.game-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1rem;
+    margin-bottom: 0.8rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-md);
+    background-color: var(--panel-surface);
+}
+
+.turn-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-main);
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.turn-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background-color: var(--electric-cyan);
+    box-shadow: 0 0 10px rgba(36, 240, 255, 0.7);
+    flex: 0 0 auto;
+}
+
+.turn-indicator.is-player-two .turn-dot {
+    background-color: var(--year-gradient-end);
+    box-shadow: 0 0 10px rgba(167, 121, 255, 0.65);
+}
+
+.turn-indicator.is-thinking .turn-dot {
+    background-color: var(--game-gold);
+    box-shadow: 0 0 10px rgba(255, 209, 102, 0.65);
+}
+
+.game-stats {
+    display: flex;
+    gap: 0.9rem;
+    margin-left: auto;
+}
+
+.game-stats div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+}
+
+.game-stats dt {
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.game-stats dd {
+    color: var(--text-main);
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.thinking-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--game-gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.thinking-indicator[hidden] {
+    display: none;
+}
+
+.thinking-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--game-gold);
+    animation: thinking-pulse 1s ease-in-out infinite;
+}
+
+.board-frame {
+    padding: 0.65rem;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-md);
+    background-color: var(--game-board-bg);
+}
+
+.board-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 920;
+}
+
+.game-board {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    touch-action: manipulation;
+}
+
+.edge-band {
+    fill: none;
+    stroke-linecap: round;
+    stroke-width: 13;
+    opacity: 0.55;
+}
+
+.edge-label {
+    fill: var(--text-muted);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-anchor: middle;
+    dominant-baseline: central;
+    paint-order: stroke;
+    stroke: var(--storm-void);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.triangle {
+    fill: transparent;
+    stroke: var(--game-line);
+    stroke-width: 1.3;
+    vector-effect: non-scaling-stroke;
+    transition:
+        fill var(--duration-fast) var(--ease-standard),
+        stroke var(--duration-fast) var(--ease-standard);
+}
+
+.triangle.is-winning {
+    fill: var(--game-gold-soft);
+    stroke: var(--game-gold);
+    stroke-width: 3;
+    animation: winning-pulse 1.6s ease-in-out infinite;
+}
+
+.vertex {
+    cursor: pointer;
+}
+
+.vertex[aria-disabled="true"],
+.vertex.is-coloured {
+    cursor: default;
+}
+
+.vertex-hit {
+    fill: transparent;
+    pointer-events: all;
+}
+
+.vertex-dot {
+    fill: var(--game-vertex-empty);
+    stroke: var(--game-vertex-stroke);
+    stroke-width: 2.4;
+    transition:
+        fill var(--duration-fast) var(--ease-standard),
+        stroke var(--duration-fast) var(--ease-standard);
+}
+
+.vertex.is-boundary:not(.is-coloured) .vertex-dot {
+    stroke: var(--electric-cyan);
+}
+
+.vertex.is-interior:not(.is-coloured) .vertex-dot {
+    stroke-dasharray: 5 4;
+}
+
+.vertex-focus-ring,
+.vertex-selection-ring {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 3;
+    pointer-events: none;
+}
+
+.vertex-selection-ring {
+    stroke: var(--electric-cyan);
+    stroke-dasharray: 5 5;
+    opacity: 0;
+}
+
+.vertex-fixed-ring {
+    fill: none;
+    stroke: var(--electric-cyan);
+    stroke-width: 2.6;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.vertex-label {
+    font-family: 'Inter', 'Inter Fallback', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    text-anchor: middle;
+    dominant-baseline: central;
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, 0.36);
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.vertex:not(.is-coloured):hover .vertex-dot {
+    fill: var(--game-vertex-hover);
+    stroke: var(--electric-cyan);
+}
+
+.vertex:focus-visible {
+    outline: none;
+}
+
+.vertex:focus-visible .vertex-focus-ring {
+    stroke: var(--electric-cyan);
+}
+
+.vertex.is-selected .vertex-dot {
+    stroke: var(--electric-cyan);
+    stroke-width: 3.2;
+}
+
+.vertex.is-selected .vertex-selection-ring {
+    opacity: 1;
+}
+
+.vertex.is-fixed .vertex-dot {
+    stroke-width: 3.4;
+}
+
+.vertex.is-red .vertex-dot {
+    fill: var(--game-red);
+    stroke: rgba(255, 255, 255, 0.82);
+}
+
+.vertex.is-green .vertex-dot {
+    fill: var(--game-green);
+    stroke: rgba(255, 255, 255, 0.82);
+}
+
+.vertex.is-blue .vertex-dot {
+    fill: var(--game-blue);
+    stroke: rgba(255, 255, 255, 0.82);
+}
+
+.vertex.is-red .vertex-label {
+    fill: #1c0a00;
+    stroke: rgba(255, 255, 255, 0.45);
+}
+
+.vertex.is-green .vertex-label {
+    fill: #00170f;
+    stroke: rgba(255, 255, 255, 0.45);
+}
+
+.vertex.is-blue .vertex-label {
+    fill: #ffffff;
+    stroke: rgba(0, 0, 0, 0.45);
+}
+
+.vertex.is-dimmed {
+    opacity: 0.72;
+}
+
+.colour-popover {
+    position: absolute;
+    z-index: 20;
+    width: min(15rem, 84%);
+    padding: 0.7rem;
+    border: 1px solid var(--electric-cyan-border);
+    border-radius: var(--radius-md);
+    background-color: var(--storm-card-solid);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.colour-popover[hidden] {
+    display: none;
+}
+
+.colour-popover-title {
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.colour-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.colour-option {
+    display: flex;
+    min-height: var(--touch-target);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    padding: 0.35rem 0.2rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--control-surface);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard);
+}
+
+.colour-option:hover {
+    border-color: var(--electric-cyan);
+    background-color: var(--control-hover);
+}
+
+.colour-swatch {
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.colour-option[data-colour="red"] .colour-swatch {
+    background-color: var(--game-red);
+}
+
+.colour-option[data-colour="green"] .colour-swatch {
+    background-color: var(--game-green);
+}
+
+.colour-option[data-colour="blue"] .colour-swatch {
+    background-color: var(--game-blue);
+}
+
+.colour-cancel {
+    width: 100%;
+    min-height: var(--touch-target);
+    margin-top: 0.45rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.colour-cancel:hover {
+    border-color: var(--electric-cyan);
+    color: var(--text-main);
+}
+
+.board-help {
+    margin-top: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.board-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    margin-top: 0.55rem;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: 0.74rem;
+}
+
+.board-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.legend-marker {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 2px solid var(--game-vertex-stroke);
+    border-radius: 50%;
+    background-color: var(--game-vertex-empty);
+}
+
+.legend-fixed {
+    box-shadow: 0 0 0 2px rgba(36, 240, 255, 0.55);
+}
+
+.legend-boundary {
+    border-color: var(--electric-cyan);
+}
+
+.legend-interior {
+    border-style: dashed;
+}
+
+.result-banner {
+    margin-top: 1rem;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid var(--electric-violet-border);
+    border-left: 4px solid var(--game-gold);
+    border-radius: var(--radius-sm);
+    background-color: var(--panel-surface);
+}
+
+.result-banner[hidden] {
+    display: none;
+}
+
+.result-banner strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--game-gold);
+    font-size: 1.02rem;
+}
+
+.result-banner p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.game-controls-panel {
+    padding: 1rem;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-md);
+    background-color: var(--panel-surface);
+}
+
+.controls-heading {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+}
+
+.controls-heading::after {
+    content: "";
+    display: block;
+    width: 2.2rem;
+    height: 2px;
+    margin-top: 0.4rem;
+    background-color: var(--electric-cyan);
+}
+
+.setup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.control-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.control-field select {
+    min-height: var(--touch-target);
+    padding-inline: 0.5rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--control-surface);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.84rem;
+}
+
+.control-field select:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.control-note {
+    margin-top: -0.15rem;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+.button-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-top: 0.2rem;
+}
+
+.game-button {
+    min-height: var(--touch-target);
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--control-surface);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard);
+}
+
+.game-button:hover:not(:disabled) {
+    border-color: var(--electric-cyan);
+    background-color: var(--control-hover);
+}
+
+.game-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.game-button-primary {
+    background: var(--badge-gradient);
+    border-color: var(--electric-cyan-border);
+}
+
+.game-button-primary:hover:not(:disabled) {
+    border-color: var(--electric-cyan);
+}
+
+.accessibility-panel,
+.game-info,
+.game-legend-panel {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--divider-color);
+}
+
+.control-subheading {
+    margin-bottom: 0.45rem;
+    color: var(--text-main);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.toggle-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+.toggle-field input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.1rem;
+    accent-color: var(--electric-cyan);
+    flex: 0 0 auto;
+}
+
+.game-info p,
+.game-legend-panel p {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.55;
+}
+
+.game-info {
+    font-variant-numeric: tabular-nums;
+}
+
+.game-rules {
+    margin-top: 1.75rem;
+}
+
+.rules-subheading {
+    margin: 1.15rem 0 0.45rem;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.rules-subheading:first-child {
+    margin-top: 0;
+}
+
+.rules-list {
+    margin: 0.5rem 0 1rem;
+    padding-left: 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+}
+
+.rules-list li {
+    margin-bottom: 0.45rem;
+}
+
+.rules-references {
+    margin-top: 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.game-footer-nav {
+    margin-top: 1.75rem;
+}
+
+@keyframes winning-pulse {
+    0%,
+    100% {
+        fill: var(--game-gold-soft);
+        stroke-opacity: 1;
+    }
+    50% {
+        fill: rgba(255, 209, 102, 0.42);
+        stroke-opacity: 0.7;
+    }
+}
+
+@keyframes thinking-pulse {
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@media (max-width: 62rem) {
+    .game-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .game-controls-panel {
+        order: 2;
+    }
+}
+
+@media (max-width: 44rem) {
+    .game-page {
+        padding: 1.6rem 1.1rem 1.5rem;
+    }
+
+    .game-status-bar {
+        align-items: flex-start;
+    }
+
+    .game-stats {
+        margin-left: 0;
+    }
+
+    .button-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 30rem) {
+    .game-page {
+        padding: 1.15rem 0.85rem 1.25rem;
+    }
+
+    .game-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .game-status-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .thinking-indicator {
+        margin-top: 0.15rem;
+    }
+
+    .game-stats {
+        justify-content: space-between;
+    }
+
+    .board-frame {
+        padding: 0.35rem;
+    }
+
+    .colour-popover {
+        width: min(13rem, 92%);
+    }
+
+    .board-legend {
+        gap: 0.2rem 0.6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .triangle.is-winning {
+        animation: none;
+    }
+
+    .thinking-dot {
+        animation: none;
+    }
+}

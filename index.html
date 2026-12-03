@@ -8,7 +8,7 @@
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://josephcmac.github.io/">
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
 
     <!-- Open Graph and social sharing -->
     <meta property="og:type" content="profile">
@@ -38,15 +38,31 @@
             const themes = ['light', 'dark', 'system'];
             const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
             const themeColor = document.querySelector('meta[name="theme-color"]');
-            let preference = 'system';
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
 
             try {
                 const saved = window.localStorage.getItem(storageKey);
-                if (themes.includes(saved)) {
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
                     preference = saved;
                 }
             } catch {
                 // The selector still works when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
             }
 
             function applyTheme() {
@@ -61,6 +77,26 @@
             } else {
                 systemTheme.addListener(applyTheme);
             }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const gameUrl = new URL('games/sperners-curse/', window.location.href);
+                if (destination.origin !== gameUrl.origin || destination.pathname !== gameUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
 
             document.addEventListener('DOMContentLoaded', () => {
                 const picker = document.getElementById('theme-picker');
@@ -203,10 +239,7 @@
         .theme-picker { font-size: 0.82rem; color: var(--text-muted); }
         .is-pending { visibility: hidden; pointer-events: none; }
         .theme-picker select { min-height: var(--touch-target); min-width: 5rem; padding-inline: 0.4rem; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background-color: var(--control-surface); color: var(--text-main); font: inherit; }
-        .nav-brand, .nav-links a { display: flex; align-items: center; min-height: var(--touch-target); }
-        .nav-brand { color: var(--text-main); font-weight: 700; font-size: 0.95rem; text-decoration: none; letter-spacing: 0.01em; }
-        .nav-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.15rem 0.25rem; }
-        .nav-links a { justify-content: center; padding: 0 0.45rem; text-align: center; color: var(--text-muted); text-decoration: none; font-size: 0.86rem; font-weight: 500; }
+        .nav-brand { display: flex; align-items: center; min-height: var(--touch-target); color: var(--text-main); font-weight: 700; font-size: 0.95rem; text-decoration: none; letter-spacing: 0.01em; }
         @media (min-width: 60rem) and (min-height: 25rem) {
             html { scroll-padding-top: 5rem; scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px)); }
             .site-header { position: sticky; top: 0; }
@@ -251,7 +284,6 @@
         }
         @media (max-width: 44rem) {
             .site-nav { flex-direction: column; }
-            .nav-links { justify-content: center; }
         }
         @media (max-width: 40rem) {
             :root { --page-gutter: 0.75rem; }
@@ -287,7 +319,7 @@
                 "@id": "https://josephcmac.github.io/#profilepage",
                 "url": "https://josephcmac.github.io/",
                 "name": "José Manuel Rodríguez Caballero | Statistics · Verification",
-                "dateModified": "2026-11-28",
+                "dateModified": "2026-12-03",
                 "inLanguage": "en-GB",
                 "isPartOf": { "@id": "https://josephcmac.github.io/#website" },
                 "mainEntity": { "@id": "https://josephcmac.github.io/#person" }
@@ -404,17 +436,6 @@
                         </select>
                     </div>
                 </div>
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#research">Research</a></li>
-                    <li><a href="#profiles">Accounts</a></li>
-                    <li><a href="#publications">Publications</a></li>
-                    <li><a href="#blog">Blog</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#education">Education</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
             </nav>
         </header>
 
@@ -1160,6 +1181,27 @@
                                 </ul>
                             </div>
                         </div>
+                    </div>
+                </details>
+
+                <!-- Interactive games -->
+                <details id="games" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 id="games-heading" class="section-title">Games</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div id="games-details" class="section-content">
+                        <p class="lead-text">
+                            Interactive mathematical games played entirely in the browser, with keyboard and touch
+                            support and computer opponents where it makes sense.
+                        </p>
+                        <ul class="detail-list" role="list" aria-label="Available games">
+                            <li>
+                                <a href="games/sperners-curse/"><strong>Sperner's Curse</strong></a> —
+                                a two-player combinatorial game of triangulations, colours and unavoidable rainbow
+                                triangles, based on Sperner's Lemma.
+                            </li>
+                        </ul>
                     </div>
                 </details>
 

@@ -133,6 +133,9 @@ interface DischargeSpark {
         { label: 'Extremely fast', multiplier: 6 },
     ] as const;
 
+    const ANIMATION_SPEED_STORAGE_KEY = 'homepage-animation-speed';
+    const DEFAULT_SPEED_INDEX = 2;
+
     const DEFAULT_CONFIG: StormConfig = {
         densityPer100kPx: 8.5,
         minParticles: 60,
@@ -377,6 +380,35 @@ interface DischargeSpark {
         return randomRange(296, 322);
     }
 
+    /** Reads the site-wide animation speed preference, tolerating denied storage. */
+    function storedSpeedIndex(input: HTMLInputElement | null): number {
+        try {
+            const saved = window.localStorage.getItem(ANIMATION_SPEED_STORAGE_KEY);
+            if (saved !== null) {
+                const parsed = Number(saved);
+                if (Number.isInteger(parsed) && parsed >= 0 && parsed < SPEED_SETTINGS.length) {
+                    return parsed;
+                }
+            }
+        } catch {
+            // Storage can be unavailable in private or restricted browsing modes.
+        }
+
+        const fallback = input ? Number(input.defaultValue) : DEFAULT_SPEED_INDEX;
+        return Number.isInteger(fallback) && fallback >= 0 && fallback < SPEED_SETTINGS.length
+            ? fallback
+            : DEFAULT_SPEED_INDEX;
+    }
+
+    /** Persists the animation speed without breaking pages where storage is denied. */
+    function persistSpeedIndex(index: number): void {
+        try {
+            window.localStorage.setItem(ANIMATION_SPEED_STORAGE_KEY, String(index));
+        } catch {
+            // Keep the selected speed for the current page.
+        }
+    }
+
     /**
      * Recursively subdivides a line segment with perpendicular midpoint
      * displacement to produce a jagged dielectric breakdown path.
@@ -423,8 +455,8 @@ interface DischargeSpark {
         private readonly ctx: CanvasRenderingContext2D;
         private readonly config: StormConfig;
         private readonly reducedMotionQuery: MediaQueryList;
-        private readonly speedInput: HTMLInputElement;
-        private readonly speedValue: HTMLElement;
+        private readonly speedInput: HTMLInputElement | null;
+        private readonly speedValue: HTMLElement | null;
         private speedIndex: number;
 
         private particles: BrownianParticle[] = [];
@@ -452,15 +484,15 @@ interface DischargeSpark {
         public constructor(
             canvas: HTMLCanvasElement,
             context: CanvasRenderingContext2D,
-            speedInput: HTMLInputElement,
-            speedValue: HTMLElement,
+            speedInput: HTMLInputElement | null,
+            speedValue: HTMLElement | null,
             partialConfig: Partial<StormConfig> = {},
         ) {
             this.canvas = canvas;
             this.ctx = context;
             this.speedInput = speedInput;
             this.speedValue = speedValue;
-            this.speedIndex = Number(speedInput.defaultValue);
+            this.speedIndex = storedSpeedIndex(speedInput);
             this.config = { ...DEFAULT_CONFIG, ...partialConfig };
             this.isLightTheme = isDocumentLightTheme();
             this.activeTrailLength = this.config.trailLength;
@@ -516,8 +548,10 @@ interface DischargeSpark {
             window.removeEventListener('resize', this.onWindowResize);
             document.removeEventListener('visibilitychange', this.syncPlayback);
             this.reducedMotionQuery.removeEventListener('change', this.syncPlayback);
-            this.speedInput.removeEventListener('input', this.onSpeedChange);
-            this.speedInput.disabled = true;
+            this.speedInput?.removeEventListener('input', this.onSpeedChange);
+            if (this.speedInput) {
+                this.speedInput.disabled = true;
+            }
         }
 
         private bindEvents(): void {
@@ -528,7 +562,7 @@ interface DischargeSpark {
             window.addEventListener('resize', this.onWindowResize, { passive: true });
             document.addEventListener('visibilitychange', this.syncPlayback);
             this.reducedMotionQuery.addEventListener('change', this.syncPlayback);
-            this.speedInput.addEventListener('input', this.onSpeedChange);
+            this.speedInput?.addEventListener('input', this.onSpeedChange);
         }
 
         private readonly onThemeMutate = (): void => {
@@ -563,18 +597,30 @@ interface DischargeSpark {
         };
 
         private readonly onSpeedChange = (): void => {
-            this.speedIndex = this.speedInput.valueAsNumber;
+            if (!this.speedInput) {
+                return;
+            }
+            const nextIndex = this.speedInput.valueAsNumber;
+            if (!Number.isInteger(nextIndex) || nextIndex < 0 || nextIndex >= SPEED_SETTINGS.length) {
+                return;
+            }
+            this.speedIndex = nextIndex;
+            persistSpeedIndex(nextIndex);
             this.syncPlayback();
         };
 
         private readonly syncPlayback = (): void => {
             const reducedMotion = this.reducedMotionQuery.matches;
-            const setting = SPEED_SETTINGS[this.speedIndex] ?? SPEED_SETTINGS[2];
+            const setting = SPEED_SETTINGS[this.speedIndex] ?? SPEED_SETTINGS[DEFAULT_SPEED_INDEX];
             const label = reducedMotion ? 'Paused (reduced motion)' : setting.label;
-            this.speedInput.disabled = reducedMotion;
-            this.speedInput.value = String(reducedMotion ? 0 : this.speedIndex);
-            this.speedInput.setAttribute('aria-valuetext', label);
-            this.speedValue.textContent = label;
+            if (this.speedInput) {
+                this.speedInput.disabled = reducedMotion;
+                this.speedInput.value = String(reducedMotion ? 0 : this.speedIndex);
+                this.speedInput.setAttribute('aria-valuetext', label);
+            }
+            if (this.speedValue) {
+                this.speedValue.textContent = label;
+            }
 
             if (document.hidden || reducedMotion || setting.multiplier === 0) {
                 this.stop();
@@ -1250,21 +1296,28 @@ interface DischargeSpark {
         config?: Partial<StormConfig>,
     ): ElectricStormBackground | null {
         const element = document.getElementById(canvasId);
-        const speedControl = document.getElementById('animation-speed');
-        const speedInput = document.getElementById('animation-speed-slider');
-        const speedValue = document.getElementById('animation-speed-value');
-        if (!(element instanceof HTMLCanvasElement) || !speedControl ||
-            !(speedInput instanceof HTMLInputElement) || !(speedValue instanceof HTMLElement)) {
+        if (!(element instanceof HTMLCanvasElement)) {
             return null;
         }
 
+        // The speed control only exists on the homepage. Every other page still
+        // gets the background, using the saved preference or the default speed.
+        const speedControl = document.getElementById('animation-speed');
+        const speedInput = document.getElementById('animation-speed-slider');
+        const speedValue = document.getElementById('animation-speed-value');
         const context = element.getContext('2d', { alpha: true });
         if (!context) {
             return null;
         }
 
-        const background = new ElectricStormBackground(element, context, speedInput, speedValue, config);
-        speedControl.classList.remove('is-pending');
+        const background = new ElectricStormBackground(
+            element,
+            context,
+            speedInput instanceof HTMLInputElement ? speedInput : null,
+            speedValue instanceof HTMLElement ? speedValue : null,
+            config,
+        );
+        speedControl?.classList.remove('is-pending');
         return background;
     }
 

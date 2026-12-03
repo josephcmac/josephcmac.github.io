@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sperner's Curse | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Play Sperner's Curse, a two-player combinatorial game on a random triangulated triangle. Colour a vertex, avoid completing a rainbow triangle, and use Sperner's Lemma to reason about the inevitable loss.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/games/sperners-curse/">
+    <link rel="icon" href="../../favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Sperner's Curse | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="A two-player combinatorial game of triangulations, colours and unavoidable rainbow triangles.">
+    <meta property="og:url" content="https://josephcmac.github.io/games/sperners-curse/">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Site preview card for José Manuel Rodríguez Caballero: Computational Statistics &amp; Formal Verification">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sperner's Curse | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="A two-player combinatorial game of triangulations, colours and unavoidable rainbow triangles.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <meta name="twitter:image:alt" content="Site preview card for José Manuel Rodríguez Caballero: Computational Statistics &amp; Formal Verification">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper game-page-wrapper" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Primary navigation">
+                <div class="nav-settings">
+                    <a href="../../" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">Theme</label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system" selected>System</option>
+                        </select>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="../../#about">About</a></li>
+                    <li><a href="../../#research">Research</a></li>
+                    <li><a href="../../#publications">Publications</a></li>
+                    <li><a href="../../#blog">Blog</a></li>
+                    <li><a href="../../#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card game-page">
+                <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../">&larr; Back to homepage</a>
+                </nav>
+
+                <noscript>
+                    <p class="body-text">
+                        Sperner's Curse needs JavaScript to draw the board and run the game. Please enable
+                        JavaScript, or return to the <a href="../../">homepage</a>.
+                    </p>
+                </noscript>
+
+                <header class="game-header">
+                    <p class="games-kicker">Two-player combinatorial game</p>
+                    <h1>Sperner's Curse</h1>
+                    <p class="lead-text">
+                        Subdivide a triangle, colour its vertices, and try not to complete a rainbow.
+                        Every complete colouring must contain a red–green–blue triangle, so the game can
+                        only end one way: somebody takes the curse.
+                    </p>
+                    <ul class="game-meta" role="list" aria-label="Game characteristics">
+                        <li>Human vs computer</li>
+                        <li>Local pass-and-play</li>
+                        <li>No draws</li>
+                    </ul>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="sr-only">Game board</h2>
+
+                        <div class="game-status-bar">
+                            <div class="turn-indicator" id="turn-indicator" role="status" aria-live="polite">
+                                <span class="turn-dot" aria-hidden="true"></span>
+                                <span id="turn-text">Your turn</span>
+                            </div>
+                            <dl class="game-stats">
+                                <div>
+                                    <dt>Moves</dt>
+                                    <dd id="move-counter">0</dd>
+                                </div>
+                                <div>
+                                    <dt>Remaining</dt>
+                                    <dd id="remaining-counter">0</dd>
+                                </div>
+                            </dl>
+                            <p class="thinking-indicator" id="thinking-indicator" hidden>
+                                <span class="thinking-dot" aria-hidden="true"></span>
+                                Computer is thinking…
+                            </p>
+                        </div>
+
+                        <div class="board-frame">
+                            <div class="board-wrap" id="board-wrap">
+                                <svg id="game-board" class="game-board" viewBox="0 0 1000 920" role="group"
+                                    aria-labelledby="board-heading" aria-describedby="board-help" focusable="false"></svg>
+                                <div class="colour-popover" id="colour-popover" hidden>
+                                    <p class="colour-popover-title" id="colour-popover-title">Choose a colour</p>
+                                    <div class="colour-options" id="colour-options" role="group"
+                                        aria-label="Legal colours for the selected vertex"></div>
+                                    <button type="button" class="colour-cancel" id="colour-cancel">Cancel</button>
+                                </div>
+                            </div>
+                            <p class="board-help" id="board-help">
+                                Select an uncoloured vertex, then choose one of its legal colours. On a touch
+                                screen, you can tap near a vertex. Keyboard users can press Enter on a vertex and
+                                then R, G or B.
+                            </p>
+                            <ul class="board-legend" role="list" aria-label="Vertex legend">
+                                <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> Fixed corner</li>
+                                <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> Boundary vertex</li>
+                                <li><span class="legend-marker legend-interior" aria-hidden="true"></span> Interior vertex</li>
+                            </ul>
+                        </div>
+
+                        <div class="game-announcer sr-only" id="game-announcer" role="status" aria-live="polite"></div>
+
+                        <div class="result-banner" id="result-banner" role="alert" hidden>
+                            <strong id="result-title">Game over</strong>
+                            <p id="result-text"></p>
+                        </div>
+                    </section>
+
+                    <aside class="game-controls-panel" aria-labelledby="controls-heading">
+                        <h2 id="controls-heading" class="subsection-title controls-heading">Match setup</h2>
+
+                        <form id="setup-form" class="setup-form">
+                            <label class="control-field">
+                                <span>Mode</span>
+                                <select id="mode-select">
+                                    <option value="human-computer" selected>Human vs computer</option>
+                                    <option value="human-human">Human vs human</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Computer opponent</span>
+                                <select id="difficulty-select">
+                                    <option value="random">Novice — random</option>
+                                    <option value="tactical" selected>Tactical — safe greedy</option>
+                                    <option value="strategic">Strategic — lookahead</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Board size</span>
+                                <select id="size-select">
+                                    <option value="small">Small — about 12 vertices</option>
+                                    <option value="medium" selected>Medium — about 22 vertices</option>
+                                    <option value="large">Large — about 36 vertices</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Turn order</span>
+                                <select id="order-select">
+                                    <option value="first" selected>Play first</option>
+                                    <option value="second">Play second</option>
+                                    <option value="random">Randomise</option>
+                                </select>
+                            </label>
+
+                            <p class="control-note" id="setup-note">
+                                Changing mode starts a fresh game; other setup changes take effect when you start or reset.
+                            </p>
+
+                            <div class="button-row">
+                                <button type="button" class="game-button game-button-primary" id="new-game">New game</button>
+                                <button type="button" class="game-button" id="new-board">New random board</button>
+                                <button type="button" class="game-button" id="reset-board">Reset same board</button>
+                                <button type="button" class="game-button" id="undo-button">Undo move</button>
+                            </div>
+                        </form>
+
+                        <div class="accessibility-panel">
+                            <h3 class="control-subheading">Accessibility</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-letters" checked>
+                                <span>Show R, G and B labels on coloured vertices</span>
+                            </label>
+                        </div>
+
+                        <div class="game-info">
+                            <p id="board-info">Board information will appear here.</p>
+                        </div>
+
+                        <div class="game-legend-panel">
+                            <h3 class="control-subheading">How to read the board</h3>
+                            <p>
+                                The three outer corners are fixed. Vertices on an outer edge may use only the two
+                                colours of that edge. Interior vertices may use any colour. Thick tinted bands show
+                                the two allowed colours for each outer edge.
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+
+                <details id="rules" class="content-section game-rules">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Rules &amp; Sperner's Lemma</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content">
+                        <h3 class="rules-subheading">The board</h3>
+                        <p class="body-text">
+                            The outer triangle has three fixed corner vertices, coloured red, green and blue.
+                            The interior is subdivided into a random valid triangulation: elementary triangles cover
+                            the outer triangle exactly, and any two triangles meet only at a shared vertex or a
+                            complete shared edge.
+                        </p>
+
+                        <h3 class="rules-subheading">Colouring rules</h3>
+                        <ul class="rules-list">
+                            <li>A vertex on the red–green edge may be coloured only red or green; the blue corner
+                                colour is forbidden there. The other two boundary edges work in the same way.</li>
+                            <li>An interior vertex may be coloured red, green or blue.</li>
+                            <li>Once a vertex has a colour, it cannot be recoloured.</li>
+                        </ul>
+
+                        <h3 class="rules-subheading">Turns and losing</h3>
+                        <p class="body-text">
+                            Players alternate turns. On your turn, select one uncoloured vertex and give it a legal
+                            colour. If your move completes a <strong>rainbow triangle</strong> — an elementary triangle
+                            whose three vertices have three different colours — you lose immediately. The completed
+                            rainbow triangles are highlighted at the end of the game.
+                        </p>
+
+                        <h3 class="rules-subheading">Why a draw is impossible</h3>
+                        <p class="body-text">
+                            A complete colouring satisfying the boundary rules is a <strong>Sperner colouring</strong>.
+                            Sperner's Lemma states that every such colouring contains an odd number of panchromatic
+                            triangles, and therefore at least one. So the final colouring cannot avoid a rainbow:
+                            a draw is mathematically impossible.
+                        </p>
+                        <p class="body-text">
+                            A useful way to see the lemma is to choose one colour pair, say red–green, and count
+                            red–green edges. The red–green outer side contains an odd number of red–green boundary
+                            edges, while the other two outer sides contain none. Each boundary edge belongs to one
+                            elementary triangle, and every interior red–green edge is shared by two, so the total
+                            number of triangle incidences with red–green edges is odd. A triangle has an odd number
+                            of red–green edges precisely when it is a rainbow triangle. Therefore, the number of
+                            rainbow triangles is odd.
+                        </p>
+
+                        <h3 class="rules-subheading">Strategy notes</h3>
+                        <p class="body-text">
+                            The tactical opponent never plays an immediately losing move when a safe move exists,
+                            and prefers moves that leave you with fewer safe replies. The strategic opponent uses
+                            time-limited lookahead to try to force you into a position where every legal move
+                            completes a rainbow.
+                        </p>
+
+                        <p class="rules-references">
+                            Further reading:
+                            <a href="https://en.wikipedia.org/wiki/Sperner%27s_lemma" rel="noreferrer">Sperner's Lemma on Wikipedia</a>
+                            and
+                            <a href="https://mathworld.wolfram.com/SpernersLemma.html" rel="noreferrer">Sperner's Lemma on MathWorld</a>.
+                        </p>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav game-footer-nav" aria-label="Game navigation">
+                    <a href="../../">Back to homepage &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · Hosted at <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">Back to top &uarr;</a>
+        </footer>
+    </div>
+
+    <script src="triangulation.js" defer></script>
+    <script src="engine.js" defer></script>
+    <script src="ai.js" defer></script>
+    <script src="ui.js" defer></script>
+    <script src="../../sections.js" defer></script>
+    <script src="../../brownian.js" defer></script>
+</body>
+</html>
