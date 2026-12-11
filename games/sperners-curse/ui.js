@@ -45,6 +45,48 @@
         return Math.min(max, Math.max(min, value));
     }
 
+    // Text comes from strings.js (gameText). These helpers map engine and
+    // triangulation identifiers to their localised names.
+    function usesEnglishText() {
+        let lang = '';
+        try {
+            lang = (document.documentElement && document.documentElement.lang) || '';
+        } catch (error) {
+            lang = '';
+        }
+        return !/^(pt|fr)/i.test(lang);
+    }
+
+    function localNumber(value, digits) {
+        const text = value.toFixed(digits);
+        return usesEnglishText() ? text : text.replace('.', ',');
+    }
+
+    function leadCase(text) {
+        if (usesEnglishText() || !text) {
+            return text;
+        }
+        return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    function colourName(colourId) {
+        const colour = window.SpernerEngine.getColour(colourId);
+        return colour ? gameText('colour.' + colour.key) : '';
+    }
+
+    function colourMid(colourId) {
+        const colour = window.SpernerEngine.getColour(colourId);
+        return colour ? gameText('colour.' + colour.key + '.mid') : '';
+    }
+
+    function playerName(player) {
+        return gameText(player === 0 ? 'player.1' : player === 1 ? 'player.2' : 'player.generic');
+    }
+
+    function sizeMid(sizeKey) {
+        return gameText('size.' + sizeKey + '.mid');
+    }
+
     function readSetup() {
         mode = elements.modeSelect.value === 'human-human' ? 'human-human' : 'human-computer';
         difficulty = ['random', 'tactical', 'strategic'].includes(elements.difficultySelect.value)
@@ -122,13 +164,13 @@
         }
         let starter;
         if (mode === 'human-human') {
-            starter = window.SpernerEngine.getPlayerLabel(state.currentPlayer) + ' starts.';
+            starter = gameText('start.player', { player: playerName(state.currentPlayer) });
         } else if (state.currentPlayer === humanPlayer) {
-            starter = 'You start.';
+            starter = gameText('start.you');
         } else {
-            starter = 'The computer starts.';
+            starter = gameText('start.computer');
         }
-        announce('New ' + board.label.toLowerCase() + ' board. ' + starter);
+        announce(gameText('announce.newBoard', { size: sizeMid(board.size), starter: starter }));
     }
 
     function startNewGame() {
@@ -167,10 +209,9 @@
 
     function showFatalError() {
         elements.resultBanner.hidden = false;
-        elements.resultTitle.textContent = 'Could not create a board';
-        elements.resultText.textContent =
-            'The triangulation generator could not produce a valid board. Please try again.';
-        announce('The board generator failed. Please try again.');
+        elements.resultTitle.textContent = gameText('fatal.title');
+        elements.resultText.textContent = gameText('fatal.text');
+        announce(gameText('fatal.announce'));
     }
 
     function buildBoard() {
@@ -247,10 +288,10 @@
                     'rotate(' + uprightAngle + ' ' + labelPosition.x + ' ' + labelPosition.y + ')',
                 class: 'edge-label',
             });
-            label.textContent =
-                window.SpernerEngine.getColour(board.cornerColors[edge[0]]).name +
-                ' + ' +
-                window.SpernerEngine.getColour(board.cornerColors[edge[1]]).name;
+            label.textContent = gameText('edge.label', {
+                first: colourName(board.cornerColors[edge[0]]),
+                second: colourName(board.cornerColors[edge[1]]),
+            });
             edgeGroup.appendChild(label);
         }
 
@@ -336,39 +377,39 @@
         }
 
         render = { svg: elements.svg, triangles, vertices: vertexElements };
-        elements.svg.setAttribute('aria-label', "Sperner's Curse game board");
+        elements.svg.setAttribute('aria-label', gameText('board.aria'));
     }
 
     function vertexDescriptions(vertexId) {
         const vertex = board.vertices[vertexId];
         if (vertex.kind === 'corner') {
-            return 'fixed ' + window.SpernerEngine.getColour(vertex.fixedColor).name + ' corner';
+            return gameText('desc.corner', { colour: colourMid(vertex.fixedColor) });
         }
         if (vertex.kind === 'boundary') {
             const edge = board.outer.edges[vertex.edgeIndex];
-            const first = window.SpernerEngine.getColour(board.cornerColors[edge[0]]).name;
-            const second = window.SpernerEngine.getColour(board.cornerColors[edge[1]]).name;
-            return 'boundary vertex ' + (vertexId + 1) + ' on the ' + first + '–' + second + ' edge';
+            return gameText('desc.boundary', {
+                n: vertexId + 1,
+                first: colourMid(board.cornerColors[edge[0]]),
+                second: colourMid(board.cornerColors[edge[1]]),
+            });
         }
-        return 'interior vertex ' + (vertexId + 1);
+        return gameText('desc.interior', { n: vertexId + 1 });
     }
 
     function vertexAriaLabel(vertexId) {
-        const vertex = board.vertices[vertexId];
         const colour = state.vertexColors[vertexId];
         const parts = [vertexDescriptions(vertexId)];
-        parts.push(colour === null ? 'uncoloured' : 'coloured ' + window.SpernerEngine.getColour(colour).name);
+        parts.push(
+            colour === null
+                ? gameText('state.uncoloured')
+                : gameText('state.coloured', { colour: colourMid(colour) }),
+        );
         const legal = window.SpernerEngine.getLegalColours(state, vertexId);
         if (legal.length) {
-            parts.push(
-                'legal colours: ' +
-                    legal
-                        .map((id) => window.SpernerEngine.getColour(id).name)
-                        .join(', '),
-            );
+            parts.push(gameText('state.legal', { colours: legal.map((id) => colourMid(id)).join(', ') }));
         }
         if (state.status !== 'playing') {
-            parts.push('game over');
+            parts.push(gameText('state.gameOver'));
         }
         return parts.join('. ');
     }
@@ -438,12 +479,12 @@
             return '';
         }
         if (state.status !== 'playing') {
-            return 'Game over';
+            return gameText('turn.over');
         }
         if (mode === 'human-computer') {
-            return state.currentPlayer === humanPlayer ? 'Your turn' : "Computer's turn";
+            return state.currentPlayer === humanPlayer ? gameText('turn.you') : gameText('turn.computer');
         }
-        return window.SpernerEngine.getPlayerLabel(state.currentPlayer) + "'s turn";
+        return gameText('turn.player', { player: playerName(state.currentPlayer) });
     }
 
     function resultData() {
@@ -452,32 +493,32 @@
         }
         if (state.draw) {
             return {
-                title: 'Draw',
-                text: 'The board filled without a rainbow triangle, which should not happen under Sperner’s Lemma.',
+                title: gameText('result.draw.title'),
+                text: gameText('result.draw.text'),
             };
         }
 
         const count = state.winningTriangles.length;
-        const phrase = count === 1 ? 'a rainbow triangle' : count + ' rainbow triangles';
+        const phrase = count === 1 ? gameText('phrase.one') : gameText('phrase.many', { count: count });
 
         if (mode === 'human-computer') {
             if (state.loser === humanPlayer) {
                 return {
-                    title: 'You lose',
-                    text: 'You completed ' + phrase + '. The computer wins.',
+                    title: gameText('result.lose.title'),
+                    text: gameText('result.lose.text', { phrase: phrase }),
                 };
             }
             return {
-                title: 'You win',
-                text: 'The computer completed ' + phrase + ' and loses.',
+                title: gameText('result.win.title'),
+                text: gameText('result.win.text', { phrase: phrase }),
             };
         }
 
-        const loser = window.SpernerEngine.getPlayerLabel(state.loser);
-        const winner = window.SpernerEngine.getPlayerLabel(state.winner);
+        const loser = playerName(state.loser);
+        const winner = playerName(state.winner);
         return {
-            title: loser + ' loses',
-            text: loser + ' completed ' + phrase + ', so ' + winner + ' wins.',
+            title: gameText('result.pvp.title', { loser: loser }),
+            text: gameText('result.pvp.text', { loser: loser, phrase: phrase, winner: winner }),
         };
     }
 
@@ -530,39 +571,35 @@
             return;
         }
         const metrics = board.metrics;
-        elements.boardInfo.textContent =
-            'Board: ' +
-            board.label +
-            ' · ' +
-            metrics.vertexCount +
-            ' vertices · ' +
-            metrics.triangleCount +
-            ' triangles · smallest angle ' +
-            metrics.minAngle.toFixed(1) +
-            '°.';
+        elements.boardInfo.textContent = gameText('board.info', {
+            size: gameText('size.' + board.size),
+            vertices: metrics.vertexCount,
+            triangles: metrics.triangleCount,
+            angle: localNumber(metrics.minAngle, 1),
+        });
     }
 
     function updateSetupUI() {
         const selectedMode = elements.modeSelect.value === 'human-human' ? 'human-human' : 'human-computer';
         const isHumanHuman = selectedMode === 'human-human';
         elements.difficultySelect.disabled = isHumanHuman;
-        elements.orderSelect.options[0].textContent = isHumanHuman ? 'Player 1 first' : 'Play first';
-        elements.orderSelect.options[1].textContent = isHumanHuman ? 'Player 2 first' : 'Play second';
+        elements.orderSelect.options[0].textContent = gameText(isHumanHuman ? 'order.p1first' : 'order.first');
+        elements.orderSelect.options[1].textContent = gameText(isHumanHuman ? 'order.p2first' : 'order.second');
 
         if (isHumanHuman) {
-            elements.setupNote.textContent =
-                'Local pass-and-play: both players share this screen. Changing mode starts a fresh game; other setup changes take effect when you start or reset.';
+            elements.setupNote.textContent = gameText('setup.hh');
             return;
         }
 
         const hints = {
-            random: 'Novice chooses uniformly from every legal move.',
-            tactical: 'Tactical avoids immediate losses and tries to reduce your safe replies.',
-            strategic: 'Strategic searches ahead for roughly half a second in a background worker.',
+            random: 'hint.random',
+            tactical: 'hint.tactical',
+            strategic: 'hint.strategic',
         };
         elements.setupNote.textContent =
-            (hints[elements.difficultySelect.value] || hints.tactical) +
-            ' Changing mode starts a fresh game; other setup changes take effect when you start or reset.';
+            gameText(hints[elements.difficultySelect.value] || hints.tactical) +
+            ' ' +
+            gameText('setup.tail');
     }
 
     function isHumanTurn() {
@@ -576,11 +613,14 @@
 
     function activateVertex(vertexId) {
         if (!isHumanTurn()) {
+            if (aiThinking) {
+                announce(gameText('announce.thinking'));
+            }
             return;
         }
         const legal = window.SpernerEngine.getLegalColours(state, vertexId);
         if (!legal.length) {
-            announce(vertexDescriptions(vertexId) + ' is already coloured.');
+            announce(gameText('announce.alreadyColoured', { vertex: leadCase(vertexDescriptions(vertexId)) }));
             return;
         }
         if (selectedVertex === vertexId) {
@@ -609,20 +649,23 @@
             button.type = 'button';
             button.className = 'colour-option';
             button.dataset.colour = colour.key;
-            button.setAttribute('aria-label', 'Choose ' + colour.name + ' for vertex ' + (vertexId + 1));
+            button.setAttribute(
+                'aria-label',
+                gameText('aria.choose', { colour: colourMid(colourId), n: vertexId + 1 }),
+            );
 
             const swatch = document.createElement('span');
             swatch.className = 'colour-swatch';
             swatch.setAttribute('aria-hidden', 'true');
             const label = document.createElement('span');
-            label.textContent = colour.name;
+            label.textContent = colourName(colourId);
 
             button.append(swatch, label);
             button.addEventListener('click', () => chooseColour(colourId));
             elements.colourOptions.appendChild(button);
         }
 
-        elements.colourPopoverTitle.textContent = 'Vertex ' + (vertexId + 1) + ': choose a colour';
+        elements.colourPopoverTitle.textContent = gameText('picker.title', { n: vertexId + 1 });
         elements.colourPopover.hidden = false;
         positionPicker(vertexId);
         const first = elements.colourOptions.querySelector('button');
@@ -677,7 +720,7 @@
         }
         const vertexId = selectedVertex;
         if (!window.SpernerEngine.isLegalMove(state, vertexId, colourId)) {
-            announce(window.SpernerEngine.getColour(colourId).name + ' is not legal for this vertex.');
+            announce(gameText('announce.illegal', { colour: colourName(colourId) }));
             return;
         }
         closePicker(false);
@@ -702,20 +745,14 @@
         const result = window.SpernerEngine.applyMove(state, vertexId, colourId);
         updateAll();
 
-        const actor =
-            mode === 'human-human'
-                ? window.SpernerEngine.getPlayerLabel(previousPlayer)
-                : previousPlayer === humanPlayer
-                  ? 'You'
-                  : 'The computer';
-        announce(
-            actor +
-                ' coloured ' +
-                vertexDescriptions(vertexId) +
-                ' ' +
-                window.SpernerEngine.getColour(colourId).name +
-                '.',
-        );
+        const moveParts = { vertex: vertexDescriptions(vertexId), colour: colourMid(colourId) };
+        if (mode === 'human-human') {
+            announce(gameText('move.player', { actor: playerName(previousPlayer), ...moveParts }));
+        } else if (previousPlayer === humanPlayer) {
+            announce(gameText('move.you', moveParts));
+        } else {
+            announce(gameText('move.computer', moveParts));
+        }
 
         if (result.losing) {
             if (source === 'human') {
@@ -751,7 +788,7 @@
 
         selectedVertex = null;
         updateAll();
-        announce('Move undone.');
+        announce(gameText('announce.undone'));
         const last = state.moveHistory[state.moveHistory.length - 1];
         if (last && render && render.vertices[last.vertex]) {
             render.vertices[last.vertex].group.focus({ preventScroll: true });
@@ -1032,7 +1069,7 @@
         if (window.SpernerEngine.getLegalColours(state, selectedVertex).includes(colourId)) {
             chooseColour(colourId);
         } else {
-            announce(window.SpernerEngine.getColour(colourId).name + ' is not allowed there.');
+            announce(gameText('announce.notAllowed', { colour: colourName(colourId) }));
         }
     }
 
@@ -1072,6 +1109,18 @@
         elements.svg.addEventListener('click', handleBoardClick);
         document.addEventListener('click', handleDocumentClick);
         document.addEventListener('keydown', handleDocumentKeydown);
+        // Close the colour picker when keyboard focus leaves the board and the picker,
+        // so the R/G/B shortcuts cannot recolour a vertex the player has moved away from.
+        document.addEventListener('focusin', (event) => {
+            if (selectedVertex === null || elements.colourPopover.hidden) {
+                return;
+            }
+            const target = event.target;
+            if (elements.boardWrap.contains(target) || elements.colourPopover.contains(target)) {
+                return;
+            }
+            closePicker(false);
+        });
         window.addEventListener('resize', handleResize);
         window.addEventListener('beforeunload', () => {
             if (worker) {

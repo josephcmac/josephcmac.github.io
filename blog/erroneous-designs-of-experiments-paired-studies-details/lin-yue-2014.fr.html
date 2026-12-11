@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Lin et al. (2014) et Yue et al. (2014) : transcriptomique humain–souris | Détails de l’étude</title>
+    <meta name="description" content="Description de l’expérience, critique méthodologique et sources pour Lin et al. (2014) et Yue et al. (2014) : transcriptomique humain–souris.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.fr.html">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <meta name="theme-color" content="#040d1a">
+    <script>
+        (() => {
+            'use strict';
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            let preference = 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (themes.includes(saved)) preference = saved;
+            } catch {
+                // Conserver la préférence du système lorsque le stockage du navigateur est indisponible.
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) return;
+                select.value = preference;
+                picker.classList.remove('is-pending');
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) return;
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Conserver le thème choisi pour cette page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        .detail-entry {
+            margin: 1.5rem 0;
+            padding: 1.25rem;
+            border: 1px solid rgba(128, 148, 180, 0.3);
+            border-radius: 8px;
+            scroll-margin-top: 1rem;
+        }
+
+        .detail-entry h3 {
+            margin-top: 0;
+        }
+
+        .detail-entry p {
+            max-width: 78ch;
+            line-height: 1.65;
+        }
+
+        .detail-entry .citation-list {
+            margin-bottom: 0;
+        }
+    </style>
+    <script src="../../brownian.js" defer></script>
+    <!-- Open Graph et partage sur les réseaux sociaux -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:title" content="Lin et al. (2014) et Yue et al. (2014) : transcriptomique humain–souris | Détails de l’étude">
+    <meta property="og:description" content="Description de l’expérience, critique méthodologique et sources pour Lin et al. (2014) et Yue et al. (2014) : transcriptomique humain–souris.">
+    <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.fr.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lin et al. (2014) et Yue et al. (2014) : transcriptomique humain–souris | Détails de l’étude">
+    <meta name="twitter:description" content="Description de l’expérience, critique méthodologique et sources pour Lin et al. (2014) et Yue et al. (2014) : transcriptomique humain–souris.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.fr.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper directory-wide" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Navigation principale">
+                <div class="nav-settings">
+                    <a href="../../" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">Thème</label>
+                        <select id="theme-select">
+                            <option value="light">Clair</option>
+                            <option value="dark">Sombre</option>
+                            <option value="system" selected>Système</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select">Langue</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card blog-article">
+                <nav class="article-breadcrumb" aria-label="Fil d’Ariane">
+                    <a href="../erroneous-designs-of-experiments.fr.html">&larr; Retour au tableau des études appariées</a>
+                </nav>
+                <header class="article-header">
+                    <h1>Lin et al. (2014) et Yue et al. (2014) : transcriptomique humain–souris</h1>
+                    <p class="article-meta">
+                        <span>Par <strong>José Manuel Rodríguez Caballero</strong></span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
+                    </p>
+                </header>
+
+                <aside class="disclaimer-box" role="note" aria-label="Note de portée">
+                    <p>Cette page décrit l’étude et ses critiques publiées. Elle renvoie vers les publications citées sans les remplacer. Ce répertoire est une compilation personnelle destinée à la discussion scientifique et pédagogique.</p>
+                </aside>
+
+                <section class="directory-section" id="study-details" aria-labelledby="study-details-heading">
+                    <h2 id="study-details-heading">Expérience et critiques</h2>
+                    <section class="detail-entry" id="lin-yue-2014">
+
+                        <p><strong>Expérience.</strong> Les études ont comparé les profils transcriptionnels de tissus humains et murins afin de décrire les similitudes et les différences entre les espèces.</p>
+                        <p><strong>Critique.</strong> Dans l’étude de Lin et dans les données publiques regroupées, les lots de séquençage étaient étroitement liés à l’espèce, au laboratoire ou au moment du prélèvement. Il est alors difficile de distinguer les effets liés à l’espèce des effets techniques. Gilad &amp; Mizrahi-Man ont montré qu’après correction des lots, les échantillons tendaient à se regrouper par tissu plutôt que par espèce, ce qui remet en cause l’interprétation biologique initiale.</p>
+                        <ul class="citation-list">
+                            <li><a href="https://doi.org/10.1073/pnas.1413624111" target="_blank" rel="noopener noreferrer">Lin et al. (2014), PNAS</a></li>
+                            <li><a href="https://doi.org/10.12688/f1000research.6536.1" target="_blank" rel="noopener noreferrer">Gilad &amp; Mizrahi-Man (2015), F1000Research</a></li>
+                        </ul>
+                    </section>
+                </section>
+
+                <nav class="article-footer-nav" aria-label="Navigation entre études">
+                    <a href="../erroneous-designs-of-experiments.fr.html">&larr; Retour au tableau des études appariées</a>
+                    <a href="predimed-2013.fr.html">&larr; Étude précédente</a>
+                    <a href="gautret-2020.fr.html">Étude suivante &rarr;</a>
+                    <a href="../../?lang=fr">&larr; Retour à l'accueil</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero &middot; <span>Hébergé sur</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">Retour en haut &uarr;</a>
+        </footer>
+    </div>
+    <script src="../../i18n.js"></script>
+</body>
+</html>

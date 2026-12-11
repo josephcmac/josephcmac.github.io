@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Séralini et al. (2012): long-term rat-feeding study | Experiment Details</title>
+    <meta name="description" content="Experiment description, methodological criticism, and sources for Séralini et al. (2012): long-term rat-feeding study.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <meta name="theme-color" content="#040d1a">
+    <script>
+        (() => {
+            'use strict';
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            let preference = 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (themes.includes(saved)) preference = saved;
+            } catch {
+                // Keep the system preference when browser storage is unavailable.
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) return;
+                select.value = preference;
+                picker.classList.remove('is-pending');
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) return;
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for this page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        .detail-entry {
+            margin: 1.5rem 0;
+            padding: 1.25rem;
+            border: 1px solid rgba(128, 148, 180, 0.3);
+            border-radius: 8px;
+            scroll-margin-top: 1rem;
+        }
+
+        .detail-entry h3 {
+            margin-top: 0;
+        }
+
+        .detail-entry p {
+            max-width: 78ch;
+            line-height: 1.65;
+        }
+
+        .detail-entry .citation-list {
+            margin-bottom: 0;
+        }
+    </style>
+    <script src="../../brownian.js" defer></script>
+    <!-- Open Graph and social sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:title" content="Séralini et al. (2012): long-term rat-feeding study | Experiment Details">
+    <meta property="og:description" content="Experiment description, methodological criticism, and sources for Séralini et al. (2012): long-term rat-feeding study.">
+    <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Séralini et al. (2012): long-term rat-feeding study | Experiment Details">
+    <meta name="twitter:description" content="Experiment description, methodological criticism, and sources for Séralini et al. (2012): long-term rat-feeding study.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.fr.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html">
+</head>
+<body>
+    <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper directory-wide" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.primary">
+                <div class="nav-settings">
+                    <a href="../../" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select" data-i18n="theme.label">Theme</label>
+                        <select id="theme-select">
+                            <option value="light" data-i18n="theme.light">Light</option>
+                            <option value="dark" data-i18n="theme.dark">Dark</option>
+                            <option value="system" selected data-i18n="theme.system">System</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select" data-i18n="lang.label">Language</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card blog-article">
+                <nav class="article-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:page.breadcrumb">
+                    <a href="../erroneous-designs-of-experiments.html">&larr; Back to paired studies table</a>
+                </nav>
+                <header class="article-header">
+                    <h1>Séralini et al. (2012): long-term rat-feeding study</h1>
+                    <p class="article-meta">
+                        <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>Updated <time datetime="2026-12-11">11 December 2026</time></span>
+                    </p>
+                </header>
+
+                <aside class="disclaimer-box" role="note" aria-label="Scope note">
+                    <p>This page describes the study and its published criticism. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion.</p>
+                </aside>
+
+                <section class="directory-section" id="study-details" aria-labelledby="study-details-heading">
+                    <h2 id="study-details-heading">Experiment and criticism</h2>
+                    <section class="detail-entry" id="seralini-2012">
+
+                        <p><strong>Experiment.</strong> The study followed Sprague-Dawley rats fed a Roundup herbicide and/or a Roundup-tolerant genetically modified maize over an extended period, reporting tumour and mortality outcomes.</p>
+                        <p><strong>Criticism and publication history.</strong> Reviewers and regulators questioned the small group sizes for drawing conclusions about tumour incidence, particularly given the strain's high background tumour rate. After a late-2013 retraction announcement, the formal paginated notice appeared in January 2014 and described the findings as inconclusive. The article was republished in June 2014. Some commentators who shared the statistical criticisms still disputed whether inconclusiveness alone met COPE criteria for retraction.</p>
+                        <ul class="citation-list">
+                            <li><a href="https://doi.org/10.1016/j.fct.2012.08.005" target="_blank" rel="noopener noreferrer">Original study</a>; <a href="https://doi.org/10.1186/s12302-014-0014-5" target="_blank" rel="noopener noreferrer">2014 republication</a></li>
+                            <li><a href="https://doi.org/10.2903/j.efsa.2012.2986" target="_blank" rel="noopener noreferrer">EFSA (2012) assessment</a>; <a href="https://doi.org/10.1016/j.fct.2013.11.047" target="_blank" rel="noopener noreferrer">Retraction notice</a></li>
+                        </ul>
+                    </section>
+                </section>
+
+                <nav class="article-footer-nav" data-i18n-attr="aria-label:page.studyNav" aria-label="Study navigation">
+                    <a href="../erroneous-designs-of-experiments.html">&larr; Back to paired studies table</a>
+                    <a href="bem-2011.html">&larr; Previous study</a>
+                    <a href="predimed-2013.html">Next study &rarr;</a>
+                    <a href="../../">&larr; Back to homepage</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero &middot; <span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top" data-i18n-html data-i18n="footer.top">Back to top &uarr;</a>
+        </footer>
+    </div>
+    <script src="../../i18n.js"></script>
+</body>
+</html>

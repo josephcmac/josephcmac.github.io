@@ -1,11 +1,487 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://josephcmac.github.io/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/predimed-2013.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/software-for-design-of-experiments.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/software-for-design-of-experiments.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.html"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/blog/software-for-design-of-experiments.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.html"/>
   </url>
   <url>
     <loc>https://josephcmac.github.io/games/sperners-curse/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/games/sperners-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/games/sperners-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/games/sperners-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/games/sperners-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/games/sperners-curse/index.pt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/games/sperners-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/games/sperners-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/games/sperners-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/games/sperners-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/games/sperners-curse/index.fr.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/games/sperners-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/games/sperners-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/games/sperners-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/games/sperners-curse/"/>
   </url>
 </urlset>

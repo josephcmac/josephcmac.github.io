@@ -230,6 +230,7 @@
         }
         a { color: var(--electric-cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
         .skip-link { position: fixed; top: -100px; left: 1rem; left: calc(1rem + env(safe-area-inset-left, 0px)); z-index: 1000; background-color: var(--electric-cyan); color: var(--on-accent); font-weight: 700; padding: 0.65rem 1rem; border-radius: var(--radius-sm); text-decoration: none; }
+        .skip-link:focus { top: 1rem; top: calc(1rem + env(safe-area-inset-top, 0px)); }
         .brownian-background { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: var(--canvas-opacity); contain: strict; will-change: auto; }
         .page-wrapper { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
         .site-nav, .content-container, .site-footer { padding-left: var(--page-gutter); padding-right: var(--page-gutter); padding-left: calc(var(--page-gutter) + env(safe-area-inset-left, 0px)); padding-right: calc(var(--page-gutter) + env(safe-area-inset-right, 0px)); }
@@ -391,7 +392,7 @@
                     "Quantum cryptography",
                     "Number theory"
                 ],
-                "email": "mailto:josemrcaballeropublic@gmail.com",
+                "email": "josemrcaballeropublic@gmail.com",
                 "sameAs": [
                     "https://orcid.org/0000-0002-3100-1722",
                     "https://scholar.google.com/citations?hl=en&user=D8zDZ7IAAAAJ",
@@ -418,21 +419,29 @@
 
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
 
     <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
 
     <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Primary navigation">
+            <nav class="site-nav" aria-label="Site settings" data-i18n-attr="aria-label:nav.settings">
                 <div class="nav-settings">
                     <a href="#about" class="nav-brand">José Caballero</a>
                     <div class="theme-picker is-pending" id="theme-picker">
-                        <label for="theme-select">Theme</label>
+                        <label for="theme-select" data-i18n="theme.label">Theme</label>
                         <select id="theme-select">
-                            <option value="light">Light</option>
-                            <option value="dark">Dark</option>
-                            <option value="system" selected>System</option>
+                            <option value="light" data-i18n="theme.light">Light</option>
+                            <option value="dark" data-i18n="theme.dark">Dark</option>
+                            <option value="system" selected data-i18n="theme.system">System</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select" data-i18n="lang.label">Language</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
                         </select>
                     </div>
                 </div>
@@ -448,7 +457,7 @@
                         <source srcset="profile-photo.webp" type="image/webp">
                         <img
                             src="profile-photo.jpg"
-                            alt="Portrait of José Manuel Rodríguez Caballero"
+                            alt="Portrait of José Manuel Rodríguez Caballero" data-i18n-attr="alt:hero.portraitAlt"
                             class="profile-img"
                             width="140"
                             height="140"
@@ -458,20 +467,20 @@
                     </picture>
                     <div class="hero-copy">
                         <h1>José Manuel Rodríguez Caballero</h1>
-                        <p class="role-subtitle">
+                        <p class="role-subtitle" data-i18n-html data-i18n="hero.role">
                             PhD candidate in Informatics Engineering (FEUP, University of Porto)
                             <span aria-hidden="true">·</span>
                             Associate Statistician (A.Stat.)
                         </p>
-                        <p class="affiliation-line">
+                        <p class="affiliation-line" data-i18n-html data-i18n="hero.affiliation">
                             <a href="https://sr-lab.github.io/author/Jose-Caballero/" rel="noreferrer">Software Reliability Lab</a>,
                             DEI – Faculty of Engineering, University of Porto (FEUP)
                         </p>
                         <div class="animation-speed is-pending" id="animation-speed">
-                            <label for="animation-speed-slider">Background animation speed</label>
+                            <label for="animation-speed-slider" data-i18n="anim.label">Background animation speed</label>
                             <input id="animation-speed-slider" type="range" min="0" max="4" step="1" value="2"
                                 aria-valuetext="Medium" aria-describedby="animation-speed-value">
-                            <span class="animation-speed-value" id="animation-speed-value">Medium</span>
+                            <span class="animation-speed-value" id="animation-speed-value" data-i18n="speed.medium">Medium</span>
                         </div>
                     </div>
                 </header>
@@ -479,50 +488,50 @@
                 <!-- Research profile -->
                 <details id="research" class="content-section" open>
                     <summary class="section-toggle">
-                        <h2 id="profile-heading" class="section-title">Research profile</h2>
+                        <h2 id="profile-heading" class="section-title" data-i18n="sec.research">Research profile</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
                     <div id="research-details" class="section-content">
-                        <ul class="credentials-badges" role="list" aria-label="Credentials and degrees">
+                        <ul class="credentials-badges" role="list" aria-label="Credentials and degrees" data-i18n-attr="aria-label:badges.aria">
                             <li>A.Stat. (SSC, 2026)</li>
-                            <li>MSc Statistics</li>
-                            <li>MSc Mathematics (CS specialisation)</li>
-                            <li>MSc Mathematics</li>
+                            <li data-i18n="badge.stats">MSc Statistics</li>
+                            <li data-i18n="badge.mathcs">MSc Mathematics (CS specialisation)</li>
+                            <li data-i18n="badge.math">MSc Mathematics</li>
                         </ul>
-                        <p class="lead-text">
+                        <p class="lead-text" data-i18n-html data-i18n="research.lead">
                             Doctoral researcher in Informatics Engineering at the Faculty of Engineering of the University of Porto
                             (PRODEI–FEUP) and accredited Associate Statistician (<strong>A.Stat.</strong>, Statistical Society of Canada, 2026),
                             holding three master's degrees in statistics, mathematics (computer science specialisation) and mathematics.
                         </p>
-                        <p class="body-text">
+                        <p class="body-text" data-i18n-html data-i18n="research.body1">
                             My research lies at the intersection of <strong>computational statistics</strong>,
                             <strong>statistical design of experiments</strong>, <strong>formal verification</strong> and
                             <strong>machine learning</strong>. I investigate how mathematical structure – drawing on probability
                             theory, causal inference, interactive theorem proving and applied category theory – can strengthen
                             the reliability, transparency and reproducibility of data-driven analyses and scientific software.
                         </p>
-                        <p class="body-text">
+                        <p class="body-text" data-i18n="research.body2">
                             My published work spans formalised functional analysis for quantum cryptography in Isabelle/HOL,
                             combinatorial and analytic number theory, predictive modelling and interdisciplinary statistical
                             consulting. Across both theoretical and applied work, I am committed to open-source scientific
                             tooling, empirical rigour and mathematically grounded research with lasting impact in software
                             reliability, public health and climate resilience.
                         </p>
-                        <dl class="metrics-bar" aria-label="Research summary">
+                        <dl class="metrics-bar" aria-label="Research summary" data-i18n-attr="aria-label:metrics.aria">
                             <div class="metric-item">
-                                <dt>Peer-reviewed papers</dt>
+                                <dt data-i18n="metric.papers">Peer-reviewed papers</dt>
                                 <dd>12</dd>
                             </div>
                             <div class="metric-item">
                                 <dt>Archive of Formal Proofs</dt>
-                                <dd>3 entries</dd>
+                                <dd data-i18n="metric.afpEntries">3 entries</dd>
                             </div>
                             <div class="metric-item">
-                                <dt>Master's degrees</dt>
-                                <dd>3 MSc</dd>
+                                <dt data-i18n="metric.masters">Master's degrees</dt>
+                                <dd data-i18n="metric.mastersValue">3 MSc</dd>
                             </div>
                             <div class="metric-item">
-                                <dt>Accreditation</dt>
+                                <dt data-i18n="metric.accreditation">Accreditation</dt>
                                 <dd>A.Stat. (SSC)</dd>
                             </div>
                         </dl>
@@ -532,14 +541,14 @@
                 <!-- Official accounts and online references -->
                 <details id="profiles" class="content-section">
                     <summary class="section-toggle">
-                        <h2 id="profiles-heading" class="section-title">Official accounts and online references</h2>
+                        <h2 id="profiles-heading" class="section-title" data-i18n="sec.profiles">Official accounts and online references</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
                     <div id="profiles-details" class="section-content">
 
                         <div class="link-category">
-                            <h3 class="category-label">Research identifiers and indexes</h3>
-                            <nav class="official-links-grid" aria-label="Research identifiers and indexes">
+                            <h3 class="category-label" data-i18n="cat.identifiers">Research identifiers and indexes</h3>
+                            <nav class="official-links-grid" aria-label="Research identifiers and indexes" data-i18n-attr="aria-label:cat.identifiers">
                                 <a href="https://orcid.org/0000-0002-3100-1722" rel="me noreferrer">ORCID</a>
                                 <a href="https://scholar.google.com/citations?hl=en&amp;user=D8zDZ7IAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="me noreferrer">Google Scholar</a>
                                 <a href="https://www.scopus.com/authid/detail.uri?authorId=57197727062" rel="noreferrer">Scopus</a>
@@ -552,9 +561,9 @@
                         </div>
 
                         <div class="link-category">
-                            <h3 class="category-label">Academic affiliations and formal archives</h3>
-                            <nav class="official-links-grid" aria-label="Academic affiliations and formal archives">
-                                <a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">SSC Directory (A.Stat.)</a>
+                            <h3 class="category-label" data-i18n="cat.affiliations">Academic affiliations and formal archives</h3>
+                            <nav class="official-links-grid" aria-label="Academic affiliations and formal archives" data-i18n-attr="aria-label:cat.affiliations">
+                                <a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer" data-i18n="link.sscDirectory">SSC Directory (A.Stat.)</a>
                                 <a href="https://sr-lab.github.io/author/Jose-Caballero/" rel="noreferrer">SR-Lab (FEUP)</a>
                                 <a href="https://isa-afp.org/authors/caballero/" rel="noreferrer">Archive of Formal Proofs</a>
                                 <a href="https://kodu.ut.ee/~unruh/cerqus/people.html" rel="noreferrer">CerQuS (University of Tartu)</a>
@@ -562,16 +571,16 @@
                         </div>
 
                         <div class="link-category">
-                            <h3 class="category-label">Code and cryptography</h3>
-                            <nav class="official-links-grid" aria-label="Code and cryptography">
+                            <h3 class="category-label" data-i18n="cat.code">Code and cryptography</h3>
+                            <nav class="official-links-grid" aria-label="Code and cryptography" data-i18n-attr="aria-label:cat.code">
                                 <a href="https://github.com/josephcmac" rel="me noreferrer">GitHub</a>
                                 <a href="https://cryptohack.org/user/josephcmac" rel="me noreferrer">CryptoHack</a>
                                 <a href="https://www.hackerrank.com/profile/josephcmac" rel="me noreferrer">HackerRank</a>
                             </nav>
                         </div>
                         <div class="link-category">
-                            <h3 class="category-label">Social accounts</h3>
-                            <nav class="official-links-grid" aria-label="Social accounts">
+                            <h3 class="category-label" data-i18n="cat.social">Social accounts</h3>
+                            <nav class="official-links-grid" aria-label="Social accounts" data-i18n-attr="aria-label:cat.social">
                                 <a href="https://www.linkedin.com/in/jos%C3%A9-manuel-rodr%C3%ADguez-caballero-7b2850452" rel="me noreferrer">LinkedIn</a>
                                 <a href="https://mathstodon.xyz/@josephcmac" rel="me noreferrer">Mathstodon</a>
                                 <a href="https://www.instagram.com/josemrodriguezcaballero" rel="me noreferrer">Instagram</a>
@@ -584,17 +593,17 @@
                 <!-- Peer-reviewed publications -->
                 <details id="publications" class="content-section">
                     <summary class="section-toggle">
-                        <h2 id="publications-heading" class="section-title">Peer-reviewed publications</h2>
+                        <h2 id="publications-heading" class="section-title" data-i18n="sec.publications">Peer-reviewed publications</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
                     <div id="publications-details" class="section-content">
-                        <p class="section-note">
+                        <p class="section-note" data-i18n-html data-i18n="pub.note">
                             Listed in reverse chronological order (excluding preprints). Full citation metrics are available on
                             <a href="https://scholar.google.com/citations?hl=en&amp;user=D8zDZ7IAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noreferrer">Google Scholar</a>
                             and <a href="https://orcid.org/0000-0002-3100-1722" rel="noreferrer">ORCID</a>.
                         </p>
 
-                        <h3 class="subsection-title">Journal and conference articles (12)</h3>
+                        <h3 class="subsection-title" data-i18n="pub.journalHeading">Journal and conference articles (12)</h3>
                         <ol class="pub-list" role="list" reversed>
                             <li class="pub-item" id="itp-2026-complex-bounded-operators" itemscope
                                 itemtype="https://schema.org/ScholarlyArticle"
@@ -888,7 +897,7 @@
                             </li>
                         </ol>
 
-                        <h3 class="subsection-title">Archive of Formal Proofs – peer-reviewed formalisations (three)</h3>
+                        <h3 class="subsection-title" data-i18n="pub.afpHeading">Archive of Formal Proofs – peer-reviewed formalisations (three)</h3>
                         <ol class="pub-list" role="list" reversed>
                             <li class="pub-item" id="afp-complex-bounded-operators" itemscope
                                 itemtype="https://schema.org/ScholarlyArticle"
@@ -967,10 +976,9 @@
                 </details>
 
                 <!-- Scientific blog -->
-                <!-- Scientific blog -->
                 <details id="blog" class="content-section">
                     <summary class="section-toggle">
-                        <h2 id="blog-heading" class="section-title">Scientific blog</h2>
+                        <h2 id="blog-heading" class="section-title" data-i18n="sec.blog">Scientific blog</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
                     <div id="blog-details" class="section-content">
@@ -980,15 +988,15 @@
                                 <time class="pub-year" datetime="2026-11-28">2026</time>
                                 <div class="pub-body">
                                     <h3 class="pub-title">
-                                        <a href="blog/software-for-design-of-experiments.html">
+                                        <a href="blog/software-for-design-of-experiments.html" data-i18n="blog.title1">
                                             Software for Design of Experiments: Matching Tools to Experimental Problems
                                         </a>
                                     </h3>
-                                    <p class="blog-summary">
+                                    <p class="blog-summary" data-i18n="blog.summary1">
                                          A directory of open-source libraries, standalone packages and commercial suites for statistical design of experiments (DoE), paired with their official websites. 
                                     </p>
                                     <div class="pub-links">
-                                        <a href="blog/software-for-design-of-experiments.html">Read entry &rarr;</a>
+                                        <a href="blog/software-for-design-of-experiments.html" data-i18n-html data-i18n="blog.read">Read entry &rarr;</a>
                                     </div>
                                 </div>
                             </li>
@@ -997,15 +1005,31 @@
                                 <time class="pub-year" datetime="2026-11-28">2026</time>
                                 <div class="pub-body">
                                     <h3 class="pub-title">
-                                        <a href="blog/erroneous-designs-of-experiments.html">
+                                        <a href="blog/erroneous-designs-of-experiments.html" data-i18n="blog.title2">
                                             Published Erroneous Designs of Experiments: Instructive Case Studies
                                         </a>
                                     </h3>
-                                    <p class="blog-summary">
+                                    <p class="blog-summary" data-i18n="blog.summary2">
                                          A directory of published studies with documented flaws in their statistical design of experiments, paired with links to each original source and a published methodological critique or correction.
                                     </p>
                                     <div class="pub-links">
-                                        <a href="blog/erroneous-designs-of-experiments.html">Read entry &rarr;</a>
+                                        <a href="blog/erroneous-designs-of-experiments.html" data-i18n-html data-i18n="blog.read">Read entry &rarr;</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="blog-card">
+                                <time class="pub-year" datetime="2026-12-11">2026</time>
+                                <div class="pub-body">
+                                    <h3 class="pub-title">
+                                        <a href="blog/erroneous-designs-of-experiments-field-audits.html" data-i18n="blog.title3">
+                                            Field-Wide Methodological Audits and Design-Class Critiques
+                                        </a>
+                                    </h3>
+                                    <p class="blog-summary" data-i18n="blog.summary3">
+                                        A directory of field-wide audits documenting recurring experimental design problems, including systematic layouts, pseudoreplication, preclinical confounding, and test-control interference.
+                                    </p>
+                                    <div class="pub-links">
+                                        <a href="blog/erroneous-designs-of-experiments-field-audits.html" data-i18n-html data-i18n="blog.read">Read entry &rarr;</a>
                                     </div>
                                 </div>
                             </li>
@@ -1016,55 +1040,55 @@
                 <!-- Research and academic experience -->
                 <details id="experience" class="content-section">
                     <summary class="section-toggle">
-                        <h2 id="experience-heading" class="section-title">Research and academic experience</h2>
+                        <h2 id="experience-heading" class="section-title" data-i18n="sec.experience">Research and academic experience</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
                     <div id="experience-details" class="section-content">
                         <div class="timeline">
                             <div class="timeline-item">
                                 <div class="timeline-header">
-                                    <h3>Doctoral researcher</h3>
-                                    <span class="timeline-date">2026 to present</span>
+                                    <h3 data-i18n="exp.1.role">Doctoral researcher</h3>
+                                    <span class="timeline-date" data-i18n="exp.1.date">2026 to present</span>
                                 </div>
-                                <p class="timeline-org">Software Reliability Lab, FEUP – University of Porto, Portugal</p>
+                                <p class="timeline-org" data-i18n="exp.1.org">Software Reliability Lab, FEUP – University of Porto, Portugal</p>
                                 <ul class="detail-list">
-                                    <li>Developing formal and probabilistic foundations for software reliability, statistical experimentation and quantitative risk analysis.</li>
-                                    <li>Integrating interactive theorem proving, statistical methodology, probabilistic modelling and empirical analysis in scientific software systems.</li>
+                                    <li data-i18n="exp.1.b1">Developing formal and probabilistic foundations for software reliability, statistical experimentation and quantitative risk analysis.</li>
+                                    <li data-i18n="exp.1.b2">Integrating interactive theorem proving, statistical methodology, probabilistic modelling and empirical analysis in scientific software systems.</li>
                                 </ul>
                             </div>
 
                             <div class="timeline-item">
                                 <div class="timeline-header">
-                                    <h3>Statistical consultant</h3>
+                                    <h3 data-i18n="exp.2.role">Statistical consultant</h3>
                                     <span class="timeline-date">2023–25</span>
                                 </div>
                                 <p class="timeline-org">Université Laval, Canada</p>
                                 <ul class="detail-list">
-                                    <li>Advised interdisciplinary research teams on statistical modelling, experimental design and structured data architecture.</li>
-                                    <li>Translated complex mathematical and computational problems into reproducible data pipelines and predictive analyses.</li>
+                                    <li data-i18n="exp.2.b1">Advised interdisciplinary research teams on statistical modelling, experimental design and structured data architecture.</li>
+                                    <li data-i18n="exp.2.b2">Translated complex mathematical and computational problems into reproducible data pipelines and predictive analyses.</li>
                                 </ul>
                             </div>
 
                             <div class="timeline-item">
                                 <div class="timeline-header">
-                                    <h3>Junior research fellow in quantum cryptography</h3>
+                                    <h3 data-i18n="exp.3.role">Junior research fellow in quantum cryptography</h3>
                                     <span class="timeline-date">2019–21</span>
                                 </div>
-                                <p class="timeline-org">University of Tartu, Estonia</p>
+                                <p class="timeline-org" data-i18n="exp.3.org">University of Tartu, Estonia</p>
                                 <ul class="detail-list">
-                                    <li>Conducted research within the international <em>Verification of Quantum Cryptography</em> project (funded by the Air Force Office of Scientific Research and the EU Horizon 2020 programme).</li>
-                                    <li>Used interactive theorem provers (Isabelle/HOL) for the formal verification of quantum communication protocols, bridging theoretical physics and software engineering.</li>
+                                    <li data-i18n-html data-i18n="exp.3.b1">Conducted research within the international <em>Verification of Quantum Cryptography</em> project (funded by the Air Force Office of Scientific Research and the EU Horizon 2020 programme).</li>
+                                    <li data-i18n="exp.3.b2">Used interactive theorem provers (Isabelle/HOL) for the formal verification of quantum communication protocols, bridging theoretical physics and software engineering.</li>
                                 </ul>
                             </div>
 
                             <div class="timeline-item">
                                 <div class="timeline-header">
-                                    <h3>Lecturer and teaching assistant</h3>
+                                    <h3 data-i18n="exp.4.role">Lecturer and teaching assistant</h3>
                                     <span class="timeline-date">2013–18, 2022</span>
                                 </div>
                                 <p class="timeline-org">Université du Québec à Montréal (UQAM) and Université de Montréal, Canada</p>
                                 <ul class="detail-list">
-                                    <li>Taught and supported courses in advanced mathematics and computer science applications for engineering and mathematics students.</li>
+                                    <li data-i18n="exp.4.b1">Taught and supported courses in advanced mathematics and computer science applications for engineering and mathematics students.</li>
                                 </ul>
                             </div>
                         </div>
@@ -1074,23 +1098,23 @@
                 <!-- Education and specialised training -->
                 <details id="education" class="content-section">
                     <summary class="section-toggle">
-                        <h2 id="education-heading" class="section-title">Education and specialised training</h2>
+                        <h2 id="education-heading" class="section-title" data-i18n="sec.education">Education and specialised training</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
                     <div id="education-details" class="section-content">
                         <div class="timeline">
                             <div class="timeline-item">
                                 <div class="timeline-header">
-                                    <h3>PhD in Informatics Engineering (PRODEI)</h3>
-                                    <span class="timeline-date">September 2026 to present</span>
+                                    <h3 data-i18n="edu.phd.title">PhD in Informatics Engineering (PRODEI)</h3>
+                                    <span class="timeline-date" data-i18n="edu.phd.date">September 2026 to present</span>
                                 </div>
-                                <p class="timeline-org">Faculty of Engineering, University of Porto (FEUP), Portugal</p>
-                                <p class="timeline-desc">
+                                <p class="timeline-org" data-i18n="edu.phd.org">Faculty of Engineering, University of Porto (FEUP), Portugal</p>
+                                <p class="timeline-desc" data-i18n="edu.phd.desc">
                                     Research at the Software Reliability Lab on software reliability under uncertainty, combining
                                     statistical experimentation, probabilistic modelling, empirical software engineering, applied
                                     category theory and formal proof engineering.
                                 </p>
-                                <p class="timeline-meta">
+                                <p class="timeline-meta" data-i18n-html data-i18n="edu.phd.meta">
                                     <strong>Coursework (2026/27):</strong> Methodologies for Scientific Research (PRODEI032),
                                     Research Planning (PRODEI036), Social Simulation and Complex Analysis Systems (PRODEI041).
                                 </p>
@@ -1098,18 +1122,18 @@
 
                             <div class="timeline-item">
                                 <div class="timeline-header">
-                                    <h3>MSc in Statistics</h3>
+                                    <h3 data-i18n="edu.msc1.title">MSc in Statistics</h3>
                                     <span class="timeline-date">2025</span>
                                 </div>
                                 <p class="timeline-org">Université Laval, Canada</p>
-                                <p class="timeline-desc">
+                                <p class="timeline-desc" data-i18n="edu.msc1.desc">
                                     Specialised in advanced predictive modelling, computational data analysis, experimental design and statistical inference.
                                 </p>
                             </div>
 
                             <div class="timeline-item">
                                 <div class="timeline-header">
-                                    <h3>MSc in Mathematics (Computer Science specialisation)</h3>
+                                    <h3 data-i18n="edu.msc2.title">MSc in Mathematics (Computer Science specialisation)</h3>
                                     <span class="timeline-date">2018</span>
                                 </div>
                                 <p class="timeline-org">Université du Québec à Montréal (UQAM), Canada</p>
@@ -1117,18 +1141,18 @@
 
                             <div class="timeline-item">
                                 <div class="timeline-header">
-                                    <h3>MSc in Mathematics</h3>
+                                    <h3 data-i18n="edu.msc3.title">MSc in Mathematics</h3>
                                     <span class="timeline-date">2015</span>
                                 </div>
                                 <p class="timeline-org">Université de Montréal, Canada</p>
                             </div>
                         </div>
 
-                        <h3 class="subsection-title">Specialised training and fellowships (2018–21)</h3>
+                        <h3 class="subsection-title" data-i18n="edu.training">Specialised training and fellowships (2018–21)</h3>
                         <ul class="compact-list">
-                            <li><strong>Advanced Data Science Specialization</strong>, IBM (2021) – Enterprise machine learning pipelines and big data infrastructure.</li>
-                            <li><strong>Quantum Information Training (Winter School)</strong>, Hebrew University of Jerusalem (2019) – Mathematical foundations of quantum computing.</li>
-                            <li><strong>Research Fellowship in Computational Mathematics</strong>, LaBRI, Université de Bordeaux, France (2018) – Algorithmic mathematics and computer engineering applications.</li>
+                            <li data-i18n-html data-i18n="edu.t1"><strong>Advanced Data Science Specialization</strong>, IBM (2021) – Enterprise machine learning pipelines and big data infrastructure.</li>
+                            <li data-i18n-html data-i18n="edu.t2"><strong>Quantum Information Training (Winter School)</strong>, Hebrew University of Jerusalem (2019) – Mathematical foundations of quantum computing.</li>
+                            <li data-i18n-html data-i18n="edu.t3"><strong>Research Fellowship in Computational Mathematics</strong>, LaBRI, Université de Bordeaux, France (2018) – Algorithmic mathematics and computer engineering applications.</li>
                         </ul>
                     </div>
                 </details>
@@ -1136,48 +1160,48 @@
                 <!-- Technical skills, languages and honours -->
                 <details id="skills" class="content-section">
                     <summary class="section-toggle">
-                        <h2 id="skills-heading" class="section-title">Technical skills, languages and honours</h2>
+                        <h2 id="skills-heading" class="section-title" data-i18n="sec.skills">Technical skills, languages and honours</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
                     <div id="skills-details" class="section-content">
 
                         <div class="skills-grid">
                             <div class="skill-card">
-                                <h3>Statistics, causal inference and machine learning</h3>
-                                <p>Statistical design of experiments, causal inference, predictive modelling, probabilistic programming, quantitative risk analysis and large-scale data processing.</p>
+                                <h3 data-i18n="sk.1.t">Statistics, causal inference and machine learning</h3>
+                                <p data-i18n="sk.1.p">Statistical design of experiments, causal inference, predictive modelling, probabilistic programming, quantitative risk analysis and large-scale data processing.</p>
                             </div>
                             <div class="skill-card">
-                                <h3>Formal methods and symbolic computation</h3>
-                                <p>Interactive theorem proving (Isabelle/HOL, Coq and Lean), SMT solving (Z3), formal verification and symbolic mathematics.</p>
+                                <h3 data-i18n="sk.2.t">Formal methods and symbolic computation</h3>
+                                <p data-i18n="sk.2.p">Interactive theorem proving (Isabelle/HOL, Coq and Lean), SMT solving (Z3), formal verification and symbolic mathematics.</p>
                             </div>
                             <div class="skill-card">
-                                <h3>Programming and software engineering</h3>
-                                <p>Python, R, TypeScript, Scala, Haskell, C++ and Mathematica; scientific software engineering and reproducible data pipelines.</p>
+                                <h3 data-i18n="sk.3.t">Programming and software engineering</h3>
+                                <p data-i18n="sk.3.p">Python, R, TypeScript, Scala, Haskell, C++ and Mathematica; scientific software engineering and reproducible data pipelines.</p>
                             </div>
                             <div class="skill-card">
-                                <h3>Mathematical foundations</h3>
-                                <p>Computational statistics, probability theory, applied category theory, classical and quantum cryptography, and number theory.</p>
+                                <h3 data-i18n="sk.4.t">Mathematical foundations</h3>
+                                <p data-i18n="sk.4.p">Computational statistics, probability theory, applied category theory, classical and quantum cryptography, and number theory.</p>
                             </div>
                         </div>
 
                         <div class="two-col-sub">
                             <div class="sub-panel">
-                                <h3 class="subsection-title">Languages</h3>
+                                <h3 class="subsection-title" data-i18n="skills.languages">Languages</h3>
                                 <ul class="language-pills" role="list">
-                                    <li><strong>Spanish</strong> <span>Native</span></li>
-                                    <li><strong>English</strong> <span>Fluent</span></li>
-                                    <li><strong>French</strong> <span>Fluent</span></li>
-                                    <li><strong>Portuguese</strong> <span>Learning</span></li>
+                                    <li><strong data-i18n="lang.spanish">Spanish</strong> <span data-i18n="lang.native">Native</span></li>
+                                    <li><strong data-i18n="lang.english">English</strong> <span data-i18n="lang.fluent">Fluent</span></li>
+                                    <li><strong data-i18n="lang.french">French</strong> <span data-i18n="lang.fluent">Fluent</span></li>
+                                    <li><strong data-i18n="lang.portuguese">Portuguese</strong> <span data-i18n="lang.learning">Learning</span></li>
                                 </ul>
                             </div>
 
                             <div class="sub-panel">
-                                <h3 class="subsection-title">Awards, fellowships and accreditations</h3>
+                                <h3 class="subsection-title" data-i18n="skills.awards">Awards, fellowships and accreditations</h3>
                                 <ul class="compact-list">
-                                    <li><strong>Associate Statistician (A.Stat.)</strong>, Statistical Society of Canada (2026) – Professional accreditation in statistics.</li>
-                                    <li><strong>Charles-Brindamour Scholarship</strong> – Awarded for data-driven, socially impactful research on the statistical effects of climate change on public health.</li>
-                                    <li><strong>ERASMUS+ Fellowship</strong> – Competitive European academic mobility and collaborative research grant.</li>
-                                    <li><strong>AARMS–CMS Student Poster Award</strong> – Recognition for research on formal mathematical foundations of scientific publications.</li>
+                                    <li data-i18n-html data-i18n="award.1"><strong>Associate Statistician (A.Stat.)</strong>, Statistical Society of Canada (2026) – Professional accreditation in statistics.</li>
+                                    <li data-i18n-html data-i18n="award.2"><strong>Charles-Brindamour Scholarship</strong> – Awarded for data-driven, socially impactful research on the statistical effects of climate change on public health.</li>
+                                    <li data-i18n-html data-i18n="award.3"><strong>ERASMUS+ Fellowship</strong> – Competitive European academic mobility and collaborative research grant.</li>
+                                    <li data-i18n-html data-i18n="award.4"><strong>AARMS–CMS Student Poster Award</strong> – Recognition for research on formal mathematical foundations of scientific publications.</li>
                                 </ul>
                             </div>
                         </div>
@@ -1187,19 +1211,19 @@
                 <!-- Interactive games -->
                 <details id="games" class="content-section">
                     <summary class="section-toggle">
-                        <h2 id="games-heading" class="section-title">Games</h2>
+                        <h2 id="games-heading" class="section-title" data-i18n="sec.games">Games</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
                     <div id="games-details" class="section-content">
-                        <p class="lead-text">
+                        <p class="lead-text" data-i18n="games.lead">
                             Interactive mathematical games played entirely in the browser, with keyboard and touch
                             support and computer opponents where it makes sense.
                         </p>
-                        <ul class="detail-list" role="list" aria-label="Available games">
+                        <ul class="detail-list" role="list" aria-label="Available games" data-i18n-attr="aria-label:games.aria">
                             <li>
-                                <a href="games/sperners-curse/"><strong>Sperner's Curse</strong></a> —
-                                a two-player combinatorial game of triangulations, colours and unavoidable rainbow
-                                triangles, based on Sperner's Lemma.
+                                <a href="games/sperners-curse/"><strong data-i18n="games.name">Sperner's Curse</strong></a> —
+                                <span data-i18n="games.sperner">a two-player combinatorial game of triangulations, colours and unavoidable rainbow
+                                triangles, based on Sperner's Lemma.</span>
                             </li>
                         </ul>
                     </div>
@@ -1208,22 +1232,22 @@
                 <!-- Contact and security protocol -->
                 <details id="contact" class="content-section">
                     <summary class="section-toggle">
-                        <h2 id="contact-heading" class="section-title">Contact and verification</h2>
+                        <h2 id="contact-heading" class="section-title" data-i18n="sec.contact">Contact and verification</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
                     <div id="contact-details" class="section-content">
                         <p class="body-text">
-                            Public email for academic enquiries and collaboration:
+                            <span data-i18n="contact.intro">Public email for academic enquiries and collaboration:</span>
                             <a href="mailto:josemrcaballeropublic@gmail.com" class="contact-link">josemrcaballeropublic@gmail.com</a>
                         </p>
 
-                        <div class="warning-box" role="note" aria-label="Security protocol">
-                            <p><strong>Security protocol:</strong> treat any contact from unlisted accounts as <strong>unverified</strong>:</p>
+                        <div class="warning-box" role="note" aria-label="Security protocol" data-i18n-attr="aria-label:contact.protocolAria">
+                            <p data-i18n-html data-i18n="contact.protocolIntro"><strong>Security protocol:</strong> treat any contact from unlisted accounts as <strong>unverified</strong>:</p>
                             <ul class="protocol-list">
-                                <li>Do not click links or download attachments from unverified accounts.</li>
-                                <li>Never share passwords or personal information.</li>
-                                <li>Verify the identity using the official accounts listed above.</li>
-                                <li>If you suspect impersonation, please notify me via the public email on this site.</li>
+                                <li data-i18n="contact.1">Do not click links or download attachments from unverified accounts.</li>
+                                <li data-i18n="contact.2">Never share passwords or personal information.</li>
+                                <li data-i18n="contact.3">Verify the identity using the official accounts listed above.</li>
+                                <li data-i18n="contact.4">If you suspect impersonation, please notify me via the public email on this site.</li>
                             </ul>
                         </div>
                     </div>
@@ -1233,9 +1257,10 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · Hosted at <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Back to top &uarr;</a>
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top" data-i18n-html data-i18n="footer.top">Back to top &uarr;</a>
         </footer>
     </div>
+    <script src="i18n.js"></script>
 </body>
 </html>

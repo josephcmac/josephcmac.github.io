@@ -487,43 +487,61 @@
         }
     }
     </script>
+    <!-- Open Graph and social sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:title" content="Software for Design of Experiments | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="A directory of open-source libraries, standalone packages and commercial suites for statistical design of experiments (DoE), with the function of each tool and a link to its official website.">
+    <meta property="og:url" content="https://josephcmac.github.io/blog/software-for-design-of-experiments.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Software for Design of Experiments | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="A directory of open-source libraries, standalone packages and commercial suites for statistical design of experiments (DoE), with the function of each tool and a link to its official website.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.fr.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.html">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
 
     <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
 
     <div class="page-wrapper directory-wide" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Primary navigation">
+            <nav class="site-nav" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.primary">
                 <div class="nav-settings">
                     <a href="../" class="nav-brand">José Caballero</a>
                     <div class="theme-picker is-pending" id="theme-picker">
-                        <label for="theme-select">Theme</label>
+                        <label for="theme-select" data-i18n="theme.label">Theme</label>
                         <select id="theme-select">
-                            <option value="light">Light</option>
-                            <option value="dark">Dark</option>
-                            <option value="system" selected>System</option>
+                            <option value="light" data-i18n="theme.light">Light</option>
+                            <option value="dark" data-i18n="theme.dark">Dark</option>
+                            <option value="system" selected data-i18n="theme.system">System</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select" data-i18n="lang.label">Language</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
                         </select>
                     </div>
                 </div>
-                <ul class="nav-links">
-                    <li><a href="../#about">About</a></li>
-                    <li><a href="../#research">Research</a></li>
-                    <li><a href="../#publications">Publications</a></li>
-                    <li><a href="../#blog" aria-current="page">Blog</a></li>
-                    <li><a href="../games/sperners-curse/">Sperner's Curse</a></li>
-                    <li><a href="../#contact">Contact</a></li>
-                </ul>
             </nav>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
             <article class="profile-card blog-article">
-                <nav class="article-breadcrumb" aria-label="Breadcrumb">
-                    <a href="../#blog">&larr; Back to Scientific blog</a>
-                </nav>
 
+                <nav class="article-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:page.breadcrumb">
+                    <a href="../">&larr; Back to homepage</a>
+                </nav>
                 <header class="article-header">
                     <h1>Software for Design of Experiments</h1>
                     <p class="article-meta">
@@ -2083,16 +2101,16 @@
                 </section>
 
 
-                <nav class="article-footer-nav" aria-label="Blog navigation">
+                <nav class="article-footer-nav" data-i18n-attr="aria-label:page.blogNav" aria-label="Blog navigation">
                     <a href="erroneous-designs-of-experiments.html">Next: Published Erroneous Designs of Experiments &rarr;</a>
-                    <a href="../#blog">All blog entries &rarr;</a>
+                    <a href="../">&larr; Back to homepage</a>
                 </nav>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · Hosted at <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Back to top &uarr;</a>
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top" data-i18n-html data-i18n="footer.top">Back to top &uarr;</a>
         </footer>
     </div>
 
@@ -2183,5 +2201,6 @@
             }, { once: true });
         })();
     </script>
+    <script src="../i18n.js"></script>
 </body>
 </html>

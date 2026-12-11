@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Published Erroneous Designs of Experiments | José Manuel Rodríguez Caballero</title>
-    <meta name="description" content="A continuously updated directory of published studies with documented design of experiments flaws, paired with published methodological critiques, corrections, and a companion table of field-wide methodological audits.">
+    <title>Paired Empirical Studies and Published Critiques | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="A directory of published empirical studies with documented design of experiments flaws, paired with published methodological critiques, corrections, and retraction notices.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -169,8 +169,7 @@
         }
 
         .directory-wide .lead-text,
-        .directory-wide .section-intro,
-        .directory-wide .method-notes {
+        .directory-wide .section-intro {
             max-width: 78ch;
         }
 
@@ -291,13 +290,13 @@
 
         .directory-table {
             width: 100%;
-            min-width: 1280px;
+            min-width: 1400px;
             table-layout: auto;
             border-collapse: collapse;
         }
 
         .directory-table.audits-table {
-            min-width: 1180px;
+            min-width: 1300px;
         }
 
         .directory-table th,
@@ -384,6 +383,11 @@
         .audits-table .col-source {
             width: 12%;
             min-width: 145px;
+        }
+
+        .directory-table .col-details {
+            min-width: 115px;
+            white-space: nowrap;
         }
 
         .directory-table td.col-source a,
@@ -476,29 +480,6 @@
             opacity: 0.8;
         }
 
-        /* Editorial and methodological notes */
-        .method-notes {
-            margin-top: 1.5rem;
-            padding-top: 1.1rem;
-            border-top: 1px solid rgba(128, 148, 180, 0.25);
-        }
-
-        .method-notes h3 {
-            margin-top: 0;
-            margin-bottom: 0.65rem;
-            font-size: 1.05rem;
-        }
-
-        .method-notes ul {
-            margin: 0;
-            padding-left: 1.25rem;
-        }
-
-        .method-notes li {
-            margin-bottom: 0.55rem;
-            line-height: 1.55;
-        }
-
         @media print {
             .directory-filters {
                 display: none !important;
@@ -526,11 +507,11 @@
     {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        "headline": "Published Erroneous Designs of Experiments",
-        "description": "A continuously updated directory of published studies with documented design of experiments flaws, paired with published methodological critiques, corrections, and a companion table of field-wide methodological audits.",
+        "headline": "Paired Empirical Studies and Published Critiques",
+        "description": "A directory of published empirical studies with documented design of experiments flaws, paired with published methodological critiques, corrections, and retraction notices.",
         "inLanguage": "en-GB",
         "datePublished": "2026-11-28",
-        "dateModified": "2026-11-28",
+        "dateModified": "2026-12-11",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
         "author": {
             "@type": "Person",
@@ -543,12 +524,12 @@
         "mainEntity": {
             "@type": "Dataset",
             "name": "Published Erroneous Designs of Experiments Directory",
-            "description": "Structured bibliographic catalogue pairing empirical studies exhibiting experimental design flaws with published reanalyses, corrections, and retraction notices, alongside a companion list of field-wide methodological audits and design-class proofs.",
+            "description": "Structured bibliographic directory pairing empirical studies with published reanalyses, corrections, and retraction notices, alongside field-wide methodological audits and design-class critiques on a separate page.",
             "inLanguage": "en-GB",
             "isAccessibleForFree": true,
             "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
             "datePublished": "2026-11-28",
-            "dateModified": "2026-11-28",
+            "dateModified": "2026-12-11",
             "creator": {
                 "@id": "https://josephcmac.github.io/#person"
             },
@@ -739,7 +720,7 @@
                     "@type": ["Dataset", "ItemList"],
                     "name": "Field-Wide Methodological Audits and Design-Class Critiques",
                     "description": "Empirical field-wide audits and design-class proofs documenting systematic layout bias, pseudoreplication, preclinical confounding, and marketplace test–control interference.",
-                    "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html#field-audits",
+                    "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html#field-audits",
                     "creator": {
                         "@id": "https://josephcmac.github.io/#person"
                     },
@@ -823,51 +804,69 @@
         }
     }
     </script>
+    <!-- Open Graph and social sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:title" content="Paired Empirical Studies and Published Critiques | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="A directory of published empirical studies with documented design of experiments flaws, paired with published methodological critiques, corrections, and retraction notices.">
+    <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Paired Empirical Studies and Published Critiques | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="A directory of published empirical studies with documented design of experiments flaws, paired with published methodological critiques, corrections, and retraction notices.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.fr.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
 
     <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
 
     <div class="page-wrapper directory-wide" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Primary navigation">
+            <nav class="site-nav" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.primary">
                 <div class="nav-settings">
                     <a href="../" class="nav-brand">José Caballero</a>
                     <div class="theme-picker is-pending" id="theme-picker">
-                        <label for="theme-select">Theme</label>
+                        <label for="theme-select" data-i18n="theme.label">Theme</label>
                         <select id="theme-select">
-                            <option value="light">Light</option>
-                            <option value="dark">Dark</option>
-                            <option value="system" selected>System</option>
+                            <option value="light" data-i18n="theme.light">Light</option>
+                            <option value="dark" data-i18n="theme.dark">Dark</option>
+                            <option value="system" selected data-i18n="theme.system">System</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select" data-i18n="lang.label">Language</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
                         </select>
                     </div>
                 </div>
-                <ul class="nav-links">
-                    <li><a href="../#about">About</a></li>
-                    <li><a href="../#research">Research</a></li>
-                    <li><a href="../#publications">Publications</a></li>
-                    <li><a href="../#blog" aria-current="page">Blog</a></li>
-                    <li><a href="../games/sperners-curse/">Sperner's Curse</a></li>
-                    <li><a href="../#contact">Contact</a></li>
-                </ul>
             </nav>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
             <article class="profile-card blog-article">
-                <nav class="article-breadcrumb" aria-label="Breadcrumb">
-                    <a href="../#blog">&larr; Back to Scientific blog</a>
-                </nav>
 
+                <nav class="article-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:page.breadcrumb">
+                    <a href="../">&larr; Back to homepage</a>
+                </nav>
                 <header class="article-header">
-                    <h1>Published Erroneous Designs of Experiments</h1>
+                    <h1>Paired Empirical Studies and Published Critiques</h1>
                     <p class="article-meta">
                         <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
                         <span aria-hidden="true">&middot;</span>
                         <span>Published <time datetime="2026-11-28">28 November 2026</time></span>
                         <span aria-hidden="true">&middot;</span>
-                        <span>Last updated <time datetime="2026-11-28">28 November 2026</time></span>
+                        <span>Last updated <time datetime="2026-12-11">11 December 2026</time></span>
                         <span aria-hidden="true">&middot;</span>
                         <span>Living directory (continuously updated)</span>
                     </p>
@@ -885,7 +884,7 @@
                 <aside class="disclaimer-box" role="note" aria-label="AI declaration">
                     <p>
                         <strong>AI declaration:</strong> Anthropic&rsquo;s AI assistant Claude was used to help check
-                        the bibliographic details and factual statements in the tables below against the cited
+                        the bibliographic details and factual statements in the table below against the cited
                         sources and to help edit some entries. AI-assisted checking can still miss errors or
                         introduce them, so please consult the linked primary sources before relying on any entry.
                         The selection of studies and responsibility for the content remain the author&rsquo;s.
@@ -893,10 +892,10 @@
                 </aside>
 
                 <p class="lead-text">
-                    A structured directory of published empirical studies with documented flaws in their statistical
-                    design of experiments, paired with each original source and published critiques, corrections or
-                    retraction notices, followed by a companion table of field-wide methodological audits and
-                    design-class critiques.
+                    A directory of published empirical studies with documented flaws in their statistical design of
+                    experiments, paired with each original source and published critiques, corrections or retraction
+                    notices. <a href="erroneous-designs-of-experiments-field-audits.html">Field-wide methodological audits</a>
+                    are listed on a separate page.
                 </p>
 
                 <div class="directory-filters is-pending" id="directory-filters" role="search" aria-label="Filter directory entries">
@@ -934,20 +933,20 @@
                             <option value="retracted-republished">Retracted &amp; Republished</option>
                             <option value="retracted">Retracted (not republished)</option>
                             <option value="case-study">Methodological case study</option>
-                            <option value="field-audit">Field-wide audit / Design-class critique</option>
                         </select>
                     </div>
 
                     <button type="button" class="filter-reset-btn" id="filter-reset" disabled>Reset filters</button>
-                    <p class="filter-status" id="filter-summary" aria-live="polite" aria-atomic="true">Showing 11 of 11 paired studies and 5 of 5 field-wide audits.</p>
+                    <p class="filter-status" id="filter-summary" aria-live="polite" aria-atomic="true">Showing 11 of 11 paired studies.</p>
                 </div>
 
                 <section class="directory-section" id="paired-studies" aria-labelledby="paired-studies-heading">
-                    <h2 id="paired-studies-heading">1. Paired Empirical Studies and Published Critiques</h2>
+                    <h2 id="paired-studies-heading">Paired studies</h2>
                     <p class="section-intro">
                         Individual empirical studies (1930&ndash;2020) paired with published reanalyses, formal
                         corrections or retraction notices. Entries span both fatal design failures and cases where
                         substantive conclusions survived once implementation or randomisation flaws were addressed.
+                        Use the Details column for a concise description of each study and its criticism.
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Scrollable table of paired empirical studies and published critiques">
@@ -962,6 +961,7 @@
                                     <th scope="col" class="col-journal">Journal / Publisher</th>
                                     <th scope="col" class="col-source">Original Source</th>
                                     <th scope="col" class="col-critique">Correction / Critique</th>
+                                    <th scope="col" class="col-details">Details</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -989,6 +989,8 @@
                                             <li>Fisher &amp; Bartlett (1931), <em>Nature</em> 127:591&ndash;592</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="social-behavioural" data-flaw="confounding-batch" data-status="unretracted">
@@ -1012,6 +1014,8 @@
                                             <li>Levitt &amp; List (2011), <em>AEJ: Appl. Econ.</em> 3(1):224&ndash;238 (<a href="https://doi.org/10.1257/app.3.1.224" target="_blank" rel="noopener noreferrer">DOI: 10.1257/app.3.1.224</a>)</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="engineering-agriculture" data-flaw="analysis-inference" data-status="case-study">
@@ -1038,6 +1042,8 @@
                                             <li>Box, Bisgaard &amp; Fung (1988), <em>Qual. Reliab. Eng. Int.</em> 4(2):123&ndash;131 (<a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">DOI: 10.1002/qre.4680040207</a>)</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="social-behavioural" data-flaw="randomisation implementation-protocol" data-status="corrected">
@@ -1062,6 +1068,8 @@
                                             <li>Gerber &amp; Green (2005) Correction &amp; Reply, <em>APSR</em> 99(2):301&ndash;313 (<a href="https://doi.org/10.1017/S000305540505166X" target="_blank" rel="noopener noreferrer">DOI: 10.1017/S000305540505166X</a>)</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="biomedical-clinical genomics-omics" data-flaw="confounding-batch randomisation" data-status="unretracted">
@@ -1084,6 +1092,8 @@
                                             <li>Sorace &amp; Zhan (2003), <em>BMC Bioinformatics</em> 4:24 (<a href="https://doi.org/10.1186/1471-2105-4-24" target="_blank" rel="noopener noreferrer">DOI: 10.1186/1471-2105-4-24</a>)</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="genomics-omics" data-flaw="confounding-batch" data-status="unretracted">
@@ -1104,6 +1114,8 @@
                                             <li>Akey, Biswas, Leek &amp; Storey (2007), <em>Nature Genetics</em> 39(7):807&ndash;808 (<a href="https://doi.org/10.1038/ng0707-807" target="_blank" rel="noopener noreferrer">DOI: 10.1038/ng0707-807</a>); author reply 808&ndash;809</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="social-behavioural" data-flaw="analysis-inference" data-status="unretracted">
@@ -1126,6 +1138,8 @@
                                             <li>Galak et al. (2012), <em>JPSP</em> 103(6):933&ndash;948 (<a href="https://doi.org/10.1037/a0029709" target="_blank" rel="noopener noreferrer">DOI: 10.1037/a0029709</a>)</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/bem-2011.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="biomedical-clinical" data-flaw="sample-attrition" data-status="retracted-republished">
@@ -1150,6 +1164,8 @@
                                             <li>FCT Retraction Notice (Jan 2014), 63:244 (<a href="https://doi.org/10.1016/j.fct.2013.11.047" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.fct.2013.11.047</a>)</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="biomedical-clinical" data-flaw="randomisation implementation-protocol" data-status="retracted-republished">
@@ -1171,6 +1187,8 @@
                                             <li>Republished analysis (2018), <em>NEJM</em> 378(25):e34 (<a href="https://doi.org/10.1056/NEJMoa1800389" target="_blank" rel="noopener noreferrer">DOI: 10.1056/NEJMoa1800389</a>)</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/predimed-2013.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="genomics-omics" data-flaw="confounding-batch" data-status="unretracted">
@@ -1191,6 +1209,8 @@
                                             <li>Gilad &amp; Mizrahi-Man (2015), <em>F1000Research</em> 4:121 (<a href="https://doi.org/10.12688/f1000research.6536.1" target="_blank" rel="noopener noreferrer">DOI: 10.12688/f1000research.6536.1</a>)</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html">available here</a></td>
                                 </tr>
 
                                 <tr data-domain="biomedical-clinical" data-flaw="randomisation sample-attrition" data-status="retracted">
@@ -1212,141 +1232,12 @@
                                             <li>Retraction Notice (2025), <em>IJAA</em> 65(1):107416 (<a href="https://doi.org/10.1016/j.ijantimicag.2024.107416" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.ijantimicag.2024.107416</a>)</li>
                                         </ul>
                                     </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/gautret-2020.html">available here</a></td>
                                 </tr>
 
                                 <tr class="empty-filter-row" id="paired-empty-row" hidden>
-                                    <td colspan="8">No paired studies match the selected filters.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <aside class="method-notes" aria-labelledby="method-notes-heading">
-                        <h3 id="method-notes-heading">Methodological &amp; Bibliographic Notes</h3>
-                        <ul>
-                            <li>
-                                <strong>Leighton &amp; McKinlay (1930):</strong> Alongside &ldquo;Student&rdquo; (1931) and Fisher &amp; Bartlett (1931), secondary biographical accounts also reference Elderton&rsquo;s 1933 matched-pair re-analysis of the original record cards (<em>Annals of Eugenics</em> 5:326&ndash;338), which found no evidence that raw milk outperformed pasteurised milk and endorsed Student&rsquo;s design suggestions.
-                            </li>
-                            <li>
-                                <strong>Roethlisberger &amp; Dickson (1939):</strong> The monograph synthesises multiple experimental phases at Western Electric&rsquo;s Hawthorne plant&mdash;including the 1924&ndash;1927 Illumination Experiments and the Relay Assembly Test Room&mdash;not all personally designed or executed by the authors. Levitt &amp; List (2011) analysed recovered Illumination archives, showing that textbook narratives of output rising in darkening rooms were fictional and immediate lighting responses statistically insignificant (while noting hints of subtle Hawthorne-like effects). Carey (1967), Parsons (1974), and Franke &amp; Kaul (1978) address Relay Room confounders, including operator replacement, pay incentives, discipline, and Depression pressures (Franke &amp; Kaul&rsquo;s regression abstract reports that experimental variables&mdash;chiefly managerial discipline, economic adversity and raw-material quality&mdash;account for some 90% of the variance in output quantity and quality).
-                            </li>
-                            <li>
-                                <strong>Quinlan (1985):</strong> Box (1988) reanalysed Quinlan&rsquo;s 15-factor speedometer-cable study as an interesting experiment illustrating simple graphical data analysis, and Box, Bisgaard &amp; Fung (1988) acknowledged the importance of Taguchi&rsquo;s quality-engineering ideas; Box&rsquo;s statistical critique&mdash;alongside Box &amp; Fung (1986) and Box, Bisgaard &amp; Fung (1988)&mdash;targeted Taguchi&rsquo;s rigid, predecided signal-to-noise (S/N) criteria: the nominal-is-best criterion is appropriate only when the standard deviation is proportional to the mean (in which case analysing log-transformed data gives the same result more simply), while the smaller- and larger-is-better criteria can be very inefficient measures of location, compared with graphical diagnostics and direct transformations.
-                            </li>
-                            <li>
-                                <strong>Gerber &amp; Green (2000):</strong> Although Imai (2005) identified phone-bank list discrepancies and argued randomisation failed, Gerber &amp; Green&rsquo;s formal 2005 Correction showed that after resolving data-processing errors, randomisation checks were non-significant (<em>p</em> = 0.95 for mail, <em>p</em> = 0.78 for phone, <em>p</em> = 0.39 for face-to-face) and the core turnout findings held.
-                            </li>
-                            <li>
-                                <strong>Bem (2011):</strong> Pairing Wagenmakers et al. (2011) with LeBel &amp; Peters (2011) and Galak et al. (2012) frames both Bem et al.&rsquo;s contested 2016 meta-analysis (<a href="https://doi.org/10.12688/f1000research.7177.2" target="_blank" rel="noopener noreferrer">DOI: 10.12688/f1000research.7177.2</a>) and a subsequent large-scale replication failure (<a href="https://doi.org/10.1037/cns0000342" target="_blank" rel="noopener noreferrer">DOI: 10.1037/cns0000342</a>).
-                            </li>
-                            <li>
-                                <strong>Séralini et al. (2012):</strong> Following a late-2013 retraction announcement, the formal paginated Retraction Notice appeared in January 2014 (<em>Food and Chemical Toxicology</em> 63:244), citing inconclusive findings owing to small group sizes and the high tumour incidence of the Sprague&ndash;Dawley rat strain. The study was republished in June 2014 in <em>Environmental Sciences Europe</em> 26(1):14; external commentators who shared the statistical criticisms nevertheless debated whether &ldquo;inconclusiveness&rdquo; met COPE retraction criteria.
-                            </li>
-                            <li>
-                                <strong>Estruch et al. (2013):</strong> The 2018 retraction and republication corrected for unreported protocol deviations and departures from individual randomisation in a trial subsample; the primary cardiovascular prevention findings remained consistent in the republished analysis.
-                            </li>
-                            <li>
-                                <strong>Gautret et al. (2020):</strong> Clinical design scrutiny drew on peer-reviewed critiques such as Barraud et al. (2023) as well as rapid critical appraisals (e.g., <em>intensiveblog.com</em>); five co-authors (Gautret, Parola, Brouqui, Colson, and La Scola) disagreed with the retraction and disputed its grounds.
-                            </li>
-                        </ul>
-                    </aside>
-                </section>
-
-                <section class="directory-section" id="field-audits" aria-labelledby="field-audits-heading">
-                    <h2 id="field-audits-heading">2. Field-Wide Methodological Audits and Design-Class Critiques</h2>
-                    <p class="section-intro">
-                        Foundational empirical audits and design-class proofs diagnosing recurring experimental design
-                        pathologies&mdash;systematic layout bias, pseudoreplication, preclinical animal-model
-                        confounding, and test&ndash;control interference&mdash;across entire literatures or classes of
-                        experiments rather than single-paper rebuttals.
-                    </p>
-
-                    <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Scrollable table of field-wide methodological audits and design-class critiques">
-                        <table class="data-table directory-table audits-table" id="field-audits-table" aria-labelledby="field-audits-heading">
-                            <thead>
-                                <tr>
-                                    <th scope="col" class="col-paper">Study / Audit Paper</th>
-                                    <th scope="col" class="col-authors">Authors</th>
-                                    <th scope="col" class="col-year">Year</th>
-                                    <th scope="col" class="col-domain">Domain</th>
-                                    <th scope="col" class="col-pathology">Design Pathology &amp; Scope Audited</th>
-                                    <th scope="col" class="col-journal">Journal / Venue</th>
-                                    <th scope="col" class="col-source">Source / DOI</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr data-domain="engineering-agriculture" data-flaw="randomisation" data-status="field-audit">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">A Test of the Supposed Precision of Systematic Arrangements</strong>
-                                    </td>
-                                    <td class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
-                                    <td class="col-year"><time datetime="1936">1936</time></td>
-                                    <td class="col-domain">Agricultural Field Trials</td>
-                                    <td class="col-pathology">Tests systematic ABBA half-drill strips on Wiebe&rsquo;s 1,500-row wheat uniformity data; shows ~2.5&times; larger true error (1.745% vs. 0.699% randomised SE) paired with downward-biased error estimates</td>
-                                    <td class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI: 10.1111/j.1469-1809.1936.tb02138.x</a>
-                                    </td>
-                                </tr>
-
-                                <tr data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Pseudoreplication and the Design of Ecological Field Experiments</strong>
-                                    </td>
-                                    <td class="col-authors">S. H. Hurlbert</td>
-                                    <td class="col-year"><time datetime="1984">1984</time></td>
-                                    <td class="col-domain">Ecology &amp; Field Biology</td>
-                                    <td class="col-pathology">Audits 176 experimental studies from 156 ecological papers (post-1960, mostly late 1970s; pseudoreplication in 27% overall; 48% of those using inferential statistics), defining pseudoreplication as testing treatment effects with an inappropriate error term (including simple, temporal, and sacrificial variants, all defined in the 1984 paper)</td>
-                                    <td class="col-journal"><em>Ecological Monographs</em> 54(2):187&ndash;211</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">DOI: 10.2307/1942661</a>
-                                    </td>
-                                </tr>
-
-                                <tr data-domain="biomedical-clinical" data-flaw="sample-attrition confounding-batch" data-status="field-audit">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Design, power, and interpretation of studies in the standard murine model of ALS</strong>
-                                    </td>
-                                    <td class="col-authors">S. Scott, J. E. Kranz, J. Cole, J. M. Lincecum, K. Thompson, N. Kelly, et al.</td>
-                                    <td class="col-year"><time datetime="2008">2008</time></td>
-                                    <td class="col-domain">Preclinical Neuroscience (ALS)</td>
-                                    <td class="col-pathology">Analyses 5,429 SOD1<sup>G93A</sup> mice, showing unexcluded non-ALS deaths, low transgene copy number, unblocked litter effects, and small <em>n</em> generate high rates of spurious &gt;5% survival effects; the authors&rsquo; retests of 8 previously reported compounds (including riluzole) found no survival benefit for any</td>
-                                    <td class="col-journal"><em>Amyotrophic Lateral Sclerosis</em> 9(1):4&ndash;15</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">DOI: 10.1080/17482960701856300</a>
-                                    </td>
-                                </tr>
-
-                                <tr data-domain="social-behavioural" data-flaw="pseudoreplication-interference" data-status="field-audit">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Why Marketplace Experimentation Is Harder than it Seems: The Role of Test-Control Interference</strong>
-                                    </td>
-                                    <td class="col-authors">T. Blake &amp; D. Coey</td>
-                                    <td class="col-year"><time datetime="2014">2014</time></td>
-                                    <td class="col-domain">Online Marketplace A/B Testing</td>
-                                    <td class="col-pathology">Uses an eBay email A/B test to show user-level randomisation violates SUTVA when test and control bid in the same auctions, inflating estimated campaign effectiveness roughly 2&times;</td>
-                                    <td class="col-journal"><em>ACM EC &rsquo;14</em> (Proc. 15th ACM Conf. Econ. &amp; Comput.)</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1145/2600057.2602837" target="_blank" rel="noopener noreferrer">DOI: 10.1145/2600057.2602837</a>
-                                    </td>
-                                </tr>
-
-                                <tr data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Experimental design in ocean acidification research: problems and solutions</strong>
-                                    </td>
-                                    <td class="col-authors">C. E. Cornwall &amp; C. L. Hurd</td>
-                                    <td class="col-year"><time datetime="2016">2016</time></td>
-                                    <td class="col-domain">Marine Biology &amp; Climate Science</td>
-                                    <td class="col-pathology">Reviews 465 ocean acidification studies (1993&ndash;2014); finds about 95% either used interdependent or non-interspersed treatment replicates (such as shared single header tanks per CO<sub>2</sub> level) or gave too little detail to judge the design, and 17% kept all replicates of a treatment spatially segregated (e.g. in one tank)</td>
-                                    <td class="col-journal"><em>ICES Journal of Marine Science</em> 73(3):572&ndash;581</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">DOI: 10.1093/icesjms/fsv118</a>
-                                    </td>
-                                </tr>
-
-                                <tr class="empty-filter-row" id="audits-empty-row" hidden>
-                                    <td colspan="7">No field-wide audits match the selected filters.</td>
+                                    <td colspan="9">No paired studies match the selected filters.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1360,16 +1251,17 @@
                     3. Ganju & Lucas — "Bias in Test Statistics from Restrictions in Randomization" — missing year, journal, volume, pagination, and DOI.
                 -->
 
-                <nav class="article-footer-nav" aria-label="Blog navigation">
+                <nav class="article-footer-nav" data-i18n-attr="aria-label:page.blogNav" aria-label="Blog navigation">
                     <a href="software-for-design-of-experiments.html">&larr; Previous: Software for Design of Experiments</a>
-                    <a href="../#blog">All blog entries &rarr;</a>
+                    <a href="erroneous-designs-of-experiments-field-audits.html">Field-wide audits &rarr;</a>
+                    <a href="../">&larr; Back to homepage</a>
                 </nav>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · Hosted at <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Back to top &uarr;</a>
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top" data-i18n-html data-i18n="footer.top">Back to top &uarr;</a>
         </footer>
     </div>
 
@@ -1440,7 +1332,10 @@
                     const isFiltered = domain !== 'all' || flaw !== 'all' || status !== 'all';
                     resetButton.disabled = !isFiltered;
 
-                    const nextSummary = `Showing ${visiblePaired} of ${pairedRows.length} paired studies and ${visibleAudits} of ${auditRows.length} field-wide audits.`;
+                    const pairedTablePresent = Boolean(document.getElementById('paired-studies-table'));
+                    const nextSummary = pairedTablePresent
+                        ? `Showing ${visiblePaired} of ${pairedRows.length} paired studies.`
+                        : `Showing ${visibleAudits} of ${auditRows.length} field-wide audits.`;
                     if (summary.textContent !== nextSummary) {
                         summary.textContent = nextSummary;
                     }
@@ -1465,5 +1360,6 @@
             }, { once: true });
         })();
     </script>
+    <script src="../i18n.js"></script>
 </body>
 </html>

@@ -1222,6 +1222,7 @@ summary:focus-visible,
     :root,
     :root[data-theme="light"] {
         color-scheme: light;
+        --error-bg: #fff0f5;
         --electric-cyan: #0b1d3a;
         --on-accent: #111111;
         --text-main: #111111;
@@ -1315,6 +1316,24 @@ summary:focus-visible,
 
     .article-breadcrumb,
     .article-footer-nav {
+        display: none;
+    }
+}
+
+/* --- Language notice shown on pages whose long-form content is English only --- */
+.language-notice {
+    margin: 0 0 1.25rem;
+    padding: 0.6rem 0.9rem;
+    border-left: 3px solid var(--electric-cyan);
+    border-radius: var(--radius-sm);
+    background-color: var(--control-surface);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+@media print {
+    .language-notice,
+    #language-picker {
         display: none;
     }
 }

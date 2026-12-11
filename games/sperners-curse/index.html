@@ -123,39 +123,44 @@
     <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../style.css">
     <link rel="stylesheet" href="game.css">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/games/sperners-curse/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/games/sperners-curse/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/games/sperners-curse/index.fr.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/games/sperners-curse/">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
 
     <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
 
     <div class="page-wrapper game-page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Primary navigation">
+            <nav class="site-nav" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.primary">
                 <div class="nav-settings">
                     <a href="../../" class="nav-brand">José Caballero</a>
                     <div class="theme-picker is-pending" id="theme-picker">
-                        <label for="theme-select">Theme</label>
+                        <label for="theme-select" data-i18n="theme.label">Theme</label>
                         <select id="theme-select">
-                            <option value="light">Light</option>
-                            <option value="dark">Dark</option>
-                            <option value="system" selected>System</option>
+                            <option value="light" data-i18n="theme.light">Light</option>
+                            <option value="dark" data-i18n="theme.dark">Dark</option>
+                            <option value="system" selected data-i18n="theme.system">System</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select" data-i18n="lang.label">Language</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
                         </select>
                     </div>
                 </div>
-                <ul class="nav-links">
-                    <li><a href="../../#about">About</a></li>
-                    <li><a href="../../#research">Research</a></li>
-                    <li><a href="../../#publications">Publications</a></li>
-                    <li><a href="../../#blog">Blog</a></li>
-                    <li><a href="../../#contact">Contact</a></li>
-                </ul>
             </nav>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
             <article class="profile-card game-page">
-                <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                <nav class="article-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:page.breadcrumb">
                     <a href="../../">&larr; Back to homepage</a>
                 </nav>
 
@@ -277,7 +282,7 @@
                             </label>
 
                             <p class="control-note" id="setup-note">
-                                Changing mode starts a fresh game; other setup changes take effect when you start or reset.
+                                Changing mode starts a fresh game; other setup changes take effect when you start a new game.
                             </p>
 
                             <div class="button-row">
@@ -375,23 +380,25 @@
                     </div>
                 </details>
 
-                <nav class="article-footer-nav game-footer-nav" aria-label="Game navigation">
+                <nav class="article-footer-nav game-footer-nav" data-i18n-attr="aria-label:page.gameNav" aria-label="Game navigation">
                     <a href="../../">Back to homepage &rarr;</a>
                 </nav>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · Hosted at <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Back to top &uarr;</a>
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top" data-i18n-html data-i18n="footer.top">Back to top &uarr;</a>
         </footer>
     </div>
 
+    <script src="strings.js"></script>
     <script src="triangulation.js" defer></script>
     <script src="engine.js" defer></script>
     <script src="ai.js" defer></script>
     <script src="ui.js" defer></script>
     <script src="../../sections.js" defer></script>
     <script src="../../brownian.js" defer></script>
+    <script src="../../i18n.js"></script>
 </body>
 </html>

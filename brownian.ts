@@ -126,12 +126,16 @@ interface DischargeSpark {
 
 (() => {
     const SPEED_SETTINGS = [
-        { label: 'Paused', multiplier: 0 },
-        { label: 'Slow', multiplier: 0.35 },
-        { label: 'Medium', multiplier: 1 },
-        { label: 'Fast', multiplier: 2.5 },
-        { label: 'Extremely fast', multiplier: 6 },
+        { label: 'Paused', key: 'speed.paused', multiplier: 0 },
+        { label: 'Slow', key: 'speed.slow', multiplier: 0.35 },
+        { label: 'Medium', key: 'speed.medium', multiplier: 1 },
+        { label: 'Fast', key: 'speed.fast', multiplier: 2.5 },
+        { label: 'Extremely fast', key: 'speed.extreme', multiplier: 6 },
     ] as const;
+
+    // Translated through the site language switcher (i18n.js). Falls back to English.
+    const translate = (key: string, fallback: string): string =>
+        (window as Window & { siteI18n?: { t(key: string): string } }).siteI18n?.t(key) ?? fallback;
 
     const ANIMATION_SPEED_STORAGE_KEY = 'homepage-animation-speed';
     const DEFAULT_SPEED_INDEX = 2;
@@ -547,7 +551,12 @@ interface DischargeSpark {
             this.themeObserver.disconnect();
             window.removeEventListener('resize', this.onWindowResize);
             document.removeEventListener('visibilitychange', this.syncPlayback);
-            this.reducedMotionQuery.removeEventListener('change', this.syncPlayback);
+            if (typeof this.reducedMotionQuery.removeEventListener === 'function') {
+                this.reducedMotionQuery.removeEventListener('change', this.syncPlayback);
+            } else {
+                this.reducedMotionQuery.removeListener(this.syncPlayback);
+            }
+            document.removeEventListener('sitelanguagechange', this.syncPlayback);
             this.speedInput?.removeEventListener('input', this.onSpeedChange);
             if (this.speedInput) {
                 this.speedInput.disabled = true;
@@ -561,7 +570,13 @@ interface DischargeSpark {
             });
             window.addEventListener('resize', this.onWindowResize, { passive: true });
             document.addEventListener('visibilitychange', this.syncPlayback);
-            this.reducedMotionQuery.addEventListener('change', this.syncPlayback);
+            // Safari before 14 only supports the deprecated addListener API.
+            if (typeof this.reducedMotionQuery.addEventListener === 'function') {
+                this.reducedMotionQuery.addEventListener('change', this.syncPlayback);
+            } else {
+                this.reducedMotionQuery.addListener(this.syncPlayback);
+            }
+            document.addEventListener('sitelanguagechange', this.syncPlayback);
             this.speedInput?.addEventListener('input', this.onSpeedChange);
         }
 
@@ -612,7 +627,9 @@ interface DischargeSpark {
         private readonly syncPlayback = (): void => {
             const reducedMotion = this.reducedMotionQuery.matches;
             const setting = SPEED_SETTINGS[this.speedIndex] ?? SPEED_SETTINGS[DEFAULT_SPEED_INDEX];
-            const label = reducedMotion ? 'Paused (reduced motion)' : setting.label;
+            const label = reducedMotion
+                ? translate('speed.reduced', 'Paused (reduced motion)')
+                : translate(setting.key, setting.label);
             if (this.speedInput) {
                 this.speedInput.disabled = reducedMotion;
                 this.speedInput.value = String(reducedMotion ? 0 : this.speedIndex);
@@ -1307,6 +1324,11 @@ interface DischargeSpark {
         const speedValue = document.getElementById('animation-speed-value');
         const context = element.getContext('2d', { alpha: true });
         if (!context) {
+            // No canvas means no animation: disable the slider and reveal the control.
+            if (speedInput instanceof HTMLInputElement) {
+                speedInput.disabled = true;
+            }
+            speedControl?.classList.remove('is-pending');
             return null;
         }
 
