@@ -2844,6 +2844,8 @@ describe("the page in the four questions", () => {
       await heading(on, english.quick.q3);
       await quick(on).getByRole("button", { name: english.quick.add, exact: true }).click();
       const second = quick(on).locator('[data-row="bills:1"]');
+      // The page gives the keyboard to the new row a moment after the click. An amount typed before that can land in the name.
+      await on.waitForFunction(() => document.activeElement?.closest("[data-row]")?.getAttribute("data-row") === "bills:1");
       await second.getByLabel(english.fields.what, { exact: true }).fill("Phone");
       // The good news of a plan that could be read does not stay beside an amount that cannot be.
       await second.getByLabel(english.fields.amount, { exact: true }).fill("50");
