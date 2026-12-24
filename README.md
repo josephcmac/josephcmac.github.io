@@ -12,7 +12,7 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `assets/css/` | `style.css`, the look of the whole site; `blog.css`, for the directories of the blog; and `project.css`, for the pages of projects and the terms (see [Design](#design)) |
 | `assets/js/i18n.js` | Language switcher and the translations of the homepage |
 | `assets/js/sections.js` / `sections.ts` | Section toggles, link handling |
-| `assets/js/walks.js` / `walks.ts` | The simulation of random walks on the homepage |
+| `assets/js/walks.js` / `walks.ts` | The figure "First exit" on the homepage: a simulation of Brownian motion, and exact Bayesian inference from it. Test its mathematics with `node assets/js/walks.verify.js` |
 | `assets/js/brownian.js` / `brownian.ts` | The former animated background. No page uses it now |
 | `assets/fonts/`, `assets/images/` | Fonts with their licences, icon, portrait and the picture for social sharing |
 | `blog/` | Scientific blog entries and their detail pages |
@@ -34,7 +34,7 @@ The site follows the Swiss (International Typographic) Style: a grid, large type
 - **Typefaces.** `--font-display` is for titles and `--font-text` for everything else.
 - **No** shadows, gradients or round corners, unless a shape has a meaning.
 - **Tables in the blog.** On a wide window a directory is a table. On a narrower one each row becomes an entry, with the name of the column in front of each value. Those names come from the `--label-…` variables in the `style` attribute of the table, so when you rename a column, change its label too. The `role` attributes keep it a table for screen readers in both forms. In DOIs and web addresses, put `<wbr>` after each slash, so that they break there.
-- **Accessibility.** Keep it when you change something: visible focus, targets of at least 44 pixels, contrast of at least 4.5 to 1, no information by colour alone, and no motion for visitors who ask their system for less of it. Motion that starts by itself ends within five seconds, as in the simulation on the homepage, or has a control to pause it.
+- **Accessibility.** Keep it when you change something: visible focus, targets of at least 44 pixels, contrast of at least 4.5 to 1, no information by colour alone, and no motion for visitors who ask their system for less of it. Motion that starts by itself ends within five seconds or has a control to pause it, as the figure on the homepage has.
 
 ## Languages
 

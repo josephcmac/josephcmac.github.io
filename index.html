@@ -355,16 +355,21 @@
                 </div>
             </header>
 
-            <!-- Random walks, drawn by assets/js/walks.js -->
+            <!-- "First exit", drawn by assets/js/walks.js. The picture decorates the page, so screen readers skip it. -->
             <figure class="walks" id="walks">
-                <canvas class="walks-canvas" id="walks-canvas" role="img"
-                    aria-label="Simulation of a thousand random walks. They start from one point and spread out. Bars count where they end, and a curve is the same count, smoothed. Most of them end near the middle."
-                    data-i18n-attr="aria-label:walks.aria"></canvas>
                 <figcaption class="walks-caption" data-i18n="walks.caption">
-                    Each step goes up or down with equal chance, so nobody can say where the red walk will end. Yet a
-                    thousand walks make nearly the same shape every time. The bars count where the walks end, and the curve
-                    is the same count, smoothed. Your browser simulates them anew at every visit.
+                    Brownian first exit from a disc. Dirichlet-process posterior, n = 500.
                 </figcaption>
+                <p class="visually-hidden" data-i18n="walks.aria">
+                    Left: 500 particles wander from the centre of a disc until they leave it. Right: the probability of
+                    still being inside after a given time, estimated from these exits. The estimate approaches the exact
+                    curve.
+                </p>
+                <button type="button" class="button-plain walks-pause" id="walks-pause" hidden>
+                    <span data-i18n="walks.pause">Pause</span>
+                    <span data-i18n="walks.play">Play</span>
+                </button>
+                <canvas class="walks-canvas" id="walks-canvas" aria-hidden="true"></canvas>
             </figure>
 
             <dl class="facts" aria-label="Research summary" data-i18n-attr="aria-label:metrics.aria">

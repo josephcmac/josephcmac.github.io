@@ -891,41 +891,91 @@ option {
     }
 }
 
-/* --- Homepage: the simulation of random walks --- */
+/* --- Homepage: the first exit of Brownian motion --- */
 
+/*
+ * One canvas holds two equal squares. They stand one below the other on small screens, and beside each other from 40rem
+ * on: in the end, each of them is four columns wide, and the caption stands in the first four columns, like a heading.
+ * The script takes the colours and the type from here. It needs 6em for type above and below the squares, or 9.5em if
+ * they stand one below the other.
+ */
 .walks {
-    display: grid;
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
     gap: 1.25rem var(--gap);
+    align-items: start;
     padding-block-end: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
 }
 
-.walks-canvas {
-    display: block;
-    width: 100%;
-    height: clamp(15rem, 34vw, 27rem);
-    /* The script draws with these two colours. */
-    color: var(--ink);
-    accent-color: var(--red);
-}
-
 .walks-caption {
+    flex: 1 1 11rem;
     max-width: var(--measure);
-    text-wrap: pretty;
+    text-wrap: balance;
     color: var(--ink-soft);
     font-size: var(--size-note);
 }
 
+/* Its two words take the same place, so that its width stays the same. It shows the word for what it will do. */
+.walks-pause:not([hidden]) {
+    display: inline-grid;
+    place-items: center;
+    margin-inline-start: auto;
+}
+
+.walks-pause > span {
+    grid-area: 1 / 1;
+}
+
+.walks-pause:not([data-paused]) > :last-child,
+.walks-pause[data-paused] > :first-child {
+    visibility: hidden;
+}
+
+/* In every language, time runs to the right, and the labels of the probability axis stand in the left margin. */
+.walks-canvas {
+    display: block;
+    flex: none;
+    width: calc(100% + var(--gutter));
+    height: calc(200vw - 4 * var(--gutter) + 9.5em);
+    height: calc(200cqi + 9.5em);
+    margin-left: calc(-1 * var(--gutter));
+    font-family: var(--font-display);
+    font-size: var(--size-small);
+    direction: ltr;
+}
+
+@media (min-width: 40rem) {
+    .walks-canvas {
+        width: 100%;
+        height: calc(50vw - var(--gutter) - var(--gap) / 2 + 6em);
+        height: calc((100cqi - var(--gap)) / 2 + 6em);
+        margin-left: 0;
+    }
+}
+
 @media (min-width: 64rem) {
     .walks {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
+        display: grid;
+        grid-template: auto 1fr / repeat(12, minmax(0, 1fr));
+    }
+
+    .walks-caption,
+    .walks-pause {
+        grid-column: 1 / span 4;
+    }
+
+    /* It stands on the line on which the squares stand. */
+    .walks-pause:not([hidden]) {
+        grid-row: 2;
+        place-self: end start;
+        margin: 0 0 calc(4 * var(--size-small));
     }
 
     .walks-canvas {
-        grid-column: 1 / -1;
-    }
-
-    .walks-caption {
-        grid-column: 5 / -1;
+        grid-area: 1 / 5 / span 2 / -1;
+        height: calc(33vw - var(--gutter) + 6em);
+        height: calc((100cqi - 2 * var(--gap)) / 3 + 6em);
     }
 }
 
