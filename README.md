@@ -2,7 +2,7 @@
 
 Personal academic website of José Manuel Rodríguez Caballero, served by GitHub Pages at <https://josephcmac.github.io/>.
 
-It is a static site: plain HTML, CSS and JavaScript, with no build step and no package manager.
+It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the files as they are, with no build step and no package manager. The one exception is Rainproof, whose built files are committed (see [Portfolio](#portfolio)).
 
 ## Structure
 
@@ -12,27 +12,64 @@ It is a static site: plain HTML, CSS and JavaScript, with no build step and no p
 | `style.css` | Shared styles for every page |
 | `sections.js` / `sections.ts` | Theme picker, section toggles, link handling |
 | `brownian.js` / `brownian.ts` | Animated background and its speed control |
-| `i18n.js` | Language switcher (British English, Português, Français) |
+| `i18n.js` | Language switcher and the translations of the homepage |
 | `blog/` | Scientific blog entries and their detail pages |
-| `games/sperners-curse/` | Browser game (English only) |
+| `games/sperners-curse/` | Browser game; the texts that its program shows are in `strings.js` |
+| `portfolio/` | Software development portfolio: one folder for each project, and `project.css`, shared by their pages |
+| `portfolio/rainproof/` | Rainproof, a planner for money and decisions, with its sources in `source/` (Apache-2.0) |
+| `terms/` | Terms and conditions of the site and its programs, in every language. When you change them, change all versions and the date at the top |
 | `sitemap.xml`, `robots.txt` | Search engine files |
 
 The `.ts` files are the sources of the `.js` files that the pages load. There is no compiler in the repository, so when you change a `.ts` file, make the same change in its `.js` file (or compile it with `tsc` and commit the output).
 
 ## Languages
 
-Visitors can choose English (UK), Português (Portugal) or Français from the picker in the header. The choice is remembered in the browser and carries over to every page. A language can also be set with a link parameter, for example `?lang=fr`.
+Visitors can choose from ten languages in the header. The choice is remembered in the browser and carries over to every page. A language can also be set with a link parameter, for example `?lang=fr`.
 
-- The English text is written in the HTML, so the page works without JavaScript.
-- Translatable elements carry `data-i18n="key"` (or `data-i18n-html` for text with markup, and `data-i18n-attr="aria-label:key"` for attributes).
-- The translations live in `i18n.js`, in the `MESSAGES` object.
-- Paper titles, journal names, project names and blog article titles stay in their original language. Long-form blog entries and the game are English only; their navigation and footer are translated and a notice explains this.
+| Language | Code | Files |
+| --- | --- | --- |
+| English (UK) | `en-GB` | `page.html` |
+| Português (Portugal) | `pt-PT` | `page.pt.html` |
+| Français | `fr-FR` | `page.fr.html` |
+| Español | `es-ES` | `page.es.html` |
+| Italiano | `it-IT` | `page.it.html` |
+| Deutsch | `de-DE` | `page.de.html` |
+| עברית | `he-IL` | `page.he.html` (right to left) |
+| العربية | `ar` | `page.ar.html` (right to left) |
+| 简体中文 | `zh-CN` | `page.zh.html` |
+| 日本語 | `ja-JP` | `page.ja.html` |
 
-To add or change a translation, edit the matching key in `i18n.js`. To translate a new element, add `data-i18n` with a new key and add that key to every language block.
+- **Homepage.** There is one `index.html`, with the English text in it, so that it works without JavaScript. Translatable elements carry `data-i18n="key"` (or `data-i18n-html` for text with markup, and `data-i18n-attr="aria-label:key"` for attributes). The translations are in the `MESSAGES` object of `i18n.js`. To translate a new element, add `data-i18n` with a new key and add that key to every language.
+- **All other pages** (blog, game, portfolio, terms) are one file for each language. Each file lists its versions with `<link rel="alternate" hreflang="…">`, which the switcher follows. When you change a page, change all of its versions. When you add a page, add its versions to `sitemap.xml` too.
+- **Rainproof's program** has its words in `portfolio/rainproof/source/interface/text.*.json` and `statements.*.json`. Build it after changing them.
+- **Styles** use `margin-inline-start`, `text-align: start` and the like instead of left and right, so that Hebrew and Arabic pages are mirrored.
+- Titles of cited papers, names of journals and names of programs stay in their original language.
+
+## Portfolio
+
+To add a project:
+
+1. Make a folder in `portfolio/`.
+2. Give it a page that uses `style.css` and `portfolio/project.css`.
+3. Add a card to the section `id="portfolio"` of `index.html`.
+4. Add the translation keys to `i18n.js`, for every language.
+5. Add the page to `sitemap.xml`.
+6. Add the folder to the list `themedPages` in the theme script of `index.html`, so that links take the theme along.
+7. Link to `terms/` from its footer, and check that the terms are still true for it (data that it keeps or sends, advice, licences).
+
+Rainproof is the only part of the site with a build step. Its sources are in `portfolio/rainproof/source`, and `ARCHITECTURE.md` there explains them. To make and test it, run in that folder:
+
+```bash
+npm ci
+npm run build
+npm test
+```
+
+The built files are committed, so the site still needs no build on GitHub. Rainproof is under the [Apache License 2.0](portfolio/rainproof/LICENSE), not under the licence of the rest of the site.
 
 ## Local preview
 
-The site has no build step. From the repository folder, run:
+The committed files need no build. From the repository folder, run:
 
 ```bash
 python3 -m http.server 8000

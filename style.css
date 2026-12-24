@@ -655,8 +655,8 @@ summary:focus-visible,
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    border-left: 2px solid var(--electric-violet-border);
-    padding-left: 1.25rem;
+    border-inline-start: 2px solid var(--electric-violet-border);
+    padding-inline-start: 1.25rem;
 }
 
 .timeline-item {
@@ -666,7 +666,7 @@ summary:focus-visible,
 .timeline-item::before {
     content: "";
     position: absolute;
-    left: -1.62rem;
+    inset-inline-start: -1.62rem;
     top: 0.45rem;
     width: 10px;
     height: 10px;
@@ -716,7 +716,7 @@ summary:focus-visible,
 
 .detail-list,
 .compact-list {
-    padding-left: 1.15rem;
+    padding-inline-start: 1.15rem;
     font-size: 0.89rem;
     color: var(--text-muted);
 }
@@ -843,7 +843,7 @@ summary:focus-visible,
 
 .warning-box {
     background-color: var(--error-bg);
-    border-left: 4px solid var(--error-red);
+    border-inline-start: 4px solid var(--error-red);
     padding: 1.25rem 1.4rem;
     border-radius: var(--radius-sm);
     font-size: 0.89rem;
@@ -852,7 +852,7 @@ summary:focus-visible,
 
 .protocol-list {
     margin-top: 0.55rem;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
 }
 
 .protocol-list li {
@@ -1093,7 +1093,7 @@ summary:focus-visible,
 .disclaimer-box {
     background-color: var(--panel-surface);
     border: 1px solid var(--electric-violet-border);
-    border-left: 4px solid var(--electric-cyan);
+    border-inline-start: 4px solid var(--electric-cyan);
     border-radius: var(--radius-sm);
     padding: 1rem 1.25rem;
     margin: 1.25rem 0 1.75rem;
@@ -1149,7 +1149,7 @@ summary:focus-visible,
     font-size: 0.87rem;
     color: var(--text-muted);
     background-color: var(--control-surface);
-    border-left: 3px solid var(--electric-cyan-border);
+    border-inline-start: 3px solid var(--electric-cyan-border);
     border-radius: var(--radius-sm);
     padding: 0.7rem 0.95rem;
     margin: 0.65rem 0 0.85rem;
@@ -1170,7 +1170,7 @@ summary:focus-visible,
     width: 100%;
     border-collapse: collapse;
     font-size: 0.86rem;
-    text-align: left;
+    text-align: start;
 }
 
 .data-table th,
@@ -1324,7 +1324,7 @@ summary:focus-visible,
 .language-notice {
     margin: 0 0 1.25rem;
     padding: 0.6rem 0.9rem;
-    border-left: 3px solid var(--electric-cyan);
+    border-inline-start: 3px solid var(--electric-cyan);
     border-radius: var(--radius-sm);
     background-color: var(--control-surface);
     color: var(--text-muted);
@@ -1336,4 +1336,24 @@ summary:focus-visible,
     #language-picker {
         display: none;
     }
+}
+
+/* --- Right-to-left languages (Hebrew and Arabic) --- */
+[dir="rtl"] :is(code, pre, kbd) {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+[dir="rtl"] pre {
+    text-align: left;
+}
+
+/* Citations keep the direction of the language they are written in. */
+[dir="rtl"] .citation-list li {
+    unicode-bidi: plaintext;
+}
+
+/* Extra space between letters breaks joined Arabic script. */
+:lang(ar) * {
+    letter-spacing: 0 !important;
 }

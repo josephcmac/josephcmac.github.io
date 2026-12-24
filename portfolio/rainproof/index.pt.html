@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Rainproof | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Planeie o seu dinheiro como uma árvore de decisões, no seu navegador. O Rainproof encontra as melhores escolhas com um processo de decisão de Markov e escreve um ficheiro com o qual o Lean 4 prova as respostas no seu próprio computador.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/rainproof/index.pt.html">
+    <link rel="icon" href="../../favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="Rainproof | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Um planeador de dinheiro e decisões que funciona no seu navegador, com respostas que o Lean 4 prova no seu próprio computador.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/rainproof/index.pt.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cartão de pré-visualização do site de José Manuel Rodríguez Caballero: Estatística Computacional &amp; Verificação Formal">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rainproof | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Um planeador de dinheiro e decisões que funciona no seu navegador, com respostas que o Lean 4 prova no seu próprio computador.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <meta name="twitter:image:alt" content="Cartão de pré-visualização do site de José Manuel Rodríguez Caballero: Estatística Computacional &amp; Verificação Formal">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../project.css">
+    <link rel="stylesheet" href="app.css">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/rainproof/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/rainproof/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/rainproof/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/rainproof/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/rainproof/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/rainproof/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/rainproof/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/rainproof/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/rainproof/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/rainproof/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/rainproof/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper project-page-wrapper" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Navegação principal">
+                <div class="nav-settings">
+                    <a href="../../?lang=pt" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select">
+                            <option value="light">Claro</option>
+                            <option value="dark">Escuro</option>
+                            <option value="system" selected>Sistema</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select">Idioma</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card project-page">
+                <nav class="article-breadcrumb" aria-label="Percurso de navegação">
+                    <a href="../../?lang=pt#portfolio">&larr; Voltar ao portefólio</a>
+                </nav>
+
+                <header class="project-header">
+                    <p class="project-kicker">Portefólio de desenvolvimento de software</p>
+                    <h1>Rainproof</h1>
+                    <p class="lead-text">
+                        Desenhe o seu dinheiro e os seus planos como uma árvore: o que pode escolher e o que pode
+                        acontecer. O Rainproof diz o que o plano garante e quais são as melhores escolhas, e escreve um
+                        ficheiro com o qual o Lean 4 prova as respostas no seu próprio computador.
+                    </p>
+                    <ul class="project-meta" role="list" aria-label="De que é feito">
+                        <li>TypeScript</li>
+                        <li>Lean 4</li>
+                        <li>Processo de decisão de Markov</li>
+                        <li>Lógica lativa</li>
+                        <li>Funciona no seu navegador, sem servidor</li>
+                    </ul>
+                </header>
+
+                <noscript>
+                    <p class="body-text">
+                        O planeador precisa de JavaScript. O texto abaixo e os ficheiros para o Lean não precisam.
+                    </p>
+                </noscript>
+
+                <div id="rainproof"></div>
+
+                <div class="project-about">
+                    <details id="lean" class="content-section">
+                        <summary class="section-toggle">
+                            <h2 class="section-title">Verifique as respostas no seu computador com o Lean 4</h2>
+                            <span class="section-indicator" aria-hidden="true"></span>
+                        </summary>
+                        <div class="section-content">
+                            <p class="body-text">
+                                Esta página calcula as respostas no seu navegador, em TypeScript. Não precisa de confiar
+                                nela. O ficheiro que ela escreve tem tudo o que o Lean precisa: as definições e os
+                                teoremas do Rainproof, o seu plano como dados e um teorema para cada resposta. Não
+                                importa nada. O Lean verifica todas as provas no seu computador, e o seu plano fica aí.
+                            </p>
+                            <ol class="project-steps">
+                                <li>
+                                    Instale o Lean, uma única vez. O instalador chama-se elan, e
+                                    <a href="https://lean-lang.org/install/manual" rel="noreferrer">o projeto Lean explica como usá-lo</a>.
+                                    No Linux e no macOS, num terminal:
+                                    <pre tabindex="0"><code>curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
+source $HOME/.elan/env</code></pre>
+                                    No Windows, no PowerShell:
+                                    <pre tabindex="0"><code>curl -O --location https://elan.lean-lang.org/elan-init.ps1
+powershell -ExecutionPolicy Bypass -f elan-init.ps1
+del elan-init.ps1</code></pre>
+                                </li>
+                                <li>
+                                    Obtenha um ficheiro. O ecrã «Prova» do planeador escreve um sobre o plano que está
+                                    aberto. Estes dois já estão prontos:
+                                    <div class="table-wrap" tabindex="0" role="group" aria-label="Ficheiros para o Lean">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Ficheiro</th>
+                                                    <th scope="col">O que contém</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><a href="lean/rainproof-ana.lean" download>rainproof-ana.lean</a></td>
+                                                    <td>
+                                                        Tudo sobre o plano da Ana, o exemplo do planeador, enquanto a
+                                                        escolha dela ainda está em aberto
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td><a href="lean/rainproof-core.lean" download>rainproof-core.lean</a></td>
+                                                    <td>
+                                                        As definições e os teoremas do Rainproof, sem nenhum plano:
+                                                        56 módulos juntos num só ficheiro com cerca de 17&nbsp;000 linhas
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </li>
+                                <li>
+                                    Verifique-o, na pasta onde o guardou. Da primeira vez, isto também descarrega a versão
+                                    do Lean para a qual o ficheiro foi escrito.
+                                    <pre tabindex="0"><code>lean +leanprover/lean4:v4.37.1 rainproof-ana.lean</code></pre>
+                                </li>
+                                <li>
+                                    Leia o que o Lean mostra. Se nenhuma linha disser «error», todos os teoremas do
+                                    ficheiro estão provados. Depois, o Lean calcula ele próprio as respostas mais uma vez,
+                                    para as comparar com as desta página, e indica os axiomas por trás de cada teorema. Só
+                                    podem aparecer os seus três axiomas habituais: <code>propext</code>,
+                                    <code>Classical.choice</code> e <code>Quot.sound</code>. Para o plano da Ana, mostra o
+                                    seguinte, num relatório em inglês:
+                                    <pre tabindex="0" lang="en-GB"><code>The answers about this plan, as Lean works them out. Amounts are in EUR.
+
+The checks
+
+                                            whatever you choose     with the right choices
+The money never runs out                    no                      yes
+Safe to spend                               -400.01                 599.99
+Safe to spend without the overdraft         -400.01                 599.99
+Worst final money                           -412.87                 1700.00
+
+Best policies of the decision process
+
+The best worst case                         1700.00
+  choice 1, 2027-03-01: A steady job
+The highest average, never running out      2143.505
+  choice 1, 2027-03-01: Freelance work, with her aunt's help
+The fewest hours a week, never running out  0.00
+  choice 1, 2027-03-01: Freelance work, with her aunt's help
+The lowest chance of running out            0
+  choice 1, 2027-03-01: Freelance work, with her aunt's help
+
+The lative logic of the plan
+
+“The money never runs out” is proved after spending any amount up to -400.01.
+“It may run out” is proved after spending any amount above 599.99.
+'Rainproof.ProofFile.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainproof.ProofFile.not_whatever_neverBroke' depends on axioms: [propext, Classical.choice, Quot.sound]
+…</code></pre>
+                                </li>
+                            </ol>
+                            <p class="body-text">
+                                Num computador portátil, isto demorou cerca de meio minuto e usou 1,6&nbsp;GB de memória.
+                                Um plano com muitos ramos demora mais.
+                            </p>
+                            <p class="body-text">
+                                <strong>Ficheiros de outras pessoas.</strong> O Lean pode executar programas enquanto
+                                verifica um ficheiro. Se alguém lhe enviar um ficheiro de prova, abra-o primeiro no ecrã
+                                «Prova». A página volta a escrever o ficheiro a partir do plano que está na última linha
+                                dele e diz-lhe se os dois são iguais.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details id="decision-process" class="content-section">
+                        <summary class="section-toggle">
+                            <h2 class="section-title">Um plano é um processo de decisão de Markov</h2>
+                            <span class="section-indicator" aria-hidden="true"></span>
+                        </summary>
+                        <div class="section-content">
+                            <p class="body-text">
+                                Em alguns pontos de um plano a decisão é sua, noutros é do acaso. Isso faz do plano um processo
+                                de decisão de Markov com um número finito de passos.
+                            </p>
+                            <div class="table-wrap" tabindex="0" role="group" aria-label="Um plano como processo de decisão">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">No plano</th>
+                                            <th scope="col">No processo de decisão</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>O que aconteceu até agora</td><td>O estado</td></tr>
+                                        <tr><td>Uma escolha sua</td><td>Um estado com uma ação para cada opção</td></tr>
+                                        <tr><td>Algo que pode acontecer</td><td>Um estado a partir do qual o acaso avança, em proporção aos pesos que indica</td></tr>
+                                        <tr><td>Um fim</td><td>Uma recompensa: o dinheiro no fim, as horas de trabalho, ou se o dinheiro acabou</td></tr>
+                                        <tr><td>A opção que escolhe em cada escolha</td><td>Uma política</td></tr>
+                                        <tr><td>Escolhas que lhe parecem iguais</td><td>Estados que não consegue distinguir: o processo é parcialmente observável</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h3>A melhor política, por indução retroativa</h3>
+                            <p class="body-text">
+                                O Rainproof percorre o plano desde os fins até hoje e trabalha com frações exatas. Seja
+                                <var>V</var> o valor de um estado:
+                            </p>
+                            <p class="project-formula">
+                                <var>V</var>(fim) = a sua recompensa<br>
+                                <var>V</var>(acontecimento) = a média de <var>V</var> nos desfechos, segundo as probabilidades<br>
+                                <var>V</var>(escolha) = o maior <var>V</var> das opções
+                            </p>
+                            <p class="body-text">Pode pedir quatro coisas:</p>
+                            <ul class="project-list">
+                                <li><strong>Mais segurança:</strong> o máximo de dinheiro no fim, no pior caso. Aqui, o acaso conta como um adversário, por isso um acontecimento vale o mesmo que o seu pior desfecho.</li>
+                                <li><strong>Mais dinheiro:</strong> a média mais alta do dinheiro no fim e do que os seus desejos valem para si, entre as políticas com que o dinheiro nunca acaba.</li>
+                                <li><strong>Mais tempo livre:</strong> o menor número de horas de trabalho pago e de estudo, entre as mesmas políticas.</li>
+                                <li><strong>Menos risco:</strong> a menor probabilidade de o dinheiro acabar.</li>
+                            </ul>
+                            <p class="body-text">
+                                As políticas que não cumprem um dos seus requisitos nunca contam. O Lean prova que uma
+                                política encontrada desta forma é a melhor. O teorema <code>best_some</code> di-lo para
+                                qualquer plano, e o ficheiro sobre o seu plano volta a dizê-lo para cada objetivo, com os
+                                seus números.
+                            </p>
+                            <h3>Uma segunda opinião</h3>
+                            <p class="body-text">
+                                O ecrã «Matemática» apresenta a lista dos estados com o valor de cada um. Também escreve o
+                                processo na linguagem PRISM, para o
+                                <a href="https://www.stormchecker.org" rel="noreferrer">Storm</a>, um verificador de
+                                modelos feito por outras pessoas. Em 1000 planos aleatórios, o que esta página responde é
+                                exatamente o que o Storm respondeu. Esses planos não tinham juros sobre o saldo do banco nem escalões de imposto,
+                                porque os números de um verificador de modelos não os conseguem representar exatamente.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details id="lative-logic" class="content-section">
+                        <summary class="section-toggle">
+                            <h2 class="section-title">A lógica lativa de um plano</h2>
+                            <span class="section-indicator" aria-hidden="true"></span>
+                        </summary>
+                        <div class="section-content">
+                            <p class="body-text">
+                                Na lógica lativa, as partes de uma lógica são construídas numa ordem fixa, cada uma a
+                                partir das anteriores. As assinaturas dão os termos, as frases falam sobre os termos, e só
+                                depois uma frase decorre de outras. Os termos entram nas frases, e as frases nunca entram
+                                nos termos. Patrik Eklund, Ulrich Höhle e Jari Kortelainen escrevem uma tal lógica como um
+                                tuplo (Sign, <var>C</var>, Θ, <var>D</var>, Sen, Mod, Φ, <var>L</var>, ⊢, ⊨) [1]. Cada
+                                plano dá origem a um:
+                            </p>
+                            <div class="table-wrap" tabindex="0" role="group" aria-label="As partes da lógica">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Parte</th>
+                                            <th scope="col">Num plano</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>Sign</strong>, assinaturas</td><td>As palavras com que as pessoas escrevem o que acontece. Duas pessoas podem usar palavras diferentes, desde que cada uma signifique uma só coisa</td></tr>
+                                        <tr><td><strong><var>C</var></strong>, variáveis</td><td>Pontas em aberto: lugares onde outra pessoa vai dizer como o plano continua</td></tr>
+                                        <tr><td><strong>Θ</strong>, termos</td><td>Partes de planos, construídas com os operadores <code>stop</code>, <code>step</code>, <code>choice</code>, <code>event</code>, <code>nil</code> e <code>cons</code></td></tr>
+                                        <tr><td><strong><var>D</var></strong>, onde estão as frases</td><td>Tipos</td></tr>
+                                        <tr><td><strong>Sen</strong>, frases</td><td>Depois do que aconteceu, algo é certo, ou pode falhar, ou um montante fica, em média, entre outros dois</td></tr>
+                                        <tr><td><strong>Φ</strong>, coleções de frases</td><td>Listas finitas</td></tr>
+                                        <tr><td><strong><var>L</var></strong>, valores de verdade</td><td>Conjuntos de montantes: os que pode gastar hoje com a frase ainda verdadeira</td></tr>
+                                        <tr><td><strong>Mod</strong>, modelos</td><td>A opção que escolhe em cada escolha em aberto, e como o plano continua em cada ponta em aberto</td></tr>
+                                        <tr><td><strong>⊢</strong>, consequência</td><td>As regras de prova, que seguem os operadores do plano</td></tr>
+                                        <tr><td><strong>⊨</strong>, satisfação</td><td>O que é verdadeiro nos ramos do plano</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h3>O que significam as respostas</h3>
+                            <ul class="project-list">
+                                <li><strong>Escolha o que escolher</strong> significa que a frase está provada.</li>
+                                <li><strong>Com as escolhas certas</strong> significa que não está provado que ela falhe.</li>
+                                <li><strong>Pode gastar em segurança</strong> vai até onde chega o valor de verdade de «o dinheiro nunca acaba». Para a Ana, com a ajuda da tia, é até 49,99&nbsp;€, e nem um cêntimo mais.</li>
+                            </ul>
+                            <p class="body-text">
+                                Quando há escolhas que lhe parecem iguais, a lógica tem mais uma regra, por casos: o que
+                                está provado para cada maneira de escolher nelas está provado.
+                            </p>
+                            <h3>Planos feitos por várias pessoas</h3>
+                            <p class="body-text">
+                                A Ana trabalha por conta própria e deixa à tia o que acontece se o cliente não pagar. Essa
+                                parte é uma ponta em aberto, uma variável da lógica. A lógica diz exatamente o que a tia
+                                tem de prometer. 400,01&nbsp;€ a 30 de abril bastam, e 400,00&nbsp;€ não bastam. O teorema
+                                <code>parts_exact</code> diz que uma lista de promessas deste tipo é sempre exata: não
+                                falta nenhuma, e nenhuma exige mais do que o plano precisa. Esta é uma das duas maneiras de
+                                compor um sistema de sistemas em [2]: os termos tomam o lugar das variáveis. O ecrã
+                                «Matemática» faz a lista para qualquer parte do seu plano.
+                            </p>
+                            <h3>Referências</h3>
+                            <p class="reference-block">
+                                [1] P. Eklund, U. Höhle and J. Kortelainen, <cite>The fundamentals of lative logic</cite>.
+                                Slides, 35th Linz Seminar on Fuzzy Set Theory, Linz, February 2014.
+                            </p>
+                            <p class="reference-block">
+                                [2] P. Eklund and J. Kortelainen, <cite>Two approaches to System-of-Systems from Lative
+                                Logic point of view</cite>. Procedia Computer Science 119 (2017), 16–21.
+                                <a href="https://doi.org/10.1016/j.procs.2017.11.155" rel="noreferrer">doi:10.1016/j.procs.2017.11.155</a>
+                            </p>
+                        </div>
+                    </details>
+
+                    <details id="proved" class="content-section">
+                        <summary class="section-toggle">
+                            <h2 class="section-title">O que está provado e o que não está</h2>
+                            <span class="section-indicator" aria-hidden="true"></span>
+                        </summary>
+                        <div class="section-content">
+                            <h3>Provado em Lean, para qualquer plano</h3>
+                            <p class="body-text">
+                                Estes teoremas são sobre as definições do Rainproof em Lean, e estão todos nos ficheiros
+                                acima.
+                            </p>
+                            <ul class="project-list">
+                                <li>Cada resposta significa o que diz. Por exemplo, a resposta é que o dinheiro nunca acaba exatamente quando, em todos os dias de todos os ramos, fica no mínimo que quer manter ou acima dele.</li>
+                                <li>A melhor política para cada objetivo é a melhor, também quando há escolhas que parecem iguais.</li>
+                                <li>As regras da lógica só provam o que é verdadeiro. Onde nenhuma parte está em aberto, provam tudo o que é verdadeiro, e onde há uma, provam tudo o que decorre das promessas sobre ela.</li>
+                                <li>Um plano que se guarda e se volta a abrir é o mesmo plano.</li>
+                            </ul>
+                            <h3>Testado, mas não provado</h3>
+                            <ul class="project-list">
+                                <li>Que o TypeScript desta página faz o mesmo que essas definições. Foi comparado com o programa original, que as executa, em milhares de planos aleatórios, e não houve nenhuma diferença.</li>
+                                <li>Que a página entende o que escreve e mostra as respostas tal como são.</li>
+                                <li>O gráfico, a lista de datas, a atualização mensal e as alterações que o botão «Mostrar» propõe.</li>
+                            </ul>
+                            <h3>Por sua conta</h3>
+                            <ul class="project-list">
+                                <li>Que os seus números estão certos e que a vida segue o seu plano. O Rainproof não presta aconselhamento financeiro.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details id="built" class="content-section">
+                        <summary class="section-toggle">
+                            <h2 class="section-title">Como é construído</h2>
+                            <span class="section-indicator" aria-hidden="true"></span>
+                        </summary>
+                        <div class="section-content">
+                            <p class="body-text">
+                                O Rainproof original é um programa em Lean 4 que corre no seu computador e dá as respostas
+                                à página dele. Esta versão não tem esse programa. As respostas são calculadas pela
+                                página, e o Lean só é preciso para as provar.
+                            </p>
+                            <div class="table-wrap" tabindex="0" role="group" aria-label="As partes do programa">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Parte</th>
+                                            <th scope="col">Escrita em</th>
+                                            <th scope="col">O que faz</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Motor</strong></td>
+                                            <td>TypeScript, num Web Worker</td>
+                                            <td>Lê o plano, verifica-o, resolve o processo de decisão, constrói as provas da lógica e escreve o ficheiro para o Lean. O dinheiro é contado em cêntimos inteiros e as probabilidades são frações, por isso nada é arredondado por acidente</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Interface</strong></td>
+                                            <td>TypeScript, React e React Flow</td>
+                                            <td>Mostra e altera o plano, em três línguas. Guarda os seus planos neste navegador e não envia nada</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Núcleo</strong></td>
+                                            <td>Lean 4, sem outras bibliotecas</td>
+                                            <td>Diz o que um plano significa e prova que as respostas estão certas</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="body-text">
+                                Há uma coisa que falta aqui: o original pode pedir novas taxas de câmbio ao Banco Central
+                                Europeu. Esta página tem as de um só dia, e pode escrever outras.
+                            </p>
+                            <div class="pub-links">
+                                <a href="https://github.com/josephcmac/josephcmac.github.io/tree/main/portfolio/rainproof/source" rel="noreferrer">Código-fonte</a>
+                                <a href="LICENSE">Licença: Apache 2.0</a>
+                                <a href="THIRD-PARTY.txt">Licenças das bibliotecas</a>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <nav class="article-footer-nav" aria-label="Navegação do projeto">
+                    <a href="../../?lang=pt#portfolio">Voltar ao portefólio &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>Alojado em</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a> · <a href="../../terms/index.pt.html">Termos e condições</a></p>
+            <a href="#top" class="back-to-top">Voltar ao topo &uarr;</a>
+        </footer>
+    </div>
+
+    <script src="app.js" defer></script>
+    <script src="../../sections.js" defer></script>
+    <script src="../../brownian.js" defer></script>
+    <script src="../../i18n.js"></script>
+</body>
+</html>

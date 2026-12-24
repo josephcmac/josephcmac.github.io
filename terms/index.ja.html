@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>利用規約 | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="本ウェブサイト、そのプログラム、およびファイルを利用するための規約：助言なし、保証なし、責任の制限、プライバシー、ライセンス。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/terms/index.ja.html">
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="利用規約 | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="本ウェブサイト、そのプログラム、およびファイルを利用するための規約：助言なし、保証なし、責任の制限、プライバシー、ライセンス。">
+    <meta property="og:url" content="https://josephcmac.github.io/terms/index.ja.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero のサイトのプレビューカード：計算統計学 &amp; 形式検証">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="利用規約 | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="本ウェブサイト、そのプログラム、およびファイルを利用するための規約：助言なし、保証なし、責任の制限、プライバシー、ライセンス。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero のサイトのプレビューカード：計算統計学 &amp; 形式検証">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../portfolio/project.css">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/terms/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/terms/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/terms/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/terms/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/terms/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/terms/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/terms/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/terms/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/terms/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/terms/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/terms/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="メインナビゲーション">
+                <div class="nav-settings">
+                    <a href="../?lang=ja" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">テーマ</label>
+                        <select id="theme-select">
+                            <option value="light">ライト</option>
+                            <option value="dark">ダーク</option>
+                            <option value="system" selected>システム</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select">言語</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card project-page">
+                <nav class="article-breadcrumb" aria-label="パンくずリスト">
+                    <a href="../?lang=ja">&larr; ホームページに戻る</a>
+                </nav>
+
+                <header class="project-header">
+                    <h1>利用規約</h1>
+                    <p class="lead-text">これらの規約は、本ウェブサイト、そのプログラム、そこからダウンロードできるファイルに適用されます。特に、ポートフォリオにあるプランナーである Rainproof に適用されます。</p>
+                    <p class="body-text">最終更新日：2026年12月24日</p>
+                </header>
+
+                <div class="project-about">
+                    <h2 class="terms-heading">1. 同意</h2>
+                    <p class="body-text">José Manuel Rodríguez Caballero（以下「私」）は、個人のサイトとして、無料で本ウェブサイトを運営しています。そのプログラム、またはそこからダウンロードしたファイルを使用することにより、あなたはこれらの規約に同意したものとみなされます。同意しない場合は、プログラムやファイルを使用しないでください。</p>
+
+                    <h2 class="terms-heading">2. 助言なし</h2>
+                    <p class="body-text">Rainproof は、研究と教育のための実証用のものです。本ウェブサイトのいかなる内容も、金融、投資、税務、法律、その他の専門的な助言ではありません。また、利用によってあなたが私の依頼者になるわけではありません。</p>
+                    <p class="body-text">Rainproof だけに基づいて、お金、仕事、借金に関する判断をしないでください。あなたの状況と、お住まいの地域の法律に詳しい有資格の専門家にご相談ください。</p>
+
+                    <h2 class="terms-heading">3. Rainproof が教えてくれること、教えられないこと</h2>
+                    <ul class="project-list">
+                        <li>答えは、入力された内容に依存します。金額、日付、確率が誤っていたり欠けていたりすると、答えも誤る場合があります。</li>
+                        <li>これは、実際の生活を単純化した見取り図です。税金、ローン、手数料、為替レートに関する規則は一部を省いており、レートは古くなっている場合があります。</li>
+                        <li>「証明された」とは、ある主張が Rainproof の定義とあなたの数値から導かれることを意味します。出来事がそのように進むこと、または計画があなたに合っていることを意味するものではありません。</li>
+                        <li>ブラウザ内の答えは、テストによって確認されてはいるものの、証明はされていない TypeScript のプログラムによって計算されています。誤りを含む可能性があります。</li>
+                    </ul>
+
+                    <h2 class="terms-heading">4. あなたが責任を負うこと</h2>
+                    <ul class="project-list">
+                        <li>入力した内容と、答えをどう使うかを確認すること。</li>
+                        <li>計画の控えを保管すること。ブラウザはそれらを失う場合があります。</li>
+                        <li>ご自身のコンピュータにインストールして実行するもの。Lean はファイルを検査する間にプログラムを実行できるため、信頼できない相手から受け取ったファイルは検査しないでください。</li>
+                    </ul>
+
+                    <h2 class="terms-heading">5. 保証なし</h2>
+                    <p class="body-text"><strong>私は、本ウェブサイトのアーティファクトまたは情報について、いかなる保証も行いません。アーティファクトには、そのプログラム、ソースコード、証明、Lean ファイル、その他のダウンロードが含まれます。情報には、その記事、例、図、答えが含まれます。すべては「現状のまま」かつ「提供可能な範囲で」提供されます。法律で認められる範囲で、私は、明示または黙示を問わず、いかなる種類の保証も行いません。これには、正確性、完全性、最新性、誤りのないこと、常に利用可能であること、商品性（merchantability）、特定の目的への適合性、他者の権利の非侵害が含まれますが、これらに限りません。</strong></p>
+
+                    <h2 class="terms-heading">6. 責任</h2>
+                    <p class="body-text"><strong>法律で認められる範囲で、私は、本ウェブサイト、そのプログラム、またはそのファイルの利用、あるいは利用できないことから生じるいかなる損失または損害についても、責任を負いません。これには、失われた金銭、収入、機会、データ、税金、手数料、罰金、そして答えに基づいて行われた判断が含まれます。</strong></p>
+                    <p class="body-text">本規約のいかなる内容も、法律上除外または制限することが認められていない責任、たとえば詐欺、故意、重大な過失、重大な過誤、または死亡もしくは身体的・精神的傷害に対する責任を除外または制限するものではありません。消費者としてのあなたの権利は変わりません。</p>
+
+                    <h2 class="terms-heading">7. お住まいの地域におけるあなたの権利</h2>
+                    <p class="body-text">多くの国の人々が本ウェブサイトを利用しています。本規約の内容にかかわらず、お住まいの地域の法律があなたに与え、契約によって奪うことのできない権利は、すべてあなたが保持します。特に、以下のとおりです：</p>
+                    <ul class="project-list">
+                        <li><strong>カナダ</strong>：お住まいの州または準州の消費者法に基づくあなたの権利は変わりません。ケベック州では、ここでの内容によって、身体的または精神的傷害、あるいは故意または重大な過失に対する私の責任が除外されることはありません。</li>
+                        <li><strong>アメリカ合衆国</strong>：放棄できない連邦法および州法に基づくあなたの権利は変わりません。</li>
+                        <li><strong>欧州連合</strong>：消費者法、データ保護法、製造物責任法に基づくあなたの権利は変わりません。また、お住まいの国の強行法規に依拠し、その国の裁判所に訴えることができます。</li>
+                        <li><strong>英国</strong>：消費者としての法定の権利は変わりません。また、過失による死亡または人身傷害に対する責任は、ここでの内容によって除外されません。</li>
+                        <li><strong>スイス</strong>：違法な故意または重大な過失に対する責任は、ここでの内容によって除外されず、あなたの強行的な権利は変わりません。</li>
+                        <li><strong>オーストラリア</strong>：オーストラリア消費者法（Australian Consumer Law）の消費者保証が適用される場合、ここでの内容によって、それらが除外、制限、または変更されることはありません。</li>
+                        <li><strong>ニュージーランド</strong>：1993年消費者保障法（Consumer Guarantees Act 1993）および1986年公正取引法（Fair Trading Act 1986）が適用される場合、ここでの内容によって、それらに基づくあなたの権利が奪われることはありません。</li>
+                    </ul>
+
+                    <h2 class="terms-heading">8. プライバシー</h2>
+                    <p class="body-text">あなたの計画、そして言語やテーマなどの設定は、あなたご自身のブラウザに保存されます。本ウェブサイトは、それらを私にも他の誰にも送信しません。アカウント、広告、アクセス解析はありません。保存された内容を削除するには、ブラウザでこのサイトのデータを消去してください。</p>
+                    <p class="body-text">本ウェブサイトは GitHub Pages でホストされています。どのホストでもそうであるように、GitHub は各訪問に関する IP アドレスなどの技術的データを受け取り、<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 自身のプライバシー声明</a>に従って取り扱います。</p>
+                    <p class="body-text">本ウェブサイトやそのプログラムについての技術サポートは提供していませんので、それらについてメールでお問い合わせにならないでください。ホームページに掲載している公開メールアドレスは、学術的なお問い合わせ、共同研究、仕事のご依頼のためのものです。それ以外に<a href="../?lang=ja#contact">私に連絡する</a>理由は、法的なものに限られます。すなわち、あなたの個人データに関するご依頼、または人物、出版物、製品についての誤りに関するものです。</p>
+                    <p class="body-text">メッセージを送っていただいた場合、そのメッセージ内の個人データについては私が責任を負い、ご依頼の内容に対応するためにのみ利用します。その根拠は、そのように対応することに関する私の正当な利益です。ご依頼の内容が解決したら、メッセージとメールアドレスを削除します。ご自身が私に直接連絡された場合（たとえば仕事を依頼された場合など）に限り、より長く保存することがありますが、その場合もそのご連絡に必要な期間のみです。私のメールプロバイダーもこれらを扱い、それらはお住まいの国の外に保存される場合があります。</p>
+                    <p class="body-text">お住まいの地域によっては、私が保有するあなたの個人データのコピーを受け取ったり、訂正や削除を求めたり、その利用に異議を申し立てたりすることができます。また、お住まいの国のデータ保護機関またはプライバシー当局に苦情を申し立てることもできます。</p>
+
+                    <h2 class="terms-heading">9. 記事、名称、リンク</h2>
+                    <p class="body-text">本ウェブサイトの意見は私個人のものです。ポルト大学やその他のいかなる組織の見解でもありません。</p>
+                    <p class="body-text">Lean、Storm、その他の製品は、その所有者に帰属し、所有者は本ウェブサイトを支持していません。リンク先のほかのウェブサイトの内容について、私は責任を負いません。</p>
+
+                    <h2 class="terms-heading">10. ライセンス</h2>
+                    <p class="body-text">本ウェブサイト自体のコードは<a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/LICENSE">MIT License</a>に基づきます。Rainproof は、その Lean ファイルを含め、<a href="../portfolio/rainproof/LICENSE">Apache License 2.0</a>に基づきます。ライブラリは、それぞれ独自の<a href="../portfolio/rainproof/THIRD-PARTY.txt">ライセンス</a>に基づきます。これらの規約により、それらのライセンスがあなたに与える権利が奪われることはありません。</p>
+
+                    <h2 class="terms-heading">11. 準拠法、変更、有効性</h2>
+                    <p class="body-text">本規約は、ケベック州の法律と、そこに適用されるカナダの連邦法に準拠します。あなたが消費者である場合は、お住まいの地域の強行法規による保護も引き続き受けられ、その地の裁判所に訴えることができます。</p>
+                    <p class="body-text">私は本規約を変更することがあります。ページ上部の日付は最終更新日を示し、このページのバージョンは、その日以降の利用に適用されます。本規約の一部が無効である場合でも、残りの部分は引き続き適用されます。</p>
+                </div>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>ホスト先:</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">ページの先頭へ &uarr;</a>
+        </footer>
+    </div>
+
+    <script src="../sections.js" defer></script>
+    <script src="../brownian.js" defer></script>
+    <script src="../i18n.js"></script>
+</body>
+</html>

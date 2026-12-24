@@ -1,0 +1,262 @@
+{
+  "Rainproof.checkNeverBroke_iff": {
+    "says": "Check 1 is exact. The program says yes exactly when available money stays at or above the floor on every date of every branch that the plan can reach.",
+    "lean": "theorem checkNeverBroke_iff (p : Plan) (σ : Picks) :\n    checkNeverBroke p σ = true ↔ NeverBroke p σ"
+  },
+  "Rainproof.firstFail_some": {
+    "says": "A no is always explained. The branch can be reached, the day is inside the plan, and on that day available money is below the floor by exactly the missing amount.",
+    "lean": "theorem firstFail_some (p : Plan) (σ : Picks) (f : Failure) (h : firstFail p σ = some f) :\n    f.branch ∈ p.branches σ ∧ p.start ≤ f.day ∧ f.day ≤ p.stop ∧\n      f.branch.low f.day = p.floor - f.short ∧ 0 < f.short"
+  },
+  "Rainproof.branches_ne_nil": {
+    "says": "A yes is never empty. Every plan has at least one branch, so a check cannot hold only because there was nothing to look at.",
+    "lean": "theorem branches_ne_nil (p : Plan) (σ : Picks) : p.branches σ ≠ []"
+  },
+  "Rainproof.safe_spec": {
+    "says": "Check 2 is exact. The plan is safe after spending this amount today, and after spending any larger amount it is not. When the amount is negative, it is the least that must be added.",
+    "lean": "theorem safe_spec (p : Plan) (h : p.valid) (σ : Picks) :\n    NeverBroke (p.spend (safe p σ)) σ ∧ ∀ x, NeverBroke (p.spend x) σ → x ≤ safe p σ"
+  },
+  "Rainproof.worst_spec": {
+    "says": "Check 3 is exact. Some branch ends with this final money, and none ends with less.",
+    "lean": "theorem worst_spec (p : Plan) (h : p.valid) (σ : Picks) :\n    (∃ b ∈ p.branches σ, b.final = worst p σ) ∧ ∀ b ∈ p.branches σ, worst p σ ≤ b.final"
+  },
+  "Rainproof.worstBranch_spec": {
+    "says": "The branch shown as the worst one is a real branch that ends with the lowest final money.",
+    "lean": "theorem worstBranch_spec (p : Plan) (h : p.valid) (σ : Picks) :\n    ∃ b, worstBranch p σ = some b ∧ b ∈ p.branches σ ∧ b.final = worst p σ"
+  },
+  "Rainproof.chanceBroke_eq": {
+    "says": "Check 4 is exact. The chance of going broke is the chances of the branches that do, added up.",
+    "lean": "theorem chanceBroke_eq (p : Plan) (σ : Picks) : chanceBroke p σ = trueChanceBroke p σ"
+  },
+  "Rainproof.chances_sum": {
+    "says": "The chances of the branches of a plan add up to one.",
+    "lean": "theorem chances_sum (p : Plan) (h : p.valid) (σ : Picks) :\n    ((p.branches σ).map (·.chance)).sum = 1"
+  },
+  "Rainproof.average_eq": {
+    "says": "Check 5 is exact.",
+    "lean": "theorem average_eq (p : Plan) (h : p.valid) (σ : Picks) : average p σ = trueAverage p σ"
+  },
+  "Rainproof.paidInPlan_iff": {
+    "says": "Check 6, first part, is exact.",
+    "lean": "theorem paidInPlan_iff (p : Plan) (σ : Picks) (id : Nat) :\n    paidInPlan p σ id = true ↔ PaidInPlan p σ id"
+  },
+  "Rainproof.clears_iff": {
+    "says": "Check 6, second part, is exact.",
+    "lean": "theorem clears_iff (p : Plan) (σ : Picks) (id : Nat) :\n    clears p σ id = true ↔ Clears p σ id"
+  },
+  "Rainproof.loan_clears": {
+    "says": "When Rainproof works out the instalment, the last payment clears the loan, whatever happens to the rate on the way and whenever the loan is repaid early.",
+    "lean": "theorem loan_clears (l : Loan) (h : 0 < l.payments) (none_ : l.typed = none)\n    (yearlyOn : Day → Rat) (early : Day → Bool) : l.leftAtEnd (l.rows yearlyOn early) = 0"
+  },
+  "Rainproof.loan_smallest": {
+    "says": "When Rainproof works out the instalment, it clears the loan and no smaller one would.",
+    "lean": "theorem loan_smallest (l : Loan) (h : 0 < l.payments) (none_ : l.typed = none) :\n    l.balanceWith l.instalment = 0 ∧ ∀ i < l.instalment, l.balanceWith i ≠ 0"
+  },
+  "Rainproof.loan_cost": {
+    "says": "What a loan costs in total is what the borrower pays, if the last payment clears it.",
+    "lean": "theorem loan_cost (l : Loan) (yearlyOn : Day → Rat) (early : Day → Bool)\n    (h : l.leftAtEnd (l.rows yearlyOn early) = 0) :\n    l.cost (l.rows yearlyOn early) = l.totalPaid (l.rows yearlyOn early)"
+  },
+  "Rainproof.checkRules_iff": {
+    "says": "Check 7 is exact.",
+    "lean": "theorem checkRules_iff (p : Plan) (σ : Picks) : checkRules p σ = true ↔ RulesHold p σ"
+  },
+  "Rainproof.firstBroken_some": {
+    "says": "A broken rule is always explained, by a real branch, week and rule.",
+    "lean": "theorem firstBroken_some (p : Plan) (σ : Picks) (b : Branch) (w : Week) (r : Rule)\n    (h : firstBroken p σ = some (b, w, r)) :\n    b ∈ p.branches σ ∧ w ∈ p.weeks ∧ r ∈ p.rules ∧ ¬ r.Holds b w"
+  },
+  "Rainproof.weeks_cover": {
+    "says": "Every day of the plan is in one of the weeks that the rules are checked in.",
+    "lean": "theorem weeks_cover (p : Plan) (d : Day) (h₁ : p.start ≤ d) (h₂ : d ≤ p.stop) :\n    ∃ w ∈ p.weeks, w.first ≤ d ∧ d ≤ w.last"
+  },
+  "Rainproof.always_iff": {
+    "says": "Check 1 with open choices, whatever the user chooses later, is exact.",
+    "lean": "theorem always_iff (p : Plan) (h : p.valid) (σ : Settled) :\n    always p σ = true ↔ ∀ τ : Picks, τ.Extends σ → NeverBroke p τ"
+  },
+  "Rainproof.withRightChoices_iff": {
+    "says": "Check 1 with open choices, with the right choices, is exact.",
+    "lean": "theorem withRightChoices_iff (p : Plan) (h : p.valid) (σ : Settled) :\n    withRightChoices p σ = true ↔ ∃ τ : Picks, τ.Extends σ ∧ NeverBroke p τ"
+  },
+  "Rainproof.rightChoices_spec": {
+    "says": "The choices that the program shows are right ones: they keep what is settled, and with them the plan never goes broke.",
+    "lean": "theorem rightChoices_spec (p : Plan) (h : p.valid) (σ : Settled) (yes : withRightChoices p σ) :\n    (rightChoices p σ).Extends σ ∧ NeverBroke p (rightChoices p σ)"
+  },
+  "Rainproof.safeAlways_spec": {
+    "says": "Check 2 with open choices, whatever the user chooses later, is exact.",
+    "lean": "theorem safeAlways_spec (p : Plan) (h : p.valid) (σ : Settled) :\n    (∀ τ : Picks, τ.Extends σ → NeverBroke (p.spend (safeAlways p σ)) τ) ∧\n      ∀ x, (∀ τ : Picks, τ.Extends σ → NeverBroke (p.spend x) τ) → x ≤ safeAlways p σ"
+  },
+  "Rainproof.safeRight_spec": {
+    "says": "Check 2 with open choices, with the right choices, is exact.",
+    "lean": "theorem safeRight_spec (p : Plan) (h : p.valid) (σ : Settled) :\n    (∃ τ : Picks, τ.Extends σ ∧ NeverBroke (p.spend (safeRight p σ)) τ) ∧\n      ∀ x, (∃ τ : Picks, τ.Extends σ ∧ NeverBroke (p.spend x) τ) → x ≤ safeRight p σ"
+  },
+  "Rainproof.worstAlways_spec": {
+    "says": "Check 3 with open choices, whatever the user chooses later, is exact.",
+    "lean": "theorem worstAlways_spec (p : Plan) (h : p.valid) (σ : Settled) :\n    (∃ τ : Picks, τ.Extends σ ∧ ∃ b ∈ p.branches τ, b.final = worstAlways p σ) ∧\n      ∀ τ : Picks, τ.Extends σ → ∀ b ∈ p.branches τ, worstAlways p σ ≤ b.final"
+  },
+  "Rainproof.worstRight_spec": {
+    "says": "Check 3 with open choices, with the right choices, is exact.",
+    "lean": "theorem worstRight_spec (p : Plan) (h : p.valid) (σ : Settled) :\n    (∃ τ : Picks, τ.Extends σ ∧ ∀ b ∈ p.branches τ, worstRight p σ ≤ b.final) ∧\n      ∀ τ : Picks, τ.Extends σ → ∃ b ∈ p.branches τ, b.final ≤ worstRight p σ"
+  },
+  "Rainproof.rulesAlways_iff": {
+    "says": "Check 7 with open choices, whatever the user chooses later, is exact.",
+    "lean": "theorem rulesAlways_iff (p : Plan) (h : p.valid) (σ : Settled) :\n    rulesAlways p σ = true ↔ ∀ τ : Picks, τ.Extends σ → RulesHold p τ"
+  },
+  "Rainproof.rulesRight_iff": {
+    "says": "Check 7 with open choices, with the right choices, is exact.",
+    "lean": "theorem rulesRight_iff (p : Plan) (h : p.valid) (σ : Settled) :\n    rulesRight p σ = true ↔ ∃ τ : Picks, τ.Extends σ ∧ RulesHold p τ"
+  },
+  "Rainproof.plain_low": {
+    "says": "Nothing changes for a plan without the new parts. Its lowest balances are those approved at M2.",
+    "lean": "theorem plain_low (b : Branch) (h : b.Plain) (d : Day) : b.low d = b.simpleLow d"
+  },
+  "Rainproof.plain_final": {
+    "says": "The same for final money.",
+    "lean": "theorem plain_final (b : Branch) (h : b.Plain) :\n    b.final = b.simple (b.stop - b.start + 1).toNat - b.owed"
+  },
+  "Rainproof.cent_today": {
+    "says": "A cent more today is worth at least a cent on every later day. So whoever can do without an amount can do without any smaller one.",
+    "lean": "theorem cent_today (p : Plan) (h : p.valid) {τ : Picks} {q : Path} (hq : q ∈ p.tree.paths τ)\n    (x y : Cents) (le : x ≤ y) (d : Day) :\n    ((p.spend y).branch q).low d + (y - x) ≤ ((p.spend x).branch q).low d"
+  },
+  "Rainproof.safeOwnAlways_spec": {
+    "says": "Safe to spend without the overdraft, whatever the user chooses later, is exact.",
+    "lean": "theorem safeOwnAlways_spec (p : Plan) (h : p.valid) (σ : Settled) :\n    (∀ τ : Picks, τ.Extends σ → NeverOverdrawn (p.spend (safeOwnAlways p σ)) τ) ∧\n      ∀ x, (∀ τ : Picks, τ.Extends σ → NeverOverdrawn (p.spend x) τ) → x ≤ safeOwnAlways p σ"
+  },
+  "Rainproof.safeOwnRight_spec": {
+    "says": "Safe to spend without the overdraft, with the right choices, is exact.",
+    "lean": "theorem safeOwnRight_spec (p : Plan) (h : p.valid) (σ : Settled) :\n    (∃ τ : Picks, τ.Extends σ ∧ NeverOverdrawn (p.spend (safeOwnRight p σ)) τ) ∧\n      ∀ x, (∃ τ : Picks, τ.Extends σ ∧ NeverOverdrawn (p.spend x) τ) → x ≤ safeOwnRight p σ"
+  },
+  "Rainproof.tax_spec": {
+    "says": "`tax` is the exact tax, rounded up to a whole number.",
+    "lean": "theorem tax_spec (bands : List Band) (h : bandsValid bands) (income : Nat) :\n    exactTax bands income ≤ tax bands income ∧\n      (tax bands income : Rat) < exactTax bands income + 1"
+  },
+  "Rainproof.tax_keep": {
+    "says": "Earning more never leaves the user with less.",
+    "lean": "theorem tax_keep (bands : List Band) (h : bandsValid bands) (x y : Nat) (le : x ≤ y) :\n    (x : Int) - tax bands x ≤ y - tax bands y"
+  },
+  "Rainproof.fixes_work": {
+    "says": "Every fix that is offered works. Whatever changes were tried, those that the program offers give a plan that can be used and that never goes broke: whatever the user chooses later when the mode is `worst`, and with the right choices when it is `right`.",
+    "lean": "theorem fixes_work (mode : Mode) (p : Plan) (σ : Settled) (tries : List Change) (c : Change)\n    (h : c ∈ fixes mode p σ tries) :\n    (c.plan p).valid ∧ match mode with\n      | .worst => ∀ τ : Picks, τ.Extends (c.picks σ) → NeverBroke (c.plan p) τ\n      | .right => ∃ τ : Picks, τ.Extends (c.picks σ) ∧ NeverBroke (c.plan p) τ"
+  },
+  "Rainproof.checkRange_yes": {
+    "says": "Check 8: a yes is right. At every rate in the ranges, and whatever the user chooses at open choices, the plan never goes broke, keeps every rule and ends with at least `least`.",
+    "lean": "theorem checkRange_yes (p : Plan) (h : p.valid) (ranges : List Range)\n    (valid : ∀ r ∈ ranges, r.valid) (σ : Settled) (least : Cents)\n    (yes : checkRange p ranges σ least = .yes) :\n    ∀ rates, Inside ranges rates → ∀ τ : Picks, τ.Extends σ →\n      Holds (p.at ranges rates) τ least"
+  },
+  "Rainproof.checkRange_no": {
+    "says": "Check 8: a no is right. The rates lie in the ranges, and there the plan goes broke, breaks a rule or ends with less, for some choices that the user can still make.",
+    "lean": "theorem checkRange_no (p : Plan) (ranges : List Range) (σ : Settled) (least : Cents)\n    (rates : List Rat) (no : checkRange p ranges σ least = .no rates) :\n    Inside ranges rates ∧ ∃ τ : Picks, τ.Extends σ ∧ ¬ Holds (p.at ranges rates) τ least"
+  },
+  "Rainproof.surely_spec": {
+    "says": "The worst case of a range. At every rate in the ranges, and whatever the user chooses at open choices, every branch ends with at least this.",
+    "lean": "theorem surely_spec (p : Plan) (h : p.valid) (ranges : List Range)\n    (valid : ∀ r ∈ ranges, r.valid) (σ : Settled) :\n    ∀ rates, Inside ranges rates → ∀ τ : Picks, τ.Extends σ →\n      ∀ b ∈ (p.at ranges rates).branches τ, surely (p.lookAtAll ranges σ) ≤ b.final"
+  },
+  "Rainproof.lookAt_spec": {
+    "says": "What a range does to one branch. At every rate in the ranges, final money lies between two bounds, and each comes with an amount that is really reached, at rates that are shown. When the bound and that amount are the same, no rate gives less, or more.",
+    "lean": "theorem lookAt_spec (p : Plan) (h : p.valid) (ranges : List Range)\n    (valid : ∀ r ∈ ranges, r.valid) (cuts : Nat) (seen : PathRange) {τ : Picks} {q : Path}\n    (hq : q ∈ p.tree.paths τ) (look : p.lookAt p.weeks ranges cuts q = seen) :\n    (∀ rates, Inside ranges rates → seen.low.bound ≤ (p.branchAt ranges rates q).final ∧\n        (p.branchAt ranges rates q).final ≤ -seen.top.bound) ∧\n      (Inside ranges seen.low.rates ∧ (p.branchAt ranges seen.low.rates q).final = seen.low.best) ∧\n      Inside ranges seen.top.rates ∧\n        (p.branchAt ranges seen.top.rates q).final = -seen.top.best"
+  },
+  "Rainproof.best_some": {
+    "says": "Check 9 is exact. The choices found keep to what is settled, are allowed, and no other allowed choices do better.",
+    "lean": "theorem best_some (g : Goal) (p : Plan) (h : p.valid) (wishes : List Wish) (σ : Settled) (τ : Picks)\n    (found : best g p wishes σ = some τ) :\n    τ.Extends σ ∧ g.Allowed p τ ∧\n      ∀ ρ : Picks, ρ.Extends σ → g.Allowed p ρ → g.score p wishes ρ ≤ g.score p wishes τ"
+  },
+  "Rainproof.best_none": {
+    "says": "When nothing is found, nothing is allowed.",
+    "lean": "theorem best_none (g : Goal) (p : Plan) (h : p.valid) (wishes : List Wish) (σ : Settled)\n    (found : best g p wishes σ = none) : ∀ ρ : Picks, ρ.Extends σ → ¬ g.Allowed p ρ"
+  },
+  "Rainproof.bestWithin_some": {
+    "says": "The goal with a limit. The choices found keep to what is settled, to the rules and to the limit. No others within the limit have a higher average than the bound. So when the score is the bound, they are the best.",
+    "lean": "theorem bestWithin_some (p : Plan) (h : p.valid) (wishes : List Wish) (most : Rat) (σ : Settled)\n    (size : Nat) (w : Within) (found : bestWithin p wishes most σ size = some w) :\n    w.picks.Extends σ ∧ AllowedWithin p most w.picks ∧ w.score = p.wealth wishes w.picks ∧\n      ∀ ρ : Picks, ρ.Extends σ → AllowedWithin p most ρ → p.wealth wishes ρ ≤ w.bound"
+  },
+  "Rainproof.bestWithin_none": {
+    "says": "When nothing is found within the limit, nothing is within it.",
+    "lean": "theorem bestWithin_none (p : Plan) (h : p.valid) (wishes : List Wish) (most : Rat) (σ : Settled)\n    (size : Nat) (found : bestWithin p wishes most σ size = none) :\n    ∀ ρ : Picks, ρ.Extends σ → ¬ AllowedWithin p most ρ"
+  },
+  "Rainproof.parse_print": {
+    "says": "Any document comes back the same. This covers a plan that is not finished yet, and the parts of a file that no check uses, such as the names of choices.",
+    "lean": "theorem parse_print (d : Doc) : Doc.parse d.print = .ok d"
+  },
+  "Rainproof.decode_encode": {
+    "says": "Check 10, for every plan. A valid plan that can be written is read back exactly: every amount, date, name, rule, wish and range, and which choices look alike.",
+    "lean": "theorem decode_encode (s : Saved) (valid : s.plan.valid) (fits : File.Saved.fits s) :\n    decode (encode s) = .ok s"
+  },
+  "Rainproof.decode_again": {
+    "says": "Check 10, for every file. If a file can be opened, then saving what it holds and opening that again gives the same.",
+    "lean": "theorem decode_again (file : String) (s : Saved) (h : decode file = .ok s) :\n    decode (encode s) = .ok s"
+  },
+  "Rainproof.timesDown_spec": {
+    "says": "`timesDown` is the exact product, rounded down to a whole number.",
+    "lean": "theorem timesDown_spec (amount : Nat) (share : Rat) (h : 0 ≤ share) :\n    (timesDown amount share : Rat) ≤ amount * share ∧\n      amount * share < timesDown amount share + 1"
+  },
+  "Rainproof.timesUp_spec": {
+    "says": "`timesUp` is the exact product, rounded up to a whole number.",
+    "lean": "theorem timesUp_spec (amount : Nat) (share : Rat) (h : 0 ≤ share) :\n    amount * share ≤ timesUp amount share ∧\n      (timesUp amount share : Rat) < amount * share + 1"
+  },
+  "Rainproof.logic_sound": {
+    "says": "The logic of a plan is sound. Where everything that is given is true, everything that is proved from it is true. This covers every sentence about every part, with or without open ends.",
+    "lean": "theorem logic_sound (p : Plan) (σ : Settled) : (p.logic σ).Sound"
+  },
+  "Rainproof.logic_complete": {
+    "says": "The logic of a plan is complete where nothing is open. What is true whatever the user picks can be proved from nothing.",
+    "lean": "theorem logic_complete (p : Plan) (σ : Settled) (a : PlanContext) (closed : ∀ s, a.vars s → False)\n    (Δ : List (Sentence (Part a.sign a.vars)))\n    (whole : ∀ φ ∈ Δ, Whole (φ.term.close (blank a.vars))) :\n    (p.logic σ).Complete (a := a) [] Δ"
+  },
+  "Rainproof.logic_complete_open": {
+    "says": "What follows from promises can be proved from them. Several people promise things about the open ends of a plan, and they can keep these promises. If a claim then holds in the whole plan, however they keep them, it is proved from the promises.",
+    "lean": "theorem logic_complete_open (p : Plan) (σ : Settled) (a : PlanContext)\n    (lists : a.vars .forest → False) (Γ : List (Sentence (Part a.sign a.vars)))\n    (promises : ∀ φ ∈ Γ, φ.IsPromise) (c : Claim) (t : Part a.sign a.vars .tree)\n    (whole : Whole (t.close (blank a.vars))) :\n    (p.logic σ).Complete (a := a) Γ [.sure c t]"
+  },
+  "Rainproof.parts_exact": {
+    "says": "What each part must promise is exact. When the parts that several people made are put together, a claim about the whole plan is as true as the promises that `Part.needs` lists, taken together. No promise is missing, and none asks for more than the claim needs.",
+    "lean": "theorem parts_exact (p : Plan) (σ : Settled) {a b : PlanContext} (lists : a.vars .forest → False)\n    (closed : ∀ s, b.vars s → False) (f : a.Map b) (c : Claim) (t : Part a.sign a.vars .tree)\n    (whole : Whole ((t.fill f.sign f.vars).close (blank b.vars))) :\n    (p.logic σ).entailment.proves [] ((p.logic σ).translate f [.sure c t]) =\n      (p.logic σ).entailment.proves [] ((p.logic σ).translate f (t.needs σ c))"
+  },
+  "Rainproof.checks_proved": {
+    "says": "The checks answer what can be proved. *Whatever the user chooses later* is: the claim is proved. *With the right choices* is: that the claim may fail is not proved. What is safe to spend is how far the truth value of \"never broke\" reaches.",
+    "lean": "theorem checks_proved (p : Plan) (h : p.valid) (σ : Settled) :\n    (always p σ = true ↔ p.Proved σ 0 (.sure .neverBroke p.term)) ∧\n    (withRightChoices p σ = true ↔ ¬ p.Proved σ 0 (.risk .neverBroke p.term)) ∧\n    (∀ x, x ≤ safeAlways p σ ↔ p.Proved σ x (.sure .neverBroke p.term)) ∧\n    (∀ x, x ≤ safeRight p σ ↔ ¬ p.Proved σ x (.risk .neverBroke p.term)) ∧\n    (∀ x, x ≤ safeOwnAlways p σ ↔ p.Proved σ x (.sure .neverOverdrawn p.term)) ∧\n    (∀ x, x ≤ safeOwnRight p σ ↔ ¬ p.Proved σ x (.risk .neverOverdrawn p.term)) ∧\n    (∀ least, least ≤ worstAlways p σ ↔ p.Proved σ 0 (.sure (.endsWith least) p.term)) ∧\n    (∀ least, least ≤ worstRight p σ ↔ ¬ p.Proved σ 0 (.risk (.endsWith least) p.term)) ∧\n    (rulesAlways p σ = true ↔ p.Proved σ 0 (.sure (.keeps p.rules) p.term)) ∧\n    (rulesRight p σ = true ↔ ¬ p.Proved σ 0 (.risk (.keeps p.rules) p.term))"
+  },
+  "Rainproof.settled_checks_proved": {
+    "says": "The same when every choice is made, for the chance of going broke, average final money and debts.",
+    "lean": "theorem settled_checks_proved (p : Plan) (h : p.valid) (τ : Picks) :\n    (∀ low high, low ≤ chanceBroke p τ ∧ chanceBroke p τ ≤ high ↔\n      p.Proved τ.settled 0 (.average (.fails .neverBroke) low high p.term)) ∧\n    (∀ low high, low ≤ average p τ ∧ average p τ ≤ high ↔\n      p.Proved τ.settled 0 (.average .final low high p.term)) ∧\n    (∀ id, paidInPlan p τ id = true ↔ p.Proved τ.settled 0 (.sure (.paid id) p.term)) ∧\n    (∀ id, clears p τ id = true ↔ p.Proved τ.settled 0 (.sure (.clears id) p.term))"
+  },
+  "Rainproof.range_proved": {
+    "says": "Any rate in the range. A yes means that the claim is proved at every rate. A no comes with rates at which it is not.",
+    "lean": "theorem range_proved (p : Plan) (h : p.valid) (ranges : List Range) (valid : ∀ r ∈ ranges, r.valid)\n    (σ : Settled) (least : Cents) :\n    (checkRange p ranges σ least = .yes → ∀ rates, Inside ranges rates →\n      (p.at ranges rates).Proved σ 0 (.sure ((p.at ranges rates).good least) (p.at ranges rates).term)) ∧\n    ∀ rates, checkRange p ranges σ least = .no rates → Inside ranges rates ∧\n      ¬ (p.at ranges rates).Proved σ 0\n        (.sure ((p.at ranges rates).good least) (p.at ranges rates).term)"
+  },
+  "Rainproof.best_none_proved": {
+    "says": "No plan is found only when there is none. It is then proved that, whatever the user picks, what the goal asks may fail.",
+    "lean": "theorem best_none_proved (g : Goal) (p : Plan) (h : p.valid) (wishes : List Wish) (σ : Settled) :\n    best g p wishes σ = none ↔ p.Proved σ 0 (.risk (g.claim p) p.term)"
+  },
+  "Rainproof.alike_sound": {
+    "says": "The logic of alike choices is sound. Where everything that is given is true, everything that is proved from it is true. This covers every way in which choices may look alike, and plans with open ends.",
+    "lean": "theorem alike_sound (p : Plan) : p.alike.Sound"
+  },
+  "Rainproof.alike_complete": {
+    "says": "It is complete where nothing is open. What is true whatever the user picks for each look can be proved from nothing.",
+    "lean": "theorem alike_complete (p : Plan) (a : AlikeContext) (closed : ∀ s, a.vars s → False)\n    (Δ : List (Sentence (Part a.sign.words a.vars)))\n    (full : ∀ φ ∈ Δ, Full (φ.term.close (blank a.vars))) : p.alike.Complete (a := a) [] Δ"
+  },
+  "Rainproof.alike_complete_open": {
+    "says": "What follows from promises can be proved from them, also when choices look alike.",
+    "lean": "theorem alike_complete_open (p : Plan) (a : AlikeContext) (lists : a.vars .forest → False)\n    (Γ : List (Sentence (Part a.sign.words a.vars))) (promises : ∀ φ ∈ Γ, φ.IsPromise) (c : Claim)\n    (t : Part a.sign.words a.vars .tree) (full : Full (t.close (blank a.vars))) :\n    p.alike.Complete (a := a) Γ [.sure c t]"
+  },
+  "Rainproof.alike_proved": {
+    "says": "Proved means true for everybody who picks by looks. An outlook `o` says that a claim is sure, that it may fail, or between which numbers an average lies. It is proved about the plan exactly when it is right whatever the user picks for each look.",
+    "lean": "theorem alike_proved (p : Plan) (h : p.valid) (looks : Looks) (σ : Settled) (x : Cents) (o : Outlook) :\n    p.ProvedSeeing looks σ x ⟨.tree, .tree o, p.term⟩ ↔\n      ∀ ρ : Picks, ρ.Extends σ → o.On (p.spend x) (p.tree.paths (ρ.seeing looks))"
+  },
+  "Rainproof.alike_changes": {
+    "says": "What changes when choices look alike. Everything that is proved for a user who can tell all choices apart stays proved. If no two choices of the plan look alike, nothing else is proved. If some do, but no way through the plan meets two of them, nothing else is proved about what holds on every branch.",
+    "lean": "theorem alike_changes (p : Plan) (h : p.valid) (looks : Looks) (σ : Settled) (x : Cents) :\n    (∀ φ, p.Proved (σ.seeing looks) x φ → p.ProvedSeeing looks σ x φ) ∧\n    ((∀ a ∈ p.tree.choices, ∀ b ∈ p.tree.choices, looks a = looks b → a = b) → ∀ o : Outlook,\n      (p.ProvedSeeing looks σ x ⟨.tree, .tree o, p.term⟩ ↔\n        p.Proved (σ.seeing looks) x ⟨.tree, .tree o, p.term⟩)) ∧\n    (p.tree.NeverTwice looks → ∀ c : Claim,\n      (p.ProvedSeeing looks σ x (.sure c p.term) ↔ p.Proved (σ.seeing looks) x (.sure c p.term)))"
+  },
+  "Rainproof.alike_branches": {
+    "says": "The same branches can happen when choices look alike, at any rates, if no way through the plan meets two of them. So what holds on every branch, whatever the user chooses later, is the same as for somebody who can tell all choices apart. This covers check 8 too.",
+    "lean": "theorem alike_branches (p : Plan) (looks : Looks) (once : p.tree.NeverTwice looks) (σ : Settled)\n    (ranges : List Range) (rates : List Rat) (b : Branch) :\n    (∃ ρ : Picks, ρ.Extends σ ∧ b ∈ (p.at ranges rates).branches (ρ.seeing looks)) ↔\n      ∃ τ : Picks, τ.Extends (σ.seeing looks) ∧ b ∈ (p.at ranges rates).branches τ"
+  },
+  "Rainproof.alike_checks": {
+    "says": "The checks are exact when choices look alike. They say what the user can reach with the right choices, if they pick the same at choices that look alike.",
+    "lean": "theorem alike_checks (p : Plan) (h : p.valid) (looks : Looks) (σ : Settled) :\n    (withAlikeChoices p looks σ = true ↔\n      ∃ ρ : Picks, ρ.Extends σ ∧ NeverBroke p (ρ.seeing looks)) ∧\n    (∀ x, x ≤ safeAlike p looks σ ↔\n      ∃ ρ : Picks, ρ.Extends σ ∧ NeverBroke (p.spend x) (ρ.seeing looks)) ∧\n    (∀ x, x ≤ safeOwnAlike p looks σ ↔\n      ∃ ρ : Picks, ρ.Extends σ ∧ NeverOverdrawn (p.spend x) (ρ.seeing looks)) ∧\n    (∀ least, least ≤ worstAlike p looks σ ↔\n      ∃ ρ : Picks, ρ.Extends σ ∧ ∀ b ∈ p.branches (ρ.seeing looks), least ≤ b.final) ∧\n    (rulesAlike p looks σ = true ↔ ∃ ρ : Picks, ρ.Extends σ ∧ RulesHold p (ρ.seeing looks))"
+  },
+  "Rainproof.alike_best": {
+    "says": "Check 9 is exact when choices look alike. The picks that are found keep what is settled, they are allowed, and no other allowed picks do better. If none are found, none are allowed.",
+    "lean": "theorem alike_best (g : Goal) (p : Plan) (h : p.valid) (wishes : List Wish) (looks : Looks) (σ : Settled) :\n    (∀ ρ, bestAlike g p wishes looks σ = some ρ → ρ.Extends σ ∧ g.Allowed p (ρ.seeing looks) ∧\n      ∀ ρ' : Picks, ρ'.Extends σ → g.Allowed p (ρ'.seeing looks) →\n        g.score p wishes (ρ'.seeing looks) ≤ g.score p wishes (ρ.seeing looks)) ∧\n    (bestAlike g p wishes looks σ = none →\n      ∀ ρ : Picks, ρ.Extends σ → ¬ g.Allowed p (ρ.seeing looks))"
+  },
+  "Rainproof.alike_checks_proved": {
+    "says": "The checks answer what can be proved, also when choices look alike. *With the right choices* is: that the claim may fail is not proved. *No plan is found* is: it is proved that what the goal asks may fail.",
+    "lean": "theorem alike_checks_proved (p : Plan) (h : p.valid) (looks : Looks) (σ : Settled) :\n    (withAlikeChoices p looks σ = true ↔ ¬ p.ProvedSeeing looks σ 0 (.risk .neverBroke p.term)) ∧\n    (∀ x, x ≤ safeAlike p looks σ ↔ ¬ p.ProvedSeeing looks σ x (.risk .neverBroke p.term)) ∧\n    (∀ x, x ≤ safeOwnAlike p looks σ ↔ ¬ p.ProvedSeeing looks σ x (.risk .neverOverdrawn p.term)) ∧\n    (∀ least, least ≤ worstAlike p looks σ ↔ ¬ p.ProvedSeeing looks σ 0 (.risk (.endsWith least) p.term)) ∧\n    (rulesAlike p looks σ = true ↔ ¬ p.ProvedSeeing looks σ 0 (.risk (.keeps p.rules) p.term)) ∧\n    (∀ g wishes, bestAlike g p wishes looks σ = none ↔\n      p.ProvedSeeing looks σ 0 (.risk (g.claim p) p.term))"
+  },
+  "Rainproof.decode_fits": {
+    "says": "Opening a file checks what these answers rest on. The plan is valid, no way through it meets two choices that look alike, and a pick at one choice is there at every choice that looks like it.",
+    "lean": "theorem decode_fits (file : String) (s : Saved) (h : decode file = .ok s) :\n    s.plan.valid ∧ s.plan.tree.NeverTwice s.looks ∧\n      ∀ id, s.picks.lookup (s.looks id) = s.picks.lookup id"
+  }
+}

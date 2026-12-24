@@ -1,0 +1,509 @@
+// The parts of the page that only move text around, without a browser. Ported from the original's web/tests.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { missing, root } from "./original.mjs";
+import { calendarFile } from "../interface/calendar.ts";
+import { applyFix } from "../interface/fixes.ts";
+import { begin, change, pause, redo, undo } from "../interface/history.ts";
+import { layOut } from "../interface/layout.ts";
+import * as edit from "../interface/plan.ts";
+import { template, templateNames } from "../interface/templates.ts";
+import { amountOf, dayNumber, dayText, monthStarts, percent, roundSteps, solid, units } from "../interface/scale.ts";
+
+const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const readOriginal = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
+const words = read("../interface/text.en.json");
+const ana = () => edit.newWork(edit.tidyPlan(read("../interface/example.json")), "Ana's plan");
+const today = "2027-03-01";
+const next = (work, turns = []) => edit.stretchAt(work.plan.tree, turns).next;
+const labels = (work, turns = []) => edit.branchesOf(next(work, turns)).map((b) => b.label);
+const numbers = (work) => {
+  const [branchings, loans] = [[], []];
+  edit.everyStretch(work.plan.tree, (s) => {
+    if (s.next.kind !== "stop") branchings.push(s.next.id);
+    for (const i of s.items) if (i.kind === "loan") loans.push(i.id);
+  });
+  return { branchings, loans };
+};
+const distinct = (list) => assert.equal(new Set(list).size, list.length, String(list));
+
+test("a change leaves the old plan as it was", () => {
+  const work = ana();
+  const before = structuredClone(work);
+  edit.changeItem(work, [], 0, { amount: "1" });
+  edit.removeBranches(work, [], [0]);
+  edit.copyBranch(work, [], 3, "Copy");
+  assert.deepEqual(work, before);
+});
+
+test("a copy has numbers of its own, and its loan items follow", () => {
+  let work = ana();
+  const loan = { ...edit.newItem(work.plan, [3], "repay-early", today), day: "2027-05-01" };
+  assert.equal(loan.loan, 1);
+  work = edit.addItem(work, [3], loan);
+  work = edit.copyBranch(work, [], 3, "Another loan");
+  const { branchings, loans } = numbers(work);
+  distinct(branchings);
+  distinct(loans);
+  assert.equal(branchings.length, 5);
+  assert.deepEqual(
+    edit.stretchAt(work.plan.tree, [4]).items.map((i) => i.id ?? i.loan),
+    [2, 2],
+  );
+  assert.equal(labels(work).at(-1), "Another loan");
+});
+
+test("a pick follows its option when others move or go", () => {
+  const work = edit.pick(ana(), 1, 2);
+  const picked = (w) => labels(w)[w.picks[1]];
+  const name = picked(work);
+  assert.equal(picked(edit.moveBranch(work, [], 2, 0)), name);
+  assert.equal(picked(edit.moveBranch(work, [], 0, 3)), name);
+  assert.equal(picked(edit.removeBranches(work, [], [0, 1])), name);
+  assert.deepEqual(edit.removeBranches(work, [], [2]).picks, {});
+  assert.deepEqual(edit.removeNext(work, []).picks, {});
+});
+
+test("the last option cannot be removed", () => {
+  const work = ana();
+  assert.equal(edit.removeBranches(work, [], [0, 1, 2, 3]), work);
+});
+
+test("a choice that is put in between keeps what follows", () => {
+  const work = edit.branchOut(ana(), [1], "choice", ["One", "Two"]);
+  assert.deepEqual(labels(work, [1]), ["One", "Two"]);
+  assert.deepEqual(labels(work, [1, 0]), ["The client pays", "The client does not pay"]);
+  assert.equal(next(work, [1, 1]).kind, "stop");
+  distinct(numbers(work).branchings);
+});
+
+test("an open choice reaches all its options, and a pick only one", () => {
+  const work = ana();
+  assert.ok([0, 1, 2, 3].every((n) => edit.isReached(work, [n])));
+  const picked = edit.pick(work, 1, 1);
+  assert.deepEqual([0, 1, 2, 3].map((n) => edit.isReached(picked, [n])), [false, true, false, false]);
+  assert.ok(edit.isReached(picked, [1, 1]));
+});
+
+test("a foreign currency brings a rate to fill in, and an empty one goes again", () => {
+  let work = edit.newWork(edit.emptyPlan("2027-01-01", "2027-12-31", "EUR"));
+  work = edit.addItem(work, [], edit.newItem(work.plan, [], "income", today));
+  work = edit.changeItem(work, [], 0, { currency: "USD" });
+  assert.deepEqual(work.plan.quotes, [{ currency: "USD", units: "", feePercent: "0" }]);
+  const typed = edit.changeQuote(work, "USD", { units: "1.0690" });
+  assert.equal(edit.changeItem(typed, [], 0, { currency: null }).plan.quotes[0].units, "1.0690");
+  assert.deepEqual(edit.changeItem(work, [], 0, { currency: null }).plan.quotes, []);
+});
+
+test("fixes change only what they name", () => {
+  const work = edit.pick(ana(), 1, 1);
+  const fixed = (fix) => applyFix(work, { rules: true, ...fix });
+  const more = fixed({ kind: "add-money", amount: "400.01", opening: "1500.01" });
+  assert.deepEqual(more, { ...work, plan: { ...work.plan, opening: "1500.01" } });
+  assert.deepEqual(fixed({ kind: "pick", choice: 1, option: 0 }).picks, { 1: 0 });
+  assert.equal(labels(fixed({ kind: "drop", choice: 1, options: [0, 2] })).length, 2);
+  const moved = fixed({ kind: "move", turns: [], item: 0, day: "2027-03-02", until: "2027-05-02" });
+  const [{ day, until }] = moved.plan.tree.items;
+  assert.deepEqual([day, until], ["2027-03-02", "2027-05-02"]);
+});
+
+test("the places that Lean names are found", () => {
+  const at = edit.readPlace;
+  assert.deepEqual(at("plan.opening"), { at: "plan", field: "opening" });
+  assert.deepEqual(at("plan.quotes[1].units"), { at: "quote", n: 1, field: "units" });
+  assert.deepEqual(at("plan.tree.items[0].amount"), {
+    at: "item", turns: [], item: 0, field: "amount",
+  });
+  assert.deepEqual(at("plan.tree.next.options[2].tree.next.outcomes[1].tree.items[3].day"), {
+    at: "item", turns: [2, 1], item: 3, field: "day",
+  });
+  assert.deepEqual(at("plan.tree.next.options[2].tree.next.outcomes[1].weight"), {
+    at: "branch", turns: [2, 1], field: "weight",
+  });
+  assert.deepEqual(at("plan.tree.next.options[2].tree.next.day"), {
+    at: "next", turns: [2], field: "day",
+  });
+  assert.equal(at("picks[0]"), null);
+});
+
+test("the places of the bank's terms and the tax bands are found", () => {
+  const at = edit.readPlace;
+  assert.deepEqual(at("plan.bank.overdraft"), { at: "bank", field: "overdraft" });
+  assert.deepEqual(at("plan.taxYear.day"), { at: "tax", field: "day" });
+  assert.deepEqual(at("plan.taxYear.bands[2].above"), { at: "band", n: 2, field: "above" });
+});
+
+/* ---------- Choices that look alike ---------- */
+
+/** Which of two courses, without knowing where she will live. */
+const course = () => edit.workOf(readOriginal("examples/alike/course.json"));
+/** Ana's four plans, after a sign that she may not have. */
+const sign = () => edit.workOf(readOriginal("examples/alike/sign.json"));
+const [north, south] = [2, 3];
+const choices = (work) => edit.choicesOf(work.plan.tree).map((found) => found.choice);
+const could = (work, id) => edit.couldBeAlike(work, id).map((found) => found.choice.id);
+
+test("choices can look alike if they are the same, after an event", () => {
+  const apart = { ...course(), alike: [] };
+  assert.deepEqual([could(apart, north), could(apart, south)], [[south], [north]]);
+  const other = [
+    edit.changeNext(apart, [0], { day: "2027-03-02" }),
+    edit.changeBranch(apart, [0, 1], { label: "A course in the west" }),
+    edit.moveBranch(apart, [0], 0, 1),
+    edit.addBranch(apart, [0], "No course"),
+  ];
+  for (const work of other) assert.deepEqual([could(work, north), could(work, south)], [[], []]);
+  // What a choice is called and what comes after it are no reason to tell it from another one.
+  assert.deepEqual(could(edit.changeNext(apart, [0], { what: "Where?" }), north), [south]);
+  // After two options of one choice, the user knows where they are. After a choice, they know that it is over.
+  const own = edit.copyBranch(edit.branchOut(ana(), [0], "choice", ["One", "Two"]), [], 0, "Copy");
+  const [, first, copy] = choices(own).map((c) => c.id);
+  assert.deepEqual([could(own, first), could(own, copy)], [[], []]);
+  const twice = edit.branchOut(apart, [0, 0], "choice", labels(apart, [0]));
+  const later = edit.changeNext(twice, [0, 0], { day: choices(apart)[0].day });
+  assert.deepEqual(could(later, choices(later)[1].id), [south]);
+  // Both of them could look like the one in the south, but not at the same time.
+  const both = edit.setAlike(later, north, south, true);
+  assert.deepEqual(could(both, choices(later)[1].id), []);
+  assert.deepEqual(could(both, south), [north]);
+});
+
+test("a pick at one choice counts at all that look like it", () => {
+  const apart = edit.pick({ ...course(), alike: [] }, south, 1);
+  assert.deepEqual(apart.picks, { [south]: 1 });
+  // The choice that is open in the form says what is picked.
+  assert.deepEqual(edit.setAlike(apart, south, north, true).picks, { [north]: 1, [south]: 1 });
+  assert.deepEqual(edit.setAlike(apart, north, south, true).picks, {});
+  const alike = edit.pick(course(), south, 0);
+  assert.deepEqual(alike.picks, { [north]: 0, [south]: 0 });
+  assert.deepEqual(edit.pick(alike, north, null).picks, {});
+  // They keep their pick when they look different again.
+  const again = edit.setAlike(alike, north, south, false);
+  assert.deepEqual([again.alike, again.picks], [[], alike.picks]);
+});
+
+test("groups of choices grow, join and fall apart", () => {
+  const work = { ...course(), alike: [[1, 2], [5, 6], [8, 9]] };
+  const set = (a, b, there) => edit.setAlike(work, a, b, there).alike;
+  assert.deepEqual(set(2, 3, true), [[1, 2, 3], [5, 6], [8, 9]]);
+  assert.deepEqual(set(9, 1, true), [[8, 9, 1, 2], [5, 6]]);
+  assert.deepEqual(set(3, 4, true), [[1, 2], [5, 6], [8, 9], [3, 4]]);
+  assert.deepEqual(set(1, 2, true), work.alike);
+  assert.deepEqual(set(5, 6, false), [[1, 2], [8, 9]]);
+  assert.deepEqual(edit.setAlike({ ...work, alike: [[1, 2, 3]] }, 1, 3, false).alike, [[1, 2]]);
+  assert.deepEqual([1, 6, 9, 3].map((id) => edit.groupName(work, id)), ["A", "B", "C", null]);
+  assert.equal(edit.groupName({ alike: [[1, 2]] }, 2), "");
+  const many = { alike: Array.from({ length: 28 }, (_, n) => [2 * n, 2 * n + 1]) };
+  assert.deepEqual([50, 52, 55].map((id) => edit.groupName(many, id)), ["Z", "AA", "BB"]);
+});
+
+test("the day and the options change at all choices that look alike", () => {
+  const work = edit.pick(course(), north, 1);
+  const name = (w, id) => choices(w).find((c) => c.id === id).options[w.picks[id]]?.label;
+  const changed = [
+    edit.changeNext(work, [1], { day: "2027-03-20" }),
+    edit.changeBranch(work, [1, 1], { label: "A course by the sea" }),
+    edit.moveBranch(work, [0], 0, 1),
+    edit.addBranch(work, [1], "No course"),
+    edit.copyBranch(work, [0], 1, "The same course again"),
+    edit.removeBranches(work, [1], [0]),
+  ];
+  for (const w of changed) {
+    const [a, b] = choices(w);
+    assert.deepEqual([a.day, a.options.map((o) => o.label)], [b.day, b.options.map((o) => o.label)]);
+    assert.notDeepEqual([a, b], choices(work));
+    assert.deepEqual(w.alike, work.alike);
+    assert.equal(name(w, north), name(w, south));
+    assert.ok(name(w, north) !== "A course in the north");
+    distinct(numbers(w).branchings);
+  }
+  // Without the option that was picked, both are open again.
+  assert.deepEqual(edit.removeBranches(work, [0], [1]).picks, {});
+  // Their names and what comes after them stay their own.
+  const named = edit.changeNext(work, [1], { what: "Where to?" });
+  assert.deepEqual(choices(named).map((c) => c.what), ["Which course does Ana book?", "Where to?"]);
+  assert.equal(edit.nameOf(named, choices(named)[0]), "Which course does Ana book? / Where to?");
+  const bill = edit.addItem(work, [0, 0], edit.newItem(work.plan, [0, 0], "bill", today));
+  assert.equal(edit.stretchAt(bill.plan.tree, [1, 0]).items.length, 1);
+  assert.equal(edit.stretchAt(bill.plan.tree, [0, 0]).items.length, 1);
+});
+
+test("a copy looks like its choice, and a choice that goes leaves its group", () => {
+  const west = edit.copyBranch(edit.pick(course(), north, 1), [], 0, "She will live in the west");
+  const copy = choices(west)[2].id;
+  assert.deepEqual([west.alike, west.picks], [[[north, south, copy]], { [north]: 1, [south]: 1, [copy]: 1 }]);
+  assert.deepEqual(edit.removeBranches(west, [], [0]).alike, [[south, copy]]);
+  assert.deepEqual(edit.removeBranches(course(), [], [0]).alike, []);
+  assert.deepEqual(edit.removeNext(course(), [1]).alike, []);
+  assert.deepEqual(edit.removeNext(edit.pick(course(), north, 1), []).picks, {});
+});
+
+test("nothing tells the user where they are when choices look alike", () => {
+  const work = course();
+  const apart = { ...work, alike: [] };
+  assert.deepEqual([[], [0], [1]].map((turns) => edit.isHidden(work, turns)), [true, false, false]);
+  assert.equal(edit.isHidden(apart, []), false);
+  assert.deepEqual([edit.knownTurns(work, north, [0]), edit.knownTurns(apart, north, [0])], [[], [0]]);
+  // Her client pays only after she has made her choice, so she will see it.
+  assert.equal(edit.isHidden(sign(), []), true);
+  assert.equal(edit.isHidden(sign(), [0, 1]), false);
+  // If both are after one outcome of another event, that outcome is known.
+  const before = edit.branchOut(work, [], "event", ["Ana moves", "Ana stays"]);
+  assert.deepEqual([edit.isHidden(before, []), edit.isHidden(before, [0])], [false, true]);
+  assert.deepEqual(edit.knownTurns(before, south, [0, 1]), [0]);
+  const all = edit.choicesOf(work.plan.tree);
+  const once = (w) => edit.oncePerLook(w, [...all, { choice: { id: null } }], (f) => f.choice.id).length;
+  assert.deepEqual([once(work), once(apart)], [2, 3]);
+});
+
+test("the places of choices that look alike are found", () => {
+  for (const [place, n] of [["alike", 0], ["alike[2]", 2], ["alike[1][4]", 1]]) {
+    assert.deepEqual(edit.readPlace(place), { at: "alike", n, field: "alike" });
+  }
+});
+
+test("undo and redo go back and forth, and typing in one field is one change", () => {
+  const [a, b, c, d] = ["1", "2", "3", "4"].map((opening) =>
+    edit.changePlan(ana(), { opening }),
+  );
+  let h = begin(a);
+  h = change(h, b, "plan/opening");
+  h = change(h, c, "plan/opening");
+  assert.equal(undo(h).now, a);
+  assert.equal(redo(undo(h)).now, c);
+  h = change(pause(h), d, "plan/opening");
+  assert.equal(undo(h).now, c);
+  assert.equal(undo(undo(undo(h))).now, a);
+  assert.equal(redo(change(undo(h), b)).now, b, "a new change forgets what was undone");
+});
+
+/** A tree in which every second branching is a choice. */
+const deep = (depth) => {
+  let work = edit.newWork(edit.emptyPlan("2027-01-01", "2027-12-31", "EUR"));
+  const grow = (turns) => {
+    if (turns.length === depth) return;
+    work = edit.branchOut(work, turns, turns.length % 2 ? "event" : "choice", ["A", "B"]);
+    grow([...turns, 0]);
+    grow([...turns, 1]);
+  };
+  grow([]);
+  return work.plan;
+};
+const overlaps = ({ spots }) =>
+  spots.flatMap((a, n) =>
+    spots.slice(n + 1).filter(
+      (b) =>
+        a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height,
+    ),
+  );
+
+test("no two parts of the drawing overlap", () => {
+  for (const plan of [ana().plan, deep(1), deep(6)]) {
+    assert.deepEqual(overlaps(layOut(plan, new Set(), {})), []);
+    assert.deepEqual(overlaps(layOut(plan, new Set(["s1", "s0.0"]), {})), []);
+  }
+});
+
+test("folding hides what follows and counts its ends", () => {
+  const { spots } = layOut(ana().plan, new Set(["s1"]), {});
+  assert.equal(spots.find((s) => s.id === "s1").hidden, 2);
+  assert.ok(!spots.some((s) => s.id === "n1" || s.id.startsWith("s1.")));
+  assert.equal(layOut(ana().plan, new Set(["s"]), {}).spots.length, 1);
+});
+
+test("whatever follows a part moves with it", () => {
+  const [before, moved] = [{}, { s1: { x: 10, y: 5 } }].map((offsets) =>
+    layOut(ana().plan, new Set(), offsets),
+  );
+  for (const [n, spot] of before.spots.entries()) {
+    const along = spot.turns[0] === 1;
+    assert.deepEqual(
+      [moved.spots[n].x - spot.x, moved.spots[n].y - spot.y],
+      along ? [10, 5] : [0, 0],
+      spot.id,
+    );
+  }
+});
+
+test("the chart reads amounts exactly", () => {
+  for (const [amount, value] of [["1100.50", 110050n], ["-0.01", -1n], ["7", 700n], ["0", 0n]]) {
+    assert.equal(units(amount, 2), value);
+  }
+  assert.equal(units("90071992547409930.01", 2), 9007199254740993001n);
+  for (const [value, amount] of [[110050n, "1100.50"], [-1n, "-0.01"], [70000n, "700"]]) {
+    assert.equal(amountOf(value, 2), amount);
+  }
+  assert.equal(amountOf(-1234n, 0), "-1234");
+});
+
+test("the lines of the chart are round and cover every amount", () => {
+  const lows = [-41287n, 0n, 1n, 123456789n];
+  for (const low of lows) {
+    for (const size of [1n, 7n, 9999n, 384134n, 10n ** 20n]) {
+      const steps = roundSteps(low, low + size, 4);
+      assert.ok(steps[0] <= low && steps.at(-1) >= low + size);
+      assert.ok(steps.length >= 2 && steps.length <= 7, `${low} ${size}: ${steps.length}`);
+      assert.match(String(steps[1] - steps[0]), /^[125]0*$/);
+    }
+  }
+});
+
+test("more runs look more solid, and lines on each other add up", () => {
+  assert.equal(solid(0), 0);
+  assert.ok(solid(1) > 0 && solid(125) < solid(375) && solid(500) < 1);
+  const both = 1 - (1 - solid(100)) * (1 - solid(25));
+  assert.ok(Math.abs(both - solid(125)) < 1e-9);
+});
+
+test("percentages are exact, or say that they are not", () => {
+  assert.deepEqual(
+    [[3, 4], [1, 3], [2, 3], [1, 8], [1, 1], [0, 3], [1, 100000], [0, 0]].map(([a, b]) => percent(a, b)),
+    ["75%", "≈33.3%", "≈66.7%", "12.5%", "100%", "0%", "≈0%", "–"],
+  );
+});
+
+test("days and months on the chart", () => {
+  assert.equal(dayNumber("2027-03-02") - dayNumber("2027-03-01"), 1);
+  for (const day of ["2024-02-29", "2027-03-28", "2027-10-31"]) assert.equal(dayText(dayNumber(day)), day);
+  assert.deepEqual(monthStarts("2027-03-01", "2027-05-31", 12), ["2027-03-01", "2027-04-01", "2027-05-01"]);
+  assert.deepEqual(monthStarts("2027-03-02", "2027-05-31", 12), ["2027-04-01", "2027-05-01"]);
+  const years = monthStarts("2027-02-10", "2057-02-10", 8);
+  assert.ok(years.length <= 8 && years.every((d) => d.endsWith("-01-01")), String(years));
+});
+
+test("the interface uses none of the words that people should not have to know", () => {
+  const words = [];
+  const walk = (part) =>
+    typeof part === "string" ? words.push(part) : Object.values(part).forEach(walk);
+  // The screens about the proof and the mathematics are the places for them.
+  const { proof: _, mathematics: __, ...plain } = read("../interface/text.en.json");
+  walk(plain);
+  assert.ok(words.length > 200);
+  assert.deepEqual(words.filter((w) => /\b(nodes?|states?|polic(y|ies)|MDPs?|theorems?)\b/i.test(w)), []);
+});
+
+test("months are added as a calendar has them", () => {
+  assert.equal(edit.monthsOn("2027-01-31", 1), "2027-02-28");
+  assert.equal(edit.monthsOn("2028-01-31", 1), "2028-02-29");
+  assert.equal(edit.monthsOn("2027-11-30", 3), "2028-02-29");
+  assert.equal(edit.monthsOn("2027-03-01", -6), "2026-09-01");
+  assert.equal(edit.monthsOn("2027-01-15", -1), "2026-12-15");
+  assert.equal(edit.monthsOn("2026-12-23", 2, 31), "2027-02-28");
+});
+
+test("a number is old after six months, and one without a date is not", () => {
+  const work = ana();
+  assert.deepEqual(edit.oldNumbers(work.plan, "2027-09-01"), []);
+  const old = edit.oldNumbers(work.plan, "2027-09-02");
+  // All seven items come from the same day. Her exchange rate has no date.
+  assert.equal(old.length, 7);
+  assert.deepEqual(old[0], { at: "item", turns: [], item: 0, field: "sourceDay" });
+  const dated = edit.changeQuote(work, "USD", { sourceDay: "2027-01-01" });
+  assert.equal(edit.oldNumbers(dated.plan, "2027-08-01")[0].at, "quote");
+});
+
+test("a range goes when its rate does", () => {
+  const dollars = { rate: "exchange", currency: "USD", low: "1", high: "1.2" };
+  const loan = { rate: "loan", loan: 1, low: "10", high: "14" };
+  let work = edit.setRange(edit.setRange(ana(), dollars), loan);
+  assert.deepEqual(work.ranges, [dollars, loan]);
+  work = edit.setRange(work, { ...dollars, high: "1.3" });
+  assert.deepEqual(work.ranges.map((r) => r.high), ["1.3", "14"]);
+  assert.deepEqual(edit.removeBranches(work, [], [3]).ranges.map((r) => r.rate), ["exchange"]);
+  assert.deepEqual(edit.removeItem(work, [3], 0).ranges.map((r) => r.rate), ["exchange"]);
+  assert.deepEqual(edit.changePlan(work, { home: "USD" }).ranges.map((r) => r.rate), ["loan"]);
+  assert.deepEqual(edit.setRange(work, loan, false).ranges.map((r) => r.rate), ["exchange"]);
+});
+
+test("a plan comes back from its file as it was, finished or not", () => {
+  const unfinished = edit.addItem(ana(), [0], edit.newItem(ana().plan, [0], "loan", today));
+  const wish = { kind: "weekly", what: "Rest", use: "rest", atLeast: true, perWeek: "1", worth: "50" };
+  const all = { ...edit.pick(unfinished, 1, 2), wishes: [wish] };
+  for (const work of [all, edit.changePlan(all, { floor: "" }), course(), sign(), ...templates(today)]) {
+    const file = JSON.parse(JSON.stringify(edit.documentOf(work)));
+    assert.deepEqual(edit.workOf(file), work);
+  }
+});
+
+test("the bank's terms and the tax bands come back too, and nothing stays nothing", () => {
+  let work = edit.changeBank(ana(), { overdraft: "500", overdraftPercent: "18" });
+  work = edit.changeTaxYear(work, { month: 4, day: 6, bands: [{ above: "0", percent: "20" }] });
+  work = edit.addItem(work, [0], { ...edit.newItem(work.plan, [0], "bank", today), overdraft: "9" });
+  work = edit.changeItem(work, [0], 0, { taxBands: true, taxPercent: null });
+  const file = JSON.parse(JSON.stringify(edit.documentOf(work)));
+  assert.equal(file.rainproof, 3);
+  assert.deepEqual(edit.workOf(file), work);
+  // Lean writes the fields that nobody filled in as well.
+  const zeros = { overdraft: "0.00", overdraftPercent: "0", savingsAbove: "0.00", costBefore: "0" };
+  const year = { month: 1, day: 1, before: "0.00", bands: [] };
+  const written = { ...edit.documentOf(ana()).plan, bank: zeros, taxYear: year };
+  assert.deepEqual(edit.tidyPlan(written), ana().plan);
+});
+
+test("an overdraft that is emptied again leaves nothing behind", () => {
+  const work = edit.changeBank(ana(), { overdraft: "500" });
+  assert.deepEqual([ana(), work].map((w) => edit.hasOverdraft(w.plan)), [false, true]);
+  assert.deepEqual(edit.changeBank(work, { overdraft: "" }), ana());
+  // New terms start as those that hold there, and count only if they have an overdraft.
+  const item = edit.newItem(work.plan, [2, 1], "bank", today);
+  assert.equal(item.overdraft, "500");
+  const later = (overdraft) => edit.addItem(ana(), [2, 1], { ...item, overdraft });
+  assert.equal(edit.hasOverdraft(later("500").plan), true);
+  assert.equal(edit.hasOverdraft(later("0").plan), false);
+  assert.equal(edit.newItem(later("70").plan, [2, 1], "bank", today).overdraft, "70");
+  assert.equal(edit.newItem(later("70").plan, [2], "bank", today).overdraft, undefined);
+});
+
+const templates = (day) => templateNames.map((name) => template(name, words.templates, day));
+
+test("every template has all its words, and numbers of its own", () => {
+  for (const [n, work] of templates(today).entries()) {
+    const text = words.templates[templateNames[n]];
+    const used = new Set(Object.values(text));
+    const { branchings, loans } = numbers(work);
+    distinct(branchings);
+    distinct(loans);
+    edit.everyStretch(work.plan.tree, ({ items, next }) => {
+      for (const item of items) assert.ok(used.has(item.what), item.what);
+      if (next.kind === "stop") return;
+      assert.ok(used.has(next.what), next.what);
+      for (const { label } of edit.branchesOf(next)) assert.ok(used.has(label), label);
+    });
+  }
+});
+
+test("the plan from today on keeps the names that Lean leaves out", () => {
+  let work = edit.changeNext(ana(), [], { what: "How does Ana live?" });
+  work = edit.changeNext(work, [1], { what: "Does the client pay?" });
+  work = edit.changeQuote(work, "USD", { source: "The bank", sourceDay: today });
+  // What Lean writes has no names and says `null` where there is nothing.
+  const said = JSON.parse(JSON.stringify(edit.documentOf(work)));
+  said.plan.tree = said.plan.tree.next.options[1].tree;
+  said.plan.tree.next.what = "";
+  said.plan.quotes = [{ currency: "USD", units: "1.069", feePercent: "1" }];
+  said.plan.floor = "0.01";
+  const after = edit.continued(work, said);
+  assert.equal(after.plan.tree.next.what, "Does the client pay?");
+  assert.deepEqual(after.plan.quotes[0].source, "The bank");
+  assert.equal(after.plan.floor, work.plan.floor);
+});
+
+test("a calendar file is one that calendar programs can read", () => {
+  const entries = [
+    { day: "2027-03-01", title: "Rent; food, and “more”: −€500", about: "Only if:\nA \\ B" },
+    { day: "2027-03-01", title: "é".repeat(80), about: "" },
+  ];
+  const file = calendarFile(entries, "Ana", "ana-1", new Date("2027-03-01T10:00:00Z"));
+  const lines = file.split("\r\n");
+  assert.ok(file.endsWith("END:VCALENDAR\r\n"));
+  assert.ok(!file.replaceAll("\r\n", "").includes("\n"), "every line ends in the same way");
+  for (const line of lines) assert.ok(new TextEncoder().encode(line).length <= 75, line);
+  const whole = file.replaceAll("\r\n ", "").split("\r\n");
+  assert.ok(whole.includes("SUMMARY:Rent\\; food\\, and “more”: −€500"));
+  assert.ok(whole.includes("DESCRIPTION:Only if:\\nA \\\\ B"));
+  assert.ok(whole.includes(`SUMMARY:${"é".repeat(80)}`));
+  assert.ok(whole.includes("DTSTAMP:20270301T100000Z"));
+  assert.equal(new Set(whole.filter((l) => l.startsWith("UID:"))).size, 2);
+});

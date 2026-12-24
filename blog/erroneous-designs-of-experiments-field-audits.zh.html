@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>领域范围的方法学审查与设计类别批评 | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="领域范围的方法学审查与设计类别批评目录，记录了跨科学文献反复出现的试验设计问题。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.zh.html">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            let preference = 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep default preference when browser storage is unavailable.
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        :root {
+            --badge-unretracted-bg: #edf2f7;
+            --badge-unretracted-fg: #334155;
+            --badge-unretracted-border: #cbd5e1;
+
+            --badge-corrected-bg: #e0f2fe;
+            --badge-corrected-fg: #075985;
+            --badge-corrected-border: #7dd3fc;
+
+            --badge-republished-bg: #fef3c7;
+            --badge-republished-fg: #92400e;
+            --badge-republished-border: #fcd34d;
+
+            --badge-retracted-bg: #fee2e2;
+            --badge-retracted-fg: #991b1b;
+            --badge-retracted-border: #fca5a5;
+
+            --badge-case-study-bg: #ede9fe;
+            --badge-case-study-fg: #5b21b6;
+            --badge-case-study-border: #c4b5fd;
+
+            --filter-option-bg: #ffffff;
+            --filter-option-fg: #0f172a;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html:not([data-theme="light"]) {
+                --badge-unretracted-bg: rgba(148, 163, 184, 0.16);
+                --badge-unretracted-fg: #cbd5e1;
+                --badge-unretracted-border: rgba(148, 163, 184, 0.34);
+
+                --badge-corrected-bg: rgba(56, 189, 248, 0.16);
+                --badge-corrected-fg: #7dd3fc;
+                --badge-corrected-border: rgba(56, 189, 248, 0.38);
+
+                --badge-republished-bg: rgba(251, 191, 36, 0.16);
+                --badge-republished-fg: #fcd34d;
+                --badge-republished-border: rgba(251, 191, 36, 0.38);
+
+                --badge-retracted-bg: rgba(248, 113, 113, 0.16);
+                --badge-retracted-fg: #fca5a5;
+                --badge-retracted-border: rgba(248, 113, 113, 0.38);
+
+                --badge-case-study-bg: rgba(167, 139, 250, 0.16);
+                --badge-case-study-fg: #c4b5fd;
+                --badge-case-study-border: rgba(167, 139, 250, 0.38);
+
+                --filter-option-bg: #0c1729;
+                --filter-option-fg: #e6eefb;
+            }
+        }
+
+        html[data-theme="dark"] {
+            --badge-unretracted-bg: rgba(148, 163, 184, 0.16);
+            --badge-unretracted-fg: #cbd5e1;
+            --badge-unretracted-border: rgba(148, 163, 184, 0.34);
+
+            --badge-corrected-bg: rgba(56, 189, 248, 0.16);
+            --badge-corrected-fg: #7dd3fc;
+            --badge-corrected-border: rgba(56, 189, 248, 0.38);
+
+            --badge-republished-bg: rgba(251, 191, 36, 0.16);
+            --badge-republished-fg: #fcd34d;
+            --badge-republished-border: rgba(251, 191, 36, 0.38);
+
+            --badge-retracted-bg: rgba(248, 113, 113, 0.16);
+            --badge-retracted-fg: #fca5a5;
+            --badge-retracted-border: rgba(248, 113, 113, 0.38);
+
+            --badge-case-study-bg: rgba(167, 139, 250, 0.16);
+            --badge-case-study-fg: #c4b5fd;
+            --badge-case-study-border: rgba(167, 139, 250, 0.38);
+
+            --filter-option-bg: #0c1729;
+            --filter-option-fg: #e6eefb;
+        }
+
+        .directory-sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .page-wrapper.directory-wide {
+            max-width: min(1320px, 100%);
+        }
+
+        .directory-wide .content-container,
+        .directory-wide .profile-card.blog-article {
+            max-width: 100%;
+        }
+
+        .directory-wide .lead-text,
+        .directory-wide .section-intro,
+        .directory-wide .method-notes {
+            max-width: 78ch;
+        }
+
+        .directory-section {
+            margin-top: 2rem;
+        }
+
+        .directory-section h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .section-intro {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        /* Progressive-enhancement filter bar */
+        .directory-filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 0.85rem 1.15rem;
+            margin: 1.5rem 0 1.25rem;
+            padding: 0.9rem 1.05rem;
+            border: 1px solid rgba(128, 148, 180, 0.28);
+            border-radius: 10px;
+            background: rgba(128, 148, 180, 0.06);
+        }
+
+        .directory-filters.is-pending {
+            display: none;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            min-width: min(185px, 100%);
+            flex: 1 1 200px;
+        }
+
+        .filter-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            opacity: 0.88;
+        }
+
+        .filter-group select,
+        .filter-reset-btn {
+            font: inherit;
+            font-size: 0.88rem;
+            padding: 0.45rem 0.65rem;
+            border-radius: 6px;
+            border: 1px solid rgba(128, 148, 180, 0.4);
+            background: transparent;
+            color: inherit;
+        }
+
+        .filter-group select,
+        .directory-table-wrap {
+            color-scheme: light;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html:not([data-theme="light"]) .filter-group select,
+            html:not([data-theme="light"]) .directory-table-wrap {
+                color-scheme: dark;
+            }
+        }
+
+        html[data-theme="dark"] .filter-group select,
+        html[data-theme="dark"] .directory-table-wrap {
+            color-scheme: dark;
+        }
+
+        .filter-group select:focus-visible,
+        .filter-reset-btn:focus-visible,
+        .directory-table-wrap:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        .filter-group select option {
+            background: var(--filter-option-bg);
+            color: var(--filter-option-fg);
+        }
+
+        .filter-reset-btn {
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            padding: 0.45rem 0.85rem;
+        }
+
+        .filter-reset-btn:hover:not(:disabled) {
+            background: rgba(128, 148, 180, 0.14);
+        }
+
+        .filter-reset-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .filter-status {
+            width: 100%;
+            margin: 0.15rem 0 0;
+            font-size: 0.85rem;
+            opacity: 0.82;
+        }
+
+        /* Responsive scrollable directory tables */
+        .directory-table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 6px;
+        }
+
+        .directory-table {
+            width: 100%;
+            min-width: 1400px;
+            table-layout: auto;
+            border-collapse: collapse;
+        }
+
+        .directory-table.audits-table {
+            min-width: 1300px;
+        }
+
+        .directory-table th,
+        .directory-table td {
+            vertical-align: top;
+            word-break: normal;
+            overflow-wrap: break-word;
+            hyphens: none;
+        }
+
+        .directory-table thead th {
+            white-space: nowrap;
+        }
+
+        .directory-table .col-year {
+            width: 1%;
+            white-space: nowrap;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Column proportions: Table 1 (Paired Studies) */
+        .paired-table .col-paper {
+            width: 21%;
+            min-width: 230px;
+        }
+
+        .paired-table .col-authors {
+            width: 12%;
+            min-width: 140px;
+        }
+
+        .paired-table .col-domain {
+            width: 10%;
+            min-width: 120px;
+        }
+
+        .paired-table .col-flaw {
+            width: 18%;
+            min-width: 210px;
+        }
+
+        .paired-table .col-journal {
+            width: 12%;
+            min-width: 140px;
+        }
+
+        .paired-table .col-source {
+            width: 11%;
+            min-width: 135px;
+        }
+
+        .paired-table .col-critique {
+            width: 15%;
+            min-width: 195px;
+        }
+
+        /* Column proportions: Table 2 (Field-Wide Audits) */
+        .audits-table .col-paper {
+            width: 21%;
+            min-width: 220px;
+        }
+
+        .audits-table .col-authors {
+            width: 13%;
+            min-width: 145px;
+        }
+
+        .audits-table .col-domain {
+            width: 12%;
+            min-width: 135px;
+        }
+
+        .audits-table .col-pathology {
+            width: 27%;
+            min-width: 280px;
+        }
+
+        .audits-table .col-journal {
+            width: 14%;
+            min-width: 150px;
+        }
+
+        .audits-table .col-source {
+            width: 12%;
+            min-width: 145px;
+        }
+
+        .directory-table .col-details {
+            min-width: 115px;
+            white-space: nowrap;
+        }
+
+        .directory-table td.col-source a,
+        .directory-table td.col-critique a {
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        /* Paper title + status badges */
+        .paper-title {
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .paper-subnote {
+            display: block;
+            font-size: 0.84em;
+            font-weight: 400;
+            opacity: 0.85;
+            margin-top: 0.15rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            line-height: 1.3;
+            padding: 0.16rem 0.5rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            letter-spacing: 0.01em;
+        }
+
+        .status-unretracted {
+            background: var(--badge-unretracted-bg);
+            color: var(--badge-unretracted-fg);
+            border-color: var(--badge-unretracted-border);
+        }
+
+        .status-corrected {
+            background: var(--badge-corrected-bg);
+            color: var(--badge-corrected-fg);
+            border-color: var(--badge-corrected-border);
+        }
+
+        .status-republished {
+            background: var(--badge-republished-bg);
+            color: var(--badge-republished-fg);
+            border-color: var(--badge-republished-border);
+        }
+
+        .status-retracted {
+            background: var(--badge-retracted-bg);
+            color: var(--badge-retracted-fg);
+            border-color: var(--badge-retracted-border);
+        }
+
+        .status-case-study {
+            background: var(--badge-case-study-bg);
+            color: var(--badge-case-study-fg);
+            border-color: var(--badge-case-study-border);
+        }
+
+        /* Compact citation lists inside cells */
+        .citation-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .citation-list li {
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .link-note {
+            display: block;
+            font-size: 0.8rem;
+            opacity: 0.78;
+            margin-top: 0.15rem;
+        }
+
+        .empty-filter-row td {
+            text-align: center;
+            font-style: italic;
+            padding: 1.25rem;
+            opacity: 0.8;
+        }
+
+        /* Editorial and methodological notes */
+        .method-notes {
+            margin-top: 1.5rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid rgba(128, 148, 180, 0.25);
+        }
+
+        .method-notes h3 {
+            margin-top: 0;
+            margin-bottom: 0.65rem;
+            font-size: 1.05rem;
+        }
+
+        .method-notes ul {
+            margin: 0;
+            padding-inline-start: 1.25rem;
+        }
+
+        .method-notes li {
+            margin-bottom: 0.55rem;
+            line-height: 1.55;
+        }
+
+        @media print {
+            .directory-filters {
+                display: none !important;
+            }
+
+            .directory-table-wrap {
+                overflow: visible;
+            }
+
+            .directory-table,
+            .directory-table.audits-table {
+                min-width: 0;
+                font-size: 0.82rem;
+            }
+
+            .directory-table th,
+            .directory-table td {
+                min-width: 0 !important;
+            }
+        }
+    </style>
+    <script src="../brownian.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "领域范围的方法学审查与设计类别批评",
+        "description": "领域范围的方法学审查与设计类别批评目录，记录了跨科学文献反复出现的试验设计问题。",
+        "inLanguage": "zh-CN",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html",
+        "author": {
+            "@type": "Person",
+            "@id": "https://josephcmac.github.io/#person",
+            "name": "José Manuel Rodríguez Caballero"
+        },
+        "mainEntity": {
+            "@type": ["Dataset", "ItemList"],
+            "name": "领域范围的方法学审查与设计类别批评",
+            "numberOfItems": 5,
+            "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html#field-audits"
+        }
+    }
+    </script>
+    <!-- Open Graph and social sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:title" content="领域范围的方法学审查与设计类别批评 | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="领域范围的方法学审查与设计类别批评目录，记录了跨科学文献反复出现的试验设计问题。">
+    <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.zh.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="领域范围的方法学审查与设计类别批评 | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="领域范围的方法学审查与设计类别批评目录，记录了跨科学文献反复出现的试验设计问题。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳至主要内容</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper directory-wide" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="主导航">
+                <div class="nav-settings">
+                    <a href="../?lang=zh" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">主题</label>
+                        <select id="theme-select">
+                            <option value="light">浅色</option>
+                            <option value="dark">深色</option>
+                            <option value="system" selected>跟随系统</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select">语言</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card blog-article">
+
+                <nav class="article-breadcrumb" aria-label="面包屑导航">
+                    <a href="../?lang=zh">&larr; 返回首页</a>
+                </nav>
+                <header class="article-header">
+                    <h1>领域范围的方法学审查与设计类别批评</h1>
+                    <p class="article-meta">
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span aria-hidden="true">&middot;</span> <span>发布于 <time datetime="2026-12-11">2026年12月11日</time></span> <span aria-hidden="true">&middot;</span> <span>最后更新于 <time datetime="2026-12-11">2026年12月11日</time></span> <span aria-hidden="true">&middot;</span> <span>动态目录（持续更新）</span>
+                    </p>
+                </header>
+
+                <aside class="disclaimer-box" role="note" aria-label="作者声明">
+                    <p>
+                        <strong>免责声明：</strong> 本页所列文献与方法学批评的选择，反映的是作者为科学与教学讨论所做的个人汇编，并不代表任何机构、雇主或专业团体的官方立场。
+                    </p>
+                </aside>
+
+                <aside class="disclaimer-box" role="note" aria-label="AI 声明">
+                    <p>
+                        <strong>AI 声明：</strong> Anthropic 公司的 AI 助手 Claude 被用于帮助对照所引用的来源核对下表中的文献信息与事实陈述，并协助编辑部分条目。AI 辅助核对仍可能遗漏或引入错误，因此在依赖任何条目之前，请查阅所链接的原始文献。研究的选择及内容的责任仍由作者承担。
+                    </p>
+                </aside>
+
+                <p class="lead-text">
+                    这是一份领域范围的方法学审查与设计类别批评目录，记录了跨科学文献及各类试验中反复出现的试验设计问题。
+                </p>
+
+                <div class="directory-filters is-pending" id="directory-filters" role="search" aria-label="筛选领域范围的审查">
+                    <div class="filter-group">
+                        <label for="filter-domain">科学领域</label>
+                        <select id="filter-domain">
+                            <option value="all">全部领域</option>
+                            <option value="biomedical-clinical">生物医学、临床与毒理学</option>
+                            <option value="genomics-omics">基因组学、蛋白质组学与转录组学</option>
+                            <option value="social-behavioural">社会、行为与市场研究</option>
+                            <option value="engineering-agriculture">工程与农业试验</option>
+                            <option value="ecology-marine">生态学与海洋科学</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-flaw">主要试验设计缺陷</label>
+                        <select id="filter-flaw">
+                            <option value="all">全部失效模式</option>
+                            <option value="randomisation">随机化与系统性布局失效</option>
+                            <option value="confounding-batch">混杂、批次效应与运行顺序</option>
+                            <option value="implementation-protocol">方案偏离与田间实施</option>
+                            <option value="analysis-inference">S/N 准则、亚组划分与零假设显著性检验（NHST）误用</option>
+                            <option value="sample-attrition">检验效能不足的样本与差异性脱落</option>
+                            <option value="pseudoreplication-interference">伪重复与 SUTVA 干扰</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-status">编辑状态</label>
+                        <select id="filter-status">
+                            <option value="all">全部状态</option>
+                            <option value="field-audit">领域范围审查／设计类别批评</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="filter-reset-btn" id="filter-reset" disabled>重置筛选</button>
+                    <p class="filter-status" id="filter-summary" aria-live="polite" aria-atomic="true">显示 5 项领域范围审查（共 5 项）。</p>
+                </div>
+
+                <section class="directory-section" id="field-audits" aria-labelledby="field-audits-heading">
+                    <h2 id="field-audits-heading">领域范围审查条目</h2>
+                    <p class="section-intro">
+                        基础性实证审查与设计类别证明，诊断了反复出现的试验设计病理问题——包括系统性布局偏差、伪重复、临床前动物模型中的混杂，以及测试组与对照组之间的干扰——其范围涵盖整个文献或整类试验，而非针对单篇论文的反驳。请使用“详情”一列查阅每项审查及其所记录设计问题的简要概述。
+                    </p>
+
+                    <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="领域范围方法学审查与设计类别批评的可滚动表格">
+                        <table class="data-table directory-table audits-table" id="field-audits-table" aria-labelledby="field-audits-heading">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="col-paper">研究／审查论文</th>
+                                    <th scope="col" class="col-authors">作者</th>
+                                    <th scope="col" class="col-year">年份</th>
+                                    <th scope="col" class="col-domain">领域</th>
+                                    <th scope="col" class="col-pathology">所审查的设计病理与范围</th>
+                                    <th scope="col" class="col-journal">期刊／发表场所</th>
+                                    <th scope="col" class="col-source">来源／DOI</th>
+                                    <th scope="col" class="col-details">详情</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-domain="engineering-agriculture" data-flaw="randomisation" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">A Test of the Supposed Precision of Systematic Arrangements</strong>
+                                    </td>
+                                    <td class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
+                                    <td class="col-year"><time datetime="1936">1936</time></td>
+                                    <td class="col-domain">农业田间试验</td>
+                                    <td class="col-pathology">在 Wiebe 的 1,500 行小麦均匀性数据上检验系统性 ABBA 半条播带；显示真实误差约大 2.5&times;（1.745% 对比随机化标准误 0.699%），同时伴随偏低的误差估计</td>
+                                    <td class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI：10.1111/j.1469-1809.1936.tb02138.x</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.zh.html">此处可查阅</a></td>
+                                </tr>
+
+                                <tr data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">Pseudoreplication and the Design of Ecological Field Experiments</strong>
+                                    </td>
+                                    <td class="col-authors">S. H. Hurlbert</td>
+                                    <td class="col-year"><time datetime="1984">1984</time></td>
+                                    <td class="col-domain">生态学与田间生物学</td>
+                                    <td class="col-pathology">审查了 176 项来自 156 篇生态学论文的试验研究（1960 年以后发表，多为 1970 年代后期；总体伪重复比例为 27%；在使用推断统计的研究中为 48%），并将伪重复定义为用不恰当的误差项检验处理效应（包括简单、时间和牺牲性等变体，均在 1984 年的论文中定义）</td>
+                                    <td class="col-journal"><em>Ecological Monographs</em> 54(2):187&ndash;211</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">DOI：10.2307/1942661</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.zh.html">此处可查阅</a></td>
+                                </tr>
+
+                                <tr data-domain="biomedical-clinical" data-flaw="sample-attrition confounding-batch" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">Design, power, and interpretation of studies in the standard murine model of ALS</strong>
+                                    </td>
+                                    <td class="col-authors">S. Scott, J. E. Kranz, J. Cole, J. M. Lincecum, K. Thompson, N. Kelly, et al.</td>
+                                    <td class="col-year"><time datetime="2008">2008</time></td>
+                                    <td class="col-domain">临床前神经科学（ALS）</td>
+                                    <td class="col-pathology">分析了 5,429 只 SOD1<sup>G93A</sup> 小鼠，表明未排除的非 ALS 死亡、低转基因拷贝数、未经区组化的窝效应以及小 <em>n</em> 会导致高比例的虚假 &gt;5% 生存效应；作者对先前报告的 8 种化合物（包括利鲁唑）进行的复验均未发现任何生存获益</td>
+                                    <td class="col-journal"><em>Amyotrophic Lateral Sclerosis</em> 9(1):4&ndash;15</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">DOI：10.1080/17482960701856300</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/scott-als-2008.zh.html">此处可查阅</a></td>
+                                </tr>
+
+                                <tr data-domain="social-behavioural" data-flaw="pseudoreplication-interference" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">Why Marketplace Experimentation Is Harder than it Seems: The Role of Test-Control Interference</strong>
+                                    </td>
+                                    <td class="col-authors">T. Blake &amp; D. Coey</td>
+                                    <td class="col-year"><time datetime="2014">2014</time></td>
+                                    <td class="col-domain">在线市场 A/B 测试</td>
+                                    <td class="col-pathology">使用 eBay 的电子邮件 A/B 测试表明，当实验组与对照组在同一拍卖中出价时，按用户随机化违反了 SUTVA，使估计的推广效果大约虚高 2&times;</td>
+                                    <td class="col-journal"><em>ACM EC &rsquo;14</em> (Proc. 15th ACM Conf. Econ. &amp; Comput.)</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.1145/2600057.2602837" target="_blank" rel="noopener noreferrer">DOI：10.1145/2600057.2602837</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.zh.html">此处可查阅</a></td>
+                                </tr>
+
+                                <tr data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">Experimental design in ocean acidification research: problems and solutions</strong>
+                                    </td>
+                                    <td class="col-authors">C. E. Cornwall &amp; C. L. Hurd</td>
+                                    <td class="col-year"><time datetime="2016">2016</time></td>
+                                    <td class="col-domain">海洋生物学与气候科学</td>
+                                    <td class="col-pathology">综述了 465 项海洋酸化研究（1993&ndash;2014）；发现约 95% 的研究要么使用了相互依赖或未相互穿插的处理重复（例如每个 CO<sub>2</sub> 水平共用单一总水箱），要么提供的细节过少而无法判断其设计；17% 的研究将某一处理的所有重复都在空间上隔离开来（例如置于同一水箱中）</td>
+                                    <td class="col-journal"><em>ICES Journal of Marine Science</em> 73(3):572&ndash;581</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">DOI：10.1093/icesjms/fsv118</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.zh.html">此处可查阅</a></td>
+                                </tr>
+
+                                <tr class="empty-filter-row" id="audits-empty-row" hidden>
+                                    <td colspan="8">没有符合所选筛选条件的领域范围审查。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!--
+                    Verification watchlist (held off production tables pending primary identifier verification):
+                    1. Karlowski et al. (1975) JAMA 231(10):1038-1042 (DOI: 10.1001/jama.1975.03240220018013) vs. Hemilä (1996), J. Clin. Epidemiol. 49(10):1079-1084 (DOI: 10.1016/0895-4356(96)00189-8; confirm this is the intended reanalysis before adding to the tables).
+                    2. Miguel & Kremer (2004) Econometrica vs. Aiken et al. (2015, DOI: 10.1093/ije/dyv127), Davey et al. (2015), and Hamory Hicks, Kremer & Miguel (2015, DOI: 10.1093/ije/dyv129) — identifiers now located: Miguel & Kremer (2004), Econometrica 72(1):159-217, DOI 10.1111/j.1468-0262.2004.00481.x; Davey et al. (2015), IJE 44(5):1581-1592, DOI 10.1093/ije/dyv128.
+                    3. Ganju & Lucas — "Bias in Test Statistics from Restrictions in Randomization" — missing year, journal, volume, pagination, and DOI.
+                -->
+
+                <nav class="article-footer-nav" aria-label="博客导航">
+                    <a href="erroneous-designs-of-experiments.zh.html">&larr; 返回配对研究</a> <a href="../?lang=zh">&larr; 返回首页</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">返回顶部 &uarr;</a>
+        </footer>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const container = document.getElementById('directory-filters');
+                const domainSelect = document.getElementById('filter-domain');
+                const flawSelect = document.getElementById('filter-flaw');
+                const statusSelect = document.getElementById('filter-status');
+                const resetButton = document.getElementById('filter-reset');
+                const summary = document.getElementById('filter-summary');
+
+                if (!container || !domainSelect || !flawSelect || !statusSelect || !resetButton || !summary) {
+                    return;
+                }
+
+                const pairedRows = Array.from(document.querySelectorAll('#paired-studies-table tbody tr[data-domain]'));
+                const auditRows = Array.from(document.querySelectorAll('#field-audits-table tbody tr[data-domain]'));
+                const pairedEmpty = document.getElementById('paired-empty-row');
+                const auditsEmpty = document.getElementById('audits-empty-row');
+
+                container.classList.remove('is-pending');
+
+                function hasToken(raw, target) {
+                    return target === 'all' || (raw || '').split(/\s+/).filter(Boolean).includes(target);
+                }
+
+                function matches(row, domain, flaw, status) {
+                    const domainOk = hasToken(row.dataset.domain, domain);
+                    const flawOk = hasToken(row.dataset.flaw, flaw);
+                    const statusOk = hasToken(row.dataset.status, status);
+                    return domainOk && flawOk && statusOk;
+                }
+
+                function applyFilters() {
+                    const domain = domainSelect.value;
+                    const flaw = flawSelect.value;
+                    const status = statusSelect.value;
+
+                    let visiblePaired = 0;
+                    for (const row of pairedRows) {
+                        const show = matches(row, domain, flaw, status);
+                        row.hidden = !show;
+                        if (show) {
+                            visiblePaired += 1;
+                        }
+                    }
+
+                    let visibleAudits = 0;
+                    for (const row of auditRows) {
+                        const show = matches(row, domain, flaw, status);
+                        row.hidden = !show;
+                        if (show) {
+                            visibleAudits += 1;
+                        }
+                    }
+
+                    if (pairedEmpty) {
+                        pairedEmpty.hidden = visiblePaired > 0;
+                    }
+                    if (auditsEmpty) {
+                        auditsEmpty.hidden = visibleAudits > 0;
+                    }
+
+                    const isFiltered = domain !== 'all' || flaw !== 'all' || status !== 'all';
+                    resetButton.disabled = !isFiltered;
+
+                    const pairedTablePresent = Boolean(document.getElementById('paired-studies-table'));
+                    const nextSummary = pairedTablePresent
+                        ? `显示 ${visiblePaired} 项配对研究（共 ${pairedRows.length} 项）。`
+                        : `显示 ${visibleAudits} 项领域范围审查（共 ${auditRows.length} 项）。`;
+                    if (summary.textContent !== nextSummary) {
+                        summary.textContent = nextSummary;
+                    }
+                }
+
+                domainSelect.addEventListener('change', applyFilters);
+                flawSelect.addEventListener('change', applyFilters);
+                statusSelect.addEventListener('change', applyFilters);
+                resetButton.addEventListener('click', () => {
+                    const shouldMoveFocus = document.activeElement === resetButton;
+                    domainSelect.value = 'all';
+                    flawSelect.value = 'all';
+                    statusSelect.value = 'all';
+                    applyFilters();
+                    if (shouldMoveFocus) {
+                        domainSelect.focus();
+                    }
+                });
+
+                window.addEventListener('pageshow', applyFilters);
+                applyFilters();
+            }, { once: true });
+        })();
+    </script>
+    <script src="../i18n.js"></script>
+</body>
+</html>

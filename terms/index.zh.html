@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>条款与条件 | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="使用本网站、其程序及其文件的条款：不提供建议、不作担保、责任限制、隐私及许可。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/terms/index.zh.html">
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="条款与条件 | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="使用本网站、其程序及其文件的条款：不提供建议、不作担保、责任限制、隐私及许可。">
+    <meta property="og:url" content="https://josephcmac.github.io/terms/index.zh.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero 的网站预览卡片：计算统计 &amp; 形式化验证">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="条款与条件 | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="使用本网站、其程序及其文件的条款：不提供建议、不作担保、责任限制、隐私及许可。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero 的网站预览卡片：计算统计 &amp; 形式化验证">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../portfolio/project.css">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/terms/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/terms/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/terms/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/terms/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/terms/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/terms/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/terms/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/terms/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/terms/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/terms/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/terms/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳至主要内容</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="主导航">
+                <div class="nav-settings">
+                    <a href="../?lang=zh" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">主题</label>
+                        <select id="theme-select">
+                            <option value="light">浅色</option>
+                            <option value="dark">深色</option>
+                            <option value="system" selected>跟随系统</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select">语言</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card project-page">
+                <nav class="article-breadcrumb" aria-label="面包屑导航">
+                    <a href="../?lang=zh">&larr; 返回首页</a>
+                </nav>
+
+                <header class="project-header">
+                    <h1>条款与条件</h1>
+                    <p class="lead-text">本条款适用于本网站、其程序以及您可从中下载的文件，尤其适用于作品集中的规划工具 Rainproof。</p>
+                    <p class="body-text">最后修改日期：2026年12月24日</p>
+                </header>
+
+                <div class="project-about">
+                    <h2 class="terms-heading">1. 协议</h2>
+                    <p class="body-text">José Manuel Rodríguez Caballero（“本人”）以个人网站的形式免费运营本网站。使用其中任何一个程序，或使用从中下载的文件，即表示您接受这些条款。若您不接受，请勿使用这些程序或文件。</p>
+
+                    <h2 class="terms-heading">2. 不构成建议</h2>
+                    <p class="body-text">Rainproof 是供研究与教育用途的演示程序。本网站上的任何内容均不构成财务、投资、税务、法律或其他专业建议，使用本网站也不会使您成为本人的客户。</p>
+                    <p class="body-text">请勿仅凭 Rainproof 就资金、工作或债务作出决定。请咨询熟悉您的情况以及您所在地法律的合格专业人士。</p>
+
+                    <h2 class="terms-heading">3. Rainproof 能告诉您什么，不能告诉您什么</h2>
+                    <ul class="project-list">
+                        <li>其结论取决于您的输入。若某个金额、日期或概率有误或缺失，结论也可能有误。</li>
+                        <li>它是现实生活的简化描述。其关于税收、贷款、费用与汇率的规则会遗漏某些因素，且汇率可能已过时。</li>
+                        <li>“已证明”的含义是：某一陈述可由 Rainproof 的定义与您的数字推出。它并不意味着事件必然如此发展，也不意味着该计划适合您。</li>
+                        <li>浏览器中的结论由一个 TypeScript 程序算出，该程序经过测试，但未经证明。它可能含有错误。</li>
+                    </ul>
+
+                    <h2 class="terms-heading">4. 您的责任</h2>
+                    <ul class="project-list">
+                        <li>核对您的输入，以及您如何使用这些结论。</li>
+                        <li>保留计划的副本。浏览器可能会丢失它们。</li>
+                        <li>您在自己的电脑上安装与运行的内容。Lean 在检查文件时可以运行程序，因此请勿检查来自您不信任的人的文件。</li>
+                    </ul>
+
+                    <h2 class="terms-heading">5. 不作保证</h2>
+                    <p class="body-text"><strong>本人不就本网站上的制品或信息提供任何保证。制品包括其程序、源代码、证明、Lean 文件及其他下载内容。信息包括其文章、示例、图表与结论。所有内容均按“现状”和“现有状态”提供。在法律允许的最大范围内，本人不作任何明示或默示的保证，包括但不限于其内容正确、完整、最新、无错误、始终可用、具有适销性、适合特定用途，或不侵犯他人权利。</strong></p>
+
+                    <h2 class="terms-heading">6. 责任</h2>
+                    <p class="body-text"><strong>在法律允许的最大范围内，因使用本网站、其程序或其文件，或因无法使用它们而产生的任何损失或损害，本人概不负责。这包括金钱、收入、机会或数据的损失，税款、费用、罚款，以及因某一结论而作出的决定所造成的损失。</strong></p>
+                    <p class="body-text">本条款中的任何内容，均不排除或限制法律不允许排除或限制的责任，例如欺诈、故意、重大过失或重大过错所致的责任，或造成死亡、人身或精神伤害所致的责任。您作为消费者的权利依然有效。</p>
+
+                    <h2 class="terms-heading">7. 您所在地的权利</h2>
+                    <p class="body-text">许多国家的人都在使用本网站。无论本条款如何表述，您都保留所在地法律赋予您且合同不能剥夺的一切权利。具体而言：</p>
+                    <ul class="project-list">
+                        <li><strong>加拿大</strong>：您依据所在省或地区消费者法享有的权利依然有效。在魁北克，本条款中的任何内容均不排除本人对人身或精神伤害，或对故意或重大过错所承担的责任。</li>
+                        <li><strong>美国</strong>：您依据联邦法律及所在州法律中不可放弃的权利依然有效。</li>
+                        <li><strong>欧盟</strong>：您依据消费者保护法、数据保护法及产品责任法享有的权利依然有效，您可以依赖所在国的强制性法律，并可向该国法院提起诉讼。</li>
+                        <li><strong>英国</strong>：您作为消费者依法享有的权利依然有效，本条款中的任何内容均不排除因过失导致死亡或人身伤害的责任。</li>
+                        <li><strong>瑞士</strong>：本条款中的任何内容均不排除因违法故意或重大过失所承担的责任，您的强制性权利依然有效。</li>
+                        <li><strong>澳大利亚</strong>：凡适用《澳大利亚消费者法》消费者保障之处，本条款中的任何内容均不排除、限制或变更这些保障。</li>
+                        <li><strong>新西兰</strong>：凡适用《1993年消费者保障法》与《1986年公平交易法》之处，本条款中的任何内容均不剥夺您依据这些法律享有的权利。</li>
+                    </ul>
+
+                    <h2 class="terms-heading">8. 隐私</h2>
+                    <p class="body-text">您的计划，以及语言和主题等设置，都保存在您自己的浏览器中。本网站不会将其发送给本人或任何其他人。本网站没有账户、广告，也没有分析工具。要删除已保存的内容，请在您的浏览器中清除本网站的数据。</p>
+                    <p class="body-text">本网站托管于 GitHub Pages。与任何托管服务商一样，GitHub 会接收每次访问的技术数据，例如您的 IP 地址，并依据<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">其自身的隐私声明</a>处理这些数据。</p>
+                    <p class="body-text">本人不为本网站或其程序提供支持，因此请勿就此发送电子邮件。首页上的公开电子邮件地址仅用于学术咨询、合作与工作邀约。除此之外，您只可能出于法律原因<a href="../?lang=zh#contact">与本人联系</a>：即有关您个人数据的请求，或关于某人、某出版物或某产品的错误。</p>
+                    <p class="body-text">如果您确实来信，我即对您信息中的个人数据负责，并仅用于处理您所提出的事项。其法律依据是我为此所具有的合法利益。事情处理完毕后，我会删除您的来信及您的电子邮件地址。只有当您与我进行个人联系（例如向我提供工作机会）时，我才会保留更长时间，且仅保留至该联系所需的期限。我的电子邮件服务商也会处理这些数据，这些数据可能存储在您所在国家之外。</p>
+                    <p class="body-text">视您所在的地区而定，您可以要求获取我所持有的关于您的个人数据副本、要求更正或删除，或反对其被使用。您也可以向您所在国家的数据保护或隐私主管机构投诉。</p>
+
+                    <h2 class="terms-heading">9. 文章、名称与链接</h2>
+                    <p class="body-text">本网站上的观点仅代表本人，不代表波尔图大学或任何其他机构的立场。</p>
+                    <p class="body-text">Lean、Storm 及其他产品归其各自所有者所有，这些所有者并未认可本网站。对于本网站所链接的其他网站的内容，本人不承担责任。</p>
+
+                    <h2 class="terms-heading">10. 许可证</h2>
+                    <p class="body-text">本网站自身的代码依据 <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/LICENSE">MIT 许可证</a>发布。Rainproof（包括其 Lean 文件）依据 <a href="../portfolio/rainproof/LICENSE">Apache 许可证 2.0</a>发布，其中所含的各库则依据<a href="../portfolio/rainproof/THIRD-PARTY.txt">各自的许可证</a>发布。本条款不会剥夺这些许可证赋予您的任何权利。</p>
+
+                    <h2 class="terms-heading">11. 适用法律、变更与效力</h2>
+                    <p class="body-text">本条款受魁北克省法律及适用于该省的加拿大联邦法律管辖。若您是消费者，您同样保留您所在地强制性法律所提供的保护，并可向该地的法院提起诉讼。</p>
+                    <p class="body-text">本人可能会修改这些条款。页首的日期表明其最后修改时间，且本页面上的版本自该时起适用于此后的使用。若本条款的某一部分无效，其余部分仍然有效。</p>
+                </div>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">返回顶部 &uarr;</a>
+        </footer>
+    </div>
+
+    <script src="../sections.js" defer></script>
+    <script src="../brownian.js" defer></script>
+    <script src="../i18n.js"></script>
+</body>
+</html>

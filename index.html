@@ -36,6 +36,8 @@
 
             const storageKey = 'homepage-theme';
             const themes = ['light', 'dark', 'system'];
+            // Links to these pages take the chosen theme along.
+            const themedPages = ['games/sperners-curse/', 'portfolio/rainproof/', 'terms/'];
             const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
             const themeColor = document.querySelector('meta[name="theme-color"]');
             const linkedTheme = new URLSearchParams(window.location.search).get('theme');
@@ -89,8 +91,11 @@
                 }
 
                 const destination = new URL(link.href, window.location.href);
-                const gameUrl = new URL('games/sperners-curse/', window.location.href);
-                if (destination.origin !== gameUrl.origin || destination.pathname !== gameUrl.pathname) {
+                const takesTheme = themedPages.some((path) => {
+                    const page = new URL(path, window.location.href);
+                    return destination.origin === page.origin && destination.pathname === page.pathname;
+                });
+                if (!takesTheme) {
                     return;
                 }
 
@@ -442,6 +447,13 @@
                             <option value="en-GB">English (UK)</option>
                             <option value="pt-PT">Português</option>
                             <option value="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
                         </select>
                     </div>
                 </div>
@@ -1037,6 +1049,40 @@
                     </div>
                 </details>
 
+                <!-- Software development portfolio -->
+                <details id="portfolio" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 id="portfolio-heading" class="section-title" data-i18n="sec.portfolio">Software development portfolio</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div id="portfolio-details" class="section-content">
+                        <p class="lead-text" data-i18n="portfolio.lead">
+                            Programs that run in your browser, with their source code. Where a result can be proved, you can check the
+                            proof on your own computer.
+                        </p>
+
+                        <ol class="blog-list" role="list">
+                            <li class="blog-card">
+                                <time class="pub-year" datetime="2026-12-24">2026</time>
+                                <div class="pub-body">
+                                    <h3 class="pub-title">
+                                        <a href="portfolio/rainproof/">Rainproof</a>
+                                    </h3>
+                                    <p class="blog-summary" data-i18n="portfolio.rainproof">
+                                        A planner for money and decisions. You draw a plan as a tree, a Markov decision process finds the
+                                        best choices, and a lative logic says what the plan guarantees. Lean 4 proves the answers on your
+                                        own computer.
+                                    </p>
+                                    <div class="pub-links">
+                                        <a href="portfolio/rainproof/" data-i18n-html data-i18n="portfolio.open">Open the planner &rarr;</a>
+                                        <a href="portfolio/rainproof/#lean" data-i18n="portfolio.lean">Check it with Lean 4</a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </details>
+
                 <!-- Research and academic experience -->
                 <details id="experience" class="content-section">
                     <summary class="section-toggle">
@@ -1257,7 +1303,7 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a> · <a href="terms/" data-i18n="footer.terms">Terms and conditions</a></p>
             <a href="#top" class="back-to-top" data-i18n-html data-i18n="footer.top">Back to top &uarr;</a>
         </footer>
     </div>

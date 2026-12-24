@@ -1,0 +1,431 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type Along,
+  type Answer,
+  type Fix,
+  type Kept,
+  type Point,
+  type Problem,
+  type Ranged,
+  type Run,
+  type Shown,
+  along,
+  check,
+  ranged,
+  saveFile,
+  show,
+} from "./api";
+import { Chart } from "./Chart";
+import { Checks } from "./Checks";
+import { Compare } from "./Compare";
+import { applyFix } from "./fixes";
+import { Form, type Selected, type Wrong } from "./Form";
+import { type History, begin, change, pause, redo, undo } from "./history";
+import { explain, partOf, whereText } from "./mistakes";
+import { Mathematics } from "./Mathematics";
+import { Month } from "./Month";
+import {
+  type Place,
+  type Turns,
+  type Work,
+  documentOf,
+  emptyPlan,
+  key,
+  newWork,
+  oldNumbers,
+  pick,
+  readPlace,
+  stretchAt,
+} from "./plan";
+import { Proof } from "./Proof";
+import { downloadPlan } from "./plan-file";
+import { useSaving } from "./saving";
+import { stemOf } from "./shelf";
+import { TermsLink } from "./Terms";
+import { Start } from "./Start";
+import { Summary } from "./Summary";
+import { text, today, word } from "./text";
+import { type Arranged, Tree, cardSizes, tidy } from "./Tree";
+import { Mistake, NextDecision, Verdict } from "./Verdict";
+
+const start: Selected = { turns: [], part: "stretch" };
+const freshWork = (): Work => newWork(emptyPlan(today(), today(1), "EUR"));
+
+const screens = ["start", "tree", "compare", "month", "summary", "proof", "mathematics"] as const;
+export type Screen = (typeof screens)[number];
+
+/** An answer, with the plan and the picks that it is about. */
+export type Answered = { work: Work; answer: Answer };
+
+/** No random runs yet. It is always the same list, so that the chart is not drawn again. */
+const none: Run[] = [];
+const noPoints: Point[] = [];
+
+export function App() {
+  const [screen, setScreen] = useState<Screen>("start");
+  const [history, setHistory] = useState<History>(() => begin(freshWork()));
+  const [selected, setSelected] = useState<Selected | null>(start);
+  const [fresh, setFresh] = useState(true);
+  const [arranged, setArranged] = useState<Arranged>(tidy);
+  const [answered, setAnswered] = useState<Answered | null>(null);
+  const [problem, setProblem] = useState<{ work: Work; problem: Problem } | null>(null);
+  const [shown, setShown] = useState<{ work: Work; shown: Shown } | null>(null);
+  const [line, setLine] = useState<{ work: Work; along: Along } | null>(null);
+  const [rates, setRates] = useState<{ work: Work; ranged: Ranged } | null>(null);
+  const [opened, setOpened] = useState(0);
+  const work = history.now;
+  const saving = useSaving(work);
+  const root = useRef<HTMLDivElement>(null);
+
+  /* ---------- Asking Lean ---------- */
+
+  // Asks again a moment after the last change. An answer to an old question is thrown away.
+  useEffect(() => {
+    const stop = new AbortController();
+    const wait = setTimeout(async () => {
+      const result = await check(work, stop.signal);
+      if (stop.signal.aborted) return;
+      setProblem(result.ok ? null : { work, problem: result.problem });
+      if (!result.ok) return;
+      setAnswered({ work, answer: result.answer });
+      if (work.ranges.length === 0) return;
+      const seen = await ranged(work, stop.signal);
+      if (!stop.signal.aborted && seen.ok) setRates({ work, ranged: seen.answer });
+    }, 150);
+    return () => {
+      clearTimeout(wait);
+      stop.abort();
+    };
+  }, [work]);
+
+  const isAnswered = answered?.work === work;
+  const wrongNow = problem?.work === work ? problem.problem : null;
+  const stale = !isAnswered;
+  const showing = shown?.work === work ? shown.shown : null;
+  const shownTurns = showing?.money?.turns ?? showing?.rules?.turns ?? null;
+
+  /** The branch whose money the chart shows: the one that fails, or the end that is selected. */
+  const branch = useMemo<Turns | null>(() => {
+    if (shownTurns) return shownTurns;
+    if (!selected || selected.part === "next") return null;
+    const isEnd = stretchAt(work.plan.tree, selected.turns)?.next.kind === "stop";
+    return isEnd && selected.turns.length > 0 ? selected.turns : null;
+  }, [shownTurns, selected, work]);
+  const branchKey = branch && key(branch);
+  useEffect(() => {
+    if (branchKey === null || !isAnswered) return;
+    const stop = new AbortController();
+    const turns = branchKey.split(".").filter(Boolean).map(Number);
+    void along(work, turns, stop.signal).then((result) => {
+      if (!stop.signal.aborted && result.ok) setLine({ work, along: result.answer });
+    });
+    return () => stop.abort();
+  }, [branchKey, isAnswered, work]);
+  const lineNow =
+    line && line.work === answered?.work && key(line.along.turns) === branchKey ? line.along : null;
+
+  const showMe = async () => {
+    const result = await show(work);
+    if (result.ok) setShown({ work, shown: result.answer });
+    else setProblem({ work, problem: result.problem });
+  };
+
+  /* ---------- Changing the plan ---------- */
+
+  const edit = useCallback(
+    (now: Work, tag?: string) => setHistory((h) => change(h, now, tag ?? null)),
+    [],
+  );
+  const select = useCallback((next: Selected | null, isFresh = false) => {
+    setHistory(pause);
+    setFresh(isFresh);
+    setSelected((old) => {
+      if (next === null && old) returnTo.current = old;
+      return next;
+    });
+  }, []);
+  // Closing a form gives the keyboard back to the part of the tree that it was about.
+  const returnTo = useRef<Selected | null>(null);
+  useEffect(() => {
+    if (selected || !returnTo.current) return;
+    const { part, turns } = returnTo.current;
+    returnTo.current = null;
+    const id = `${part === "next" ? "n" : "s"}${key(turns)}`;
+    document.querySelector<HTMLElement>(`[data-spot="${id}"]`)?.focus({ preventScroll: true });
+  }, [selected]);
+
+  const travel = useCallback((step: (h: History) => History) => {
+    setHistory(step);
+    setFresh(false);
+  }, []);
+  /** Shows a plan from its beginning, tidy and with nothing selected, or its first form. */
+  const present = (first: Selected | null) => {
+    setSelected(first);
+    setFresh(first !== null);
+    setArranged(tidy);
+    setOpened((n) => n + 1);
+    setScreen("tree");
+  };
+  /** Opens another plan. The one on the screen is saved first. */
+  const open = async (now: Work, kept: Kept | null, first: Selected | null) => {
+    if (!(await saving.save()) && saving.state !== "changed-elsewhere") return;
+    saving.follow(kept, now);
+    setHistory(begin(now));
+    present(first);
+  };
+  /** Opens a plan from a file, and keeps it in this browser if it can. */
+  const openCopy = async (now: Work) => {
+    const kept = await saveFile(now, null, today());
+    await open(now, kept.ok ? kept.answer : null, null);
+  };
+  const fix = (chosen: Fix) => edit(applyFix(work, chosen));
+
+  // Undoing may take away the part that is selected.
+  const there = selected && stretchAt(work.plan.tree, selected.turns);
+  const exists = there ? selected.part === "stretch" || there.next.kind !== "stop" : false;
+  useEffect(() => {
+    if (selected && !exists) setSelected(null);
+  }, [selected, exists]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+      const letter = event.key.toLowerCase();
+      if (letter !== "z" && letter !== "y") return;
+      // The rest of the website's page keeps its own keys.
+      const at = document.activeElement;
+      if (at && at !== document.body && !root.current?.contains(at)) return;
+      event.preventDefault();
+      travel(letter === "y" || event.shiftKey ? redo : undo);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [travel]);
+
+  /* ---------- Mistakes ---------- */
+
+  const place = wrongNow && readPlace(wrongNow.place);
+  const message = wrongNow && explain(wrongNow, place, work.plan);
+  const missing = message === text.errors.missing;
+  const wrong: Wrong = place && message ? { place, message, missing } : null;
+  /** Opens the form that has a field, and then gives the keyboard to the field. */
+  const goTo = (place: Place, field: string) => {
+    setScreen("tree");
+    select(partOf(place, work));
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => document.querySelector<HTMLElement>(field)?.focus()),
+    );
+  };
+
+  const old = useMemo(() => oldNumbers(work.plan, today()), [work.plan]);
+  const main = useRef<HTMLDivElement>(null);
+  const go = (to: Screen) => {
+    setScreen(to);
+    // The keyboard follows to the new screen, and screen readers say its title. The page stays where it is, unless
+    // the top of the interface has gone out of sight.
+    requestAnimationFrame(() => {
+      main.current?.focus({ preventScroll: true });
+      const top = root.current?.getBoundingClientRect().top ?? 0;
+      if (top < 0) root.current?.scrollIntoView();
+    });
+  };
+
+  const verdict = (
+    <div className="overview">
+      <section aria-live="polite" aria-atomic="true" className="verdict">
+        {wrongNow && message ? (
+          <Mistake
+            problem={wrongNow}
+            message={message}
+            where={place && whereText(place, work.plan)}
+            onGo={place ? () => goTo(place, "[aria-invalid]") : null}
+          />
+        ) : isAnswered ? (
+          <Verdict plan={work.plan} answer={answered.answer} />
+        ) : (
+          <h2 className="soft">{text.answer.working}</h2>
+        )}
+      </section>
+      <NextDecision work={answered?.work ?? work} answer={answered?.answer ?? null} />
+    </div>
+  );
+  /** The plan as the last answer has it, while it is still the one on the screen. */
+  const ready = isAnswered ? answered : null;
+
+  return (
+    <div className="rainproof" style={cardSizes} ref={root}>
+        <nav aria-label={text.screens.label}>
+          {screens.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-current={screen === name ? "page" : undefined}
+              onClick={() => go(name)}
+            >
+              {word(text.screens, name)}
+            </button>
+          ))}
+        </nav>
+      {screen !== "start" && (
+        <div className="bar">
+          <input
+            className="title"
+            aria-label={text.saving.name}
+            placeholder={text.plan}
+            autoComplete="off"
+            value={work.name}
+            onChange={(e) => edit({ ...work, name: e.target.value }, "name")}
+          />
+          <p role="status" className={saving.state === "failed" ? "error" : "soft"}>
+            {saving.state === "failed" && saving.code === "cannot-save"
+              ? text.errors["cannot-save"]
+              : word(text.saving, saving.state)}{" "}
+            {saving.state === "changed-elsewhere" && (
+              <button type="button" className="small" onClick={saving.saveCopy}>
+                {text.saving.copy}
+              </button>
+            )}
+            {saving.state === "failed" && (
+              <>
+                <button type="button" className="small" onClick={() => void saving.save()}>
+                  {text.actions.tryAgain}
+                </button>{" "}
+                <button
+                  type="button"
+                  className="small"
+                  onClick={() => downloadPlan(stemOf(work.name), documentOf(work))}
+                >
+                  {text.start.copy}
+                </button>
+              </>
+            )}
+          </p>
+          <div className="buttons">
+            <button type="button" disabled={history.past.length === 0} onClick={() => travel(undo)}>
+              {text.actions.undo}
+            </button>
+            <button
+              type="button"
+              disabled={history.future.length === 0}
+              onClick={() => travel(redo)}
+            >
+              {text.actions.redo}
+            </button>
+          </div>
+        </div>
+      )}
+      <div ref={main} tabIndex={-1} className={`screen ${screen}`}>
+        {screen === "start" && (
+          <Start
+            current={saving.file}
+            onFile={(now) => void openCopy(now)}
+            onOpen={(now, kept) => void open(now, kept, null)}
+            onFresh={() => void open(freshWork(), null, start)}
+            onDeleted={(file) => {
+              if (file !== saving.file) return;
+              const now = freshWork();
+              saving.follow(null, now);
+              setHistory(begin(now));
+              setSelected(start);
+            }}
+          />
+        )}
+        {screen === "tree" && (
+          <>
+            {verdict}
+            <div className="wide">
+              <Tree
+                work={work}
+                selected={selected}
+                answer={answered?.answer ?? null}
+                stale={stale && !wrongNow}
+                shown={shownTurns}
+                opened={opened}
+                arranged={arranged}
+                onArrange={setArranged}
+                onSelect={select}
+              />
+              <Chart
+                plan={answered?.work.plan ?? work.plan}
+                floor={answered?.answer.floor ?? "0"}
+                band={answered?.answer.band ?? null}
+                runs={answered?.answer.runs ?? none}
+                average={answered?.answer.averageLine ?? noPoints}
+                middle={answered?.answer.middle ?? noPoints}
+                interval={answered?.answer.interval ?? noPoints}
+                along={lineNow}
+                shown={shownTurns !== null}
+                stale={stale}
+              />
+            </div>
+            <div className="side">
+              {selected && exists && (
+                <Form
+                  work={work}
+                  selected={selected}
+                  fresh={fresh}
+                  wrong={wrong}
+                  onEdit={edit}
+                  onSelect={select}
+                />
+              )}
+              {answered && (
+                <Checks
+                  work={answered.work}
+                  answer={answered.answer}
+                  ranged={rates?.work === answered.work ? rates.ranged : null}
+                  stale={wrongNow ? "old" : stale && "working"}
+                  shown={showing}
+                  old={old}
+                  onOld={(place) => goTo(place, '.form [name="sourceDay"]')}
+                  onShow={() => void showMe()}
+                  onHide={() => setShown(null)}
+                  onFix={fix}
+                  onProof={() => go("proof")}
+                />
+              )}
+            </div>
+          </>
+        )}
+        {screen === "compare" && (
+          <Compare
+            work={work}
+            ready={ready !== null}
+            onUse={(picks) =>
+              edit(picks.reduce((now, { choice, option }) => pick(now, choice, option), work))
+            }
+          />
+        )}
+        {screen === "month" && (
+          <Month
+            work={work}
+            ready={ready !== null}
+            onContinue={(now) => {
+              setHistory((h) => change(h, now));
+              present(null);
+            }}
+          />
+        )}
+        {screen === "summary" && (
+          <Summary answered={ready} file={saving.file} verdict={verdict} />
+        )}
+        {screen === "proof" && (
+          <Proof
+            answered={ready}
+            ranged={ready && rates?.work === work ? rates.ranged : null}
+            file={saving.file}
+            onOpen={(now) => void openCopy(now)}
+          />
+        )}
+        {screen === "mathematics" && <Mathematics answered={ready} file={saving.file} />}
+      </div>
+      <div className="notes">
+        <p>{text.advice}</p>
+        <p>{text.offlineFirst}</p>
+        <p>
+          <TermsLink>{text.terms.title}</TermsLink>
+        </p>
+      </div>
+    </div>
+  );
+}

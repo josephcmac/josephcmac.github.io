@@ -1,0 +1,104 @@
+import type { Problem } from "./api";
+import type { Selected } from "./Form";
+import { type Place, type Plan, type Work, everyStretch, sinceDay, stretchAt } from "./plan";
+import { decimal, fill, longDay, text, word } from "./text";
+
+/** What is wrong, in words. An empty field is not a mistake but something still to do. */
+export function explain({ code, place, found }: Problem, where: Place | null, plan: Plan): string {
+  const empty = ["not-money", "not-a-date", "not-a-percentage", "not-a-rate", "not-a-number"];
+  if (found === "" && empty.includes(code)) {
+    const isRate = code === "not-a-rate" && where?.at === "quote";
+    if (!isRate || plan.quotes[where.n]?.units === "") return text.errors.missing;
+  }
+  const isDay = /^\d{4}-/.test(found);
+  const known = code in text.errors && code !== "missing" && code !== "other";
+  return fill(known ? word(text.errors, code) : text.errors.other, {
+    code,
+    place,
+    found: isDay ? longDay(found) : /^-?\d+\.\d+$/.test(found) ? decimal(found) : found,
+    since: longDay(where && "turns" in where ? sinceDay(plan, where.turns) : plan.start),
+    stop: longDay(plan.stop),
+  });
+}
+
+/** The form that has the field at a place. */
+export function partOf(place: Place, { plan, ranges, alike }: Work): Selected {
+  let start: Selected = { turns: [], part: "stretch" };
+  switch (place.at) {
+    case "alike": {
+      // The first of these choices that is still in the tree.
+      const group = alike[place.n] ?? [];
+      everyStretch(plan.tree, ({ next }, turns) => {
+        const found = next.kind === "choice" && group.includes(next.id);
+        if (found && start.part === "stretch") start = { turns, part: "next" };
+      });
+      return start;
+    }
+    case "range": {
+      // The range of a loan's rate is in the form of the loan.
+      const range = ranges[place.n];
+      everyStretch(plan.tree, ({ items }, turns) => {
+        const item = items.findIndex((i) => range?.rate === "loan" && i.id === range.loan);
+        if (item >= 0) start = { turns, part: "stretch", item };
+      });
+      return start;
+    }
+    case "item":
+      return { turns: place.turns, part: "stretch", item: place.item };
+    case "branch":
+      return { turns: place.turns, part: "stretch" };
+    case "next":
+      return { turns: place.turns, part: "next" };
+    default:
+      return start;
+  }
+}
+
+/** The name of a place, as the user knows it. */
+export function whereText(place: Place, plan: Plan): string {
+  const fields: Record<string, string> = {
+    ...text.fields,
+    start: text.forms.start,
+    stop: text.forms.stop,
+    opening: text.forms.opening,
+    floor: text.forms.floor,
+    most: text.rules.most,
+    above: text.forms.bandAbove,
+    percent: text.forms.bandPercent,
+    month: text.forms.taxMonth,
+    before: text.forms.taxBefore,
+    ...(place.at === "tax" && { day: text.forms.taxDay }),
+  };
+  const field = fields[place.field];
+  switch (place.at) {
+    case "item": {
+      const item = stretchAt(plan.tree, place.turns)?.items[place.item];
+      const name = item?.what || word(text.items, item?.kind ?? "");
+      return field ? fill(text.punctuation.field, { name, field }) : name;
+    }
+    case "quote": {
+      const currency = plan.quotes[place.n]?.currency ?? "";
+      return fill(text.fields.units, { foreign: currency, home: plan.home });
+    }
+    case "band":
+      return fill(text.punctuation.field, { name: fill(text.forms.band, { n: place.n + 1 }), field: field ?? place.field });
+    case "range":
+      return text.forms.mayChange;
+    case "alike":
+      return text.forms.alike;
+    case "account":
+      return text.forms.accounts;
+    case "rule":
+    case "wish":
+      return text.rules.title;
+    case "branch":
+      return text.forms.weight;
+    case "next": {
+      const next = stretchAt(plan.tree, place.turns)?.next;
+      const name = next && next.kind !== "stop" ? next.what : "";
+      return name || text.tree.title;
+    }
+    default:
+      return field ?? text.plan;
+  }
+}

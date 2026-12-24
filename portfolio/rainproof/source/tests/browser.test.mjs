@@ -1,0 +1,1874 @@
+// The page in a real Chrome, ported from the original's web/tests. The first test builds Ana's tree by hand from an
+// empty screen, and the others go on from there. Every request must stay on the server of the tests.
+import assert from "node:assert/strict";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, afterEach, before, beforeEach, describe, test } from "node:test";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium } from "playwright-core";
+import { answer } from "../engine/answer.ts";
+import { tidyPlan } from "../interface/plan.ts";
+import { root as original } from "./original.mjs";
+import { barePage, noEngine, realEngine, site, start } from "./site-server.mjs";
+
+const here = fileURLToPath(new URL("..", import.meta.url));
+const shots = process.env.RAINPROOF_SHOTS ?? join(tmpdir(), "rainproof-test-output/");
+const json = (path) => JSON.parse(readFileSync(join(here, path), "utf8"));
+const example = json("interface/example.json");
+const locales = { pt: "pt-PT", fr: "fr-FR", es: "es-ES", it: "it-IT", de: "de-DE", he: "he-IL", ar: "ar", zh: "zh-CN", ja: "ja-JP" };
+const words = Object.fromEntries(Object.keys(locales).map((name) => [name, json(`interface/text.${name}.json`)]));
+const outside = [];
+const complaints = [];
+let server;
+let browser;
+let shared;
+let page;
+let built = false;
+
+/** A browser of its own, which notes every request elsewhere and every error. */
+async function newContext(options = {}, origin = server.origin) {
+  const context = await browser.newContext({
+    viewport: { width: 1360, height: 900 },
+    locale: "en-GB",
+    reducedMotion: "reduce",
+    acceptDownloads: true,
+    ...options,
+  });
+  context.on("request", (r) => {
+    if (!r.url().startsWith(origin) && !/^(blob|data):/.test(r.url())) outside.push(r.url());
+  });
+  context.on("console", (m) => m.type() === "error" && complaints.push(m.text()));
+  context.on("weberror", (e) => complaints.push(String(e.error())));
+  return context;
+}
+
+/** A picture of the whole page. It is no check, so a busy computer may take its time over it. */
+const picture = (on, name) => on.screenshot({ path: join(shots, `${name}.png`), fullPage: true, timeout: 30_000 });
+
+/** The plans that the page keeps, the newest first. */
+const keptOn = (on) =>
+  on.evaluate(() =>
+    Object.entries(localStorage)
+      .filter(([key]) => key.startsWith("rainproof:plan:"))
+      .map(([key, value]) => ({ file: key.slice("rainproof:plan:".length), ...JSON.parse(value) }))
+      .sort((a, b) => b.changed - a.changed),
+  );
+
+/** Puts plans into the browser's storage, as if they had been saved, and loads the page again. */
+async function seed(on, plans) {
+  await on.evaluate((plans) => {
+    for (const [file, saved] of Object.entries(plans)) {
+      const stored = { version: "1", day: "2027-03-01", changed: 1, saved };
+      localStorage.setItem(`rainproof:plan:${file}`, JSON.stringify(stored));
+    }
+  }, plans);
+  await on.reload();
+}
+
+/** A plan with some pairs of choices that look alike. Each job leads to one of two towns, and in both of them to a
+ * choice between the same two courses. Travelling to the wrong one costs more than there is. */
+function jobs(count) {
+  const day = "2027-03-01";
+  const stop = { kind: "stop" };
+  const travelling = { kind: "bill", what: "Travelling", day: "2027-04-01", amount: "2000" };
+  const course = (id, right) => ({
+    kind: "choice",
+    id,
+    what: "Which course?",
+    day,
+    options: ["North", "South"].map((label, n) => ({
+      label,
+      tree: n === right ? stop : { kind: "step", items: [travelling], next: stop },
+    })),
+  });
+  const event = (id, what, branches) => ({
+    kind: "event",
+    id,
+    what,
+    day,
+    outcomes: branches.map(([label, tree]) => ({ label, weight: 1, tree })),
+  });
+  const alike = Array.from({ length: count }, (_, n) => [3 * n + 2, 3 * n + 3]);
+  const towns = ([north, south]) =>
+    event(south + 1, "Which town?", [["The north", course(north, 0)], ["The south", course(south, 1)]]);
+  const tree = event(1, "Which job?", alike.map((pair, n) => [`Job ${n + 1}`, towns(pair)]));
+  const plan = { start: day, stop: "2027-05-31", home: "EUR", opening: "1100", tree };
+  return { rainproof: 3, name: "Jobs", plan, picks: [], wishes: [], ranges: [], alike };
+}
+
+before(async () => {
+  mkdirSync(shots, { recursive: true });
+  server = await start();
+  browser = await chromium.launch(
+    process.env.RAINPROOF_BROWSER ? { executablePath: process.env.RAINPROOF_BROWSER } : { channel: "chrome" },
+  );
+});
+after(async () => {
+  await browser?.close();
+  server?.stop();
+});
+
+describe("Ana's tree, from an empty screen", () => {
+  async function open(options = {}, day = "2027-03-01") {
+    const opened = await shared.newPage();
+    opened.setDefaultTimeout(5000);
+    await opened.clock.setFixedTime(new Date(`${day}T10:00:00`));
+    await opened.goto(server.url);
+    return opened;
+  }
+  const kept = () => keptOn(page);
+
+  before(async () => {
+    shared = await newContext();
+    page = await open();
+  });
+  after(async () => shared?.close());
+
+  const safe = "You can pay every bill on every branch.";
+  const risky = "This plan can run out of money.";
+  /** Goes to another screen. */
+  const visit = (name, on = page) =>
+    on.locator(".rainproof nav").getByRole("button", { name, exact: true }).click();
+  const heading = (name, on = page) =>
+    on.locator(".verdict").getByRole("heading", { name, exact: true }).waitFor();
+  const form = () => page.locator(".form");
+  const press = (name) => form().getByRole("button", { name, exact: true }).click();
+  /** Types in a field. A radio button may have the same name as a field: "Option 1", for example. */
+  const fill = (label, value, n = 0) =>
+    form()
+      .getByLabel(label, { exact: true })
+      .and(page.locator(":not([type=radio])"))
+      .nth(n)
+      .fill(value);
+  /** Selects a part of the tree: `s` and the turns to it, or `n` for the choice or event after it. */
+  const go = (part) => page.locator(`[data-spot="${part}"]`).click();
+  const shot = (name, on = page) => picture(on, name);
+
+  /** The checks on the screen, by name, once Lean has answered. */
+  async function checks() {
+    await page.waitForFunction(() => !document.querySelector(".checks .working, .checks .old"));
+    const rows = await page.locator(".checks .list > li").evaluateAll((items) =>
+      items.map((li) => [
+        li.querySelector(".name").textContent,
+        { status: li.querySelector(".status").textContent.trim(), value: li.querySelector(".value")?.textContent },
+      ]),
+    );
+    return Object.fromEntries(rows);
+  }
+
+  /* ---------- Building Ana's tree ---------- */
+
+  /** What a plan means, without what the editor adds or leaves out: numbers of choices, their names,
+   * and where the amounts come from. */
+  function meaning(plan) {
+    const { tree, ...rest } = tidyPlan(plan);
+    const plain = (s) => ({
+      items: s.items.map(({ id, source, sourceDay, ...item }) => item),
+      ...(s.next.kind !== "stop" && {
+        kind: s.next.kind,
+        day: s.next.day,
+        branches: (s.next.options ?? s.next.outcomes).map((b) => [b.label, b.weight, plain(b.tree)]),
+      }),
+    });
+    return { ...rest, floor: rest.floor || "0.01", tree: plain(tree) };
+  }
+
+  test("Ana's tree can be built from an empty screen", async () => {
+    await page.getByText("You have no plans yet.").waitFor();
+    await page.getByRole("button", { name: "Start with where you stand today" }).click();
+    await heading("Something is still missing.");
+    await fill("The plan ends on", "2027-05-31");
+    await fill("Money in the bank on that day", "1100");
+    await heading(safe);
+
+    await press("Bill");
+    await fill("What is it?", "Rent and food");
+    await fill("How much?", "500");
+    await form().getByRole("radio", { name: "Every month" }).check();
+    await fill("Until", "2027-05-01");
+    await press("Done");
+
+    await press("Add a choice of yours");
+    await fill("What do you choose?", "How does Ana earn her living?");
+    await fill("Option 1", "A steady job");
+    await fill("Option 2", "Freelance work");
+    await press("Change A steady job");
+    await press("Money in");
+    await fill("What is it?", "Wages");
+    await fill("How much?", "700");
+    await form().getByRole("radio", { name: "Every month" }).check();
+    await fill("First time", "2027-03-31");
+    await press("Done");
+
+    await go("s1");
+    await press("Add something that can happen");
+    await fill("What can happen?", "Does the client pay?");
+    await fill("The day you will know", "2027-04-15");
+    await fill("Outcome 1", "The client pays");
+    // Nobody has said how likely each is, so they are equally likely.
+    const shares = () => form().locator(".share").allInnerTexts();
+    assert.deepEqual(await shares(), ["50%", "50%"]);
+    await fill("How likely?", "3", 0);
+    assert.deepEqual(await shares(), ["75%", "25%"]);
+    await press("Make all equally likely");
+    assert.deepEqual(await shares(), ["50%", "50%"]);
+    await fill("How likely?", "3", 0);
+    await fill("Outcome 2", "The client does not pay");
+    await press("Change The client pays");
+    await press("Money in");
+    await fill("What is it?", "The client's payment");
+    await fill("How much?", "3500");
+    await form().getByLabel("In which currency?").selectOption("USD");
+    await fill("How many USD for 1 EUR?", "1.0690");
+    await fill("The bank keeps, in %", "1");
+    await press("Done");
+
+    // The other two plans start as copies of this one.
+    await go("s1");
+    await press("Copy");
+    await fill("What is this branch called?", "Freelance work, with her aunt's help");
+    await go("s2.1");
+    await press("Help from someone");
+    await fill("What is it?", "Help from her aunt");
+    await fill("Who helps?", "Her aunt");
+    await fill("How much?", "450");
+    await fill("When?", "2027-04-30");
+    await press("Done");
+
+    await go("s1");
+    await press("Copy");
+    await fill("What is this branch called?", "Freelance work, with a loan");
+    await press("Loan");
+    await fill("What is it?", "A loan");
+    await fill("How much?", "700");
+    await fill("Interest a year, in %", "12");
+    await fill("Number of monthly payments", "6");
+    await fill("First payment on", "2027-04-01");
+    await press("Done");
+    await press("Close");
+
+    await heading("The money can last, with the right choices.");
+    await saved();
+    assert.deepEqual(meaning((await kept())[0].saved.plan), meaning(example));
+    await shot("built");
+    built = true;
+  });
+
+  /** The other tests need the tree, so there is no point in waiting for them without it. */
+  const onceBuilt = (name, run) =>
+    test(name, (t) => (built ? run(t) : t.skip("the tree was not built")));
+
+  /* ---------- The answers ---------- */
+
+  onceBuilt("with the choice open, the screen has both answers", async () => {
+    await checks();
+    const rows = await page.locator(".checks tbody tr").allInnerTexts();
+    assert.deepEqual(
+      rows.map((r) => r.split("\t").map((cell) => cell.trim())),
+      [
+        ["The money never runs out", "✕ No", "✓ Yes"],
+        ["Safe to spend today", "€400.01 short", "€599.99"],
+        ["Worst final money", "−€412.87", "€1,700.00"],
+      ],
+    );
+    assert.match(
+      await page.locator(".next").innerText(),
+      /By 1 March 2027: How does Ana earn her living\?/,
+    );
+  });
+
+  const table = [
+    ["A steady job", safe, "€599.99", "€1,700.00", "€1,700.00", "None"],
+    ["Freelance work", risky, "€400.01", "€2,031.005", "−€400.00", "1/4"],
+    ["Freelance work, with her aunt's help", safe, "€49.99", "€2,143.505", "€50.00", "None"],
+    ["Freelance work, with a loan", safe, "€58.41", "€2,018.135", "−€412.87", "None"],
+  ];
+  for (const [n, [option, verdict, spare, average, worst, chance]] of table.entries()) {
+    const letter = "ABCD"[n];
+    onceBuilt(`the screen shows the acceptance answers for plan ${letter}`, async () => {
+      await go("n");
+      await form().getByRole("radio", { name: option, exact: true }).check();
+      await heading(verdict);
+      const shown = await checks();
+      const name = verdict === safe ? "Safe to spend today" : "Needed today, to be safe";
+      assert.equal(shown["The money never runs out"].status, verdict === safe ? "✓ Holds" : "✕ Fails");
+      assert.deepEqual(shown[name], { status: "✓ Holds", value: spare });
+      assert.equal(shown["Average final money"].value, average);
+      assert.equal(shown["Worst final money"].value, worst);
+      assert.equal(shown["Chance of running out"].value, chance);
+      assert.equal(await page.locator(".next p").innerText(), "You have no open choices.");
+      await shot(`plan-${letter.toLowerCase()}`);
+    });
+  }
+
+  onceBuilt("plan D shows what the loan costs", async () => {
+    assert.equal((await checks())["A loan: paid on time"].value, "€724.73");
+    const words = await page.locator(".checks .list").innerText();
+    assert.match(words, /€120\.79 a month and a last payment of €120\.78 on 1 September 2027/);
+  });
+
+  /* ---------- "Show me" ---------- */
+
+  onceBuilt("“Show me” points at the branch and the day, and its fixes work", async () => {
+    await go("n");
+    await form().getByRole("radio", { name: "Freelance work", exact: true }).check();
+    await heading(risky);
+    await checks();
+    await page.getByRole("button", { name: "Show me" }).click();
+    const trouble = page.locator(".trouble");
+    assert.match(
+      await trouble.innerText(),
+      /Freelance work, then The client does not pay\. You are €400\.01 short on 1 May 2027\./,
+    );
+    await page.locator(".failure").waitFor();
+    assert.equal(await page.locator(".failure text").textContent(), "1 May: €400.01 short");
+    // Only what leads to that branch stands out.
+    const bright = await page
+      .locator("[data-spot]")
+      .evaluateAll((all) =>
+        all.filter((b) => !b.parentElement.classList.contains("aside")).map((b) => b.dataset.spot),
+      );
+    assert.deepEqual(bright.sort(), ["n", "n1", "s", "s1", "s1.1"]);
+    await shot("show-me");
+
+    const fixes = await trouble.locator(".fixes li").count();
+    assert.ok(fixes >= 2, String(fixes));
+    for (let n = 0; n < fixes; n++) {
+      // Undoing a fix brings back the list of fixes.
+      if (n > 0) await page.getByRole("button", { name: "Undo" }).click();
+      await trouble.locator(".fixes button").nth(n).click();
+      await heading(safe);
+    }
+    await page.getByRole("button", { name: "Undo" }).click();
+    await heading(risky);
+  });
+
+  onceBuilt("the tree shows how likely each branch is, but not for the start", async () => {
+    await go("n");
+    await form().getByRole("radio", { name: "Decide later" }).check();
+    const share = (id) => page.locator(`[data-spot="${id}"] .share`).allInnerTexts();
+    const all = await Promise.all(["s", "s0", "s1", "s1.0", "s1.1"].map(share));
+    assert.deepEqual(all, [[], ["25%"], ["25%"], ["75%"], ["25%"]]);
+    await form().getByRole("radio", { name: "Freelance work", exact: true }).check();
+    assert.deepEqual(await share("s1"), []);
+    // The next tests go on with freelance work, as it was before.
+    await heading(risky);
+  });
+
+  onceBuilt("the chart draws random runs, and says that they are not a proof", async () => {
+    await page.locator(".chart").getByText(/^500 random runs of your plan/).waitFor();
+    const seen = await page.locator(".runs path").evaluateAll((all) =>
+      all.map((e) => Number(getComputedStyle(e).opacity)),
+    );
+    assert.ok(seen.length > 1 && seen.every((o) => o > 0 && o < 1), String(seen));
+  });
+
+  onceBuilt("each part of the chart can be hidden and shown, and stays so", async () => {
+    const chart = page.locator(".chart");
+    const box = (name) => chart.getByRole("checkbox", { name });
+    const top = () => chart.locator(".plot svg g:has(> .grid) text").last().textContent();
+    const before = await top();
+    for (const [name, drawn] of [
+      [/^Random runs/, ".runs path"], [/^Where your money/, "path.middle"], [/^95%/, "path.interval"], [/^Average/, "path.average"],
+      [/^The least you want/, "line.floor"], [/^From the worst/, ".edge"],
+    ]) {
+      assert.ok((await chart.locator(drawn).count()) > 0, drawn);
+      await box(name).uncheck();
+      assert.equal(await chart.locator(drawn).count(), 0, drawn);
+    }
+    assert.equal(await chart.locator(".area").count(), 0);
+    // With the keyboard, and only what is shown is read out.
+    await box(/^Average/).focus();
+    await page.keyboard.press("Space");
+    await chart.locator(".plot").focus();
+    await page.keyboard.press("End");
+    const tip = await chart.locator(".tip").innerText();
+    assert.ok(tip.includes("Average") && !tip.includes("Best branch"), tip);
+    assert.equal(await page.evaluate(() => localStorage.getItem("rainproof-chart-hidden")), "band runs middle interval floor");
+    await chart.getByRole("button", { name: "Show nothing" }).click();
+    assert.equal(await chart.getByRole("checkbox", { checked: true }).count(), 0);
+    await chart.getByText("Tick something above to see it here.").waitFor();
+    assert.equal(await chart.locator(".plot path").count(), 0);
+    // One thing can then be shown by itself.
+    await box(/^Average/).check();
+    assert.equal(await chart.getByText("Tick something above").count(), 0);
+    assert.ok((await chart.locator("path.average").count()) === 1);
+    await chart.getByRole("button", { name: "Show everything" }).click();
+    assert.equal(await chart.getByRole("checkbox", { checked: false }).count(), 0);
+    assert.equal(await top(), before);
+  });
+
+  onceBuilt("the chart gives the same amounts as a table", async () => {
+    await go("s1.1");
+    await page.getByText("Show as a table").click();
+    await page.getByRole("columnheader", { name: "This branch" }).waitFor();
+    const rows = await page.locator(".chart tbody tr").allInnerTexts();
+    assert.deepEqual(rows.map((r) => r.split("\t")), [
+      ["1 March 2027", "€600.00", "€600.00", "€600.00", "€600.00", "€600.00", "€600.00"],
+      ["1 April 2027", "€100.00", "€100.00", "€100.00", "€100.00", "€100.00", "€100.00"],
+      ["15 April 2027", "€100.00", "€100.00", "€100.00", "€100.00", "€3,341.34", "€100.00"],
+      ["16 April 2027", "€100.00", "€100.00 to €3,341.34", "€2,531.00", "€2,466.17 to €2,699.56", "€3,341.34", "€100.00"],
+      ["1 May 2027", "−€400.00", "−€400.00 to €2,841.34", "€2,031.00", "€1,966.17 to €2,199.56", "€2,841.34", "−€400.00"],
+    ]);
+    await page.getByText("Show as a table").click();
+  });
+
+  /* ---------- Changing the plan ---------- */
+
+  onceBuilt("one cent decides, and undo takes it back", async () => {
+    await go("n");
+    await form().getByRole("radio", { name: /aunt's help/ }).check();
+    await go("s2.1");
+    await form().getByRole("button", { name: /Help from her aunt/ }).click();
+    for (const [help, verdict] of [["400.01", safe], ["400", risky]]) {
+      await fill("How much?", help);
+      await heading(verdict);
+    }
+    await page.keyboard.press("Control+z");
+    await heading(safe);
+    assert.equal(await form().getByLabel("How much?").inputValue(), "450");
+    await page.keyboard.press("Control+Shift+z");
+    await heading(risky);
+    await page.keyboard.press("Control+z");
+    await heading(safe);
+  });
+
+  onceBuilt("a mistake is explained at its field, and “Go there” leads to it", async () => {
+    await go("s");
+    await form().getByRole("button", { name: /Rent and food/ }).click();
+    await fill("How much?", "5,00");
+    await heading("Rainproof cannot use part of this plan.");
+    assert.match(await page.locator(".verdict").innerText(), /Rent and food.*“5,00” is not an amount/);
+    assert.match(await page.locator(".checks").innerText(), /from before your last change/);
+    await press("Done");
+    await press("Close");
+    await page.getByRole("button", { name: "Go there" }).click();
+    const field = form().getByLabel("How much?");
+    await page.waitForFunction(() => document.activeElement?.getAttribute("aria-invalid") === "true");
+    assert.equal(await field.inputValue(), "5,00");
+    await page.keyboard.press("Control+z");
+    await heading(safe);
+  });
+
+  onceBuilt("a part can be folded, dragged and tidied up", async () => {
+    await page.getByRole("button", { name: "Fold away what comes after: Freelance work", exact: true }).click();
+    assert.equal(await page.locator('[data-spot="n1"]').count(), 0);
+    assert.match(await page.locator('[data-spot="s1"]').innerText(), /2 ends folded away/);
+    const part = page.locator('[data-spot="s3"]');
+    await part.scrollIntoViewIfNeeded();
+    const [from, follows] = [await part.boundingBox(), await page.locator('[data-spot="n3"]').boundingBox()];
+    await page.mouse.move(from.x + 20, from.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 60, from.y - 20, { steps: 5 });
+    await page.mouse.up();
+    const [to, followed] = [await part.boundingBox(), await page.locator('[data-spot="n3"]').boundingBox()];
+    // The first few pixels only show that it is a drag and not a click.
+    const [right, up] = [to.x - from.x, from.y - to.y];
+    assert.ok(right > 28 && right < 42 && up > 20 && up < 32, `${right} right, ${up} up`);
+    assert.ok(Math.abs(followed.x - follows.x - right) < 1, "what follows moves along");
+    await page.getByRole("button", { name: "Tidy up" }).click();
+    await page.locator('[data-spot="n1"]').waitFor();
+  });
+
+  /* ---------- The bank and the tax bands ---------- */
+
+  /** Takes back the last changes. Typing in one field is one change. */
+  const undo = async (times) => {
+    for (let n = 0; n < times; n++) await page.getByRole("button", { name: "Undo" }).click();
+  };
+
+  onceBuilt("with an overdraft, the screen shows two amounts that are safe to spend", async () => {
+    await go("n");
+    await form().getByRole("radio", { name: "Freelance work", exact: true }).check();
+    await heading(risky);
+    await go("s");
+    await form().getByText("Overdraft and interest").click();
+    await fill("Overdraft: how far below zero?", "500");
+    await fill("Interest on it a year, in %", "18");
+    await heading(safe);
+    const shown = await checks();
+    assert.equal(shown["Safe to spend today"].value, "€99.99");
+    assert.equal(shown["Needed on the first day, to never use the overdraft"].value, "€400.01");
+    assert.equal(shown["Worst final money"].value, "−€406.12");
+    assert.match(await page.locator(".checks").innerText(), /An overdraft is not your money/);
+    assert.match(await page.locator(".verdict").innerText(), /With what is left of your overdraft/);
+    await page.locator(".chart").getByText("What is left of the overdraft counts as money here.").waitFor();
+    await shot("overdraft");
+    await go("n");
+    await form().getByRole("radio", { name: "Decide later" }).check();
+    await heading("The money lasts, whatever you choose.");
+    await checks();
+    const rows = await page.locator(".checks tbody tr").allInnerTexts();
+    assert.deepEqual(
+      rows.slice(1, 3).map((r) => r.split("\t").map((cell) => cell.trim())),
+      [
+        ["Safe to spend today", "€99.99", "€1,099.99"],
+        ["The same, without using the overdraft", "€400.01 short", "€599.99"],
+      ],
+    );
+    await undo(3);
+    await heading(risky);
+  });
+
+  onceBuilt("an overdraft on one branch is an option like any other", async () => {
+    await go("s1");
+    await press("New overdraft or interest");
+    await fill("Overdraft: how far below zero?", "500");
+    await heading(safe);
+    assert.match(await page.locator('[data-spot="s1"]').innerText(), /overdraft €500/);
+    await undo(2);
+    await heading(risky);
+  });
+
+  onceBuilt("income can be taxed by bands", async () => {
+    await go("n");
+    await form().getByRole("radio", { name: "A steady job", exact: true }).check();
+    await heading(safe);
+    await go("s");
+    await form().getByText("Tax bands", { exact: true }).click();
+    await press("Add a band");
+    await heading("Something is still missing.");
+    await fill("Tax, in %", "10");
+    await press("Add a band");
+    await fill("On yearly income above", "1000", 1);
+    await fill("Tax, in %", "30", 1);
+    // Bands change nothing until an income uses them.
+    await heading(safe);
+    assert.equal((await checks())["Worst final money"].value, "€1,700.00");
+    await go("s0");
+    await form().getByRole("button", { name: /Wages/ }).click();
+    await form().getByRole("radio", { name: "By my tax bands" }).check();
+    await heading(safe);
+    // Three wages of €700: 10% of the first €1,000 and 30% of the other €1,100.
+    assert.equal((await checks())["Worst final money"].value, "€1,270.00");
+    await go("s");
+    await form().getByText(/^Tax bands \(2\)$/).click();
+    await shot("bands");
+    await fill("On yearly income above", "0", 1);
+    await page.locator(".verdict").getByText("Each band must start above the one before.").waitFor();
+    await undo(7);
+    await heading(safe);
+    assert.equal((await checks())["Worst final money"].value, "€1,700.00");
+    assert.equal(await form().getByText("Tax bands", { exact: true }).count(), 1);
+  });
+
+  /* ---------- Rates, goals, files and months ---------- */
+
+  const saved = () => page.getByRole("status").getByText("Saved in this browser").waitFor();
+  /** Picks one of Ana's four plans. */
+  const choose = async (option) => {
+    await visit("Tree");
+    await go("n");
+    await form().getByRole("radio", { name: option, exact: true }).check();
+  };
+
+  onceBuilt("Ana's plan C holds at every rate from 1.00 to 1.20", async () => {
+    await choose("Freelance work, with her aunt's help");
+    await go("s");
+    await form().getByText("More about your start").click();
+    await form().getByLabel("This rate may turn out differently").check();
+    await fill("At its lowest", "1.00");
+    await fill("At its highest", "1.20");
+    const row = page.locator(".checks .list > li").filter({ hasText: "At any rate in your ranges" });
+    await row.getByText("Every branch ends with at least €50.00").waitFor();
+    assert.match(await row.innerText(), /✓ Holds/);
+    await row.getByText("How each branch ends").click();
+    const rows = await row.locator("tbody tr").allInnerTexts();
+    assert.deepEqual(rows.map((r) => r.split("\t")), [
+      ["Freelance work, with her aunt's help, then The client pays", "€2,487.50", "€3,065.00"],
+      ["Freelance work, with her aunt's help, then The client does not pay", "€50.00", "€50.00"],
+    ]);
+    await shot("range");
+    // Without the aunt it fails, at any rate.
+    await choose("Freelance work");
+    await row.getByText(/You are €400\.01 short on 1 May 2027/).waitFor();
+    assert.match(await row.innerText(), /✕ Fails/);
+  });
+
+  onceBuilt("the bank's rate comes with its source and day", async () => {
+    await go("s");
+    await form().getByText("More about your start").click();
+    const units = form().getByLabel("How many USD for 1 EUR?");
+    const used = form().getByText("This is the European Central Bank's rate of 22 December 2026.");
+    await form().getByRole("button", { name: /^Use 1\.069, the European Central Bank's rate/ }).click();
+    await used.waitFor();
+    assert.equal(await units.inputValue(), "1.069");
+    await form().getByText("Where this number comes from").first().click();
+    assert.equal(
+      await form().getByLabel("Where does this number come from?").first().inputValue(),
+      "European Central Bank, reference rates",
+    );
+    assert.equal(await form().getByLabel("On which day was it true?").first().inputValue(), "2026-12-22");
+    // One step back brings the old rate, source and day.
+    await page.keyboard.press("Control+z");
+    assert.equal(await units.inputValue(), "1.0690");
+    await used.waitFor({ state: "detached" });
+    await form().getByText(/^This page carries the bank's rates of one day, 22 December 2026\./).waitFor();
+    assert.equal(await form().getByRole("button", { name: "Update rates" }).count(), 0);
+    await shot("rates");
+  });
+
+  const card = (goal) => page.locator(".rainproof article").filter({ has: page.locator(`#goal-${goal}`) });
+
+  onceBuilt("Rainproof chooses A for safety and C for the average", async () => {
+    await visit("Compare");
+    const chosen = (goal) => card(goal).locator(".picks strong").innerText();
+    assert.equal(await chosen("safest"), "A steady job");
+    assert.equal(await chosen("richest"), "Freelance work, with her aunt's help");
+    assert.match(await card("safest").innerText(), /€443\.505 on average/);
+    assert.match(await card("richest").innerText(), /€1,650\.00 in the worst case/);
+    await page.getByLabel("The highest chance that you accept, in %").fill("25");
+    await page.locator(".limit").getByText("No way to choose within this limit").waitFor();
+    await shot("compare");
+    await card("safest").getByRole("button", { name: "Use this plan" }).click();
+    await card("safest").getByRole("button", { name: "These are your picks" }).waitFor();
+    await visit("Tree");
+    await heading(safe);
+    assert.equal((await checks())["Worst final money"].value, "€1,700.00");
+  });
+
+  onceBuilt("a wish is worth something only when Rainproof compares", async () => {
+    await go("s");
+    await form().getByText("Must-haves and wishes").click();
+    await press("Add a limit on help");
+    await fill("What do you call it?", "On my own");
+    await fill("The most help you accept", "0");
+    const without = async () => (await page.locator(".checks").innerText()).includes("Must-haves");
+    await checks();
+    assert.equal(await without(), true);
+    await form().getByRole("radio", { name: "Wish" }).check();
+    const focused = () => page.evaluate(() => document.activeElement.parentElement.textContent);
+    assert.equal(await focused(), "Wish", "the keyboard stays with the entry that moved");
+    await fill("What is keeping it worth to you?", "600");
+    await heading(safe);
+    await checks();
+    assert.equal(await without(), false);
+    await visit("Compare");
+    await card("richest").getByText("Freelance work, with a loan").waitFor();
+    assert.match(await card("richest").innerText(), /What the kept wishes are worth\s+€600\.00/);
+    for (let n = 0; n < 5; n++) await page.keyboard.press("Control+z");
+    await card("richest").getByText("Freelance work, with her aunt's help").waitFor();
+  });
+
+  onceBuilt("the plan is saved by itself and comes back", async () => {
+    await page.getByLabel("Name of the plan").fill("Ana");
+    await saved();
+    await page.waitForFunction(() => Object.values(localStorage).some((v) => v.includes('"name":"Ana"')));
+    const [before] = await kept();
+    await page.reload();
+    await page.locator(".plans").getByText("Ana", { exact: true }).click();
+    await heading(safe);
+    await page.getByLabel("Name of the plan").fill("Ana ");
+    await page.getByLabel("Name of the plan").fill("Ana");
+    await saved();
+    const [after] = await kept();
+    assert.deepEqual(after.saved, before.saved);
+    assert.match(await page.locator('[data-spot="n"]').innerText(), /How does Ana earn her living\?/);
+    assert.equal((await kept()).length, 1);
+  });
+
+  onceBuilt("two windows cannot write over each other", async () => {
+    const other = await open();
+    await other.locator(".plans").getByText("Ana", { exact: true }).click();
+    await heading(safe, other);
+    await other.getByLabel("Name of the plan").fill("Ana, second window");
+    await other.getByText("Saved in this browser").waitFor();
+    await page.getByLabel("Name of the plan").fill("Ana, first window");
+    await page.getByText("This plan was changed in another window").waitFor();
+    await page.getByRole("button", { name: "Save this one as a new plan" }).click();
+    await saved();
+    await visit("Your plans");
+    await page.getByText("Ana, second window").waitFor();
+    // Deleting asks first.
+    const row = page.locator(".plans li").filter({ hasText: "second window" });
+    await row.getByRole("button", { name: /^Delete/ }).click();
+    await row.getByText("This cannot be undone.").waitFor();
+    await shot("plans");
+    await row.getByRole("button", { name: "Keep it" }).click();
+    await row.getByRole("button", { name: /^Delete/ }).click();
+    await row.getByRole("button", { name: "Yes, delete it" }).click();
+    await row.waitFor({ state: "detached" });
+    assert.equal(await page.locator(".plans li").count(), 1);
+    await other.close();
+  });
+
+  onceBuilt("the summary has every date, and a calendar takes them", async () => {
+    await choose("Freelance work, with a loan");
+    await visit("Summary");
+    const rows = page.locator(".dates tbody tr");
+    await rows.first().waitFor();
+    const words = (await rows.allInnerTexts()).map((r) => r.split("\t").map((c) => c.trim()));
+    assert.deepEqual(words[0], ["1 March 2027", "Decide: How does Ana earn her living?", "", ""]);
+    assert.ok(words.some(([day, what, amount]) => `${day} ${what} ${amount}` === "1 April 2027 A loan: payment −€120.79"));
+    assert.ok(words.some(([, what, amount]) => `${what} ${amount}` === "The client's payment +US$3,500.00"));
+    await shot("summary");
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Save the dates for my calendar" }).click(),
+    ]);
+    assert.match(file.suggestedFilename(), /\.ics$/);
+    const calendar = readFileSync(await file.path(), "utf8");
+    assert.equal(calendar.match(/BEGIN:VEVENT/g).length, words.length);
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await page.locator(".rainproof nav").isVisible(), false);
+    assert.equal(await page.locator(".site-header").isVisible(), false);
+    assert.equal(await page.locator("h1").isVisible(), false, "only the summary is printed");
+    assert.equal(await page.locator(".dates").isVisible(), true);
+    await page.emulateMedia({ media: null });
+  });
+
+  onceBuilt("the proof screen shows the exact statement and gives the proof file", async () => {
+    await visit("Proof");
+    const about = page.locator(".statements li").filter({ hasText: "Safe to spend" }).first();
+    await about.locator("summary").click();
+    assert.match(await about.locator("pre").innerText(), /^theorem safe_spec .*valid/s);
+    const get = page.getByRole("button", { name: "Download the proof file" });
+    const [file] = await Promise.all([page.waitForEvent("download"), get.click()]);
+    assert.match(file.suggestedFilename(), /\.lean$/);
+    const path = await file.path();
+    const lean = readFileSync(path, "utf8");
+    // The file is the core and then the part about the plan.
+    const core = await page.evaluate(() => window.rainproofCore);
+    assert.ok(lean.startsWith(core) && lean.length > core.length);
+    assert.match(lean, /theorem neverBroke\b/);
+    assert.match(lean.trimEnd().split("\n").at(-1), /^-- rainproof-plan [A-Za-z0-9+/]+=*$/);
+    const name = file.suggestedFilename();
+    await page.getByText(`lean +leanprover/lean4:v4.37.1 ${name}`).waitFor();
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin: server.origin });
+    await page.getByRole("button", { name: /^Copy curl https/ }).click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "curl https://elan.lean-lang.org/elan-init.sh -sSf | sh");
+
+    // The same file from somebody else is recognised, and any other is not.
+    const choose = async (buffer) => {
+      const [chooser] = await Promise.all([
+        page.waitForEvent("filechooser"),
+        page.getByRole("button", { name: "Look at a proof file from somebody else" }).click(),
+      ]);
+      await chooser.setFiles({ name: "their.lean", mimeType: "text/plain", buffer });
+    };
+    const same = page.locator(".others").getByText(/^This is a proof file as this page writes it/);
+    const different = page.locator(".others").getByText(/^This is not a proof file as this page writes it/);
+    const bytes = readFileSync(path);
+    await choose(bytes);
+    await same.waitFor();
+    const changed = [
+      Buffer.concat([Buffer.from("#eval 1\n"), bytes]),
+      Buffer.concat([bytes, Buffer.from(" ")]),
+      Buffer.from(lean.replace("\n", "\n\n")),
+      Buffer.from("\ufeff" + lean),
+      Buffer.from("-- rainproof-plan !!!\n"),
+      Buffer.from("-- rainproof-plan e30=\n"),
+      Buffer.from("something else"),
+    ];
+    for (const other of changed) {
+      await choose(bytes);
+      await same.waitFor();
+      await choose(other);
+      await different.waitFor();
+      assert.equal(await page.locator(".others").getByRole("button", { name: "Open", exact: true }).count(), 0);
+    }
+    await choose(bytes);
+    await same.waitFor();
+    await shot("proof");
+    const before = (await kept()).length;
+    await page.locator(".others").getByRole("button", { name: "Open", exact: true }).click();
+    await heading(safe);
+    assert.equal((await kept()).length, before + 1);
+  });
+
+  onceBuilt("a month later, Ana says what happened and goes on", async () => {
+    await choose("Freelance work, with her aunt's help");
+    await saved();
+    const later = await open({}, "2027-04-20");
+    await later.locator(".plans").getByText("Ana, first window").first().click();
+    await heading(safe, later);
+    await visit("This month", later);
+    const asks = later.locator(".month-form");
+    await asks.getByRole("radio", { name: "Freelance work, with her aunt's help" }).check();
+    await asks.getByRole("radio", { name: "The client does not pay" }).check();
+    await asks.getByText("Your plan expected €100.00.").waitFor();
+    await asks.getByRole("button", { name: "Go on from today" }).click();
+    await asks.getByText("Fill this in.").waitFor();
+    await asks.getByLabel("Money in the bank today").fill("85.50");
+    await shot("month", later);
+    await asks.getByRole("button", { name: "Go on from today" }).click();
+    await heading(safe, later);
+    // €85.50 and €450 from her aunt, minus €500.
+    await later.waitForFunction(() => !document.querySelector(".checks .working, .checks .old"));
+    assert.match(await later.locator(".checks").innerText(), /Worst final money\s+€35\.50/);
+    await later.getByText("Saved in this browser").waitFor();
+    await later.close();
+  });
+
+  onceBuilt("a number that is half a year old asks to be looked at", async () => {
+    const later = await open({}, "2027-09-20");
+    await later.getByRole("button", { name: /^Ana's plan The example/ }).click();
+    await later.getByText("7 numbers are more than 6 months old. Are they still true?").waitFor();
+    await later.locator(".aged").getByRole("button", { name: "Go there" }).click();
+    await later.getByRole("button", { name: "It is still true today" }).click();
+    await later.getByText("6 numbers are more than 6 months old.").waitFor();
+    await later.close();
+  });
+
+  onceBuilt("the page contacted no other server and reported no errors", () => {
+    assert.deepEqual(outside, []);
+    assert.deepEqual(complaints, []);
+  });
+});
+
+describe("choices that look alike", () => {
+  const example = (name) => JSON.parse(readFileSync(join(original, `examples/alike/${name}.json`), "utf8"));
+  let context;
+  let page;
+  const stored = async (name) => (await keptOn(page)).find((p) => p.saved.name === name).saved;
+
+  before(async () => {
+    context = await newContext();
+    const plans = { course: { ...example("course"), alike: [] }, sign: { ...example("sign"), alike: [] } };
+    plans.jobs = jobs(10);
+    // A file that no page wrote: the two choices look alike and have different picks.
+    const picks = [{ choice: 2, option: 0 }, { choice: 3, option: 1 }];
+    plans.wrong = { ...example("course"), name: "By hand", picks };
+    const first = await context.newPage();
+    await first.goto(server.url);
+    await seed(first, plans);
+    await first.close();
+    page = await open("Ana's course");
+  });
+  after(async () => context?.close());
+
+  /** Opens the page with one of the plans. */
+  async function open(plan, day = "2027-03-01") {
+    const opened = await context.newPage();
+    opened.setDefaultTimeout(5000);
+    await opened.clock.setFixedTime(new Date(`${day}T10:00:00`));
+    await opened.goto(server.url);
+    await opened.locator(".plans").getByText(plan, { exact: true }).click();
+    return opened;
+  }
+  const heading = (name) => page.locator(".verdict").getByRole("heading", { name, exact: true }).waitFor();
+  const visit = (name) => page.locator(".rainproof nav").getByRole("button", { name, exact: true }).click();
+  const form = () => page.locator(".form");
+  const go = (part) => page.locator(`[data-spot="${part}"]`).click();
+  const shot = (name) => picture(page, name);
+  const pick = (option) => form().getByRole("radio", { name: option, exact: true });
+  /** The box to tick at one choice, for another one after `trail`. */
+  const box = (trail) => form().getByRole("checkbox", { name: new RegExp(`^After ${trail}: `) });
+  const settle = () => page.waitForFunction(() => !document.querySelector(".checks .working, .checks .old"));
+  /** What the page says of a plan with open choices: whatever is chosen, and with the right choices. */
+  async function table() {
+    await settle();
+    const rows = await page.locator(".checks tbody tr").allInnerTexts();
+    return rows.map((r) => r.split("\t").map((cell) => cell.trim()));
+  }
+
+  const [north, south] = ["She will live in the north", "She will live in the south"];
+  const possible = "The money can last, with the right choices.";
+  const risky = "This plan can run out of money.";
+  const never = "No choice makes the money last.";
+
+  test("two choices are marked as alike with one tick, and no course is right any more", async () => {
+    await heading(possible);
+    assert.deepEqual(await table(), [
+      ["The money never runs out", "✕ No", "✓ Yes"],
+      ["Safe to spend today", "€900.01 short", "€1,099.99"],
+      ["Worst final money", "−€900.00", "€1,100.00"],
+    ]);
+    assert.equal(await page.locator(".look").count(), 0);
+    await go("n0");
+    await form().getByText("Choices that look alike", { exact: true }).waitFor();
+    assert.equal(await box(south).isChecked(), false);
+    await box(south).check();
+    await heading(never);
+    assert.deepEqual(await table(), [
+      ["The money never runs out", "✕ No", "✕ No"],
+      ["Safe to spend today", "€900.01 short", "€900.01 short"],
+      ["Worst final money", "−€900.00", "−€900.00"],
+    ]);
+    await page.locator(".checks").getByText("The right choices make one pick for all choices that look alike.").waitFor();
+    // The tree shows which they are, also to those who hear it.
+    assert.deepEqual(await page.locator(".look").allInnerTexts(), ["Alike", "Alike"]);
+    for (const spot of ["n0", "n1"]) {
+      const spoken = await page.locator(`[data-spot="${spot}"]`).getAttribute("aria-label");
+      assert.match(spoken, /It looks like another choice\.$/);
+    }
+    // It would help Ana to know in which town she will live, so nothing tells her.
+    assert.equal(await page.locator(".next p").innerText(), "By 1 March 2027: Which course does Ana book?");
+    await shot("alike-tree");
+  });
+
+  test("choices still look alike when the plan is saved and opened", async () => {
+    await page.getByRole("status").getByText("Saved in this browser").waitFor();
+    const { rainproof, alike } = await stored("Ana's course");
+    assert.deepEqual([rainproof, alike], [3, [[2, 3]]]);
+    await page.reload();
+    await page.locator(".plans").getByText("Ana's course", { exact: true }).click();
+    await heading(never);
+    assert.deepEqual(await page.locator(".look").allInnerTexts(), ["Alike", "Alike"]);
+    await go("n1");
+    assert.equal(await box(north).isChecked(), true);
+  });
+
+  test("one pick counts at both, and so does a new name for an option", async () => {
+    await pick("A course in the north").check();
+    await heading(risky);
+    await go("n0");
+    assert.equal(await pick("A course in the north").isChecked(), true);
+    // The branch that fails is found, but no change is offered.
+    await settle();
+    await page.getByRole("button", { name: "Show me" }).click();
+    const trouble = page.locator(".trouble");
+    await trouble.getByText("Rainproof offers no changes for a plan in which choices look alike.").waitFor();
+    assert.match(await trouble.innerText(), /She will live in the south, then A course in the north\. You are €900\.01 short on 1 April 2027\./);
+    assert.equal(await trouble.locator(".fixes").count(), 0);
+    await form().getByLabel("Option 1", { exact: true }).and(page.locator(":not([type=radio])")).fill("A course by the sea");
+    await go("n1");
+    assert.equal(await pick("A course by the sea").isChecked(), true);
+    await pick("Decide later").check();
+    await heading(never);
+    await go("n0");
+    assert.equal(await pick("Decide later").isChecked(), true);
+  });
+
+  test("choices with other options cannot look alike, and the page says why", async () => {
+    await go("s0.0");
+    await form().getByText("The choices that look like this one have this option too.").waitFor();
+    await go("n0");
+    await box(south).uncheck();
+    await heading(possible);
+    assert.equal(await page.locator(".look").count(), 0);
+    await form().getByLabel("Option 2", { exact: true }).and(page.locator(":not([type=radio])")).fill("No course");
+    const why = form().getByText("None of your other choices can look like this one.");
+    await why.waitFor();
+    assert.equal(await form().getByRole("checkbox").count(), 0);
+    // If there is nothing to tick from the start, this is folded away.
+    await go("s1");
+    await go("n1");
+    await why.waitFor({ state: "hidden" });
+    await form().getByText("Choices that look alike", { exact: true }).click();
+    await why.waitFor();
+    await go("n0");
+    // Undo goes back to where the two looked alike.
+    for (let n = 0; n < 2; n++) await page.getByRole("button", { name: "Undo" }).click();
+    await heading(never);
+    assert.equal(await box(south).isChecked(), true);
+  });
+
+  test("nothing is promised that needs Ana to tell the choices apart", async () => {
+    await visit("Proof");
+    await page.getByText("There is no proof file while choices that look alike are open.").waitFor();
+    assert.equal(await page.getByRole("button", { name: "Download the proof file" }).count(), 0);
+    await page.getByText("That you will know at each choice which branch you are on, except at those that you marked as alike.").waitFor();
+    await page.locator(".statements li").filter({ hasText: "The best way to choose, when choices look alike" }).waitFor();
+    await shot("alike-proof");
+    await visit("Summary");
+    const rows = page.locator(".dates tbody tr");
+    await rows.first().waitFor();
+    const words = (await rows.allInnerTexts()).map((r) => r.split("\t")[1].trim());
+    assert.ok(words.includes("This happens, and you may not know it yet: Where will Ana live?"), words.join("; "));
+    assert.equal(words.filter((w) => w.startsWith("Decide: ")).length, 1);
+    await visit("This month");
+    await page.getByLabel("Today's date").fill("2027-04-20");
+    await page.getByText("Some of your choices look alike, so you may not know yet what happened.").waitFor();
+    await visit("Tree");
+  });
+
+  /** The options that a plan for some goal takes, each with the name of its choice. */
+  const chosen = async (goal) => {
+    const card = page.locator(".rainproof article").filter({ has: page.locator(`#goal-${goal}`) });
+    await card.locator(".picks li").first().waitFor();
+    return card.locator(".picks strong").allInnerTexts();
+  };
+
+  test("Rainproof makes one pick for Ana after a good sign and a bad one, once she cannot see it", async () => {
+    await page.close();
+    page = await open("Ana's sign");
+    const [job, aunt] = ["A steady job", "Freelance work, with her aunt's help"];
+    await heading(possible);
+    await visit("Compare");
+    assert.deepEqual(await chosen("richest"), [aunt, job]);
+    await page.getByLabel("The highest chance that you accept, in %").waitFor();
+    await visit("Tree");
+    await go("n1");
+    await box("A good sign").check();
+    await page.locator(".checks").getByText("The right choices make one pick").waitFor();
+    await heading(possible);
+    assert.deepEqual((await table())[1], ["Safe to spend today", "€400.01 short", "€599.99"]);
+    await visit("Compare");
+    await page.getByText("Each of them makes one pick for all choices that look alike.").waitFor();
+    assert.deepEqual([await chosen("safest"), await chosen("richest")], [[job], [aunt]]);
+    assert.match(await page.locator(".rainproof article").filter({ has: page.locator("#goal-richest") }).innerText(), /€2,143\.505/);
+    await page.getByText("This has no answer while choices that look alike are open.").waitFor();
+    assert.equal(await page.getByLabel("The highest chance that you accept, in %").count(), 0);
+    await shot("alike-compare");
+    // Using a plan picks the same at both, and then every answer is there again.
+    const card = page.locator(".rainproof article").filter({ has: page.locator("#goal-richest") });
+    await card.getByRole("button", { name: "Use this plan" }).click();
+    await card.getByRole("button", { name: "These are your picks" }).waitFor();
+    await page.getByLabel("Keep the picks that I have made, and choose only what is still open").check();
+    await page.getByLabel("The highest chance that you accept, in %").waitFor();
+    await visit("Tree");
+    await heading("You can pay every bill on every branch.");
+    for (const spot of ["n0", "n1"]) {
+      await page.locator(`[data-spot="${spot}"]`).press("Enter");
+      assert.equal(await pick(aunt).isChecked(), true);
+    }
+    await visit("Proof");
+    await page.getByRole("button", { name: "Download the proof file" }).waitFor();
+    await page.getByRole("status").getByText("Saved in this browser").waitFor();
+    const { picks, alike } = await stored("Ana's sign");
+    assert.deepEqual(picks, [{ choice: 1, option: 2 }, { choice: 4, option: 2 }]);
+    // It was marked at the second choice, which then comes first. The order means nothing.
+    assert.deepEqual(alike, [[4, 1]]);
+  });
+
+  test("with too many ways to pick, the page says that it has not looked", async () => {
+    await page.close();
+    page = await open("Jobs");
+    await heading("Some choices would run out of money.");
+    await page.locator(".verdict").getByText("Rainproof has not looked for the right ones, because too many of your choices look alike.").waitFor();
+    await page.locator(".checks").getByText("there are more than 10,000 branches to go through").waitFor();
+    assert.deepEqual(await table(), [
+      ["The money never runs out", "✕ No"],
+      ["Safe to spend today", "€900.01 short"],
+      ["Worst final money", "−€900.00"],
+    ]);
+    const names = new Set(await page.locator(".look").allInnerTexts());
+    assert.deepEqual([...names].sort(), [..."ABCDEFGHIJ"].map((letter) => `Alike ${letter}`));
+    await visit("Compare");
+    await page.getByText("Rainproof cannot compare the ways to choose.").waitFor();
+    assert.equal(await page.locator(".rainproof article").count(), 0);
+    // One more pick at two of the pairs, and it looks again.
+    await visit("Tree");
+    await page.getByRole("button", { name: "Show the whole tree" }).click();
+    for (const spot of ["n0.0", "n1.0"]) {
+      await go(spot);
+      await pick("North").check();
+    }
+    await heading(never);
+    assert.deepEqual((await table())[1], ["Safe to spend today", "€900.01 short", "€900.01 short"]);
+  });
+
+  test("a mistake in a file is explained where the choices are marked", async () => {
+    await page.close();
+    page = await open("By hand");
+    await heading("Rainproof cannot use part of this plan.");
+    const what = "Choices that look alike need the same pick.";
+    await page.locator(".verdict").getByText(what).waitFor();
+    await page.getByRole("button", { name: "Go there" }).click();
+    await form().getByText(what).waitFor();
+    assert.equal(await box(south).isChecked(), true);
+    // One pick for both of them is all that it takes.
+    await pick("A course in the south").check();
+    await heading(risky);
+    assert.equal(await form().getByText(what).count(), 0);
+  });
+
+  test("the page reported no errors, and each plan is still one", async () => {
+    assert.deepEqual(complaints.splice(0), []);
+    assert.equal((await keptOn(page)).length, 4);
+  });
+});
+
+describe("everyone can use the page", () => {
+  const heading = (page, name) =>
+    page.locator(".verdict").getByRole("heading", { name, exact: true }).waitFor();
+  /** Opens the page with Ana's example. */
+  async function open(options = {}, seeded = false) {
+    const context = await newContext(options);
+    const page = await context.newPage();
+    page.on("close", () => void context.close());
+    page.setDefaultTimeout(5000);
+    await page.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
+    await page.goto(server.url);
+    const sign = JSON.parse(readFileSync(join(original, "examples/alike/sign.json"), "utf8"));
+    await seed(page, { sign });
+    await page.getByRole("button", { name: /^Ana's plan The example/ }).click();
+    await heading(page, "The money can last, with the right choices.");
+    return page;
+  }
+  const visit = (page, name) =>
+    page.locator(".rainproof nav").getByRole("button", { name, exact: true }).click();
+  /** Unfolds everything in a part of the page, once it is there. */
+  const unfold = async (page, part, sign) => {
+    if (sign) await page.locator(part).getByText(sign).waitFor();
+    await page
+      .locator(`${part} details:not([open]) > summary`)
+      .evaluateAll((all) => all.forEach((s) => s.click()));
+  };
+  const settle = (page) =>
+    page.waitForFunction(() => !document.querySelector(".checks .working, .checks .old"));
+
+  /** Shows as much of the page as possible: a form with a mistake, "Show me" and every hidden part. */
+  const views = {
+    tree: async () => {},
+    choice: async (page) => page.locator('[data-spot="n"]').click(),
+    event: async (page) => page.locator('[data-spot="n1"]').click(),
+    loan: async (page) => {
+      await page.locator('[data-spot="s3"]').click();
+      await page.locator(".form").getByRole("button", { name: /A loan/ }).click();
+      await unfold(page, ".form", "Fees and other terms");
+    },
+    mistake: async (page) => {
+      await page.locator(".form").getByLabel("How much?").fill("a lot");
+      await heading(page, "Rainproof cannot use part of this plan.");
+      await page.keyboard.press("Control+z");
+      await settle(page);
+    },
+    start: async (page) => {
+      await page.locator('[data-spot="s"]').click();
+      await unfold(page, ".form", "More about your start");
+      await page.getByRole("button", { name: "Add a limit on time" }).click();
+      await page.getByRole("button", { name: "Add a limit on help" }).click();
+      await page.getByLabel("This rate may turn out differently").check();
+      await page.locator(".form").getByRole("radio", { name: "Wish" }).first().click();
+      await page.getByRole("button", { name: "Add money in another currency" }).click();
+    },
+    trouble: async (page) => {
+      for (let n = 0; n < 5; n++) await page.keyboard.press("Control+z");
+      await heading(page, "The money can last, with the right choices.");
+      await settle(page);
+      await page.getByRole("button", { name: "Show me" }).click();
+      await page.locator(".failure").waitFor();
+      await page.locator("summary").evaluateAll((all) => all.forEach((s) => s.click()));
+    },
+    bank: async (page) => {
+      const form = page.locator(".form");
+      await page.locator('[data-spot="s"]').press("Enter");
+      await unfold(page, ".form", "Tax bands");
+      await form.getByLabel("Overdraft: how far below zero?").fill("500");
+      for (const n of [0, 1]) {
+        await form.getByRole("button", { name: "Add a band" }).click();
+        await form.getByLabel("On yearly income above").nth(n).fill(`${n * 9000}`);
+        await form.getByLabel("Tax, in %").nth(n).fill("20");
+      }
+      await heading(page, "The money lasts, whatever you choose.");
+      await settle(page);
+    },
+    bands: async (page) => {
+      const form = page.locator(".form");
+      await page.locator('[data-spot="s0"]').press("Enter");
+      await form.getByRole("button", { name: /Wages/ }).click();
+      await form.getByRole("radio", { name: "By my tax bands" }).click();
+      await settle(page);
+    },
+    terms: async (page) => {
+      const form = page.locator(".form");
+      await form.getByRole("button", { name: "Done" }).click();
+      await form.getByRole("button", { name: "New overdraft or interest" }).click();
+      await form.getByLabel("Interest on savings a year, in %").fill("2");
+      await settle(page);
+    },
+    range: async (page) => {
+      await page.locator('[data-spot="s"]').press("Enter");
+      await unfold(page, ".form", "More about your start");
+      await page.getByLabel("This rate may turn out differently").check();
+      await page.locator(".checks").getByText("At any rate in your ranges").waitFor();
+      await settle(page);
+      await unfold(page, ".checks", "How each branch ends");
+    },
+    compare: async (page) => {
+      await visit(page, "Compare");
+      await page.getByLabel("The highest chance that you accept, in %").fill("30");
+      await page.locator(".limit .picks").waitFor();
+    },
+    month: async (page) => {
+      await visit(page, "This month");
+      await page.getByLabel("Today's date").fill("2027-04-20");
+      await page.getByRole("radio", { name: "A steady job" }).check();
+      await page.getByRole("button", { name: "Go on from today" }).click();
+      await page.getByText("Fill this in.").waitFor();
+    },
+    summary: async (page) => {
+      await visit(page, "Summary");
+      await page.locator(".dates tbody tr").first().waitFor();
+    },
+    proof: async (page) => {
+      await visit(page, "Proof");
+      await page.getByRole("button", { name: "Download the proof file" }).waitFor();
+      await page.locator("summary").evaluateAll((all) => all.forEach((s) => s.click()));
+    },
+    mathematics: async (page) => {
+      await visit(page, "Mathematics");
+      await page.getByLabel("The open part comes after").selectOption({ label: "Freelance work, then The client does not pay" });
+      await page.locator(".promises li").first().waitFor();
+      await page.locator("summary").evaluateAll((all) => all.forEach((s) => s.click()));
+    },
+    plans: async (page) => {
+      await visit(page, "Your plans");
+      await page.getByRole("button", { name: /^Delete/ }).first().click();
+    },
+    alike: async (page) => {
+      await page.getByRole("button", { name: "Keep it" }).click();
+      await page.locator(".plans").getByText("Ana's sign", { exact: true }).click();
+      await heading(page, "The money can last, with the right choices.");
+      await page.locator('[data-spot="n0"]').press("Enter");
+      await page.getByRole("checkbox", { name: /^After A bad sign/ }).waitFor();
+      await settle(page);
+    },
+    alikeTrouble: async (page) => {
+      await page.getByRole("button", { name: "Show me" }).click();
+      await page.getByText("Rainproof offers no changes for a plan in which choices look alike.").waitFor();
+    },
+    alikeCompare: async (page) => {
+      await visit(page, "Compare");
+      await page.getByText("This has no answer while choices that look alike are open.").waitFor();
+      await page.locator("article .picks").first().waitFor();
+    },
+    alikeProof: async (page) => {
+      await visit(page, "Proof");
+      await page.getByText("There is no proof file while choices that look alike are open.").waitFor();
+      await page.locator("summary").evaluateAll((all) => all.forEach((s) => s.click()));
+    },
+    alikeMathematics: async (page) => {
+      await visit(page, "Mathematics");
+      await page.getByText("Storm should give these three answers:").waitFor();
+      await page.getByText(/^Some of your choices look alike, so the second proof has one more rule: by cases\./).waitFor();
+    },
+  };
+
+  test("the whole page works with the keyboard alone", async () => {
+    const page = await open();
+    const focused = () =>
+      page.evaluate(() => {
+        const e = document.activeElement;
+        return e?.dataset.spot ?? e?.id ?? e?.tagName;
+      });
+    const tabTo = async (wanted) => {
+      for (let n = 0; n < 60; n++) {
+        await page.keyboard.press("Tab");
+        if ((await focused()) === wanted) return;
+      }
+      assert.fail(`Tab never reaches ${wanted}`);
+    };
+    await tabTo("s");
+    for (const [press, wanted] of [
+      ["ArrowRight", "n"],
+      ["ArrowRight", "s0"],
+      ["ArrowDown", "s1"],
+      ["ArrowRight", "n1"],
+      ["ArrowRight", "s1.0"],
+      ["ArrowDown", "s1.1"],
+      ["ArrowLeft", "n1"],
+      ["Home", "s"],
+      ["ArrowRight", "n"],
+    ]) {
+      await page.keyboard.press(press);
+      assert.equal(await focused(), wanted, press);
+    }
+    await page.keyboard.press("Enter");
+    assert.equal(await focused(), "form-title", "the form has the keyboard");
+    await page.keyboard.press("Tab"); // Close
+    await page.keyboard.press("Tab"); // The name of the choice
+    await page.keyboard.type("What work?");
+    await page.keyboard.press("Tab");
+    // A date has three parts and a button before the options.
+    while ((await page.evaluate(() => document.activeElement?.type)) !== "radio") {
+      await page.keyboard.press("Tab");
+    }
+    await page.keyboard.press("ArrowDown");
+    await heading(page, "You can pay every bill on every branch.");
+    await page.locator(".form").getByRole("button", { name: "Close" }).press("Enter");
+    assert.equal(await focused(), "n", "the tree has the keyboard again");
+    await page.locator(".plot").focus();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    assert.match(await page.locator(".plot [aria-live]").textContent(), /31 March 2027.*€1,300\.00/);
+    await page.close();
+  });
+
+  /** Everything on the page that is too faint, by the numbers in WCAG 2.2: 4.5 for text, 3 for large
+   * text and for the edges of buttons, fields and parts of the tree. */
+  function faint() {
+    const paper = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const read = (colour) => {
+      paper.clearRect(0, 0, 1, 1);
+      paper.fillStyle = colour;
+      paper.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = paper.getImageData(0, 0, 1, 1).data;
+      return [r, g, b, a / 255];
+    };
+    const over = (top, below) => [0, 1, 2].map((n) => top[n] * top[3] + below[n] * (1 - top[3])).concat(1);
+    const behind = (element) => {
+      const layers = [];
+      for (let e = element; e; e = e.parentElement) layers.push(read(getComputedStyle(e).backgroundColor));
+      return layers.reverse().reduce((below, top) => over(top, below), [255, 255, 255, 1]);
+    };
+    const light = (c) => {
+      const [r, g, b] = c.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (a, b) => {
+      const [x, y] = [light(a), light(b)].sort((p, q) => q - p);
+      return (x + 0.05) / (y + 0.05);
+    };
+    const found = [];
+    let looked = 0;
+    const walker = document.createTreeWalker(document.querySelector(".rainproof"), NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const element = walker.currentNode.parentElement;
+      const words = walker.currentNode.textContent.trim();
+      if (!words || !element.checkVisibility() || element.closest(".hidden, :disabled, option")) continue;
+      const style = getComputedStyle(element);
+      const back = behind(element);
+      const colour = over(read(element.closest("svg") ? style.fill : style.color), back);
+      const size = Number.parseFloat(style.fontSize);
+      const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+      const ratio = contrast(colour, back);
+      looked++;
+      if (ratio < (large ? 3 : 4.5)) found.push(`${ratio.toFixed(2)} “${words.slice(0, 40)}”`);
+    }
+    for (const element of document.querySelectorAll(".rainproof :is(button:not(:disabled):not(.plain), select, .box)")) {
+      if (!element.checkVisibility()) continue;
+      const edge = read(getComputedStyle(element).borderTopColor);
+      const back = behind(element.parentElement);
+      const ratio = contrast(over(edge, back), back);
+      looked++;
+      if (ratio < 3) found.push(`${ratio.toFixed(2)} edge of ${element.textContent.slice(0, 40)}`);
+    }
+    return { looked, found: [...new Set(found)] };
+  }
+
+  /** Buttons and fields smaller than 24 by 24 pixels, the least that WCAG 2.2 allows. */
+  const small = () =>
+    [...document.querySelectorAll(".rainproof :is(button, a:not(.react-flow__attribution a), input:not([type=radio], [type=checkbox]), select, summary, label:has([type=radio], [type=checkbox]))")]
+      .filter((e) => e.checkVisibility())
+      .map((e) => [e, e.getBoundingClientRect()])
+      .filter(([, box]) => box.width < 23.9 || box.height < 23.9)
+      .map(([e, box]) => `${e.ariaLabel ?? e.textContent}: ${box.width.toFixed(1)} × ${box.height.toFixed(1)}`);
+
+  /** Buttons and fields without a name, and everything that a screen reader could say. */
+  const spoken = () => {
+    // The exact statements are Lean's words, not ours.
+    const page = document.querySelector(".rainproof").cloneNode(true);
+    for (const e of page.querySelectorAll("pre")) e.remove();
+    const words = [page.textContent];
+    for (const e of document.querySelectorAll(".rainproof *")) {
+      if (e.closest("[aria-hidden=true]")) continue;
+      for (const { name, value } of e.attributes) {
+        if (/^(aria-(label|description|roledescription|valuetext)|title|alt|placeholder)$/.test(name)) {
+          words.push(value);
+        }
+      }
+    }
+    return words.join("\n");
+  };
+
+  for (const colorScheme of ["light", "dark"]) {
+    test(`text and edges are strong enough, and buttons large enough (${colorScheme})`, async () => {
+      const page = await open({ colorScheme });
+      let looked = 0;
+      for (const [name, show] of Object.entries(views)) {
+        await show(page);
+        const seen = await page.evaluate(faint);
+        looked += seen.looked;
+        assert.deepEqual(seen.found, [], name);
+        assert.deepEqual(await page.evaluate(small), [], name);
+        const words = await page.evaluate(spoken);
+        // The screens about the proof are the places for theorems.
+        if (!/proof|mathematics/i.test(name)) assert.doesNotMatch(words, /\b(nodes?|states?|polic(y|ies)|MDPs?|theorems?)\b/i, name);
+      }
+      assert.ok(looked > 500, `only ${looked} parts were looked at`);
+      await picture(page, colorScheme);
+      await page.close();
+    });
+  }
+
+  test("every button and field has a name", async () => {
+    const page = await open();
+    for (const show of Object.values(views)) {
+      await show(page);
+      const tree = await page.locator("body").ariaSnapshot();
+      const unnamed = /^\s*- (button|textbox|combobox|radio|checkbox|img)( \[[^\]]*\])*:?$/;
+      assert.deepEqual(tree.split("\n").filter((line) => unnamed.test(line)), []);
+    }
+    await page.close();
+  });
+
+  test("the page fits a phone, a tablet and a computer", async () => {
+    // The last time, letters and words are as far apart as WCAG 2.2 says that a page must allow. A
+    // computer with wider letters than this one has the same effect.
+    const spaced = "* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }";
+    for (const [width, style] of [[1280, ""], [768, ""], [360, ""], [360, spaced]]) {
+      const phone = width < 500;
+      const page = await open({ viewport: { width, height: 812 }, isMobile: phone, hasTouch: phone });
+      if (style) await page.addStyleTag({ content: style });
+      for (const [name, show] of Object.entries(views)) {
+        await show(page);
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+        assert.ok(wide <= width, `${name} is ${wide} wide on a screen of ${width}${style && ", spaced"}`);
+        assert.deepEqual(await page.evaluate(small), [], name);
+      }
+      await page.close();
+    }
+  });
+
+  test("headings go down one level at a time, and there is no second main, header or footer", async () => {
+    const page = await open();
+    for (const [name, show] of Object.entries(views)) {
+      await show(page);
+      const levels = await page.locator(":is(h1, h2, h3, h4, h5)").evaluateAll((all) =>
+        all.filter((h) => h.checkVisibility()).map((h) => Number(h.tagName[1])),
+      );
+      assert.equal(levels[0], 1, name);
+      levels.forEach((level, n) => assert.ok(n === 0 || (level > 1 && level <= levels[n - 1] + 1), `${name}: ${levels}`));
+      assert.equal(await page.locator(".rainproof :is(h1, main, header:not(.form > header), footer)").count(), 0, name);
+    }
+    await page.close();
+  });
+
+  test("Ctrl+Z is the website's when the keyboard is elsewhere", async () => {
+    const page = await open();
+    // Not by typing: a browser takes typing back by itself, wherever the keyboard is.
+    await page.locator('[data-spot="n"]').click();
+    const job = page.locator(".form").getByRole("radio", { name: "A steady job", exact: true });
+    await job.check();
+    await page.evaluate(() => document.querySelector(".nav-brand").focus());
+    await page.keyboard.press("Control+z");
+    assert.equal(await job.isChecked(), true);
+    await page.evaluate(() => document.activeElement.blur());
+    await page.keyboard.press("Control+z");
+    await job.and(page.locator(":not(:checked)")).waitFor();
+    await page.close();
+  });
+
+  test("moving to a screen leaves the page where it is", async () => {
+    const page = await open();
+    for (const name of ["Proof", "Summary", "Compare", "Tree"]) {
+      const button = page.locator(".rainproof nav").getByRole("button", { name, exact: true });
+      await button.scrollIntoViewIfNeeded();
+      const before = await page.evaluate(() => scrollY);
+      await button.click();
+      await page.waitForTimeout(300);
+      assert.equal(await page.evaluate(() => scrollY), before, name);
+    }
+    await page.close();
+  });
+});
+
+
+/* ---------- What a page without a server has of its own ---------- */
+
+const openExample = (on) => on.locator(".templates button").last().click();
+const safeToo = (on, name) => on.locator(".verdict").getByRole("heading", { name, exact: true }).waitFor();
+const possible = "The money can last, with the right choices.";
+
+describe("plans without a server", () => {
+  let context;
+  beforeEach(async () => {
+    context = await newContext();
+  });
+  afterEach(async () => {
+    assert.deepEqual(complaints.splice(0), []);
+    await context.close();
+  });
+  const fresh = async () => {
+    const on = await context.newPage();
+    on.setDefaultTimeout(5000);
+    await on.goto(server.url);
+    return on;
+  };
+  const chooseFile = async (on, name, text) => {
+    const [chooser] = await Promise.all([
+      on.waitForEvent("filechooser"),
+      on.getByRole("button", { name: "Open a plan file" }).click(),
+    ]);
+    await chooser.setFiles({ name, mimeType: "application/json", buffer: Buffer.from(text) });
+  };
+
+  test("a copy of a plan is a file that opens again, as do the original's", async () => {
+    const on = await fresh();
+    await openExample(on);
+    await on.getByLabel("Name of the plan").fill("Ana to copy");
+    await on.getByRole("status").getByText("Saved in this browser").waitFor();
+    const [{ file, saved }] = await keptOn(on);
+    assert.match(file, /^ana-to-copy-[0-9a-f]{8}$/);
+    await on.locator(".rainproof nav button").first().click();
+    const [copy] = await Promise.all([
+      on.waitForEvent("download"),
+      on.getByRole("button", { name: "Save a copy: Ana to copy" }).click(),
+    ]);
+    assert.equal(copy.suggestedFilename(), `${file}.json`);
+    const text = readFileSync(await copy.path(), "utf8");
+    assert.deepEqual(JSON.parse(text), saved);
+
+    await chooseFile(on, "again.json", text);
+    await safeToo(on, possible);
+    assert.equal((await keptOn(on)).length, 2);
+
+    await on.locator(".rainproof nav button").first().click();
+    await chooseFile(on, "theirs.json", readFileSync(join(original, "examples/ana.json"), "utf8"));
+    await safeToo(on, possible);
+  });
+
+  test("a damaged file is not opened, and nothing in it is run", async () => {
+    const on = await fresh();
+    for (const text of [
+      "not JSON",
+      "{}",
+      '{"plan":{"tree":{}}}',
+      '{"plan":{"tree":{"kind":"step","items":[{"kind":"bill","what":{"a":1}}],"next":{"kind":"stop"}}}}',
+      '{"plan":{"tree":{"kind":"choice","options":5}}}',
+      "[1]",
+    ]) {
+      await chooseFile(on, "bad.json", text);
+      await on.getByRole("alert").getByText("“bad.json” cannot be opened.").waitFor();
+    }
+    // A plan that is kept but damaged says so too, and can be deleted.
+    await on.evaluate(() => localStorage.setItem("rainproof:plan:broken-1", "{"));
+    await on.reload();
+    await on.locator(".plans .row").click();
+    await on.getByRole("alert").getByText("cannot be opened").waitFor();
+    await on.locator(".plans").getByRole("button", { name: /^Delete/ }).click();
+    await on.getByRole("button", { name: "Yes, delete it" }).click();
+    await on.getByText("You have no plans yet.").waitFor();
+  });
+
+  for (const [name, broken] of [
+    ["full", () => (Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); })],
+    ["blocked", () => Object.defineProperty(window, "localStorage", { get() { throw new DOMException("no", "SecurityError"); } })],
+  ]) {
+    test(`when storage is ${name}, the page says so and can still save a copy`, async () => {
+      await context.addInitScript(broken);
+      const on = await fresh();
+      await on.getByText(/^This browser does not let pages keep anything\./).waitFor();
+      await openExample(on);
+      await safeToo(on, possible);
+      await on.getByLabel("Name of the plan").fill("Kept nowhere");
+      await on.getByText(/^This browser does not let Rainproof keep the plan\./).waitFor();
+      const [copy] = await Promise.all([
+        on.waitForEvent("download"),
+        on.locator(".bar").getByRole("button", { name: "Save a copy" }).click(),
+      ]);
+      assert.equal(JSON.parse(readFileSync(await copy.path(), "utf8")).name, "Kept nowhere");
+    });
+  }
+
+  test("the file that is ready is the one that the page writes for its example, and every theorem in it is listed", async () => {
+    const on = await fresh();
+    await openExample(on);
+    await safeToo(on, possible);
+    await on.locator(".rainproof nav").getByRole("button", { name: "Proof", exact: true }).click();
+    const [file] = await Promise.all([
+      on.waitForEvent("download"),
+      on.getByRole("button", { name: "Download the proof file" }).click(),
+    ]);
+    const bytes = readFileSync(await file.path());
+    const [core, ana] = ["core", "ana"].map((name) => join(site, `portfolio/rainproof/lean/rainproof-${name}.lean`));
+    assert.ok(bytes.equals(readFileSync(ana)), "rainproof-ana.lean is another file: node tools/join-lean.mjs");
+    assert.ok(bytes.subarray(0, readFileSync(core).length).equals(readFileSync(core)));
+    // The core has no theorem outside a section of its own, so the plan's theorems are those after its namespace.
+    const mine = bytes.toString("utf8").split("namespace Rainproof.ProofFile").at(-1);
+    const theorems = [...mine.matchAll(/^theorem (\S+)/gm)].map((m) => m[1]).filter((name) => name !== "valid");
+    assert.equal(theorems.length, 16);
+    assert.deepEqual(await on.locator(".theorems code").allInnerTexts(), theorems);
+    // Both ready files can be had from the screen and from the text below it.
+    for (const name of ["rainproof-core.lean", "rainproof-ana.lean"]) {
+      const links = on.locator(`a[href="lean/${name}"][download]`);
+      assert.equal(await links.count(), 2, name);
+      const response = await context.request.get(new URL(`lean/${name}`, server.url).href);
+      assert.equal(response.status(), 200);
+      assert.ok((await response.body()).equals(readFileSync(join(site, "portfolio/rainproof/lean", name))));
+    }
+    // The page knows the file again.
+    const [chooser] = await Promise.all([
+      on.waitForEvent("filechooser"),
+      on.getByRole("button", { name: "Look at a proof file from somebody else" }).click(),
+    ]);
+    await chooser.setFiles({ name: "rainproof-ana.lean", mimeType: "text/plain", buffer: readFileSync(ana) });
+    await on.locator(".others").getByText(/^This is a proof file as this page writes it/).waitFor();
+    assert.deepEqual(await on.locator(".others .theorems code").allInnerTexts(), theorems);
+  });
+
+  test("the terms can be read before a plan is started, and from every screen", async () => {
+    const on = await fresh();
+    const accept = on.locator(".rainproof .notice", { hasText: "you accept the terms and conditions" });
+    await accept.waitFor();
+    await openExample(on);
+    const [terms] = await Promise.all([
+      context.waitForEvent("page"),
+      on.locator(".notes").getByRole("link", { name: "Terms and conditions" }).click(),
+    ]);
+    await terms.getByRole("heading", { level: 1, name: "Terms and conditions" }).waitFor();
+    assert.equal(new URL(terms.url()).pathname, "/terms/index.html");
+    // Every page of the terms has the same sections, and its links lead somewhere.
+    const shapes = [];
+    for (const name of ["index.html", ...Object.keys(locales).map((name) => `index.${name}.html`)]) {
+      const at = new URL(`/terms/${name}`, server.url);
+      const html = await (await context.request.get(at.href)).text();
+      shapes.push([...html.matchAll(/<(h1|h2|li|p)[ >]/g)].map((m) => m[1]).join(" "));
+      for (const [, href] of html.matchAll(/href="(\.\.\/[^"]*)"/g))
+        assert.equal((await context.request.get(new URL(href, at).href)).status(), 200, `${name}: ${href}`);
+    }
+    assert.equal(new Set(shapes).size, 1);
+    await terms.close();
+  });
+
+  test("the answers come from a worker", async () => {
+    const on = await fresh();
+    await openExample(on);
+    await safeToo(on, possible);
+    assert.equal(on.workers().length, 1);
+    assert.equal(await on.evaluate(() => typeof window.rainproofEngine), "undefined");
+  });
+
+  test("an engine that cannot be had is said, and no more", async () => {
+    await context.route("**/engine.js", (route) => route.abort());
+    const on = await fresh();
+    await openExample(on);
+    await on.locator(".verdict").getByText(/^This page could not work out the answer\./).waitFor();
+    // Chrome itself reports the file that it did not get.
+    const said = complaints.splice(0);
+    assert.ok(said.every((c) => /ERR_FAILED|engine/.test(c)), said.join("\n"));
+  });
+});
+
+describe("the mathematics behind a plan", () => {
+  const helped = "Freelance work, with her aunt's help";
+  let context;
+  let page;
+  before(async () => {
+    context = await newContext();
+    page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    await page.goto(server.url);
+    await openExample(page);
+    await safeToo(page, possible);
+    await visit("Mathematics");
+    await page.getByText("Storm should give these three answers:").waitFor();
+  });
+  after(async () => context?.close());
+  const visit = (name) => page.locator(".rainproof nav").getByRole("button", { name, exact: true }).click();
+  const panel = (name) => page.locator("section", { has: page.locator(`#${name}-title`) });
+  const rows = async (table) =>
+    (await page.locator(`${table} tbody tr`).allInnerTexts()).map((row) => row.split("\t").map((cell) => cell.trim()));
+
+  test("the plan is a decision process, and each goal has its best policy", async () => {
+    const counts = await page.locator(".counts > div").allInnerTexts();
+    assert.deepEqual(
+      counts.map((text) => text.split(/\s*\n\s*/)),
+      [["States", "11"], ["Choices", "1"], ["Events", "3"], ["Ends", "7"], ["Policies", "4"]],
+    );
+    const goals = panel("process").getByRole("radio");
+    assert.deepEqual(
+      await goals.evaluateAll((all) => all.map((x) => x.labels[0].textContent)),
+      ["Safest", "Richest", "Most free time", "Lowest risk"],
+    );
+    for (const [goal, best, worth] of [["Safest", "A steady job", "€1,700.00"], ["Richest", helped, "€2,143.505"]]) {
+      await panel("process").getByRole("radio", { name: goal, exact: true }).check();
+      const [first] = await rows("table.states");
+      assert.match(first[0], /^1\. Choice/);
+      const chosen = first[1].split("\n").filter((line) => line.endsWith("Best"));
+      assert.equal(chosen.length, 1, first[1]);
+      assert.ok(chosen[0].startsWith(best), chosen[0]);
+      assert.equal(first[2], worth);
+    }
+    const states = await rows("table.states");
+    assert.equal(states.length, 11);
+    assert.equal(states.filter(([name]) => /End/.test(name)).length, 7);
+  });
+
+  test("the process for Storm is the one of the engine, with the answers that Storm gives", async () => {
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Download the process" }).click(),
+    ]);
+    const stem = "ana-s-plan";
+    assert.equal(file.suggestedFilename(), `${stem}.prism`);
+    const saved = { rainproof: 3, name: "Ana's plan", plan: example, picks: [], wishes: [], ranges: [], alike: [] };
+    const wanted = answer("model", JSON.stringify(saved)).answer;
+    assert.equal(readFileSync(await file.path(), "utf8"), wanted.model);
+    const commands = (await panel("process").locator("pre").allInnerTexts()).map((x) => x.trim());
+    assert.equal(commands.length, 2);
+    for (const command of commands) {
+      assert.ok(command.endsWith(`storm --prism ${stem}.prism ${wanted.constants && `--constants '${wanted.constants}' `}--prop '${wanted.questions}' --exact`), command);
+    }
+    assert.match(commands[1], /^docker run --rm -v "\$PWD:\/work:Z" -w \/work movesrwth\/storm:1\.14\.0 storm /);
+    // Storm 1.14.0 gave these for this plan.
+    const answers = await panel("process").locator("ol.steps b").allInnerTexts();
+    assert.deepEqual(answers, ["0", "200000000428701/2", "200000000428701/2"]);
+  });
+
+  test("with an open choice, the logic says what is proved and what cannot be proved to fail", async () => {
+    const whatever = ", whatever you choose";
+    assert.deepEqual((await rows("table.sentences")).slice(0, 1), [
+      [`The money never runs out${whatever}`, "No", "Only if €400.01 more comes in today", "safeAlways_proved"],
+    ]);
+    const fails = (await rows("table.sentences")).find(([sentence]) => sentence.startsWith("The money may run out"));
+    assert.deepEqual(fails, [
+      `The money may run out${whatever}`, "No", "If you spend more than €599.99 today", "safeRight_proved",
+    ]);
+    await panel("logic").getByText(/^It is not proved that the money may run out, whatever you choose\./).waitFor();
+    // Both proofs have one line for each operator of the term, and their last amounts are those of the sentences.
+    const proof = await rows("table.proof-steps");
+    assert.equal(proof[0].at(-1), "−€400.01");
+    await page.getByRole("radio", { name: "the money may run out" }).check();
+    const failure = await rows("table.proof-steps");
+    assert.equal(failure.length, proof.length);
+    assert.equal(failure[0].at(-1), "€599.99");
+  });
+
+  test("the logic says what her aunt has to promise, to the cent", async () => {
+    await visit("Tree");
+    await page.locator('[data-spot="n"]').click();
+    await page.locator(".form").getByRole("radio", { name: helped, exact: true }).check();
+    await visit("Mathematics");
+    await page
+      .getByLabel("The open part comes after")
+      .selectOption({ label: `${helped}, then The client does not pay` });
+    const open = panel("open");
+    await open.getByText("€400.01 is missing on 1 May 2027.").waitFor();
+    assert.deepEqual(
+      (await page.locator(".promises li").allInnerTexts()).map((x) => x.split(/\s*\n\s*/)),
+      [
+        ["Holds", `${helped}, then The client pays`, "€99.99 is left to spend today."],
+        [
+          "Open",
+          `${helped}, then The client does not pay`,
+          "Something has to be promised there. If nothing more happens, €400.01 is missing on 1 May 2027.",
+        ],
+      ],
+    );
+    await open.getByText("With what your plan has in that part now, the whole is proved.").waitFor();
+    // With one cent less than that from her aunt, it is not.
+    for (const [amount, whole] of [["400.00", "not proved"], ["400.01", "proved"]]) {
+      await visit("Tree");
+      await page.locator('[data-spot="s2.1"]').click();
+      await page.locator(".form").getByRole("button", { name: /Help from her aunt/ }).click();
+      await page.locator(".form").getByLabel("How much?").fill(amount);
+      await visit("Mathematics");
+      await page
+        .getByLabel("The open part comes after")
+        .selectOption({ label: `${helped}, then The client does not pay` });
+      await open.getByText(`With what your plan has in that part now, the whole is ${whole}.`).waitFor();
+      await open.getByText("€400.01 is missing on 1 May 2027.").waitFor();
+    }
+  });
+
+  test("the page reported no errors", () => assert.deepEqual(complaints.splice(0), []));
+});
+
+/** A copy of the page on the disk, as somebody who saved the website has it. */
+function onDisk() {
+  const folder = mkdtempSync(join(tmpdir(), "rainproof-disk-"));
+  const page = join(folder, "portfolio/rainproof");
+  mkdirSync(join(page, "lean"), { recursive: true });
+  const shared = ["style.css", "fonts", "favicon.png", "sections.js", "brownian.js", "i18n.js", "portfolio/project.css"];
+  for (const file of shared) {
+    if (existsSync(join(site, file))) cpSync(join(site, file), join(folder, file), { recursive: true });
+  }
+  for (const file of ["index.html", "app.js", "app.css", "engine.js", "lean/core.js"]) {
+    if (existsSync(join(site, "portfolio/rainproof", file))) cpSync(join(site, "portfolio/rainproof", file), join(page, file));
+  }
+  if (!existsSync(join(page, "index.html"))) writeFileSync(join(page, "index.html"), barePage("en-GB"));
+  return { folder, url: pathToFileURL(join(page, "index.html")).href };
+}
+
+const built_ = existsSync(join(site, "portfolio/rainproof/engine.js"));
+
+test("the page works when it is opened from the disk", { skip: !built_ && "engine.js is not built" }, async () => {
+  const disk = onDisk();
+  const context = await newContext({}, pathToFileURL(disk.folder).href);
+  try {
+    const on = await context.newPage();
+    on.setDefaultTimeout(8000);
+    await on.goto(disk.url);
+    await openExample(on);
+    await safeToo(on, possible);
+    assert.equal(on.workers().length, 0);
+    assert.equal(await on.evaluate(() => typeof window.rainproofEngine), "object");
+    await on.getByRole("button", { name: "Show me" }).click();
+    await on.locator(".trouble").getByRole("heading", { name: "What goes wrong" }).waitFor();
+    await on.getByLabel("Name of the plan").fill("From the disk");
+    await on.getByRole("status").getByText("Saved in this browser").waitFor();
+    await on.reload();
+    await on.locator(".plans").getByText("From the disk", { exact: true }).click();
+    await safeToo(on, possible);
+    for (const name of ["Compare", "Summary"]) {
+      await on.locator(".rainproof nav").getByRole("button", { name, exact: true }).click();
+    }
+    await on.locator(".dates tbody tr").first().waitFor();
+    if (realEngine && existsSync(join(disk.folder, "portfolio/rainproof/lean/core.js"))) {
+      await on.locator(".rainproof nav").getByRole("button", { name: "Proof", exact: true }).click();
+      const [file] = await Promise.all([
+        on.waitForEvent("download"),
+        on.getByRole("button", { name: "Download the proof file" }).click(),
+      ]);
+      assert.match(readFileSync(await file.path(), "utf8"), /theorem /);
+    }
+    // Chrome does not preload a font from the disk, on any page of the website. The styles load it all the same.
+    const said = complaints.splice(0);
+    const fonts = said.filter((c) => /^Access to font at 'file:/.test(c)).length;
+    const refused = said.filter((c) => /ERR_FAILED/.test(c)).length;
+    assert.deepEqual(said.filter((c) => !/^Access to font at 'file:|ERR_FAILED/.test(c)), []);
+    assert.equal(refused, fonts, "nothing but fonts is refused");
+    assert.deepEqual(outside, []);
+  } finally {
+    await context.close();
+    rmSync(disk.folder, { recursive: true, force: true });
+  }
+});
+
+for (const [language, suffix, money, typed] of [
+  ["pt", "index.pt.html", "599,99\u00a0€", "1100,50"],
+  ["fr", "index.fr.html", "599,99\u00a0€", "1100,50"],
+  ["es", "index.es.html", "599,99\u00a0€", "1100,50"],
+  ["it", "index.it.html", "599,99\u00a0€", "1100,50"],
+  ["de", "index.de.html", "599,99\u00a0€", "1100,50"],
+  ["he", "index.he.html", "599.99\u00a0€", "1100.50"],
+  ["ar", "index.ar.html", "599.99\u00a0€", "1100.50"],
+  ["zh", "index.zh.html", "€599.99", "1100.50"],
+  ["ja", "index.ja.html", "€599.99", "1100.50"],
+]) {
+  test(`the page in ${language}: words, money, dates and decimal signs`, async () => {
+    const text = words[language];
+    // The website sends a visitor to the page in the language of the browser.
+    const context = await newContext({ locale: locales[language] });
+    try {
+      for (const [width, colorScheme] of [[1280, "light"], [768, "dark"], [360, "light"]]) {
+        const on = await context.newPage();
+        on.setDefaultTimeout(5000);
+        await on.setViewportSize({ width, height: 900 });
+        await on.emulateMedia({ colorScheme });
+        await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
+        await on.goto(server.url + suffix);
+        const fits = async (where) => {
+          const wide = await on.evaluate(() => document.documentElement.scrollWidth);
+          assert.ok(wide <= width, `${where} is ${wide} wide on a screen of ${width}`);
+          const shown = await on.locator(".rainproof").innerText();
+          assert.doesNotMatch(shown, /undefined|\[object|\{[a-z]+\}/i, where);
+        };
+        await fits("start");
+        await openExample(on);
+        await safeToo(on, text.answer.openYes);
+        await on.locator(".checks tbody").getByText(money).waitFor();
+        await fits("tree");
+        await on.locator('[data-spot="s"]').click();
+        const opening = on.locator('.form [name="opening"]');
+        await opening.fill(typed);
+        await on.getByRole("status").getByText(text.saving.saved).waitFor();
+        assert.equal((await keptOn(on))[0].saved.plan.opening, "1100.50");
+        assert.equal(await opening.inputValue(), typed);
+        await opening.fill("1100.5");
+        assert.equal(await opening.inputValue(), typed.slice(0, -1));
+        await fits("form");
+        for (const name of ["compare", "month", "summary", "proof", "mathematics", "start"]) {
+          await on.locator(".rainproof nav").getByRole("button", { name: text.screens[name], exact: true }).click();
+          if (name === "compare") await on.locator("article .picks").first().waitFor();
+          if (name === "summary") await on.locator(".dates tbody tr").first().waitFor();
+          if (name === "proof") await on.getByRole("button", { name: text.proof.download }).waitFor();
+          await fits(name);
+        }
+        await on.evaluate(() => localStorage.clear());
+        await on.close();
+      }
+      assert.deepEqual(complaints.splice(0), []);
+      assert.deepEqual(outside, []);
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+test("nothing left the server of the tests", () => assert.deepEqual(outside, []));

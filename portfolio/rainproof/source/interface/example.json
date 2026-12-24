@@ -1,0 +1,200 @@
+{
+  "start": "2027-03-01",
+  "stop": "2027-05-31",
+  "home": "EUR",
+  "opening": "1100",
+  "floor": "0.01",
+  "quotes": [
+    {
+      "currency": "USD",
+      "units": "1.0690",
+      "feePercent": "1"
+    }
+  ],
+  "tree": {
+    "kind": "step",
+    "items": [
+      {
+        "kind": "bill",
+        "what": "Rent and food",
+        "day": "2027-03-01",
+        "until": "2027-05-01",
+        "amount": "500",
+        "source": "Invented for the example",
+        "sourceDay": "2027-03-01"
+      }
+    ],
+    "next": {
+      "kind": "choice",
+      "id": 1,
+      "day": "2027-03-01",
+      "options": [
+        {
+          "label": "A steady job",
+          "tree": {
+            "kind": "step",
+            "items": [
+              {
+                "kind": "income",
+                "what": "Wages",
+                "day": "2027-03-31",
+                "until": "2027-05-31",
+                "amount": "700",
+                "source": "Invented for the example",
+                "sourceDay": "2027-03-01"
+              }
+            ],
+            "next": {
+              "kind": "stop"
+            }
+          }
+        },
+        {
+          "label": "Freelance work",
+          "tree": {
+            "kind": "event",
+            "id": 2,
+            "day": "2027-04-15",
+            "outcomes": [
+              {
+                "label": "The client pays",
+                "weight": 3,
+                "tree": {
+                  "kind": "step",
+                  "items": [
+                    {
+                      "kind": "income",
+                      "what": "The client's payment",
+                      "day": "2027-04-15",
+                      "amount": "3500",
+                      "currency": "USD",
+                      "source": "Invented for the example",
+                      "sourceDay": "2027-03-01"
+                    }
+                  ],
+                  "next": {
+                    "kind": "stop"
+                  }
+                }
+              },
+              {
+                "label": "The client does not pay",
+                "weight": 1,
+                "tree": {
+                  "kind": "stop"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "Freelance work, with her aunt's help",
+          "tree": {
+            "kind": "event",
+            "id": 3,
+            "day": "2027-04-15",
+            "outcomes": [
+              {
+                "label": "The client pays",
+                "weight": 3,
+                "tree": {
+                  "kind": "step",
+                  "items": [
+                    {
+                      "kind": "income",
+                      "what": "The client's payment",
+                      "day": "2027-04-15",
+                      "amount": "3500",
+                      "currency": "USD",
+                      "source": "Invented for the example",
+                      "sourceDay": "2027-03-01"
+                    }
+                  ],
+                  "next": {
+                    "kind": "stop"
+                  }
+                }
+              },
+              {
+                "label": "The client does not pay",
+                "weight": 1,
+                "tree": {
+                  "kind": "step",
+                  "items": [
+                    {
+                      "kind": "help",
+                      "what": "Help from her aunt",
+                      "who": "Her aunt",
+                      "day": "2027-04-30",
+                      "amount": "450",
+                      "source": "Invented for the example",
+                      "sourceDay": "2027-03-01"
+                    }
+                  ],
+                  "next": {
+                    "kind": "stop"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "Freelance work, with a loan",
+          "tree": {
+            "kind": "step",
+            "items": [
+              {
+                "kind": "loan",
+                "what": "A loan",
+                "id": 1,
+                "day": "2027-03-01",
+                "amount": "700",
+                "yearlyPercent": "12",
+                "payments": 6,
+                "first": "2027-04-01",
+                "source": "Invented for the example",
+                "sourceDay": "2027-03-01"
+              }
+            ],
+            "next": {
+              "kind": "event",
+              "id": 4,
+              "day": "2027-04-15",
+              "outcomes": [
+                {
+                  "label": "The client pays",
+                  "weight": 3,
+                  "tree": {
+                    "kind": "step",
+                    "items": [
+                      {
+                        "kind": "income",
+                        "what": "The client's payment",
+                        "day": "2027-04-15",
+                        "amount": "3500",
+                        "currency": "USD",
+                        "source": "Invented for the example",
+                        "sourceDay": "2027-03-01"
+                      }
+                    ],
+                    "next": {
+                      "kind": "stop"
+                    }
+                  }
+                },
+                {
+                  "label": "The client does not pay",
+                  "weight": 1,
+                  "tree": {
+                    "kind": "stop"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

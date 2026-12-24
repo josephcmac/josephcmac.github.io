@@ -47,23 +47,23 @@
 
     // Text comes from strings.js (gameText). These helpers map engine and
     // triangulation identifiers to their localised names.
-    function usesEnglishText() {
+    function pageLanguageIs(pattern) {
         let lang = '';
         try {
             lang = (document.documentElement && document.documentElement.lang) || '';
         } catch (error) {
             lang = '';
         }
-        return !/^(pt|fr)/i.test(lang);
+        return pattern.test(lang);
     }
 
     function localNumber(value, digits) {
         const text = value.toFixed(digits);
-        return usesEnglishText() ? text : text.replace('.', ',');
+        return pageLanguageIs(/^(pt|fr|es|it|de)/i) ? text.replace('.', ',') : text;
     }
 
     function leadCase(text) {
-        if (usesEnglishText() || !text) {
+        if (!pageLanguageIs(/^(pt|fr|es|it|de)/i) || !text) {
             return text;
         }
         return text.charAt(0).toUpperCase() + text.slice(1);

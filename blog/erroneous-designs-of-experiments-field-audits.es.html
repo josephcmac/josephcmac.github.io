@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Auditorías metodológicas de ámbito general y críticas de clase de diseño | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Directorio de auditorías metodológicas de ámbito general y críticas de clase de diseño que documentan problemas recurrentes en el diseño experimental en distintas literaturas científicas.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.es.html">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            let preference = 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep default preference when browser storage is unavailable.
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        :root {
+            --badge-unretracted-bg: #edf2f7;
+            --badge-unretracted-fg: #334155;
+            --badge-unretracted-border: #cbd5e1;
+
+            --badge-corrected-bg: #e0f2fe;
+            --badge-corrected-fg: #075985;
+            --badge-corrected-border: #7dd3fc;
+
+            --badge-republished-bg: #fef3c7;
+            --badge-republished-fg: #92400e;
+            --badge-republished-border: #fcd34d;
+
+            --badge-retracted-bg: #fee2e2;
+            --badge-retracted-fg: #991b1b;
+            --badge-retracted-border: #fca5a5;
+
+            --badge-case-study-bg: #ede9fe;
+            --badge-case-study-fg: #5b21b6;
+            --badge-case-study-border: #c4b5fd;
+
+            --filter-option-bg: #ffffff;
+            --filter-option-fg: #0f172a;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html:not([data-theme="light"]) {
+                --badge-unretracted-bg: rgba(148, 163, 184, 0.16);
+                --badge-unretracted-fg: #cbd5e1;
+                --badge-unretracted-border: rgba(148, 163, 184, 0.34);
+
+                --badge-corrected-bg: rgba(56, 189, 248, 0.16);
+                --badge-corrected-fg: #7dd3fc;
+                --badge-corrected-border: rgba(56, 189, 248, 0.38);
+
+                --badge-republished-bg: rgba(251, 191, 36, 0.16);
+                --badge-republished-fg: #fcd34d;
+                --badge-republished-border: rgba(251, 191, 36, 0.38);
+
+                --badge-retracted-bg: rgba(248, 113, 113, 0.16);
+                --badge-retracted-fg: #fca5a5;
+                --badge-retracted-border: rgba(248, 113, 113, 0.38);
+
+                --badge-case-study-bg: rgba(167, 139, 250, 0.16);
+                --badge-case-study-fg: #c4b5fd;
+                --badge-case-study-border: rgba(167, 139, 250, 0.38);
+
+                --filter-option-bg: #0c1729;
+                --filter-option-fg: #e6eefb;
+            }
+        }
+
+        html[data-theme="dark"] {
+            --badge-unretracted-bg: rgba(148, 163, 184, 0.16);
+            --badge-unretracted-fg: #cbd5e1;
+            --badge-unretracted-border: rgba(148, 163, 184, 0.34);
+
+            --badge-corrected-bg: rgba(56, 189, 248, 0.16);
+            --badge-corrected-fg: #7dd3fc;
+            --badge-corrected-border: rgba(56, 189, 248, 0.38);
+
+            --badge-republished-bg: rgba(251, 191, 36, 0.16);
+            --badge-republished-fg: #fcd34d;
+            --badge-republished-border: rgba(251, 191, 36, 0.38);
+
+            --badge-retracted-bg: rgba(248, 113, 113, 0.16);
+            --badge-retracted-fg: #fca5a5;
+            --badge-retracted-border: rgba(248, 113, 113, 0.38);
+
+            --badge-case-study-bg: rgba(167, 139, 250, 0.16);
+            --badge-case-study-fg: #c4b5fd;
+            --badge-case-study-border: rgba(167, 139, 250, 0.38);
+
+            --filter-option-bg: #0c1729;
+            --filter-option-fg: #e6eefb;
+        }
+
+        .directory-sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .page-wrapper.directory-wide {
+            max-width: min(1320px, 100%);
+        }
+
+        .directory-wide .content-container,
+        .directory-wide .profile-card.blog-article {
+            max-width: 100%;
+        }
+
+        .directory-wide .lead-text,
+        .directory-wide .section-intro,
+        .directory-wide .method-notes {
+            max-width: 78ch;
+        }
+
+        .directory-section {
+            margin-top: 2rem;
+        }
+
+        .directory-section h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .section-intro {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        /* Progressive-enhancement filter bar */
+        .directory-filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 0.85rem 1.15rem;
+            margin: 1.5rem 0 1.25rem;
+            padding: 0.9rem 1.05rem;
+            border: 1px solid rgba(128, 148, 180, 0.28);
+            border-radius: 10px;
+            background: rgba(128, 148, 180, 0.06);
+        }
+
+        .directory-filters.is-pending {
+            display: none;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            min-width: min(185px, 100%);
+            flex: 1 1 200px;
+        }
+
+        .filter-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            opacity: 0.88;
+        }
+
+        .filter-group select,
+        .filter-reset-btn {
+            font: inherit;
+            font-size: 0.88rem;
+            padding: 0.45rem 0.65rem;
+            border-radius: 6px;
+            border: 1px solid rgba(128, 148, 180, 0.4);
+            background: transparent;
+            color: inherit;
+        }
+
+        .filter-group select,
+        .directory-table-wrap {
+            color-scheme: light;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html:not([data-theme="light"]) .filter-group select,
+            html:not([data-theme="light"]) .directory-table-wrap {
+                color-scheme: dark;
+            }
+        }
+
+        html[data-theme="dark"] .filter-group select,
+        html[data-theme="dark"] .directory-table-wrap {
+            color-scheme: dark;
+        }
+
+        .filter-group select:focus-visible,
+        .filter-reset-btn:focus-visible,
+        .directory-table-wrap:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        .filter-group select option {
+            background: var(--filter-option-bg);
+            color: var(--filter-option-fg);
+        }
+
+        .filter-reset-btn {
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            padding: 0.45rem 0.85rem;
+        }
+
+        .filter-reset-btn:hover:not(:disabled) {
+            background: rgba(128, 148, 180, 0.14);
+        }
+
+        .filter-reset-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .filter-status {
+            width: 100%;
+            margin: 0.15rem 0 0;
+            font-size: 0.85rem;
+            opacity: 0.82;
+        }
+
+        /* Responsive scrollable directory tables */
+        .directory-table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 6px;
+        }
+
+        .directory-table {
+            width: 100%;
+            min-width: 1400px;
+            table-layout: auto;
+            border-collapse: collapse;
+        }
+
+        .directory-table.audits-table {
+            min-width: 1300px;
+        }
+
+        .directory-table th,
+        .directory-table td {
+            vertical-align: top;
+            word-break: normal;
+            overflow-wrap: break-word;
+            hyphens: none;
+        }
+
+        .directory-table thead th {
+            white-space: nowrap;
+        }
+
+        .directory-table .col-year {
+            width: 1%;
+            white-space: nowrap;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Column proportions: Table 1 (Paired Studies) */
+        .paired-table .col-paper {
+            width: 21%;
+            min-width: 230px;
+        }
+
+        .paired-table .col-authors {
+            width: 12%;
+            min-width: 140px;
+        }
+
+        .paired-table .col-domain {
+            width: 10%;
+            min-width: 120px;
+        }
+
+        .paired-table .col-flaw {
+            width: 18%;
+            min-width: 210px;
+        }
+
+        .paired-table .col-journal {
+            width: 12%;
+            min-width: 140px;
+        }
+
+        .paired-table .col-source {
+            width: 11%;
+            min-width: 135px;
+        }
+
+        .paired-table .col-critique {
+            width: 15%;
+            min-width: 195px;
+        }
+
+        /* Column proportions: Table 2 (Field-Wide Audits) */
+        .audits-table .col-paper {
+            width: 21%;
+            min-width: 220px;
+        }
+
+        .audits-table .col-authors {
+            width: 13%;
+            min-width: 145px;
+        }
+
+        .audits-table .col-domain {
+            width: 12%;
+            min-width: 135px;
+        }
+
+        .audits-table .col-pathology {
+            width: 27%;
+            min-width: 280px;
+        }
+
+        .audits-table .col-journal {
+            width: 14%;
+            min-width: 150px;
+        }
+
+        .audits-table .col-source {
+            width: 12%;
+            min-width: 145px;
+        }
+
+        .directory-table .col-details {
+            min-width: 115px;
+            white-space: nowrap;
+        }
+
+        .directory-table td.col-source a,
+        .directory-table td.col-critique a {
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        /* Paper title + status badges */
+        .paper-title {
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .paper-subnote {
+            display: block;
+            font-size: 0.84em;
+            font-weight: 400;
+            opacity: 0.85;
+            margin-top: 0.15rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            line-height: 1.3;
+            padding: 0.16rem 0.5rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            letter-spacing: 0.01em;
+        }
+
+        .status-unretracted {
+            background: var(--badge-unretracted-bg);
+            color: var(--badge-unretracted-fg);
+            border-color: var(--badge-unretracted-border);
+        }
+
+        .status-corrected {
+            background: var(--badge-corrected-bg);
+            color: var(--badge-corrected-fg);
+            border-color: var(--badge-corrected-border);
+        }
+
+        .status-republished {
+            background: var(--badge-republished-bg);
+            color: var(--badge-republished-fg);
+            border-color: var(--badge-republished-border);
+        }
+
+        .status-retracted {
+            background: var(--badge-retracted-bg);
+            color: var(--badge-retracted-fg);
+            border-color: var(--badge-retracted-border);
+        }
+
+        .status-case-study {
+            background: var(--badge-case-study-bg);
+            color: var(--badge-case-study-fg);
+            border-color: var(--badge-case-study-border);
+        }
+
+        /* Compact citation lists inside cells */
+        .citation-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .citation-list li {
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .link-note {
+            display: block;
+            font-size: 0.8rem;
+            opacity: 0.78;
+            margin-top: 0.15rem;
+        }
+
+        .empty-filter-row td {
+            text-align: center;
+            font-style: italic;
+            padding: 1.25rem;
+            opacity: 0.8;
+        }
+
+        /* Editorial and methodological notes */
+        .method-notes {
+            margin-top: 1.5rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid rgba(128, 148, 180, 0.25);
+        }
+
+        .method-notes h3 {
+            margin-top: 0;
+            margin-bottom: 0.65rem;
+            font-size: 1.05rem;
+        }
+
+        .method-notes ul {
+            margin: 0;
+            padding-inline-start: 1.25rem;
+        }
+
+        .method-notes li {
+            margin-bottom: 0.55rem;
+            line-height: 1.55;
+        }
+
+        @media print {
+            .directory-filters {
+                display: none !important;
+            }
+
+            .directory-table-wrap {
+                overflow: visible;
+            }
+
+            .directory-table,
+            .directory-table.audits-table {
+                min-width: 0;
+                font-size: 0.82rem;
+            }
+
+            .directory-table th,
+            .directory-table td {
+                min-width: 0 !important;
+            }
+        }
+    </style>
+    <script src="../brownian.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Auditorías metodológicas de ámbito general y críticas de clase de diseño",
+        "description": "Directorio de auditorías metodológicas de ámbito general y críticas de clase de diseño que documentan problemas recurrentes en el diseño experimental en distintas literaturas científicas.",
+        "inLanguage": "es-ES",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html",
+        "author": {
+            "@type": "Person",
+            "@id": "https://josephcmac.github.io/#person",
+            "name": "José Manuel Rodríguez Caballero"
+        },
+        "mainEntity": {
+            "@type": ["Dataset", "ItemList"],
+            "name": "Auditorías metodológicas de ámbito general y críticas de clase de diseño",
+            "numberOfItems": 5,
+            "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html#field-audits"
+        }
+    }
+    </script>
+    <!-- Open Graph and social sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:title" content="Auditorías metodológicas de ámbito general y críticas de clase de diseño | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Directorio de auditorías metodológicas de ámbito general y críticas de clase de diseño que documentan problemas recurrentes en el diseño experimental en distintas literaturas científicas.">
+    <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.es.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Auditorías metodológicas de ámbito general y críticas de clase de diseño | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Directorio de auditorías metodológicas de ámbito general y críticas de clase de diseño que documentan problemas recurrentes en el diseño experimental en distintas literaturas científicas.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper directory-wide" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Navegación principal">
+                <div class="nav-settings">
+                    <a href="../?lang=es" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select">
+                            <option value="light">Claro</option>
+                            <option value="dark">Oscuro</option>
+                            <option value="system" selected>Sistema</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select">Idioma</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card blog-article">
+
+                <nav class="article-breadcrumb" aria-label="Ruta de navegación">
+                    <a href="../?lang=es">&larr; Volver a la página de inicio</a>
+                </nav>
+                <header class="article-header">
+                    <h1>Auditorías metodológicas de ámbito general y críticas de clase de diseño</h1>
+                    <p class="article-meta">
+                        <span>Por <strong>José Manuel Rodríguez Caballero</strong></span> <span aria-hidden="true">&middot;</span> <span>Publicado el <time datetime="2026-12-11">11 de diciembre de 2026</time></span> <span aria-hidden="true">&middot;</span> <span>Última actualización el <time datetime="2026-12-11">11 de diciembre de 2026</time></span> <span aria-hidden="true">&middot;</span> <span>Directorio vivo (actualizado de forma continua)</span>
+                    </p>
+                </header>
+
+                <aside class="disclaimer-box" role="note" aria-label="Aviso del autor">
+                    <p>
+                        <strong>Aviso:</strong> La selección de publicaciones y de críticas metodológicas que aparece en esta página es una recopilación personal del autor con fines de discusión científica y pedagógica, y no representa la posición oficial de ninguna institución, empleador u organismo profesional.
+                    </p>
+                </aside>
+
+                <aside class="disclaimer-box" role="note" aria-label="Declaración sobre IA">
+                    <p>
+                        <strong>Declaración sobre IA:</strong> Se utilizó el asistente de IA Claude, de Anthropic, para ayudar a comprobar los datos bibliográficos y las afirmaciones factuales de la tabla siguiente frente a las fuentes citadas, y para revisar algunas entradas. La comprobación asistida por IA puede seguir pasando por alto errores o introducirlos, así que consulte las fuentes primarias enlazadas antes de fiarse de cualquier entrada. La selección de estudios y la responsabilidad del contenido siguen siendo del autor.
+                    </p>
+                </aside>
+
+                <p class="lead-text">
+                    Directorio de auditorías metodológicas de ámbito general y críticas de clase de diseño que documentan problemas recurrentes de diseño experimental en distintas literaturas y clases de experimentos.
+                </p>
+
+                <div class="directory-filters is-pending" id="directory-filters" role="search" aria-label="Filtrar auditorías de ámbito general">
+                    <div class="filter-group">
+                        <label for="filter-domain">Ámbito científico</label>
+                        <select id="filter-domain">
+                            <option value="all">Todos los ámbitos</option>
+                            <option value="biomedical-clinical">Biomédico, clínico y toxicológico</option>
+                            <option value="genomics-omics">Genómica, proteómica y transcriptómica</option>
+                            <option value="social-behavioural">Social, del comportamiento y de mercado</option>
+                            <option value="engineering-agriculture">Ingeniería y ensayos agrícolas</option>
+                            <option value="ecology-marine">Ecología y ciencias marinas</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-flaw">Principal fallo de diseño experimental</label>
+                        <select id="filter-flaw">
+                            <option value="all">Todos los tipos de fallo</option>
+                            <option value="randomisation">Fallos de aleatorización y disposiciones sistemáticas</option>
+                            <option value="confounding-batch">Confusión, efectos de lote y orden de ejecución</option>
+                            <option value="implementation-protocol">Desviaciones del protocolo e implementación en campo</option>
+                            <option value="analysis-inference">Criterio S/N, formación de subgrupos y mal uso del NHST</option>
+                            <option value="sample-attrition">Muestra insuficiente y pérdidas diferenciales</option>
+                            <option value="pseudoreplication-interference">Pseudorreplicación e interferencia (SUTVA)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filter-status">Estado editorial</label>
+                        <select id="filter-status">
+                            <option value="all">Todos los estados</option>
+                            <option value="field-audit">Auditoría de ámbito general / Crítica de clase de diseño</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="filter-reset-btn" id="filter-reset" disabled>Restablecer filtros</button>
+                    <p class="filter-status" id="filter-summary" aria-live="polite" aria-atomic="true">Mostrando 5 de 5 auditorías de ámbito general.</p>
+                </div>
+
+                <section class="directory-section" id="field-audits" aria-labelledby="field-audits-heading">
+                    <h2 id="field-audits-heading">Entradas de auditorías de ámbito general</h2>
+                    <p class="section-intro">
+                        Auditorías empíricas fundacionales y demostraciones de clase de diseño que diagnostican patologías recurrentes del diseño experimental —sesgo de disposición sistemática, pseudorreplicación, confusión en modelos animales preclínicos e interferencia entre tratamiento y control— en literaturas o clases de experimentos completas, y no en refutaciones de artículos concretos. Consulte la columna Detalles para ver un resumen conciso de cada auditoría y del problema de diseño que documenta.
+                    </p>
+
+                    <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Tabla desplazable de auditorías metodológicas de ámbito general y críticas de clase de diseño">
+                        <table class="data-table directory-table audits-table" id="field-audits-table" aria-labelledby="field-audits-heading">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="col-paper">Estudio o artículo de auditoría</th>
+                                    <th scope="col" class="col-authors">Autores</th>
+                                    <th scope="col" class="col-year">Año</th>
+                                    <th scope="col" class="col-domain">Ámbito</th>
+                                    <th scope="col" class="col-pathology">Patología de diseño y alcance auditado</th>
+                                    <th scope="col" class="col-journal">Revista o medio</th>
+                                    <th scope="col" class="col-source">Fuente / DOI</th>
+                                    <th scope="col" class="col-details">Detalles</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-domain="engineering-agriculture" data-flaw="randomisation" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">A Test of the Supposed Precision of Systematic Arrangements</strong>
+                                    </td>
+                                    <td class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
+                                    <td class="col-year"><time datetime="1936">1936</time></td>
+                                    <td class="col-domain">Ensayos agrícolas de campo</td>
+                                    <td class="col-pathology">Analiza franjas sistemáticas ABBA de media siembra sobre los datos de uniformidad de trigo de Wiebe con 1,500 filas; muestra un error real aproximadamente 2.5&times; mayor (1.745 % frente a 0.699 % de error estándar aleatorizado), junto con estimaciones del error sesgadas a la baja</td>
+                                    <td class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI: 10.1111/j.1469-1809.1936.tb02138.x</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.es.html">disponible aquí</a></td>
+                                </tr>
+
+                                <tr data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">Pseudoreplication and the Design of Ecological Field Experiments</strong>
+                                    </td>
+                                    <td class="col-authors">S. H. Hurlbert</td>
+                                    <td class="col-year"><time datetime="1984">1984</time></td>
+                                    <td class="col-domain">Ecología y biología de campo</td>
+                                    <td class="col-pathology">Examina 176 estudios experimentales de 156 artículos de ecología (posteriores a 1960, sobre todo de finales de los años 1970; pseudorreplicación en el 27 % del total y en el 48 % de los que usan estadística inferencial), definiendo la pseudorreplicación como el contraste de efectos de tratamiento con un término de error inadecuado (incluidas las variantes simple, temporal y por sacrificio, todas definidas en el artículo de 1984)</td>
+                                    <td class="col-journal"><em>Ecological Monographs</em> 54(2):187&ndash;211</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">DOI: 10.2307/1942661</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.es.html">disponible aquí</a></td>
+                                </tr>
+
+                                <tr data-domain="biomedical-clinical" data-flaw="sample-attrition confounding-batch" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">Design, power, and interpretation of studies in the standard murine model of ALS</strong>
+                                    </td>
+                                    <td class="col-authors">S. Scott, J. E. Kranz, J. Cole, J. M. Lincecum, K. Thompson, N. Kelly, et al.</td>
+                                    <td class="col-year"><time datetime="2008">2008</time></td>
+                                    <td class="col-domain">Neurociencia preclínica (ELA)</td>
+                                    <td class="col-pathology">Analiza 5,429 ratones SOD1<sup>G93A</sup> y muestra que las muertes no relacionadas con la ELA no excluidas, el bajo número de copias del transgén, los efectos de camada no bloqueados y los <em>n</em> pequeños generan tasas elevadas de efectos espurios de supervivencia superiores al 5 %; en los reensayos de 8 compuestos publicados previamente (incluido el riluzol), los autores no encontraron ningún beneficio de supervivencia en ninguno</td>
+                                    <td class="col-journal"><em>Amyotrophic Lateral Sclerosis</em> 9(1):4&ndash;15</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">DOI: 10.1080/17482960701856300</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/scott-als-2008.es.html">disponible aquí</a></td>
+                                </tr>
+
+                                <tr data-domain="social-behavioural" data-flaw="pseudoreplication-interference" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">Why Marketplace Experimentation Is Harder than it Seems: The Role of Test-Control Interference</strong>
+                                    </td>
+                                    <td class="col-authors">T. Blake &amp; D. Coey</td>
+                                    <td class="col-year"><time datetime="2014">2014</time></td>
+                                    <td class="col-domain">Pruebas A/B en mercados en línea</td>
+                                    <td class="col-pathology">Usa una prueba A/B por correo electrónico de eBay para mostrar que la aleatorización a nivel de usuario viola SUTVA cuando los grupos de tratamiento y control pujan en las mismas subastas, lo que infla la eficacia estimada de la campaña aproximadamente 2&times;</td>
+                                    <td class="col-journal"><em>ACM EC &rsquo;14</em> (Proc. 15th ACM Conf. Econ. &amp; Comput.)</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.1145/2600057.2602837" target="_blank" rel="noopener noreferrer">DOI: 10.1145/2600057.2602837</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.es.html">disponible aquí</a></td>
+                                </tr>
+
+                                <tr data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
+                                    <td class="col-paper">
+                                        <strong class="paper-title">Experimental design in ocean acidification research: problems and solutions</strong>
+                                    </td>
+                                    <td class="col-authors">C. E. Cornwall &amp; C. L. Hurd</td>
+                                    <td class="col-year"><time datetime="2016">2016</time></td>
+                                    <td class="col-domain">Biología marina y ciencia del clima</td>
+                                    <td class="col-pathology">Revisa 465 estudios de acidificación oceánica (1993&ndash;2014); encuentra que alrededor del 95 % utilizaba réplicas de tratamiento interdependientes o no intercaladas (como tanques de cabecera únicos compartidos por cada nivel de CO<sub>2</sub>) o daba muy poco detalle para juzgar el diseño, y el 17 % mantuvo todas las réplicas de un tratamiento segregadas espacialmente (p. ej., en un único tanque)</td>
+                                    <td class="col-journal"><em>ICES Journal of Marine Science</em> 73(3):572&ndash;581</td>
+                                    <td class="col-source">
+                                        <a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">DOI: 10.1093/icesjms/fsv118</a>
+                                    </td>
+
+                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.es.html">disponible aquí</a></td>
+                                </tr>
+
+                                <tr class="empty-filter-row" id="audits-empty-row" hidden>
+                                    <td colspan="8">Ninguna auditoría de ámbito general coincide con los filtros seleccionados.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!--
+                    Verification watchlist (held off production tables pending primary identifier verification):
+                    1. Karlowski et al. (1975) JAMA 231(10):1038-1042 (DOI: 10.1001/jama.1975.03240220018013) vs. Hemilä (1996), J. Clin. Epidemiol. 49(10):1079-1084 (DOI: 10.1016/0895-4356(96)00189-8; confirm this is the intended reanalysis before adding to the tables).
+                    2. Miguel & Kremer (2004) Econometrica vs. Aiken et al. (2015, DOI: 10.1093/ije/dyv127), Davey et al. (2015), and Hamory Hicks, Kremer & Miguel (2015, DOI: 10.1093/ije/dyv129) — identifiers now located: Miguel & Kremer (2004), Econometrica 72(1):159-217, DOI 10.1111/j.1468-0262.2004.00481.x; Davey et al. (2015), IJE 44(5):1581-1592, DOI 10.1093/ije/dyv128.
+                    3. Ganju & Lucas — "Bias in Test Statistics from Restrictions in Randomization" — missing year, journal, volume, pagination, and DOI.
+                -->
+
+                <nav class="article-footer-nav" aria-label="Navegación del blog">
+                    <a href="erroneous-designs-of-experiments.es.html">&larr; Estudios empíricos emparejados</a> <a href="../?lang=es">&larr; Volver a la página de inicio</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>Alojado en</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">Volver arriba &uarr;</a>
+        </footer>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const container = document.getElementById('directory-filters');
+                const domainSelect = document.getElementById('filter-domain');
+                const flawSelect = document.getElementById('filter-flaw');
+                const statusSelect = document.getElementById('filter-status');
+                const resetButton = document.getElementById('filter-reset');
+                const summary = document.getElementById('filter-summary');
+
+                if (!container || !domainSelect || !flawSelect || !statusSelect || !resetButton || !summary) {
+                    return;
+                }
+
+                const pairedRows = Array.from(document.querySelectorAll('#paired-studies-table tbody tr[data-domain]'));
+                const auditRows = Array.from(document.querySelectorAll('#field-audits-table tbody tr[data-domain]'));
+                const pairedEmpty = document.getElementById('paired-empty-row');
+                const auditsEmpty = document.getElementById('audits-empty-row');
+
+                container.classList.remove('is-pending');
+
+                function hasToken(raw, target) {
+                    return target === 'all' || (raw || '').split(/\s+/).filter(Boolean).includes(target);
+                }
+
+                function matches(row, domain, flaw, status) {
+                    const domainOk = hasToken(row.dataset.domain, domain);
+                    const flawOk = hasToken(row.dataset.flaw, flaw);
+                    const statusOk = hasToken(row.dataset.status, status);
+                    return domainOk && flawOk && statusOk;
+                }
+
+                function applyFilters() {
+                    const domain = domainSelect.value;
+                    const flaw = flawSelect.value;
+                    const status = statusSelect.value;
+
+                    let visiblePaired = 0;
+                    for (const row of pairedRows) {
+                        const show = matches(row, domain, flaw, status);
+                        row.hidden = !show;
+                        if (show) {
+                            visiblePaired += 1;
+                        }
+                    }
+
+                    let visibleAudits = 0;
+                    for (const row of auditRows) {
+                        const show = matches(row, domain, flaw, status);
+                        row.hidden = !show;
+                        if (show) {
+                            visibleAudits += 1;
+                        }
+                    }
+
+                    if (pairedEmpty) {
+                        pairedEmpty.hidden = visiblePaired > 0;
+                    }
+                    if (auditsEmpty) {
+                        auditsEmpty.hidden = visibleAudits > 0;
+                    }
+
+                    const isFiltered = domain !== 'all' || flaw !== 'all' || status !== 'all';
+                    resetButton.disabled = !isFiltered;
+
+                    const pairedTablePresent = Boolean(document.getElementById('paired-studies-table'));
+                    const nextSummary = pairedTablePresent
+                        ? `Mostrando ${visiblePaired} de ${pairedRows.length} estudios emparejados.`
+                        : `Mostrando ${visibleAudits} de ${auditRows.length} auditorías de ámbito general.`;
+                    if (summary.textContent !== nextSummary) {
+                        summary.textContent = nextSummary;
+                    }
+                }
+
+                domainSelect.addEventListener('change', applyFilters);
+                flawSelect.addEventListener('change', applyFilters);
+                statusSelect.addEventListener('change', applyFilters);
+                resetButton.addEventListener('click', () => {
+                    const shouldMoveFocus = document.activeElement === resetButton;
+                    domainSelect.value = 'all';
+                    flawSelect.value = 'all';
+                    statusSelect.value = 'all';
+                    applyFilters();
+                    if (shouldMoveFocus) {
+                        domainSelect.focus();
+                    }
+                });
+
+                window.addEventListener('pageshow', applyFilters);
+                applyFilters();
+            }, { once: true });
+        })();
+    </script>
+    <script src="../i18n.js"></script>
+</body>
+</html>

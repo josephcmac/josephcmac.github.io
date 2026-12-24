@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bem (2011): 「feeling the future」に関する実験 | 実験の詳細</title>
+    <meta name="description" content="Bem (2011): 「feeling the future」に関する実験の説明、方法論的批判、および出典。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.ja.html">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+    <meta name="theme-color" content="#040d1a">
+    <script>
+        (() => {
+            'use strict';
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            let preference = 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (themes.includes(saved)) preference = saved;
+            } catch {
+                // Keep the system preference when browser storage is unavailable.
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) return;
+                select.value = preference;
+                picker.classList.remove('is-pending');
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) return;
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for this page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+    <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        .detail-entry {
+            margin: 1.5rem 0;
+            padding: 1.25rem;
+            border: 1px solid rgba(128, 148, 180, 0.3);
+            border-radius: 8px;
+            scroll-margin-top: 1rem;
+        }
+
+        .detail-entry h3 {
+            margin-top: 0;
+        }
+
+        .detail-entry p {
+            max-width: 78ch;
+            line-height: 1.65;
+        }
+
+        .detail-entry .citation-list {
+            margin-bottom: 0;
+        }
+    </style>
+    <script src="../../brownian.js" defer></script>
+    <!-- Open Graph and social sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:title" content="Bem (2011): 「feeling the future」に関する実験 | 実験の詳細">
+    <meta property="og:description" content="Bem (2011): 「feeling the future」に関する実験の説明、方法論的批判、および出典。">
+    <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.ja.html">
+    <meta property="og:image" content="https://josephcmac.github.io/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bem (2011): 「feeling the future」に関する実験 | 実験の詳細">
+    <meta name="twitter:description" content="Bem (2011): 「feeling the future」に関する実験の説明、方法論的批判、および出典。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/og-image.png">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper directory-wide" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="メインナビゲーション">
+                <div class="nav-settings">
+                    <a href="../../?lang=ja" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">テーマ</label>
+                        <select id="theme-select">
+                            <option value="light">ライト</option>
+                            <option value="dark">ダーク</option>
+                            <option value="system" selected>システム</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select">言語</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card blog-article">
+                <nav class="article-breadcrumb" aria-label="パンくずリスト">
+                    <a href="../erroneous-designs-of-experiments.ja.html">&larr; 対になった研究の表に戻る</a>
+                </nav>
+                <header class="article-header">
+                    <h1>Bem (2011): 「feeling the future」に関する実験</h1>
+                    <p class="article-meta">
+                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span aria-hidden="true">&middot;</span> <span>更新日: <time datetime="2026-12-11">2026年12月11日</time></span>
+                    </p>
+                </header>
+
+                <aside class="disclaimer-box" role="note" aria-label="適用範囲について">
+                    <p>このページでは、研究とそれに対して公表された批判を説明します。リンクされた出版物の代わりにはならず、読者をそれらへ案内するものです。このディレクトリは、科学的・教育的な議論のための個人的な取りまとめです。</p>
+                </aside>
+
+                <section class="directory-section" id="study-details" aria-labelledby="study-details-heading">
+                    <h2 id="study-details-heading">実験と批判</h2>
+                    <section class="detail-entry" id="bem-2011">
+
+                        <p><strong>実験。</strong> Bem は、後に起きた出来事が参加者の以前の反応に影響しうる証拠として解釈される9つの心理学実験を報告しました。</p>
+                        <p><strong>批判。</strong> 批判者は、柔軟な分析、事後的なサブグループ化、そして探索的な主張と確証的な主張の混在によって、従来の帰無仮説検定の下で見かけ上有意な結果が生じうると論じました。Bem et al. の2016年のメタ分析は争われたままであり、後の大規模な再現研究では報告された効果を再現できませんでした。この論文は撤回されておらず、公表された反論は解釈に異議を唱え続けています。</p>
+                        <ul class="citation-list">
+                            <li><a href="https://doi.org/10.1037/a0021524" target="_blank" rel="noopener noreferrer">Bem (2011), JPSP</a></li>
+                            <li><a href="https://doi.org/10.1037/a0022790" target="_blank" rel="noopener noreferrer">Wagenmakers et al. (2011), ベイズ的な批判</a>; <a href="https://doi.org/10.1037/a0025172" target="_blank" rel="noopener noreferrer">LeBel &amp; Peters (2011)</a>; <a href="https://doi.org/10.1037/a0029709" target="_blank" rel="noopener noreferrer">Galak et al. (2012), 再現の試み</a></li>
+                            <li><a href="https://doi.org/10.12688/f1000research.7177.2" target="_blank" rel="noopener noreferrer">Bem et al. (2016), 争われているメタ分析</a>; <a href="https://doi.org/10.1037/cns0000342" target="_blank" rel="noopener noreferrer">大規模な再現研究</a></li>
+                        </ul>
+                    </section>
+                </section>
+
+                <nav class="article-footer-nav" aria-label="研究のナビゲーション">
+                    <a href="../erroneous-designs-of-experiments.ja.html">&larr; 対になった研究の表に戻る</a> <a href="spielman-2007.ja.html">&larr; 前の研究</a> <a href="seralini-2012.ja.html">次の研究 &rarr;</a> <a href="../../?lang=ja">&larr; ホームページに戻る</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>ホスト先:</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">ページの先頭へ &uarr;</a>
+        </footer>
+    </div>
+    <script src="../../i18n.js"></script>
+</body>
+</html>
