@@ -84,6 +84,8 @@ export function App() {
   const [line, setLine] = useState<{ work: Work; along: Along } | null>(null);
   const [rates, setRates] = useState<{ work: Work; ranged: Ranged } | null>(null);
   const [opened, setOpened] = useState(0);
+  /** The example that was opened last. It says so only while nothing in it has been changed. */
+  const [sample, setSample] = useState<Work | null>(null);
   const work = history.now;
   const saving = useSaving(work);
   const root = useRef<HTMLDivElement>(null);
@@ -200,6 +202,12 @@ export function App() {
     const kept = await saveFile(now, null, today());
     await open(now, kept.ok ? kept.answer : null, null);
   };
+  /** Opens an example, which is not kept in this browser. */
+  const example = async (now: Work) => {
+    await open(now, null, null);
+    setSample(now);
+  };
+  const startFresh = () => void open(freshWork(), null, start);
   const fix = (chosen: Fix) => edit(applyFix(work, chosen));
 
   // Undoing may take away the part that is selected.
@@ -301,6 +309,7 @@ export function App() {
 
   return (
     <div className="rainproof" style={cardSizes} ref={root}>
+      {(screen !== "start" || opened > 0) && (
         <nav aria-label={text.screens.label}>
           {screens.map((name) => (
             <button
@@ -313,6 +322,7 @@ export function App() {
             </button>
           ))}
         </nav>
+      )}
       {screen !== "start" && (
         <div className="bar">
           <input
@@ -367,7 +377,8 @@ export function App() {
             current={saving.file}
             onFile={(now) => void openCopy(now)}
             onOpen={(now, kept) => void open(now, kept, null)}
-            onFresh={() => void open(freshWork(), null, start)}
+            onExample={(now) => void example(now)}
+            onFresh={startFresh}
             onDeleted={(file) => {
               if (file !== saving.file) return;
               const now = freshWork();
@@ -379,6 +390,14 @@ export function App() {
         )}
         {screen === "tree" && (
           <>
+            {work === sample && (
+              <div className="notice sample">
+                <p>{text.start.sample}</p>
+                <button type="button" className="small" onClick={startFresh}>
+                  {text.start.make}
+                </button>
+              </div>
+            )}
             {verdict}
             <div className="wide">
               <Tree

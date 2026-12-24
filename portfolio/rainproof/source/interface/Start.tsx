@@ -11,6 +11,8 @@ type Props = {
   /** The file of the plan that is open now. */
   current: string | null;
   onOpen: (work: Work, kept: Kept | null) => void;
+  /** An example: it is not kept, and it says so until the person changes it. */
+  onExample: (work: Work) => void;
   /** A plan that was read from a file of the user's. */
   onFile: (work: Work) => void;
   onFresh: () => void;
@@ -48,7 +50,7 @@ function anasPlan(): Work {
 }
 
 /** The user's plans, and ways to start a new one. */
-export function Start({ current, onOpen, onFile, onFresh, onDeleted }: Props) {
+export function Start({ current, onOpen, onExample, onFile, onFresh, onDeleted }: Props) {
   const [shelf, setShelf] = useState<(Shelf & { kept: boolean }) | null>(null);
   const [trouble, setTrouble] = useState<string | null>(null);
   /** The file that the user is about to delete. */
@@ -99,68 +101,106 @@ export function Start({ current, onOpen, onFile, onFresh, onDeleted }: Props) {
   const plans = shelf?.files ?? [];
   return (
     <>
-      <Accept />
-      <section className="panel" aria-labelledby="plans-title">
-        <h2 id="plans-title">{text.start.title}</h2>
-        {trouble && (
-          <p role="alert" className="error">
-            {trouble}
-          </p>
-        )}
-        {shelf && !shelf.kept && <p className="notice">{text.start.notKept}</p>}
-        {shelf && plans.length === 0 && <p>{text.start.none}</p>}
-        <ul className="plans">
-          {plans.map(({ file, name, day, complete }) => (
-            <li key={file}>
-              <button
-                type="button"
-                className="row"
-                aria-current={file === current || undefined}
-                onClick={() => void open(file, name)}
-              >
-                <strong>{nameOf(name)}</strong>
-                <span className="soft">
-                  {fill(text.start.changed, { day: longDay(day) })}
-                  {!complete && `${text.punctuation.sentences}${text.start.unfinished}`}
-                </span>
-              </button>
-              {going === file ? (
-                <div className="sure" role="alertdialog" aria-labelledby={`sure-${file}`}>
-                  <p id={`sure-${file}`}>{fill(text.start.sure, { name: nameOf(name) })}</p>
+      {trouble && (
+        <p role="alert" className="error">
+          {trouble}
+        </p>
+      )}
+      {shelf && !shelf.kept && <p className="notice">{text.start.notKept}</p>}
+      {plans.length > 0 && (
+        <section className="panel" aria-labelledby="plans-title">
+          <h2 id="plans-title">{text.start.title}</h2>
+          <ul className="plans">
+            {plans.map(({ file, name, day, complete }) => (
+              <li key={file}>
+                <button
+                  type="button"
+                  className="row"
+                  aria-current={file === current || undefined}
+                  onClick={() => void open(file, name)}
+                >
+                  <strong>{nameOf(name)}</strong>
+                  <span className="soft">
+                    {fill(text.start.changed, { day: longDay(day) })}
+                    {!complete && `${text.punctuation.sentences}${text.start.unfinished}`}
+                  </span>
+                </button>
+                {going === file ? (
+                  <div className="sure" role="alertdialog" aria-labelledby={`sure-${file}`}>
+                    <p id={`sure-${file}`}>{fill(text.start.sure, { name: nameOf(name) })}</p>
+                    <div className="buttons">
+                      <button type="button" autoFocus onClick={() => setGoing(null)}>
+                        {text.actions.keep}
+                      </button>
+                      <button type="button" className="danger" onClick={() => void remove(file)}>
+                        {text.actions.yesDelete}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
                   <div className="buttons">
-                    <button type="button" autoFocus onClick={() => setGoing(null)}>
-                      {text.actions.keep}
+                    <button
+                      type="button"
+                      aria-label={fill(text.punctuation.labelled, { name: text.start.copy, value: nameOf(name) })}
+                      onClick={() => void copy(file, name)}
+                    >
+                      {text.start.copy}
                     </button>
-                    <button type="button" className="danger" onClick={() => void remove(file)}>
-                      {text.actions.yesDelete}
+                    <button
+                      type="button"
+                      className="danger"
+                      aria-label={fill(text.punctuation.labelled, { name: text.actions.delete, value: nameOf(name) })}
+                      onClick={() => setGoing(file)}
+                    >
+                      {text.actions.delete}
                     </button>
                   </div>
-                </div>
-              ) : (
-                <div className="buttons">
-                  <button
-                    type="button"
-                    aria-label={fill(text.punctuation.labelled, { name: text.start.copy, value: nameOf(name) })}
-                    onClick={() => void copy(file, name)}
-                  >
-                    {text.start.copy}
-                  </button>
-                  <button
-                    type="button"
-                    className="danger"
-                    aria-label={fill(text.punctuation.labelled, { name: text.actions.delete, value: nameOf(name) })}
-                    onClick={() => setGoing(file)}
-                  >
-                    {text.actions.delete}
-                  </button>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-        {shelf?.kept && plans.length > 0 && <small>{text.start.folder}</small>}
+                )}
+              </li>
+            ))}
+          </ul>
+          {shelf?.kept && <small>{text.start.folder}</small>}
+        </section>
+      )}
+      <section className="panel" aria-labelledby="new-title">
+        <h2 id="new-title">{text.start.hello}</h2>
         <div className="buttons">
-          <button type="button" onClick={() => chooser.current?.click()}>
+          <button type="button" className="strong" onClick={onFresh}>
+            {text.start.make}
+          </button>
+          <button type="button" onClick={() => onExample(anasPlan())}>
+            {text.start.look}
+          </button>
+        </div>
+        <p className="soft">{text.start.private}</p>
+        <Accept />
+      </section>
+      <section className="panel" aria-labelledby="examples-title">
+        <h3 id="examples-title">{text.start.templates}</h3>
+        <p className="soft">{text.start.templatesDetail}</p>
+        <ul className="templates">
+          {templateNames.map((name) => {
+            const { name: title, about } = text.templates[name];
+            return (
+              <li key={name}>
+                <button type="button" onClick={() => onExample(template(name, text.templates, today()))}>
+                  <strong>{title}</strong>
+                  <span className="soft">{about}</span>
+                </button>
+              </li>
+            );
+          })}
+          <li>
+            <button type="button" onClick={() => onExample(anasPlan())}>
+              <strong>{text.start.example}</strong>
+              <span className="soft">{text.start.exampleDetail}</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section className="open-file">
+        <div className="buttons">
+          <button type="button" className="small" onClick={() => chooser.current?.click()}>
             {text.start.openFile}
           </button>
           <input
@@ -177,39 +217,6 @@ export function Start({ current, onOpen, onFile, onFresh, onDeleted }: Props) {
           />
         </div>
         <small>{text.start.openFileDetail}</small>
-      </section>
-      <section className="panel" aria-labelledby="new-title">
-        <h2 id="new-title">{text.start.fresh}</h2>
-        <p>{text.start.freshDetail}</p>
-        <div className="buttons">
-          <button type="button" className="strong" onClick={onFresh}>
-            {text.start.fresh}
-          </button>
-        </div>
-        <h3>{text.start.templates}</h3>
-        <p className="soft">{text.start.templatesDetail}</p>
-        <ul className="templates">
-          {templateNames.map((name) => {
-            const { name: title, about } = text.templates[name];
-            return (
-              <li key={name}>
-                <button
-                  type="button"
-                  onClick={() => onOpen(template(name, text.templates, today()), null)}
-                >
-                  <strong>{title}</strong>
-                  <span className="soft">{about}</span>
-                </button>
-              </li>
-            );
-          })}
-          <li>
-            <button type="button" onClick={() => onOpen(anasPlan(), null)}>
-              <strong>{text.start.example}</strong>
-              <span className="soft">{text.start.exampleDetail}</span>
-            </button>
-          </li>
-        </ul>
       </section>
     </>
   );

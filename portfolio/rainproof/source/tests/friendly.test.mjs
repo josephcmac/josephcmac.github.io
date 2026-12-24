@@ -225,10 +225,10 @@ describe("Mira's plan, built by the shortest route", () => {
   const both = (name, value) => `${name}: desktop ${desktop[value]}, phone ${phone[value]}`;
 
   // The targets of FRIENDLY-PLAN.md. Each fails until its task is done.
-  test("the first useful button is above 600 px on a desktop", { todo: "Task 3" }, () => {
+  test("the first useful button is above 600 px on a desktop", () => {
     assert.ok(desktop.firstButton < 600, `first useful button is ${desktop.firstButton} px down, want under 600`);
   });
-  test("the first useful button is above 700 px on a phone", { todo: "Task 3" }, () => {
+  test("the first useful button is above 700 px on a phone", () => {
     assert.ok(phone.firstButton < 700, `first useful button is ${phone.firstButton} px down, want under 700`);
   });
   test("Mira's plan takes 20 clicks or fewer", { todo: "Task 5" }, () => {

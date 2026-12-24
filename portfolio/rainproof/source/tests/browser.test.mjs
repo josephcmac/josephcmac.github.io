@@ -176,8 +176,8 @@ describe("Ana's tree, from an empty screen", () => {
   }
 
   test("Ana's tree can be built from an empty screen", async () => {
-    await page.getByText("You have no plans yet.").waitFor();
-    await page.getByRole("button", { name: "Start with where you stand today" }).click();
+    await page.getByRole("button", { name: "Make my plan", exact: true }).waitFor();
+    await page.getByRole("button", { name: "Make my plan", exact: true }).click();
     await heading(nothing);
     await fill("The plan ends on", "2027-05-31");
     await fill("Money in the bank on that day", "1100");
@@ -264,7 +264,7 @@ describe("Ana's tree, from an empty screen", () => {
       on.setDefaultTimeout(5000);
       await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
       await on.goto(server.url);
-      await on.getByRole("button", { name: "Start with where you stand today" }).click();
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
       // The bank balance is the first thing that the engine asks for, so it comes first.
       await on.locator(".form").getByLabel("Money in the bank on that day", { exact: true }).fill("1600");
       await on.locator(".form").getByRole("button", { name: "Bill", exact: true }).click();
@@ -290,7 +290,7 @@ describe("Ana's tree, from an empty screen", () => {
       const on = await own.newPage();
       on.setDefaultTimeout(5000);
       await on.goto(server.url);
-      const begin = on.getByRole("button", { name: "Start with where you stand today" });
+      const begin = on.getByRole("button", { name: "Make my plan", exact: true });
       const inForm = on.locator(".form");
       await begin.click();
       await inForm.getByLabel("Money in the bank on that day", { exact: true }).fill("1600");
@@ -1562,6 +1562,35 @@ describe("plans without a server", () => {
     await safeToo(on, possible);
   });
 
+  test("a first visit has no tabs and one strong button; an example says so until it is changed, and then Your plans comes first", async () => {
+    const on = await fresh();
+    // Nothing is opened yet, so there are no tabs, and the terms are beside the one strong button.
+    assert.equal(await on.locator(".rainproof nav").count(), 0);
+    assert.equal(await on.locator(".rainproof button.strong").innerText(), "Make my plan");
+    await on.locator(".rainproof .notice", { hasText: "you accept the terms and conditions" }).waitFor();
+    await on.getByRole("button", { name: "Look at an example", exact: true }).click();
+    await safeToo(on, possible);
+    // The notice goes with the first change, and Undo brings it back.
+    const notice = on.locator(".rainproof .sample");
+    await notice.getByText("This is an example with invented numbers.").waitFor();
+    await on.locator('[data-spot="s"]').click();
+    await on.locator('.form [name="opening"]').fill("1200");
+    await on.getByRole("status").getByText("Saved in this browser").waitFor();
+    await notice.waitFor({ state: "detached" });
+    await on.getByRole("button", { name: "Undo", exact: true }).click();
+    await notice.waitFor();
+    // Once it is kept, Your plans lists it first.
+    await on.locator(".rainproof nav").getByRole("button", { name: "Your plans", exact: true }).click();
+    assert.equal(await on.locator(".plans li").first().locator(".row strong").innerText(), "Ana's plan");
+    // A reloaded page shows Your plans, and opening the plan shows no notice.
+    await on.reload();
+    await on.getByRole("heading", { name: "Your plans", exact: true }).waitFor();
+    assert.equal(await on.locator(".rainproof nav").count(), 0);
+    await on.locator(".plans .row").first().click();
+    await on.locator(".verdict h2").first().waitFor();
+    assert.equal(await on.locator(".rainproof .sample").count(), 0);
+  });
+
   test("a damaged file is not opened, and nothing in it is run", async () => {
     const on = await fresh();
     for (const text of [
@@ -1582,7 +1611,8 @@ describe("plans without a server", () => {
     await on.getByRole("alert").getByText("cannot be opened").waitFor();
     await on.locator(".plans").getByRole("button", { name: /^Delete/ }).click();
     await on.getByRole("button", { name: "Yes, delete it" }).click();
-    await on.getByText("You have no plans yet.").waitFor();
+    await on.getByRole("button", { name: "Make my plan", exact: true }).waitFor();
+    assert.equal(await on.locator(".plans").count(), 0);
   });
 
   for (const [name, broken] of [
@@ -1940,7 +1970,7 @@ test("the page in English reads money as people write it", async () => {
   await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
   await on.goto(server.url);
   try {
-    await on.getByRole("button", { name: "Start with where you stand today" }).click();
+    await on.getByRole("button", { name: "Make my plan", exact: true }).click();
     const form = on.locator(".form");
     const money = form.getByLabel("Money in the bank on that day", { exact: true });
     const ends = form.getByLabel("The plan ends on", { exact: true });

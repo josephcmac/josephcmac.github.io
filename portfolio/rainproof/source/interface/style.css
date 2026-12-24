@@ -58,7 +58,8 @@
   button.small { font-size: 0.875rem; padding: 0.2rem 0.65rem; min-height: 2.25rem; }
   button.danger { color: var(--error-red); }
   button.plain { border-color: transparent; background: transparent; }
-  button.strong { background: var(--badge-gradient); border-color: var(--electric-cyan); }
+  /* The one button that most people want is filled, as the open tab is. */
+  button.strong, button.strong:hover:not(:disabled) { background: var(--electric-cyan); border-color: var(--electric-cyan); color: var(--on-accent); }
   :is(button, input, select, summary, a, .plot, .across, pre):focus-visible { outline: 3px solid var(--electric-cyan); outline-offset: 2px; }
   a { display: inline-block; min-height: 1.5rem; }
   .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -80,6 +81,9 @@
   .todo { color: var(--electric-cyan); font-weight: 600; }
   .error { color: var(--error-red); font-weight: 600; }
   .notice { border-inline-start: 3px solid var(--electric-cyan); padding-inline-start: 0.75rem; }
+  /* The notice of an example spans the screen, above the answer. */
+  .sample { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; }
+  .open-file { display: grid; gap: 0.375rem; justify-items: start; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .radios { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.25rem; }
   .radios label, .tick { display: flex; gap: 0.5rem; align-items: baseline; font-weight: 400; min-height: 1.75rem; cursor: pointer; }
