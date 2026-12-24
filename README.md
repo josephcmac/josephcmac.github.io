@@ -12,6 +12,7 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `assets/css/` | `style.css`, the look of the whole site; `blog.css`, for the directories of the blog; and `project.css`, for the pages of projects, the services and the terms (see [Design](#design)) |
 | `assets/js/i18n.js` | Language switcher and the translations of the homepage |
 | `assets/js/sections.js` / `sections.ts` | Section toggles, link handling |
+| `assets/js/tables.js` | On the three entries of the blog: shows the top of a long table when the Tab key reaches it |
 | `assets/js/walks.js` / `walks.ts` | The figure "First exit" on the homepage: a simulation of Brownian motion, and exact Bayesian inference from it. Test its mathematics with `node assets/js/walks.verify.js` |
 | `assets/js/brownian.js` / `brownian.ts` | The former animated background. No page uses it now |
 | `assets/fonts/`, `assets/images/` | Fonts with their licences, icon, portrait and the picture for social sharing |
