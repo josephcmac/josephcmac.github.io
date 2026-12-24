@@ -358,19 +358,12 @@
             <!-- Random walks, drawn by assets/js/walks.js -->
             <figure class="walks" id="walks">
                 <canvas class="walks-canvas" id="walks-canvas" role="img"
-                    aria-label="Many random walks start from one point and spread out. Most of them end near the middle, as the predicted curve says."
+                    aria-label="Simulation of a thousand random walks. They start from one point and spread out. Bars count where they end, and a curve is the same count, smoothed. Most of them end near the middle."
                     data-i18n-attr="aria-label:walks.aria"></canvas>
-                <div class="animation-speed is-pending" id="animation-speed">
-                    <div class="animation-speed-head">
-                        <label for="animation-speed-slider" data-i18n="anim.label">Animation speed</label>
-                        <span id="animation-speed-value" data-i18n="speed.medium">Medium</span>
-                    </div>
-                    <input id="animation-speed-slider" type="range" min="0" max="4" step="1" value="2"
-                        aria-valuetext="Medium" aria-describedby="animation-speed-value">
-                </div>
                 <figcaption class="walks-caption" data-i18n="walks.caption">
-                    Each step goes up or down with equal chance, so nobody can say where the red walk will end. Where many
-                    walks end can be calculated: the curve on the right is the theory, and the bars are the count.
+                    Each step goes up or down with equal chance, so nobody can say where the red walk will end. Yet a
+                    thousand walks make nearly the same shape every time. The bars count where the walks end, and the curve
+                    is the same count, smoothed. Your browser simulates them anew at every visit.
                 </figcaption>
             </figure>
 

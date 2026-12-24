@@ -891,7 +891,7 @@ option {
     }
 }
 
-/* --- Homepage: random walks and the law that their ends follow --- */
+/* --- Homepage: the simulation of random walks --- */
 
 .walks {
     display: grid;
@@ -910,36 +910,9 @@ option {
 
 .walks-caption {
     max-width: var(--measure);
+    text-wrap: pretty;
     color: var(--ink-soft);
     font-size: var(--size-note);
-}
-
-.animation-speed {
-    max-width: 22rem;
-    font-size: var(--size-note);
-}
-
-.animation-speed-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 1rem;
-}
-
-.animation-speed label {
-    font-weight: 600;
-}
-
-.animation-speed input {
-    display: block;
-    width: 100%;
-    min-height: var(--touch-target);
-    accent-color: var(--ink);
-    cursor: pointer;
-}
-
-.animation-speed input:disabled {
-    cursor: default;
 }
 
 @media (min-width: 64rem) {
@@ -949,12 +922,6 @@ option {
 
     .walks-canvas {
         grid-column: 1 / -1;
-    }
-
-    .animation-speed {
-        grid-column: 1 / span 4;
-        width: 100%;
-        max-width: 20rem;
     }
 
     .walks-caption {
