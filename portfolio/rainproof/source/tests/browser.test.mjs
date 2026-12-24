@@ -207,8 +207,8 @@ describe("Ana's tree, from an empty screen", () => {
   }
 
   test("Ana's tree can be built from an empty screen", async () => {
-    await page.getByRole("button", { name: "Make my plan", exact: true }).waitFor();
-    await page.getByRole("button", { name: "Make my plan", exact: true }).click();
+    await page.getByRole("button", { name: "Start with an empty plan", exact: true }).waitFor();
+    await page.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
     await heading("Your answer will appear here.");
     await fill("The plan ends on", "2027-05-31");
     await fill("Money in the bank on that day", "1100");
@@ -297,7 +297,7 @@ describe("Ana's tree, from an empty screen", () => {
       on.setDefaultTimeout(5000);
       await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
       await on.goto(server.url);
-      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await on.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
       // The bank balance is the first thing that the engine asks for, so it comes first.
       await on.locator(".form").getByLabel("Money in the bank on that day", { exact: true }).fill("1600");
       await on.locator(".form").getByRole("button", { name: "Bill", exact: true }).click();
@@ -339,7 +339,7 @@ describe("Ana's tree, from an empty screen", () => {
     };
     try {
       await watch();
-      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await on.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
       assert.deepEqual(await said(), ["Your answer will appear here. / First, fill in: Money in the bank on that day."]);
       await field(on, "Money in the bank on that day").fill("1600");
       await said();
@@ -366,7 +366,7 @@ describe("Ana's tree, from an empty screen", () => {
       const on = await own.newPage();
       on.setDefaultTimeout(5000);
       await on.goto(server.url);
-      const begin = on.getByRole("button", { name: "Make my plan", exact: true });
+      const begin = on.getByRole("button", { name: "Start with an empty plan", exact: true });
       const inForm = on.locator(".form");
       await begin.click();
       await inForm.getByLabel("Money in the bank on that day", { exact: true }).fill("1600");
@@ -404,7 +404,7 @@ describe("Ana's tree, from an empty screen", () => {
   test("a bill comes every month to the end of the plan, and a longer plan keeps it", async () => {
     const { own, on } = await fresh();
     try {
-      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await on.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
       await field(on, "The plan ends on").fill("2027-05-31");
       await field(on, "Money in the bank on that day").fill("2100");
       await on.locator(".form").getByRole("button", { name: "Bill", exact: true }).click();
@@ -435,7 +435,7 @@ describe("Ana's tree, from an empty screen", () => {
     const press = (name) => form.getByRole("button", { name, exact: true }).click();
     const title = (name) => form.getByRole("heading", { name, exact: true, level: 2 }).waitFor();
     try {
-      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await on.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
       await field(on, "Money in the bank on that day").fill("2000");
       await press("Bill");
       await field(on, "What is it?").fill("Dentist");
@@ -468,7 +468,7 @@ describe("Ana's tree, from an empty screen", () => {
     const press = (name) => form.getByRole("button", { name, exact: true }).click();
     const path = form.getByRole("navigation", { name: "Where you are" });
     try {
-      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await on.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
       await field(on, "Money in the bank on that day").fill("2000");
       await press("Add a choice of yours");
       await field(on, "What do you choose?").fill("Where to live?");
@@ -496,7 +496,7 @@ describe("Ana's tree, from an empty screen", () => {
   test("the box says what to add first, on an empty plan, and its button opens the first form", async () => {
     const { own, on } = await fresh();
     try {
-      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await on.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
       const next = on.locator(".next");
       await next.getByRole("heading", { name: "What now?", exact: true }).waitFor();
       assert.equal(await next.locator("p").innerText(), "Add a bill or money coming in.");
@@ -514,7 +514,7 @@ describe("Ana's tree, from an empty screen", () => {
     const { own, on } = await fresh();
     try {
       const form = on.locator(".form");
-      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await on.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
       await field(on, "Money in the bank on that day").fill("1100");
       await form.getByRole("button", { name: "Bill", exact: true }).click();
       await field(on, "What is it?").fill("Rent and food");
@@ -1692,6 +1692,40 @@ describe("everyone can use the page", () => {
       await page.getByText("Storm should give these three answers:").waitFor();
       await page.getByText(/^Some of your choices look alike, so the second proof has one more rule: by cases\./).waitFor();
     },
+    quick1: async (page) => {
+      await visit(page, "Your plans");
+      await page.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await page.locator(".quick h2", { hasText: "How much money do you have today?" }).waitFor();
+    },
+    quick2: async (page) => {
+      await page.locator(".quick").getByLabel("Money in the bank on that day", { exact: true }).fill("1100");
+      await page.locator(".quick").getByRole("button", { name: "Next", exact: true }).click();
+      await page.locator(".quick h2", { hasText: "What comes in every month?" }).waitFor();
+    },
+    quick3: async (page) => {
+      const quick = page.locator(".quick");
+      await quick.getByRole("button", { name: "Next", exact: true }).click();
+      await quick.locator("h2", { hasText: "What goes out every month?" }).waitFor();
+      for (const [name, amount] of [["Rent", "500"], ["Food", "200"], ["Phone", "30"]]) {
+        await quick.getByRole("button", { name, exact: true }).click();
+        await quick.getByLabel("How much?", { exact: true }).last().fill(amount);
+      }
+      await quick.locator(".quick-answer").filter({ hasNotText: "Your answer appears here" }).waitFor();
+    },
+    quick4: async (page) => {
+      const quick = page.locator(".quick");
+      await quick.getByRole("button", { name: "Next", exact: true }).click();
+      await quick.getByRole("radio", { name: "Something may happen", exact: true }).check();
+      await quick.getByLabel("What can happen?", { exact: true }).fill("Is the summer rainy?");
+      await quick.getByLabel("Outcome 1", { exact: true }).fill("Rainy");
+      await quick.getByLabel("Outcome 2", { exact: true }).fill("Dry");
+      await quick.getByRole("radio", { name: "Money comes in", exact: true }).first().check();
+      await quick.getByLabel("How much?", { exact: true }).fill("100");
+      await quick.getByRole("radio", { name: "Every month", exact: true }).check();
+      // The chance is that of the first outcome, so it is the one that is named.
+      await quick.getByLabel("How likely is “Rainy”?", { exact: true }).selectOption("3");
+      await quick.locator("h2", { hasText: "Is there a choice to make, or something that may happen?" }).waitFor();
+    },
   };
 
   test("the whole page works with the keyboard alone", async () => {
@@ -2064,7 +2098,7 @@ describe("everyone can use the page", () => {
     const form = on.locator(".form");
     const field = (label) => form.getByLabel(label, { exact: true }).and(on.locator(":not([type=radio])"));
     await line();
-    await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+    await on.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
     assert.deepEqual(await said(), ["First, fill in: Money in the bank on that day."]);
     await field("Money in the bank on that day").fill("1600");
     await said();
@@ -2599,7 +2633,7 @@ test("the page in English reads money as people write it", async () => {
   await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
   await on.goto(server.url);
   try {
-    await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+    await on.getByRole("button", { name: "Start with an empty plan", exact: true }).click();
     const form = on.locator(".form");
     const money = form.getByLabel("Money in the bank on that day", { exact: true });
     const ends = form.getByLabel("The plan ends on", { exact: true });
@@ -2629,6 +2663,241 @@ test("the page in English reads money as people write it", async () => {
   } finally {
     await context.close();
   }
+});
+
+describe("the page in the four questions", () => {
+  const english = json("interface/text.en.json");
+  const later = english.quick.later;
+  const field = (on, label) => on.locator(".quick").getByLabel(label, { exact: true }).and(on.locator(":not([type=radio])"));
+  const quick = (on) => on.locator(".quick");
+  const next = (on) => quick(on).getByRole("button", { name: "Next", exact: true });
+  const heading = (on, name) => quick(on).getByRole("heading", { name, exact: true }).waitFor();
+  /** A page of the questions, on the day of the tests, in a browser of its own. */
+  async function front(options = {}, file = "") {
+    const own = await newContext(options);
+    const on = await own.newPage();
+    on.setDefaultTimeout(5000);
+    await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
+    await on.goto(server.url + file);
+    return { own, on };
+  }
+  /** Every change of the answer line from now on. Read it with `linesSaid`. */
+  const watchLine = (on) =>
+    on.evaluate(() => {
+      window.said = [];
+      let last = document.querySelector(".quick-answer")?.innerText;
+      const look = () => {
+        const now = document.querySelector(".quick-answer")?.innerText;
+        if (now !== last) window.said.push((last = now));
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+  const linesSaid = (on) => on.evaluate(() => window.said.splice(0));
+  const keys = ({ kind, what, amount, day, until }) => [kind, what, amount, day, until];
+
+  test("from the front page to the answer: fewer than fifteen clicks, and the kept plan says what was typed", async () => {
+    const { own, on } = await front();
+    try {
+      let clicks = 0;
+      const tap = async (target) => {
+        clicks += 1;
+        await target.click();
+      };
+      await tap(on.getByRole("button", { name: "Make my plan", exact: true }));
+      await field(on, english.forms.opening).fill("1100");
+      await tap(next(on));
+      await heading(on, english.quick.q2);
+      await field(on, english.fields.what).fill("Wages");
+      await field(on, english.fields.amount).fill("900");
+      clicks += 1;
+      await quick(on).getByLabel(english.quick.day, { exact: true }).selectOption("28");
+      await tap(next(on));
+      await heading(on, english.quick.q3);
+      await tap(quick(on).getByRole("button", { name: english.quick.presets.rent, exact: true }));
+      await field(on, english.fields.amount).fill("500");
+      await tap(next(on));
+      await heading(on, english.quick.q4);
+      await tap(quick(on).getByRole("radio", { name: english.quick.choice, exact: true }));
+      await field(on, english.forms.choiceName).fill("Study or stay?");
+      await field(on, "Option 1").fill("Stay at home");
+      await field(on, "Option 2").fill("Study course");
+      await tap(quick(on).getByRole("radio", { name: english.quick.goes, exact: true }).nth(1));
+      // Only an answer that moves money asks how much. Without the amount, the cost is asked for and not lost.
+      assert.equal(await field(on, english.fields.amount).count(), 1);
+      await quick(on).getByRole("button", { name: english.quick.show, exact: true }).click();
+      await quick(on).getByText(english.errors.missing, { exact: true }).waitFor();
+      await field(on, english.fields.amount).fill("200");
+      await tap(quick(on).getByRole("radio", { name: english.fields.monthly, exact: true }));
+      await tap(quick(on).getByRole("button", { name: english.quick.show, exact: true }));
+      await on.locator(".verdict").getByRole("heading", { name: english.answer.openAlways, exact: true }).waitFor();
+      await on.getByRole("status").getByText(english.saving.saved).waitFor();
+      assert.ok(clicks < 15, `${clicks} clicks`);
+
+      const saved = (await keptOn(on))[0].saved;
+      assert.equal(saved.plan.opening, "1100");
+      assert.equal(saved.plan.start, "2027-03-01");
+      assert.equal(saved.plan.stop, "2028-03-01");
+      assert.deepEqual(saved.plan.tree.items.map(keys), [
+        ["income", "Wages", "900", "2027-03-28", "2028-03-01"],
+        ["bill", "Rent", "500", "2027-03-01", "2028-03-01"],
+      ]);
+      const choice = saved.plan.tree.next;
+      assert.equal(choice.kind, "choice");
+      assert.equal(choice.what, "Study or stay?");
+      assert.equal(choice.day, "2027-04-01");
+      assert.deepEqual(choice.options.map((option) => option.label), ["Stay at home", "Study course"]);
+      assert.deepEqual(choice.options[0].tree.items, []);
+      assert.deepEqual(choice.options[1].tree.items.map(keys), [["bill", "Study course", "200", "2027-04-01", "2028-03-01"]]);
+      assert.deepEqual(saved.picks, []);
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("a bill with a name and no amount is asked for, and good news is never shown meanwhile", async () => {
+    const { own, on } = await front();
+    try {
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await field(on, english.forms.opening).fill("1100");
+      await next(on).click();
+      await heading(on, english.quick.q2);
+      await next(on).click();
+      await heading(on, english.quick.q3);
+      await field(on, english.fields.what).fill("Phone");
+      await next(on).click();
+      // The page stays on the step, and gives the keyboard to the amount, which it asks for.
+      await quick(on).getByText(english.errors.missing, { exact: true }).waitFor();
+      await heading(on, english.quick.q3);
+      await on.waitForFunction(() => document.activeElement?.getAttribute("name") === "amount");
+      await quick(on).getByText(later, { exact: true }).waitFor();
+      // With an amount the good news comes, and when the amount is taken away again it goes.
+      await field(on, english.fields.amount).fill("50");
+      await quick(on).getByText(english.answer.yes, { exact: true }).waitFor();
+      await field(on, english.fields.amount).fill("");
+      await quick(on).getByText(later, { exact: true }).waitFor();
+      assert.equal(await quick(on).getByText(english.answer.yes, { exact: true }).count(), 0);
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("a lot in the second row, after an empty first row, is explained in the second row", async () => {
+    const { own, on } = await front();
+    try {
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await field(on, english.forms.opening).fill("1100");
+      await next(on).click();
+      await heading(on, english.quick.q2);
+      await next(on).click();
+      await heading(on, english.quick.q3);
+      await quick(on).getByRole("button", { name: english.quick.add, exact: true }).click();
+      const second = quick(on).locator('[data-row="bills:1"]');
+      await second.getByLabel(english.fields.what, { exact: true }).fill("Phone");
+      // The good news of a plan that could be read does not stay beside an amount that cannot be.
+      await second.getByLabel(english.fields.amount, { exact: true }).fill("50");
+      await quick(on).getByText(english.answer.yes, { exact: true }).waitFor();
+      await second.getByLabel(english.fields.amount, { exact: true }).fill("a lot");
+      await quick(on).getByText(later, { exact: true }).waitFor();
+      await next(on).click();
+      await second.getByText(english.errors["not-money"].replace("{found}", "a lot"), { exact: true }).waitFor();
+      assert.equal(await quick(on).locator('[data-row="bills:0"] [aria-invalid]').count(), 0);
+      await on.waitForFunction(() => document.activeElement?.closest("[data-row]")?.getAttribute("data-row") === "bills:1");
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("on a phone, Back keeps everything, and Fill in the rest myself keeps everything", async () => {
+    const { own, on } = await front({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    try {
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await field(on, english.forms.opening).fill("1100");
+      await next(on).click();
+      await field(on, english.fields.what).fill("Wages");
+      await field(on, english.fields.amount).fill("900");
+      await next(on).click();
+      await heading(on, english.quick.q3);
+      await quick(on).getByRole("button", { name: "Back", exact: true }).click();
+      await heading(on, english.quick.q2);
+      assert.equal(await field(on, english.fields.what).inputValue(), "Wages");
+      assert.equal(await field(on, english.fields.amount).inputValue(), "900");
+      await quick(on).getByRole("button", { name: "Back", exact: true }).click();
+      await heading(on, english.quick.q1);
+      assert.equal(await field(on, english.forms.opening).inputValue(), "1100");
+      await next(on).click();
+      await heading(on, english.quick.q2);
+      await next(on).click();
+      await heading(on, english.quick.q3);
+      await quick(on).getByRole("button", { name: english.quick.rest, exact: true }).click();
+      await on.locator(".form").waitFor();
+      await on.getByRole("status").getByText(english.saving.saved).waitFor();
+      const saved = (await keptOn(on))[0].saved;
+      assert.equal(saved.plan.opening, "1100");
+      assert.deepEqual(saved.plan.tree.items.map(keys), [["income", "Wages", "900", "2027-03-01", "2028-03-01"]]);
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("Enter means Next, but not while a word is composed", async () => {
+    const { own, on } = await front();
+    try {
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await field(on, english.forms.opening).fill("1100");
+      await field(on, english.forms.opening).press("Enter");
+      await heading(on, english.quick.q2);
+      await field(on, english.fields.what).fill("Wages");
+      await field(on, english.fields.what).evaluate((e) =>
+        e.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, isComposing: true })),
+      );
+      // Given time to move on, if it were going to: the step stays.
+      await on.waitForTimeout(500);
+      await heading(on, english.quick.q2);
+      await field(on, english.fields.amount).fill("900");
+      await field(on, english.fields.amount).press("Enter");
+      await heading(on, english.quick.q3);
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("the Portuguese page accepts 1.100,50 in the first question, typed key by key", async () => {
+    const pt = words.pt;
+    const { own, on } = await front({ locale: "pt-PT" }, "index.pt.html");
+    try {
+      await on.getByRole("button", { name: pt.start.make, exact: true }).click();
+      const opening = field(on, pt.forms.opening);
+      await opening.pressSequentially("1.100,50", { delay: 60 });
+      assert.equal(await opening.inputValue(), "1.100,50");
+      await quick(on).getByRole("button", { name: pt.quick.rest, exact: true }).click();
+      await on.getByRole("status").getByText(pt.saving.saved).waitFor();
+      assert.equal((await keptOn(on))[0].saved.plan.opening, "1100.50");
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("the answer line keeps still while the name of a bill is typed", async () => {
+    const { own, on } = await front();
+    try {
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await field(on, english.forms.opening).fill("1100");
+      await next(on).click();
+      await heading(on, english.quick.q2);
+      await next(on).click();
+      await heading(on, english.quick.q3);
+      await field(on, english.fields.amount).fill("500");
+      await quick(on).locator(".quick-answer").filter({ hasNotText: later }).waitFor();
+      await watchLine(on);
+      await field(on, english.fields.what).pressSequentially("Rent", { delay: 250 });
+      // Longer than the engine needs to answer after the last letter.
+      await on.waitForTimeout(600);
+      assert.deepEqual(await linesSaid(on), []);
+    } finally {
+      await own.close();
+    }
+  });
 });
 
 test("nothing left the server of the tests", () => assert.deepEqual(outside, []));

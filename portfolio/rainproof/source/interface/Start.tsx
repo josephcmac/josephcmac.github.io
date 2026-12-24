@@ -15,6 +15,9 @@ type Props = {
   onExample: (work: Work) => void;
   /** A plan that was read from a file of the user's. */
   onFile: (work: Work) => void;
+  /** Opens the four questions that make a plan. */
+  onAsk: () => void;
+  /** Opens an empty plan, with its first form open. */
   onFresh: () => void;
   onDeleted: (file: string) => void;
 };
@@ -50,7 +53,7 @@ function anasPlan(): Work {
 }
 
 /** The user's plans, and ways to start a new one. */
-export function Start({ current, onOpen, onExample, onFile, onFresh, onDeleted }: Props) {
+export function Start({ current, onOpen, onExample, onFile, onAsk, onFresh, onDeleted }: Props) {
   const [shelf, setShelf] = useState<(Shelf & { kept: boolean }) | null>(null);
   const [trouble, setTrouble] = useState<string | null>(null);
   /** The file that the user is about to delete. */
@@ -165,11 +168,14 @@ export function Start({ current, onOpen, onExample, onFile, onFresh, onDeleted }
       <section className="panel" aria-labelledby="new-title">
         <h2 id="new-title">{text.start.hello}</h2>
         <div className="buttons">
-          <button type="button" className="strong" onClick={onFresh}>
+          <button type="button" className="strong" onClick={onAsk}>
             {text.start.make}
           </button>
           <button type="button" onClick={() => onExample(anasPlan())}>
             {text.start.look}
+          </button>
+          <button type="button" className="small plain" data-start="empty" onClick={onFresh}>
+            {text.start.empty}
           </button>
         </div>
         <p className="soft">{text.start.private}</p>

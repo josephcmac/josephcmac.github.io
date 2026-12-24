@@ -159,7 +159,7 @@ function meter(page, size) {
 /** The route: Mira's plan, by the shortest way that the page allows. Every step is one click or one field. */
 async function buildMirasPlan(m, page) {
   // An empty plan that ends on 31 August 2027, with 1600 in the bank, and a bill: every month, to the end of the plan.
-  await m.click(page.locator(".rainproof button.strong"));
+  await m.click(page.locator('[data-start="empty"]'));
   await m.type("stop", "2027-08-31");
   await m.type("opening", "1600");
   await m.bill({ kind: "Bill", what: "Rent and food", amount: "650" });
@@ -232,7 +232,7 @@ async function walk(size) {
 async function refuses(locale, file, value) {
   const { context, page } = await openPage({ locale }, file);
   try {
-    await page.locator(".rainproof button.strong").click();
+    await page.locator('[data-start="empty"]').click();
     // Key by key, because a field may rewrite an amount while it is only half typed.
     await page.locator(".form [name='opening']").pressSequentially(value);
     await page.keyboard.press("Tab");

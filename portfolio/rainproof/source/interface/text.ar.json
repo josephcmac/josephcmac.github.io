@@ -661,7 +661,8 @@
     "templatesDetail": "الأشخاص والأرقام مُختلَقة. ضع أرقامك أنت.",
     "example": "خطة آنا",
     "exampleDetail": "المثال الذي يُختبَر به Rainproof: وظيفة ثابتة، أو عمل حر مع عميل قد لا يدفع.",
-    "cannotOpen": "تعذّر فتح «{name}». الملف تالف، أو ليس خطة."
+    "cannotOpen": "تعذّر فتح «{name}». الملف تالف، أو ليس خطة.",
+    "empty": "⟦en⟧ Start with an empty plan"
   },
   "templates": {
     "source": "مثال مُختلَق",
@@ -999,5 +1000,43 @@
       "best": "أفضل سياسة",
       "none": "عندما لا توجد سياسة لهدف ما"
     }
+  },
+  "quick": {
+    "step": "⟦en⟧ Step {n} of 4",
+    "rest": "⟦en⟧ Fill in the rest myself",
+    "next": "⟦en⟧ Next",
+    "show": "⟦en⟧ Show my answer",
+    "later": "⟦en⟧ Your answer appears here once you have put in what goes out.",
+    "q1": "⟦en⟧ How much money do you have today?",
+    "openingHint": "⟦en⟧ Do not count what still has to come in or go out today.",
+    "far": "⟦en⟧ How far ahead?",
+    "months6": "⟦en⟧ 6 months",
+    "months12": "⟦en⟧ 1 year",
+    "months24": "⟦en⟧ 2 years",
+    "q2": "⟦en⟧ What comes in every month?",
+    "q3": "⟦en⟧ What goes out every month?",
+    "q4": "⟦en⟧ Is there a choice to make, or something that may happen?",
+    "day": "⟦en⟧ Day of the month",
+    "add": "⟦en⟧ Add a row",
+    "rowNumber": "⟦en⟧ Row {n}",
+    "dayHintIn": "⟦en⟧ If it comes after the 28th, choose 1. That is on the safe side.",
+    "dayHintOut": "⟦en⟧ If it goes out after the 28th, choose 28. That is on the safe side.",
+    "presets": {
+      "rent": "⟦en⟧ Rent",
+      "food": "⟦en⟧ Food",
+      "energy": "⟦en⟧ Energy",
+      "phone": "⟦en⟧ Phone",
+      "travel": "⟦en⟧ Travel"
+    },
+    "choice": "⟦en⟧ I have a choice to make",
+    "event": "⟦en⟧ Something may happen",
+    "none": "⟦en⟧ Not now",
+    "flow": "⟦en⟧ What does it change?",
+    "nothing": "⟦en⟧ Nothing",
+    "comes": "⟦en⟧ Money comes in",
+    "goes": "⟦en⟧ Money goes out",
+    "likely": "⟦en⟧ How likely is “{name}”?",
+    "inTen": "⟦en⟧ {n} in 10",
+    "openLabel": "⟦en⟧ Pick one"
   }
 }

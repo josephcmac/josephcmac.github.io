@@ -661,7 +661,8 @@
     "templatesDetail": "The people and the numbers are invented. Put in your own.",
     "example": "Ana's plan",
     "exampleDetail": "The example that Rainproof is tested with: a steady job, or freelance work with a client who may not pay.",
-    "cannotOpen": "“{name}” cannot be opened. The file is damaged, or it is not a plan."
+    "cannotOpen": "“{name}” cannot be opened. The file is damaged, or it is not a plan.",
+    "empty": "Start with an empty plan"
   },
   "templates": {
     "source": "An invented example",
@@ -999,5 +1000,43 @@
       "best": "The best policy",
       "none": "When there is no policy for a goal"
     }
+  },
+  "quick": {
+    "step": "Step {n} of 4",
+    "rest": "Fill in the rest myself",
+    "next": "Next",
+    "show": "Show my answer",
+    "later": "Your answer appears here once you have put in what goes out.",
+    "q1": "How much money do you have today?",
+    "openingHint": "Do not count what still has to come in or go out today.",
+    "far": "How far ahead?",
+    "months6": "6 months",
+    "months12": "1 year",
+    "months24": "2 years",
+    "q2": "What comes in every month?",
+    "q3": "What goes out every month?",
+    "q4": "Is there a choice to make, or something that may happen?",
+    "day": "Day of the month",
+    "add": "Add a row",
+    "rowNumber": "Row {n}",
+    "dayHintIn": "If it comes after the 28th, choose 1. That is on the safe side.",
+    "dayHintOut": "If it goes out after the 28th, choose 28. That is on the safe side.",
+    "presets": {
+      "rent": "Rent",
+      "food": "Food",
+      "energy": "Energy",
+      "phone": "Phone",
+      "travel": "Travel"
+    },
+    "choice": "I have a choice to make",
+    "event": "Something may happen",
+    "none": "Not now",
+    "flow": "What does it change?",
+    "nothing": "Nothing",
+    "comes": "Money comes in",
+    "goes": "Money goes out",
+    "likely": "How likely is “{name}”?",
+    "inTen": "{n} in 10",
+    "openLabel": "Pick one"
   }
 }

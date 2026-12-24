@@ -39,6 +39,7 @@ import {
   stretchAt,
 } from "./plan";
 import { Proof } from "./Proof";
+import { Quick } from "./Quick";
 import { downloadPlan } from "./plan-file";
 import { useSaving } from "./saving";
 import { stemOf } from "./shelf";
@@ -95,6 +96,8 @@ export function App() {
   const [line, setLine] = useState<{ work: Work; along: Along } | null>(null);
   const [rates, setRates] = useState<{ work: Work; ranged: Ranged } | null>(null);
   const [opened, setOpened] = useState(0);
+  /** The four questions are shown in place of the front page. */
+  const [making, setMaking] = useState(false);
   /** The example that was opened last. It says so only while nothing in it has been changed. */
   const [sample, setSample] = useState<Work | null>(null);
   const work = history.now;
@@ -197,6 +200,7 @@ export function App() {
   }, []);
   /** Shows a plan from its beginning, tidy and with nothing selected, or its first form. */
   const present = (first: Selected | null) => {
+    setMaking(false);
     setSelected(first);
     setFresh(first !== null);
     setArranged(tidy);
@@ -218,10 +222,16 @@ export function App() {
     lift.current = true;
     present(first);
   };
-  /** Opens a plan from a file, and keeps it in this browser if it can. */
-  const openCopy = async (now: Work) => {
+  /** Opens a plan from a file, and keeps it in this browser if it can. `first` opens its first form. */
+  const openCopy = async (now: Work, first: Selected | null = null) => {
     const kept = await saveFile(now, null, today());
-    await open(now, kept.ok ? kept.answer : null, null);
+    await open(now, kept.ok ? kept.answer : null, first);
+  };
+  /** The plan of the four questions. Nothing typed gives today's empty plan. Otherwise it is kept, as a file is. */
+  const madeQuick = async (now: Work, typed: boolean, rest: boolean) => {
+    const first = rest ? start : null;
+    if (!typed) return open(freshWork(), null, first);
+    await openCopy(now, first);
   };
   /** Opens an example, which is not kept in this browser. */
   const example = async (now: Work) => {
@@ -381,7 +391,10 @@ export function App() {
               key={name}
               type="button"
               aria-current={screen === name ? "page" : undefined}
-              onClick={() => go(name)}
+              onClick={() => {
+                setMaking(false);
+                go(name);
+              }}
             >
               {word(text.screens, name)}
             </button>
@@ -437,12 +450,16 @@ export function App() {
         </div>
       )}
       <div ref={main} tabIndex={-1} className={`screen ${screen}`}>
-        {screen === "start" && (
+        {screen === "start" && making && (
+          <Quick onPlan={(now, typed, rest) => void madeQuick(now, typed, rest)} />
+        )}
+        {screen === "start" && !making && (
           <Start
             current={saving.file}
             onFile={(now) => void openCopy(now)}
             onOpen={(now, kept) => void open(now, kept, null)}
             onExample={(now) => void example(now)}
+            onAsk={() => setMaking(true)}
             onFresh={startFresh}
             onDeleted={(file) => {
               if (file !== saving.file) return;
@@ -458,7 +475,14 @@ export function App() {
             {work === sample && (
               <div className="notice sample">
                 <p>{text.start.sample}</p>
-                <button type="button" className="small" onClick={startFresh}>
+                <button
+                  type="button"
+                  className="small"
+                  onClick={() => {
+                    setMaking(true);
+                    go("start");
+                  }}
+                >
                   {text.start.make}
                 </button>
               </div>

@@ -367,6 +367,30 @@
   .sheet-answer.safe { color: var(--safe); }
   .sheet-answer.risky { color: var(--error-red); }
 
+  /* The four questions of the quick start: one panel, one question, and the answer so far under the buttons */
+  .quick { max-inline-size: 40rem; scroll-margin-block-start: 5rem; }
+  .quick h2 { margin: 0; }
+  .quick .buttons { align-items: center; }
+  .quick-rows { display: grid; gap: 0.875rem; }
+  .quick-row, .quick-given { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.875rem; align-items: start; padding-block-end: 0.875rem; border-block-end: 1px solid var(--panel-border); }
+  .quick-row > .field:first-child { grid-column: 1 / -1; }
+  .quick-given { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 40rem) {
+    .quick-row { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr) minmax(0, 5fr) auto; }
+    .quick-row > .field:first-child { grid-column: auto; }
+    /* As high as a label, so that the button stands beside the fields. */
+    .quick-row > .buttons { padding-block-start: 1.9rem; }
+    .quick-given { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  /* It stays in sight at the bottom of the screen while the rows above it grow. */
+  .quick-answer { position: sticky; inset-block-end: 0; margin: 0; padding-block: 0.75rem; border-block-start: 1px solid var(--panel-border); background: light-dark(#f5f7fd, #0b1030); font-weight: 600; line-height: 1.35; }
+  .quick-answer.soft { font-weight: 400; }
+  /* A field that the keyboard goes to is not hidden behind that line. */
+  .quick :is(input, select, button) { scroll-margin-block-end: 5rem; }
+  .quick-answer.safe { color: var(--safe); }
+  .quick-answer.risky { color: var(--error-red); }
+  .quick-answer.fading { color: var(--text-muted); }
+
   /* Hebrew and Arabic: the tree and the charts run from left to right, but their words do not. */
   [dir="rtl"] & :is(.canvas button, .tip) { direction: rtl; }
 

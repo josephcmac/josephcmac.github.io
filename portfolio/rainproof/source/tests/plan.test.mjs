@@ -9,6 +9,8 @@ import { moneyIn, typedAmount, typedDecimalIn } from "../interface/numbers.ts";
 import { applyFix } from "../interface/fixes.ts";
 import { begin, change, pause, redo, undo } from "../interface/history.ts";
 import { layOut } from "../interface/layout.ts";
+import { freshAnswers, nextDay, quickPlan, rowAt } from "../interface/quick.ts";
+import { answer as engine } from "../engine/answer.ts";
 import * as edit from "../interface/plan.ts";
 import { template, templateNames } from "../interface/templates.ts";
 import { amountOf, dayNumber, dayText, monthStarts, percent, roundSteps, shareOf, solid, units } from "../interface/scale.ts";
@@ -717,3 +719,203 @@ test("the next branch to go on to is the next empty one below, then the one abov
   assert.equal(edit.nextEmpty(bill(work, [1]).plan, [0]), null, "every branch has an item, so none is left");
   assert.equal(edit.nextEmpty(work.plan, [1]), null, "the only empty branch is the given one, so none");
 });
+
+// The four questions of the quick start. Every plan that they make must pass the engine's `complete`.
+const complete = (work) =>
+  assert.deepEqual(engine("complete", JSON.stringify(edit.documentOf(work))), { ok: true, answer: { complete: true } });
+const quickNames = { first: "First branch", second: "Second branch" };
+const asked = (over, day = "2027-03-01") => ({ ...freshAnswers(day, "EUR"), months: 6, opening: "1000", ...over });
+const itemsOf = (stretch) => stretch.items.map(({ kind, what, amount, day, until }) => [kind, what, amount, day, until]);
+
+test("a row starts on its day of the month from today on, and today counts", () => {
+  assert.equal(nextDay("2027-01-31", 1), "2027-02-01");
+  assert.equal(nextDay("2027-01-31", 28), "2027-02-28", "a short February");
+  assert.equal(nextDay("2027-03-28", 28), "2027-03-28", "today's own day");
+  assert.equal(nextDay("2027-03-01", 28), "2027-03-28");
+  assert.equal(nextDay("2027-03-28", 1), "2027-04-01");
+});
+
+test("a plan from today runs for the months asked, and money in comes before the bills, every month", () => {
+  for (const months of [6, 12, 24]) {
+    const work = quickPlan(asked({ opening: "1100", months }), "2027-03-01", quickNames);
+    assert.equal(work.plan.stop, edit.monthsOn("2027-03-01", months));
+    assert.equal(work.plan.start, "2027-03-01");
+  }
+  const work = quickPlan(
+    asked({
+      opening: "1100",
+      income: [{ what: "Wages", amount: "900", date: 28 }],
+      bills: [{ what: "Rent", amount: "500", date: 1 }],
+    }),
+    "2027-03-01",
+    quickNames,
+  );
+  assert.deepEqual(itemsOf(work.plan.tree), [
+    ["income", "Wages", "900", "2027-03-28", "2027-09-01"],
+    ["bill", "Rent", "500", "2027-03-01", "2027-09-01"],
+  ]);
+  assert.equal(work.plan.opening, "1100");
+  complete(work);
+});
+
+test("a row for today's day, and rows on the 1st and the 28th after a 31st in January", () => {
+  const work = quickPlan(
+    asked({ bills: [{ what: "A", amount: "1", date: 1 }, { what: "B", amount: "2", date: 28 }] }, "2027-01-31"),
+    "2027-01-31",
+    quickNames,
+  );
+  assert.deepEqual(
+    itemsOf(work.plan.tree).map(([, , , day]) => day),
+    ["2027-02-01", "2027-02-28"],
+  );
+  assert.equal(work.plan.stop, "2027-07-31");
+  complete(work);
+});
+
+test("an empty row is dropped, but a named row without an amount stays, and an amount without a name keeps its place", () => {
+  const work = quickPlan(
+    asked({
+      bills: [
+        { what: "", amount: "", date: 5 },
+        { what: "Phone", amount: "", date: 6 },
+        { what: "", amount: "20", date: 7 },
+      ],
+    }),
+    "2027-03-01",
+    quickNames,
+  );
+  assert.deepEqual(
+    itemsOf(work.plan.tree).map(([kind, what, amount]) => [kind, what, amount]),
+    [
+      ["bill", "Phone", ""],
+      ["bill", "", "20"],
+    ],
+  );
+});
+
+test("a choice has its name, its day and two branches, and an answer with an amount is one item in its branch", () => {
+  const work = quickPlan(
+    asked({
+      open: "choice",
+      what: "Where to stay?",
+      day: "2027-04-15",
+      answers: [
+        { label: "Go", flow: "in", amount: "100", often: "once" },
+        { label: "", flow: "out", amount: "300", often: "monthly" },
+      ],
+    }),
+    "2027-03-01",
+    quickNames,
+  );
+  const next = work.plan.tree.next;
+  assert.equal(next.kind, "choice");
+  assert.equal(next.what, "Where to stay?");
+  assert.equal(next.day, "2027-04-15");
+  assert.deepEqual(next.options.map((o) => o.label), ["Go", "Second branch"]);
+  assert.deepEqual(itemsOf(next.options[0].tree), [["income", "Go", "100", "2027-04-15", undefined]]);
+  assert.deepEqual(itemsOf(next.options[1].tree), [["bill", "", "300", "2027-04-15", "2027-09-01"]]);
+  complete(work);
+});
+
+test("an event has the chance of its first outcome, and 10 minus that for the second: 3 and 7", () => {
+  const work = quickPlan(
+    asked({
+      open: "event",
+      what: "Is the summer rainy?",
+      day: "2027-06-01",
+      likely: 3,
+      answers: [
+        { label: "Rainy", flow: "in", amount: "100", often: "monthly" },
+        { label: "Dry", flow: "none", amount: "850", often: "monthly" },
+      ],
+    }),
+    "2027-03-01",
+    quickNames,
+  );
+  const next = work.plan.tree.next;
+  assert.equal(next.kind, "event");
+  assert.deepEqual(next.outcomes.map((o) => [o.label, o.weight]), [
+    ["Rainy", 3],
+    ["Dry", 7],
+  ]);
+  assert.equal(next.outcomes[1].tree.items.length, 0, "an answer that changes nothing gets no item");
+  complete(work);
+});
+
+test("an answer that moves money stays while its amount is empty, so that the engine asks for it", () => {
+  const answers = asked({
+    open: "choice",
+    what: "Study or stay?",
+    answers: [
+      { label: "Stay", flow: "none", amount: "", often: "once" },
+      { label: "Study", flow: "out", amount: "", often: "monthly" },
+    ],
+  });
+  const work = quickPlan(answers, "2027-03-01", quickNames);
+  assert.deepEqual(work.plan.tree.next.options.map((o) => o.tree.items.length), [0, 1]);
+  const { ok, problem } = engine("check", JSON.stringify(edit.documentOf(work)));
+  assert.deepEqual([ok, problem.found], [false, ""]);
+  assert.deepEqual(rowAt(answers, edit.readPlace(problem.place)), { step: 4, list: "answers", n: 1, field: "amount" });
+});
+
+test("neither a choice nor an event: the plan is one stretch with nothing after it", () => {
+  const work = quickPlan(asked({ opening: "5", open: "none", what: "ignored" }), "2027-03-01", quickNames);
+  assert.equal(work.plan.tree.next.kind, "stop");
+  complete(work);
+});
+
+test("a choice that is paid once has no end, and one that repeats runs to the end of the plan", () => {
+  const work = quickPlan(
+    asked({
+      open: "choice",
+      what: "Pick",
+      day: "2027-04-10",
+      answers: [
+        { label: "A", flow: "out", amount: "10", often: "once" },
+        { label: "B", flow: "out", amount: "20", often: "monthly" },
+      ],
+    }),
+    "2027-03-01",
+    quickNames,
+  );
+  const [a, b] = work.plan.tree.next.options;
+  assert.equal(a.tree.items[0].until, undefined);
+  assert.equal(b.tree.items[0].until, "2027-09-01");
+  complete(work);
+});
+
+test("rowAt names the question of a problem, and counts the empty rows as the plan does", () => {
+  const answers = asked({
+    opening: "100",
+    bills: [
+      { what: "", amount: "", date: 1 },
+      { what: "Rent", amount: "a lot", date: 1 },
+    ],
+  });
+  const work = quickPlan(answers, "2027-03-01", quickNames);
+  const at = (place) => rowAt(answers, edit.readPlace(place));
+  assert.deepEqual(at("plan.tree.items[0].amount"), { step: 3, list: "bills", n: 1, field: "amount" });
+  assert.deepEqual(at("plan.opening"), { step: 1, field: "opening" });
+  assert.equal(at("plan.stop"), null, "a problem with no place in the questions never blocks");
+  assert.equal(work.plan.tree.items.length, 1);
+});
+
+test("rowAt finds money in and the parts of a choice, and an event's weight", () => {
+  const answers = asked({
+    income: [{ what: "Wages", amount: "x", date: 2 }],
+    open: "event",
+    day: "2027-05-05",
+    likely: 4,
+    answers: [
+      { label: "Rain", flow: "in", amount: "1", often: "once" },
+      { label: "Dry", flow: "in", amount: "1", often: "once" },
+    ],
+  });
+  const at = (place) => rowAt(answers, edit.readPlace(place));
+  assert.deepEqual(at("plan.tree.items[0].amount"), { step: 2, list: "income", n: 0, field: "amount" });
+  assert.deepEqual(at("plan.tree.next.day"), { step: 4, field: "day" });
+  assert.deepEqual(at("plan.tree.next.outcomes[1].tree.items[0].amount"), { step: 4, list: "answers", n: 1, field: "amount" });
+  assert.deepEqual(at("plan.tree.next.outcomes[0].label"), { step: 4, list: "answers", n: 0, field: "label" });
+  assert.deepEqual(at("plan.tree.next.outcomes[0].weight"), { step: 4, field: "likely" });
+});
+
