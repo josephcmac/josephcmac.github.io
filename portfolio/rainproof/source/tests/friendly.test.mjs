@@ -52,16 +52,28 @@ async function checks(page) {
  * the size of the smallest text that they press on the tree. */
 function meter(page, size) {
   const form = page.locator(".form");
-  const count = { clicks: 0, fields: 0, scrolled: 0, changes: 0, alarms: 0, building: null, outOfSight: 0, treePx: [] };
-  let last = 0;
+  const count = { clicks: 0, fields: 0, scrolled: 0, sheetScrolled: 0, changes: 0, alarms: 0, building: null, outOfSight: 0, treePx: [] };
+  let last = { page: 0, sheet: null };
   let previous = "";
 
+  /** Adds how far the page and the open sheet have scrolled since the last time. */
+  const scrolls = async () => {
+    const now = await page.evaluate(() => {
+      const dialog = document.querySelector("dialog[open]");
+      const body = dialog?.querySelector(".sheet-body");
+      return { page: scrollY, sheet: dialog && body ? { form: dialog.dataset.form, top: body.scrollTop } : null };
+    });
+    count.scrolled += Math.abs(now.page - last.page);
+    // Scrolling inside the open sheet counts as scrolling the page does. A form that opens anew at its top does not.
+    if (now.sheet && last.sheet && now.sheet.form === last.sheet.form) {
+      count.sheetScrolled += Math.abs(now.sheet.top - last.sheet.top);
+    }
+    last = now;
+  };
   /** Reads the headline after each step. A fault headline is one of the three words that report a fault. */
   const note = async () => {
     await page.waitForTimeout(220);
-    const y = await page.evaluate(() => scrollY);
-    count.scrolled += Math.abs(y - last);
-    last = y;
+    await scrolls();
     const headline = (await page.locator(".verdict h2").first().innerText().catch(() => "")) || "";
     if (headline !== previous) {
       previous = headline;
@@ -70,6 +82,9 @@ function meter(page, size) {
     }
   };
   const click = async (target) => {
+    // The way to a button counts too, and a button may open another form, which starts at its top.
+    await target.scrollIntoViewIfNeeded();
+    await scrolls();
     await target.click();
     count.clicks++;
     await note();
@@ -86,16 +101,22 @@ function meter(page, size) {
 
   /** Measures the text of a part of the tree, as a person would see it. Nothing is pressed: the part is only read. */
   const spot = async (id) => {
+    // In the drawing, the part must be inside the canvas. In the list, inside the window.
     const inside = await page.evaluate((id) => {
-      const canvas = document.querySelector(".canvas").getBoundingClientRect();
       const e = document.querySelector(`[data-spot="${id}"]`).getBoundingClientRect();
-      return e.left >= canvas.left && e.right <= canvas.right && e.top >= canvas.top && e.bottom <= canvas.bottom;
+      const frame = document.querySelector(".canvas")?.getBoundingClientRect() ?? { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+      return e.left >= frame.left && e.right <= frame.right && e.top >= frame.top && e.bottom <= frame.bottom;
     }, id);
     if (!inside) count.outOfSight++;
+    // The smallest text that is really shown in the part: every element with text of its own, at the zoom of the drawing.
     const px = await page.evaluate((id) => {
-      const e = document.querySelector(`[data-spot="${id}"]`);
-      const zoom = new DOMMatrix(getComputedStyle(document.querySelector(".react-flow__viewport")).transform).a;
-      return +(parseFloat(getComputedStyle(e).fontSize) * zoom).toFixed(1);
+      const part = document.querySelector(`[data-spot="${id}"]`);
+      const drawn = document.querySelector(".react-flow__viewport");
+      const zoom = drawn ? new DOMMatrix(getComputedStyle(drawn).transform).a : 1;
+      const sizes = [part, ...part.querySelectorAll("*")]
+        .filter((e) => [...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim()))
+        .map((e) => parseFloat(getComputedStyle(e).fontSize) * zoom);
+      return +Math.min(...sizes).toFixed(1);
     }, id);
     count.treePx.push(px);
   };
@@ -124,7 +145,8 @@ function meter(page, size) {
     clicks: count.clicks,
     fields: count.fields,
     scrolledPx: count.scrolled,
-    screens: +(count.scrolled / sizes[size].viewport.height).toFixed(1),
+    sheetScrolledPx: count.sheetScrolled,
+    screens: +((count.scrolled + count.sheetScrolled) / sizes[size].viewport.height).toFixed(1),
     changes: count.changes,
     alarmsToEnd: count.alarms,
     alarmsWhileBuilding: count.building,
@@ -251,10 +273,10 @@ describe("Mira's plan, built by the shortest route", () => {
     const detail = `while building: desktop ${desktop.alarmsWhileBuilding}, phone ${phone.alarmsWhileBuilding}; to the end: desktop ${desktop.alarmsToEnd}, phone ${phone.alarmsToEnd}`;
     assert.ok(desktop.alarmsWhileBuilding === 0 && phone.alarmsWhileBuilding === 0, `fault headlines ${detail}`);
   });
-  test("a phone scrolls 3 screens or fewer while the plan is built", { todo: "Task 6" }, () => {
+  test("a phone scrolls 3 screens or fewer while the plan is built", () => {
     assert.ok(phone.screens <= 3, `phone scrolled ${phone.screens} screens`);
   });
-  test("the smallest text on the tree is 14 px or more on a phone", { todo: "Task 6" }, () => {
+  test("the smallest text on the tree is 14 px or more on a phone", () => {
     assert.ok(phone.smallestTextPx >= 14, `smallest text on a phone is ${phone.smallestTextPx} px`);
   });
   test("amounts written the usual way are accepted in every language", async () => {

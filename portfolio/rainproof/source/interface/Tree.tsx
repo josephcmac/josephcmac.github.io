@@ -18,39 +18,16 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
 } from "react";
 import type { Answer } from "./api";
-import { itemKind } from "./Field";
-import { type Selected, itemAmount } from "./Form";
-import { type Offsets, type Spot, card, layOut, linesOn, nextId, stretchId } from "./layout";
-import {
-  type Turns,
-  type Work,
-  branchAt,
-  groupName,
-  isReached,
-  key,
-  startsWith,
-  stretchAt,
-} from "./plan";
-import { percent } from "./scale";
-import { fill, listText, longDay, money, percentText, shortDay, text, typedMoney } from "./text";
+import { type Offsets, type Spot, card, layOut, nextId, stretchId } from "./layout";
+import { Outline } from "./Outline";
+import { useNarrow } from "./narrow";
+import { isReached, key, startsWith } from "./plan";
+import { type Look, branchingFacts, cardFacts } from "./treeFacts";
+import { fill, shortDay, text } from "./text";
 
-type Look = {
-  work: Work;
-  selected: Selected | null;
-  /** The ends and marks of the last answer, by their turns. */
-  ends: Map<string, Answer["ends"][number]>;
-  /** The plan is being checked, so the last answer may be out of date. */
-  stale: boolean;
-  /** A field is empty or wrong, so the last answer is older than the plan: its ends are shown as old. */
-  wrong: boolean;
-  /** The branch that "Show me" points at. */
-  shown: Turns | null;
-  onSelect: (selected: Selected) => void;
-  onFold: (id: string) => void;
-  folded: ReadonlySet<string>;
-};
 const LookContext = createContext<Look | null>(null);
 
 type Part = Node<{ spot: Spot }, "part">;
@@ -73,182 +50,95 @@ function PartView({ data: { spot } }: NodeProps<Part>) {
   );
 }
 
-const isOn = (selected: Selected | null, spot: Spot): boolean =>
-  selected !== null &&
-  selected.part === (spot.kind === "stretch" ? "stretch" : "next") &&
-  key(selected.turns) === key(spot.turns);
-
 function Card({ spot, ...look }: Look & { spot: Spot }) {
-  const { work, selected, ends, stale, wrong, shown, folded, onSelect, onFold } = look;
-  const { plan, picks } = work;
-  const { turns, id } = spot;
-  const stretch = stretchAt(plan.tree, turns);
-  if (!stretch) return null;
-  const branch = branchAt(plan.tree, turns);
-  const before = stretchAt(plan.tree, turns.slice(0, -1))?.next;
-  const picked = branch !== null && before?.kind === "choice" && picks[before.id] === turns.at(-1);
-  const name = branch ? branch.label : text.tree.start;
-  // An open choice takes each option equally often in the random runs of the chart.
-  const isOpen = branch !== null && before?.kind === "choice" && picks[before.id] === undefined;
-  const [part, total] =
-    before?.kind === "event" && branch && "weight" in branch
-      ? [branch.weight, before.outcomes.reduce((sum, o) => sum + o.weight, 0)]
-      : isOpen
-        ? [1, before.options.length]
-        : [0, 0];
-  const share = total > 0 ? percentText(percent(part, total).replace("%", "")) : null;
-  const weight = share && fill(isOpen ? text.tree.openShare : text.tree.share, { share });
-
-  const end = ends.get(key(turns));
-  const isEnd = stretch.next.kind === "stop";
-  // An old answer is shown faded, with no sign and no colour, and it is not read out.
-  const old = wrong && isEnd && end !== undefined;
-  const sure = wrong ? undefined : end;
-  const endText = !isEnd
-    ? null
-    : end
-      ? end.failure
-        ? fill(text.tree.short, {
-            day: shortDay(end.failure.day),
-            final: money(end.final, plan.home),
-          })
-        : fill(text.tree.lasts, { final: money(end.final, plan.home) })
-      : stale
-        ? text.tree.waiting
-        : text.tree.unknown;
-
-  const { items } = stretch;
-  const lines = linesOn(items.length);
-  const listed = items.length > lines ? items.slice(0, lines - 1) : items;
-  const isFolded = folded.has(id);
-  const mark = isEnd && sure ? (sure.failure ? "risky" : "safe") : "";
-  const aside = !isReached(work, turns) || (shown !== null && !startsWith(shown, turns));
-  const spoken = fill(text.tree.openStretch, {
-    name: listText([name, weight, picked && text.tree.picked].filter((w): w is string => Boolean(w))),
-    items:
-      listText(items.map((i) => `${i.what || itemKind(i.kind)} ${itemAmount(i, plan)}`)) ||
-      text.tree.nothing,
-    end: isFolded ? fill(text.tree.hidden, { n: spot.hidden }) : wrong ? "" : (endText ?? ""),
-  });
+  const f = cardFacts(look, spot);
+  if (!f) return null;
+  const { turns } = spot;
+  const { onSelect, onFold } = look;
   return (
-    <div
-      className={["card", mark, old && "faded", aside && "aside", isOn(selected, spot) && "on"]
-        .filter(Boolean)
-        .join(" ")}
-    >
+    <div className={["card", f.mark, f.old && "faded", f.aside && "aside", f.on && "on"].filter(Boolean).join(" ")}>
       <button
         type="button"
-        data-spot={id}
-        aria-label={spoken}
-        aria-pressed={isOn(selected, spot)}
+        data-spot={f.id}
+        aria-label={f.spoken}
+        aria-pressed={f.on}
         tabIndex={turns.length === 0 ? 0 : -1}
         onClick={() => onSelect({ turns, part: "stretch" })}
       >
         <span className="head">
-          <strong>{name}</strong>
-          {weight && (
+          <strong>{f.name}</strong>
+          {f.weight && (
             <span
-              className={isOpen ? "share open" : "share"}
-              title={weight}
-              style={{ "--share": `${(100 * part) / total}%` } as CSSProperties}
+              className={f.isOpen ? "share open" : "share"}
+              title={f.weight}
+              style={{ "--share": `${f.portion}%` } as CSSProperties}
             >
-              {share}
+              {f.share}
             </span>
           )}
-          {picked && <span className="tag">{text.tree.picked}</span>}
+          {f.picked && <span className="tag">{text.tree.picked}</span>}
         </span>
         {turns.length === 0 && (
           <span className="line">
             <span>{text.tree.bank}</span>
-            <span>{typedMoney(plan.opening, plan.home)}</span>
+            <span>{f.bank}</span>
           </span>
         )}
-        {listed.map((item, n) => (
+        {f.listed.map((row, n) => (
           // Items have no other name than their place.
           <span className="line" key={n}>
-            <span>{item.what || itemKind(item.kind)}</span>
-            <span>{itemAmount(item, plan)}</span>
+            <span>{row.what}</span>
+            <span>{row.amount}</span>
           </span>
         ))}
-        {listed.length < items.length && (
-          <span className="line soft">
-            {fill(text.tree.more, { n: items.length - listed.length })}
-          </span>
+        {f.listed.length < f.rows.length && (
+          <span className="line soft">{fill(text.tree.more, { n: f.rows.length - f.listed.length })}</span>
         )}
-        {(isFolded || isEnd) && (
+        {(f.isFolded || f.isEnd) && (
           <span className="foot">
-            {isEnd && sure && <span aria-hidden="true">{sure.failure ? "✕" : "✓"}</span>}
-            {isFolded ? fill(text.tree.hidden, { n: spot.hidden }) : endText}
+            {f.isEnd && f.sure && <span aria-hidden="true">{f.sure.failure ? "✕" : "✓"}</span>}
+            {f.isFolded ? fill(text.tree.hidden, { n: f.hidden }) : f.endText}
           </span>
         )}
       </button>
-      {!isEnd && (
+      {!f.isEnd && (
         <button
           type="button"
           className="fold nodrag"
-          aria-expanded={!isFolded}
+          aria-expanded={!f.isFolded}
           aria-label={fill(text.punctuation.labelled, {
-            name: isFolded ? text.tree.unfold : text.tree.fold,
-            value: name,
+            name: f.isFolded ? text.tree.unfold : text.tree.fold,
+            value: f.name,
           })}
-          onClick={() => onFold(id)}
+          onClick={() => onFold(f.id)}
         >
-          <span aria-hidden="true">{isFolded ? "+" : "−"}</span>
+          <span aria-hidden="true">{f.isFolded ? "+" : "−"}</span>
         </button>
       )}
     </div>
   );
 }
 
-function Branching({ spot, work, selected, shown, onSelect }: Look & { spot: Spot }) {
-  const { turns, id } = spot;
-  const next = stretchAt(work.plan.tree, turns)?.next;
-  if (!next || next.kind === "stop") return null;
-  const isChoice = next.kind === "choice";
-  const name = next.what || (isChoice ? text.tree.choice : text.tree.event);
-  const picked = isChoice ? work.picks[next.id] : undefined;
-  const pick = isChoice && picked !== undefined ? next.options[picked]?.label : undefined;
-  /** The letter of the group if the choice looks like others, or `""` if there is only one group. */
-  const group = isChoice ? groupName(work, next.id) : null;
-  const alike =
-    group === null
-      ? null
-      : group === ""
-        ? { tag: text.tree.alike, spoken: text.tree.openAlike }
-        : {
-            tag: fill(text.tree.alikeNamed, { name: group }),
-            spoken: fill(text.tree.openAlikeNamed, { name: group }),
-          };
-  const aside = !isReached(work, turns) || (shown !== null && !startsWith(shown, turns));
+function Branching({ spot, ...look }: Look & { spot: Spot }) {
+  const f = branchingFacts(look, spot);
+  if (!f) return null;
+  const { alike } = f;
   return (
-    <div
-      className={[spot.kind, alike && "alike", aside && "aside", isOn(selected, spot) && "on"]
-        .filter(Boolean)
-        .join(" ")}
-    >
+    <div className={[spot.kind, alike && "alike", f.aside && "aside", f.on && "on"].filter(Boolean).join(" ")}>
       <button
         type="button"
-        data-spot={id}
-        aria-label={[
-          fill(isChoice ? text.tree.openChoice : text.tree.openEvent, {
-            name,
-            day: longDay(next.day),
-            pick: pick ?? text.tree.open,
-          }),
-          alike?.spoken,
-        ]
-          .filter(Boolean)
-          .join(" ")}
-        aria-pressed={isOn(selected, spot)}
+        data-spot={f.id}
+        aria-label={f.spoken}
+        aria-pressed={f.on}
         tabIndex={-1}
-        onClick={() => onSelect({ turns, part: "next" })}
+        onClick={() => look.onSelect({ turns: f.turns, part: "next" })}
       >
-        <strong>{name}</strong>
+        <strong>{f.name}</strong>
         <span className="when soft">
-          {shortDay(next.day)}
+          {shortDay(f.day)}
           {alike && <span className="look">{alike.tag}</span>}
         </span>
-        {isChoice && <span className="tag">{pick ?? text.tree.open}</span>}
+        {f.isChoice && <span className="tag">{f.pick}</span>}
       </button>
     </div>
   );
@@ -271,6 +161,20 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 export type Arranged = { folded: ReadonlySet<string>; offsets: Offsets };
 export const tidy: Arranged = { folded: new Set(), offsets: {} };
 
+/** The two ways to see the tree. */
+type View = "list" | "drawing";
+const memory = "rainproof-view";
+
+/** The view that the user chose before, if any. A browser that refuses to remember has none. */
+function remembered(): View | null {
+  try {
+    const old = localStorage.getItem(memory);
+    return old === "list" || old === "drawing" ? old : null;
+  } catch {
+    return null;
+  }
+}
+
 type Props = Pick<Look, "work" | "selected" | "stale" | "wrong" | "shown" | "onSelect"> & {
   answer: Answer | null;
   arranged: Arranged;
@@ -280,15 +184,51 @@ type Props = Pick<Look, "work" | "selected" | "stale" | "wrong" | "shown" | "onS
 };
 
 export function Tree(props: Props) {
+  const { work, selected, answer, stale, wrong, shown, arranged, onArrange, onSelect } = props;
+  const narrow = useNarrow();
+  // Up to 64rem the list is the first view, and above it the drawing. A choice of the user's counts at any width.
+  const [chosen, setChosen] = useState<View | null>(remembered);
+  const view: View = chosen ?? (narrow ? "list" : "drawing");
+  const choose = (next: View) => {
+    setChosen(next);
+    try {
+      localStorage.setItem(memory, next);
+    } catch {
+      // The choice holds for this visit only.
+    }
+  };
+  const ends = useMemo(() => new Map(answer?.ends.map((e) => [key(e.turns), e])), [answer]);
+  const fold = useCallback(
+    (id: string) =>
+      onArrange((old) => {
+        const changed = new Set(old.folded);
+        if (!changed.delete(id)) changed.add(id);
+        return { ...old, folded: changed };
+      }),
+    [onArrange],
+  );
+  const look: Look = { work, selected, ends, stale, wrong, shown, folded: arranged.folded, onSelect, onFold: fold };
   return (
     <section className="panel tree" aria-labelledby="tree-title">
       <h2 id="tree-title">{text.tree.title}</h2>
+      <div role="group" aria-label={text.tree.view} className="views">
+        <button type="button" aria-pressed={view === "list"} onClick={() => choose("list")}>
+          {text.tree.asList}
+        </button>
+        <button type="button" aria-pressed={view === "drawing"} onClick={() => choose("drawing")}>
+          {text.tree.asDrawing}
+        </button>
+      </div>
       <p className="soft">
-        {text.tree.help} {props.work.alike.length > 0 && text.tree.alikeHelp}
+        {view === "list" ? text.tree.helpList : text.tree.help} {work.alike.length > 0 && text.tree.alikeHelp}
       </p>
-      <ReactFlowProvider>
-        <Canvas {...props} />
-      </ReactFlowProvider>
+      {view === "list" ? (
+        <Outline look={look} />
+      ) : (
+        <ReactFlowProvider>
+          <Canvas {...props} onFold={fold} />
+        </ReactFlowProvider>
+      )}
     </section>
   );
 }
@@ -304,7 +244,8 @@ function Canvas({
   arranged: { folded, offsets },
   onArrange,
   onSelect,
-}: Props) {
+  onFold,
+}: Props & { onFold: (id: string) => void }) {
   const flow = useReactFlow<Part>();
   const box = useRef<HTMLDivElement>(null);
   const setOffsets = useCallback(
@@ -410,16 +351,6 @@ function Canvas({
     box.current?.querySelector(".react-flow__edges")?.setAttribute("aria-hidden", "true");
   }, []);
 
-  const fold = useCallback(
-    (id: string) =>
-      onArrange((old) => {
-        const changed = new Set(old.folded);
-        if (!changed.delete(id)) changed.add(id);
-        return { ...old, folded: changed };
-      }),
-    [onArrange],
-  );
-
   /** Moves the keyboard to the part in the direction of an arrow key. */
   const walk = (event: KeyboardEvent) => {
     const id = (event.target as HTMLElement).dataset.spot;
@@ -464,7 +395,7 @@ function Canvas({
     }
   };
 
-  const look: Look = { work, selected, ends, stale, wrong, shown, folded, onSelect, onFold: fold };
+  const look: Look = { work, selected, ends, stale, wrong, shown, folded, onSelect, onFold };
   return (
     <LookContext.Provider value={look}>
       <div className="canvas" dir="ltr" ref={box} onKeyDown={walk}>

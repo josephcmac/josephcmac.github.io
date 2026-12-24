@@ -50,6 +50,10 @@
   "tree": {
     "title": "您的决策树",
     "help": "时间从左到右推进。选择某一部分即可修改它。方向键可在各部分之间移动。",
+    "helpList": "⟦en⟧ Time runs from top to bottom. Select a part to change it.",
+    "view": "⟦en⟧ How the tree is shown",
+    "asList": "⟦en⟧ List",
+    "asDrawing": "⟦en⟧ Drawing",
     "start": "当前状况",
     "bank": "银行中",
     "nothing": "此处无事发生",

@@ -324,6 +324,49 @@
   .tip b { font-variant-numeric: tabular-nums; }
   .scroll { max-height: 20rem; overflow: auto; }
 
+  /* The two views of the tree */
+  .views { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .views button[aria-pressed="true"], .views button[aria-pressed="true"]:hover:not(:disabled) { background: var(--electric-cyan); border-color: var(--electric-cyan); color: var(--on-accent); }
+
+  /* The list: the plan as nested lists. Each level goes in by 0.75rem, with a thin line beside it. */
+  .outline { display: grid; gap: 0.5rem; font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .outline ul { margin: 0; padding: 0; }
+  .outline .stretch-line, .outline .branch-line { display: grid; gap: 0.5rem; min-width: 0; }
+  .outline .entry-row { display: flex; gap: 0.5rem; align-items: stretch; min-width: 0; }
+  .outline .kids { display: grid; gap: 0.5rem; padding-inline-start: 0.75rem; border-inline-start: 1px solid var(--panel-border); }
+  .outline .entry { flex: 1 1 auto; min-width: 0; display: grid; gap: 0.25rem; align-content: start; text-align: start; font-size: 0.9375rem; font-weight: 400; line-height: 1.4; color: var(--text-main); background: light-dark(#ffffff, #0f1638); border: 2px solid var(--control-border); border-radius: var(--radius-md); padding: 0.5rem 0.75rem; }
+  .outline .entry.safe { border-color: var(--safe); }
+  .outline .entry.risky { border: 2px dashed var(--error-red); }
+  .outline .entry.aside { background: var(--inset); color: var(--text-muted); border-width: 1px; }
+  .outline .entry.on, .outline .nextbox.on { box-shadow: 0 0 0 3px color-mix(in srgb, var(--electric-cyan) 45%, transparent); }
+  .outline .entry-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+  .outline .entry-title strong { font-weight: 600; min-width: 0; }
+  .outline .entry-line { display: flex; justify-content: space-between; gap: 0.75rem; }
+  .outline .entry-line > span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .outline .entry-foot { display: flex; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; }
+  .outline .entry.faded .entry-foot { color: var(--text-muted); }
+  .outline .entry.safe .entry-foot { color: var(--safe); }
+  .outline .entry.risky .entry-foot { color: var(--error-red); }
+  .outline .nextbox { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; text-align: start; font-size: 0.9375rem; font-weight: 400; line-height: 1.4; color: var(--text-main); background: light-dark(#ffffff, #0f1638); border: 2px solid var(--electric-cyan); border-radius: 1.5rem; padding: 0.5rem 0.75rem; }
+  .outline .nextbox strong { font-weight: 600; overflow-wrap: anywhere; }
+  .outline .nextbox.aside { background: var(--inset); color: var(--text-muted); border-width: 1px; }
+  .outline .when, .outline .look, .outline .share, .outline .tag { font-size: 0.875rem; white-space: normal; }
+  .outline .fold { position: static; translate: none; width: 1.5rem; height: 1.5rem; min-width: 1.5rem; min-height: 1.5rem; padding: 0; align-self: center; flex: none; border-radius: 50%; line-height: 1; }
+  @media (any-pointer: coarse) {
+    .outline .fold { width: var(--touch-target); height: var(--touch-target); min-width: var(--touch-target); min-height: var(--touch-target); }
+  }
+
+  /* The form on a phone and a tablet: a sheet at the bottom of the screen, and the page behind it does not move */
+  .sheet { inline-size: 100%; max-inline-size: 40rem; max-block-size: 85dvh; margin-block: 0; margin-inline: auto; inset-inline: 0; inset-block: auto 0; padding: 0; border: 1px solid var(--panel-border); border-block-end: 0; border-start-start-radius: var(--radius-md); border-start-end-radius: var(--radius-md); background: light-dark(#ffffff, #080b1c); color: var(--text-main); overflow: hidden; overscroll-behavior: contain; }
+  .sheet[open] { display: flex; flex-direction: column; }
+  .sheet::backdrop { background: rgb(0 0 0 / 0.4); }
+  .sheet-body { flex: 1 1 auto; min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
+  .sheet .form { border: 0; border-radius: 0; background: none; padding: 0 1rem 1rem; }
+  .sheet .form > header { position: sticky; top: 0; z-index: 1; background: light-dark(#ffffff, #080b1c); padding-block: 0.875rem 0.5rem; }
+  .sheet-answer { margin: 0; padding: 0.75rem 1rem; border-block-start: 1px solid var(--panel-border); font-weight: 600; line-height: 1.35; }
+  .sheet-answer.safe { color: var(--safe); }
+  .sheet-answer.risky { color: var(--error-red); }
+
   /* Hebrew and Arabic: the tree and the charts run from left to right, but their words do not. */
   [dir="rtl"] & :is(.canvas button, .tip) { direction: rtl; }
 
@@ -389,3 +432,6 @@
     tr { break-inside: avoid; }
   }
 }
+
+/* A sheet is modal: the page behind it stays where it is, and does not scroll. */
+html:has(.rainproof dialog.sheet[open]) { overflow: hidden; scrollbar-gutter: stable; }

@@ -50,6 +50,10 @@
   "tree": {
     "title": "Ihr Baum",
     "help": "Die Zeit läuft von links nach rechts. Wählen Sie einen Teil aus, um ihn zu ändern. Mit den Pfeiltasten bewegen Sie sich zwischen den Teilen.",
+    "helpList": "⟦en⟧ Time runs from top to bottom. Select a part to change it.",
+    "view": "⟦en⟧ How the tree is shown",
+    "asList": "⟦en⟧ List",
+    "asDrawing": "⟦en⟧ Drawing",
     "start": "Wo Sie stehen",
     "bank": "Auf dem Konto",
     "nothing": "Hier geschieht nichts",

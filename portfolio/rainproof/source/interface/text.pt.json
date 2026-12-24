@@ -50,6 +50,10 @@
   "tree": {
     "title": "A sua árvore",
     "help": "O tempo corre da esquerda para a direita. Selecione uma parte para a alterar. As teclas de setas passam de uma parte para outra.",
+    "helpList": "⟦en⟧ Time runs from top to bottom. Select a part to change it.",
+    "view": "⟦en⟧ How the tree is shown",
+    "asList": "⟦en⟧ List",
+    "asDrawing": "⟦en⟧ Drawing",
     "start": "Ponto de partida",
     "bank": "No banco",
     "nothing": "Aqui não acontece nada",

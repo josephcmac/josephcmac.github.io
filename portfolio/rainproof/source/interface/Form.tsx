@@ -24,6 +24,8 @@ import {
   useOptions,
 } from "./Field";
 import { ItemForm } from "./ItemForm";
+import { useNarrow } from "./narrow";
+import { Sheet } from "./Sheet";
 import { ReferenceRate, useReference } from "./Reference";
 import {
   type Band,
@@ -75,6 +77,7 @@ import {
   taxYearOf,
 } from "./plan";
 import { percent } from "./scale";
+import type { Headline } from "./Verdict";
 import {
   currencies,
   fill,
@@ -103,6 +106,8 @@ type Props = {
   /** Where the keyboard goes when the form opens: its first field if something is new. */
   fresh: boolean;
   wrong: Wrong;
+  /** The line at the foot of the sheet, on a phone: what the page behind says. */
+  line: Headline;
   onEdit: Edit;
   onSelect: (selected: Selected | null, fresh?: boolean) => void;
 };
@@ -116,6 +121,7 @@ export function Form(props: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const box = useRef<HTMLElement>(null);
   const opened = `${part}/${turns.join(".")}/${item ?? ""}`;
+  const narrow = useNarrow();
 
   // Moves the keyboard to the form each time that it opens for another part.
   // `opened` is the trigger, and `fresh` is read only then.
@@ -136,7 +142,7 @@ export function Form(props: Props) {
       : turns.length === 0
         ? text.forms.startTitle
         : text.forms.branchTitle;
-  return (
+  const body = (
     <section className="panel form" aria-labelledby="form-title" ref={box}>
       <header>
         <h2 id="form-title" tabIndex={-1} ref={heading}>
@@ -147,16 +153,29 @@ export function Form(props: Props) {
             {text.actions.close}
           </button>
         )}
+        {/* On a sheet, Done is up here, where it is always in sight. */}
+        {isItem && narrow && (
+          <button type="button" className="strong" onClick={() => onSelect({ turns, part: "stretch" })}>
+            {text.actions.done}
+          </button>
+        )}
       </header>
       <Path work={work} selected={selected} onSelect={onSelect} />
       {isItem ? (
-        <OneItem {...props} item={isItem} n={item} />
+        <OneItem {...props} item={isItem} n={item} sheet={narrow} />
       ) : part === "next" ? (
         <NextForm {...props} />
       ) : (
         <StretchForm {...props} />
       )}
     </section>
+  );
+  return narrow ? (
+    <Sheet form={opened} line={props.line} onClose={() => onSelect(null)}>
+      {body}
+    </Sheet>
+  ) : (
+    body
   );
 }
 
@@ -230,7 +249,8 @@ function OneItem({
   wrong,
   onEdit,
   onSelect,
-}: Props & { item: Item; n: number }) {
+  sheet,
+}: Props & { item: Item; n: number; sheet: boolean }) {
   const { plan } = work;
   const quote = wrong?.place.at === "quote" ? plan.quotes[wrong.place.n] : undefined;
   const tag = `${turns.join(".")}/${n}`;
@@ -277,9 +297,12 @@ function OneItem({
         }
       />
       <div className="buttons">
-        <button type="button" className="strong" onClick={() => onSelect({ turns, part: "stretch" })}>
-          {text.actions.done}
-        </button>
+        {/* On a sheet, Done is in the heading. */}
+        {!sheet && (
+          <button type="button" className="strong" onClick={() => onSelect({ turns, part: "stretch" })}>
+            {text.actions.done}
+          </button>
+        )}
         <span role="group" aria-label={text.forms.add} className="group">
           {["bill", "income"].map((kind) => (
             <button key={kind} type="button" className="small" onClick={() => addAfter(kind)}>

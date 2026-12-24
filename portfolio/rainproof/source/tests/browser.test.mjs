@@ -44,7 +44,16 @@ async function newContext(options = {}, origin = server.origin) {
 }
 
 /** A picture of the whole page. It is no check, so a busy computer may take its time over it. */
-const picture = (on, name) => on.screenshot({ path: join(shots, `${name}.png`), fullPage: true, timeout: 30_000 });
+// Only what is on the screen: a full-page picture makes the window 1 px wide for a moment, and a sheet takes that
+// for a change of width.
+const picture = (on, name) => on.screenshot({ path: join(shots, `${name}.png`), timeout: 30_000 });
+
+/** Closes a sheet, with Escape, so that the page behind it can be used. */
+const closeSheet = async (on) => {
+  if ((await on.locator("dialog[open]").count()) === 0) return;
+  await on.keyboard.press("Escape");
+  await on.waitForFunction(() => !document.querySelector("dialog[open]"));
+};
 
 /** The text of every cell of every row, one by one. A table of checks is a grid, whose rows have no tabs in them. */
 const cellsOf = (rows) =>
@@ -1812,12 +1821,19 @@ describe("everyone can use the page", () => {
     return words.join("\n");
   };
 
-  for (const colorScheme of ["light", "dark"]) {
-    test(`text and edges are strong enough, and buttons large enough (${colorScheme})`, async () => {
-      const page = await open({ colorScheme });
+  /** Shows one of the views. On a small screen a sheet may be open, which is in front of everything else. Two views
+   * go on with the form that the view before them left open. */
+  const showView = async (page, name) => {
+    if (!["mistake", "terms"].includes(name)) await closeSheet(page);
+    await views[name](page);
+  };
+
+  for (const [colorScheme, size] of [["light", ""], ["dark", ""], ["light", " on a phone"], ["dark", " on a phone"]]) {
+    test(`text and edges are strong enough, and buttons large enough (${colorScheme}${size})`, async () => {
+      const page = await open({ colorScheme, ...(size && { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }) });
       let looked = 0;
-      for (const [name, show] of Object.entries(views)) {
-        await show(page);
+      for (const name of Object.keys(views)) {
+        await showView(page, name);
         const seen = await page.evaluate(faint);
         looked += seen.looked;
         assert.deepEqual(seen.found, [], name);
@@ -1827,7 +1843,7 @@ describe("everyone can use the page", () => {
         if (!/proof|mathematics/i.test(name)) assert.doesNotMatch(words, /\b(nodes?|states?|polic(y|ies)|MDPs?|theorems?)\b/i, name);
       }
       assert.ok(looked > 500, `only ${looked} parts were looked at`);
-      await picture(page, colorScheme);
+      await picture(page, `${colorScheme}${size && "-phone"}`);
       await page.close();
     });
   }
@@ -1851,8 +1867,8 @@ describe("everyone can use the page", () => {
       const phone = width < 500;
       const page = await open({ viewport: { width, height: 812 }, isMobile: phone, hasTouch: phone });
       if (style) await page.addStyleTag({ content: style });
-      for (const [name, show] of Object.entries(views)) {
-        await show(page);
+      for (const name of Object.keys(views)) {
+        await showView(page, name);
         const wide = await page.evaluate(() => document.documentElement.scrollWidth);
         assert.ok(wide <= width, `${name} is ${wide} wide on a screen of ${width}${style && ", spaced"}`);
         assert.deepEqual(await page.evaluate(small), [], name);
@@ -1887,6 +1903,199 @@ describe("everyone can use the page", () => {
     await page.evaluate(() => document.activeElement.blur());
     await page.keyboard.press("Control+z");
     await job.and(page.locator(":not(:checked)")).waitFor();
+    await page.close();
+  });
+
+  /** A phone of 390 by 844 pixels, with touch. */
+  const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+
+  test("the whole page works with the keyboard alone on a phone, with the list and the sheet", async () => {
+    const page = await open(phone);
+    const focused = () =>
+      page.evaluate(() => {
+        const e = document.activeElement;
+        return e?.dataset.spot ?? e?.id ?? e?.tagName;
+      });
+    for (let n = 0; n < 60 && (await focused()) !== "n"; n++) await page.keyboard.press("Tab");
+    assert.equal(await focused(), "n", "Tab never reaches n");
+    await page.keyboard.press("Enter");
+    assert.equal(await focused(), "form-title", "the sheet has the keyboard");
+    await page.keyboard.press("Tab"); // Close
+    await page.keyboard.press("Tab"); // The name of the choice
+    await page.keyboard.type("What work?");
+    await page.keyboard.press("Tab");
+    // A date has three parts and a button before the options.
+    while ((await page.evaluate(() => document.activeElement?.type)) !== "radio") {
+      await page.keyboard.press("Tab");
+    }
+    await page.keyboard.press("ArrowDown");
+    await page.locator(".sheet-answer.safe", { hasText: "You can pay every bill on every branch." }).waitFor();
+    await heading(page, "You can pay every bill on every branch.");
+    await page.keyboard.press("Escape");
+    await page.locator("dialog[open]").waitFor({ state: "detached" });
+    assert.equal(await focused(), "n", "the list has the keyboard again");
+    await page.close();
+  });
+
+  test("on a phone, the page behind a sheet does not move when the sheet closes, however it is closed", async () => {
+    const page = await open(phone);
+    const low = page.locator("[data-spot]").last();
+    await low.scrollIntoViewIfNeeded();
+    assert.ok((await page.evaluate(() => scrollY)) > 200, "the last part is low on the page");
+    for (const way of ["Escape", "Close", "backdrop"]) {
+      await low.scrollIntoViewIfNeeded();
+      await low.click();
+      await page.locator("dialog[open]").waitFor();
+      // Change something, so that the answer is checked again while the sheet is open. The page is measured after
+      // that, because a changed answer may move the page behind: only the closing is measured.
+      const field = page.locator('.sheet .fields input:not([type="radio"]):not([type="checkbox"])').first();
+      await field.press("End");
+      await field.pressSequentially("1");
+      await page.waitForFunction(() => !document.querySelector(".checks .working, .checks .old"));
+      const before = await page.evaluate(() => scrollY);
+      if (way === "Escape") await page.keyboard.press("Escape");
+      if (way === "Close") await page.locator(".sheet").getByRole("button", { name: "Close", exact: true }).click();
+      if (way === "backdrop") await page.mouse.click(5, 5);
+      await page.locator("dialog[open]").waitFor({ state: "detached" });
+      assert.equal(await page.evaluate(() => scrollY), before, way);
+    }
+    await page.close();
+  });
+
+  test("a tap beside the sheet only closes it, and a sheet that the browser closes can be opened again", async () => {
+    const page = await open(phone);
+    const sheet = page.locator("dialog[open]");
+    // "A steady job" is in sight above the sheet, where the tap goes.
+    await page.locator('[data-spot="s0"]').evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 40));
+    await page.locator('[data-spot="s1"]').tap();
+    await sheet.waitFor();
+    const behind = await page.locator('[data-spot="s0"]').boundingBox();
+    await page.touchscreen.tap(behind.x + 60, behind.y + 30);
+    await page.locator("dialog").waitFor({ state: "detached" });
+    // Long enough for a tap that goes through to open the part that is behind.
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator("dialog").count(), 0);
+    // "Back" on a phone may close a sheet without asking the page.
+    await page.locator('[data-spot="n"]').tap();
+    await page.locator("dialog").evaluate((e) => e.close());
+    await page.locator("dialog").waitFor({ state: "detached" });
+    await page.locator('[data-spot="n"]').tap();
+    await sheet.waitFor();
+    await page.close();
+  });
+
+  test("the list says the same as the drawing, part by part, also with a part folded", async () => {
+    const page = await open();
+    const labels = () =>
+      page.locator("[data-spot]").evaluateAll((all) => Object.fromEntries(all.map((e) => [e.dataset.spot, e.getAttribute("aria-label")])));
+    const choose = (name) => page.locator(".views").getByRole("button", { name, exact: true }).click();
+    const drawn = await labels();
+    assert.ok(Object.keys(drawn).length > 5, "Ana's tree has parts");
+    await choose("List");
+    assert.deepEqual(await labels(), drawn);
+    await choose("Drawing");
+    await page.locator(".canvas .fold").nth(1).click();
+    const folded = await labels();
+    assert.ok(Object.keys(folded).length < Object.keys(drawn).length, "the fold hides parts");
+    await choose("List");
+    assert.deepEqual(await labels(), folded, "with a part folded");
+    await page.close();
+  });
+
+  test("the choice of view is remembered after a reload", async () => {
+    const page = await open();
+    await page.locator(".views").getByRole("button", { name: "List", exact: true }).click();
+    await page.reload();
+    await page.getByRole("button", { name: /^Ana's plan The example/ }).click();
+    await heading(page, "The money can last, with the right choices.");
+    assert.equal(await page.locator(".views button[aria-pressed='true']", { hasText: "List" }).count(), 1);
+    assert.equal(await page.locator(".outline").count(), 1, "the list is shown again");
+    await page.close();
+  });
+
+  test("a browser that refuses to keep the choice of view still shows the page", async () => {
+    const context = await newContext();
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    await page.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
+    await page.addInitScript(() => {
+      const { getItem, setItem } = Storage.prototype;
+      Storage.prototype.getItem = function (key) {
+        if (key === "rainproof-view") throw new Error("denied");
+        return getItem.call(this, key);
+      };
+      Storage.prototype.setItem = function (key, value) {
+        if (key === "rainproof-view") throw new Error("full");
+        return setItem.call(this, key, value);
+      };
+    });
+    await page.goto(server.url);
+    await openExample(page);
+    await heading(page, "The money can last, with the right choices.");
+    await page.locator(".views").getByRole("button", { name: "List", exact: true }).click();
+    assert.equal(await page.locator(".outline").count(), 1);
+    await page.locator('[data-spot="n"]').click();
+    await page.locator(".form").waitFor();
+    await page.close();
+  });
+
+  test("on a phone, the line of the sheet keeps still while the name of a bill is typed", async () => {
+    const context = await newContext(phone);
+    const on = await context.newPage();
+    on.setDefaultTimeout(5000);
+    await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
+    await on.goto(server.url);
+    const line = () =>
+      on.evaluate(() => {
+        window.said = [];
+        let last;
+        const look = () => {
+          const now = document.querySelector(".sheet-answer")?.innerText;
+          if (now !== undefined && now !== last) window.said.push((last = now));
+          requestAnimationFrame(look);
+        };
+        look();
+      });
+    const said = async () => {
+      // Longer than the engine needs to answer.
+      await on.waitForTimeout(600);
+      return on.evaluate(() => window.said.splice(0));
+    };
+    const form = on.locator(".form");
+    const field = (label) => form.getByLabel(label, { exact: true }).and(on.locator(":not([type=radio])"));
+    await line();
+    await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+    assert.deepEqual(await said(), ["First, fill in: Money in the bank on that day."]);
+    await field("Money in the bank on that day").fill("1600");
+    await said();
+    await form.getByRole("button", { name: "Bill", exact: true }).click();
+    // Slower than the engine, so that it answers after every letter.
+    await field("What is it?").pressSequentially("Rent", { delay: 250 });
+    assert.deepEqual(await said(), ["First, fill in: Bill, “How much?”."]);
+    await field("How much?").fill("50");
+    await on.locator(".sheet-answer.safe", { hasText: "You can pay every bill on every branch." }).waitFor();
+    await said();
+    await form.getByRole("button", { name: "Bill", exact: true }).click();
+    await field("What is it?").pressSequentially("Phone", { delay: 250 });
+    const second = await said();
+    assert.equal(second.length, 1, second.join("\n"));
+    assert.match(second[0], /^To update this, fill in: Bill, “How much\?”\.$/);
+    await on.close();
+  });
+
+  test("the list and the sheet in Hebrew on a phone are no wider than the screen", async () => {
+    const context = await newContext({ locale: "he-IL", ...phone });
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    await page.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
+    await page.goto(server.url + "index.he.html");
+    const wide = () => page.evaluate(() => document.documentElement.scrollWidth);
+    await openExample(page);
+    await page.locator(".views").getByRole("button").first().waitFor();
+    assert.ok((await wide()) <= 390, `the list is ${await wide()} wide`);
+    await page.locator('[data-spot="n"]').click();
+    await page.locator("dialog[open]").waitFor();
+    assert.ok((await wide()) <= 390, `the sheet is ${await wide()} wide`);
     await page.close();
   });
 
@@ -2364,6 +2573,7 @@ for (const [language, suffix, money, typed] of [
         await on.keyboard.press("Tab");
         assert.equal(await opening.inputValue(), typed.slice(0, -1));
         await fits("form");
+        await closeSheet(on);
         for (const name of ["compare", "month", "summary", "proof", "mathematics", "start"]) {
           await on.locator(".rainproof nav").getByRole("button", { name: text.screens[name], exact: true }).click();
           if (name === "compare") await on.locator("article .picks").first().waitFor();

@@ -26,6 +26,36 @@ const wanted = (answer: Answer): boolean =>
     ? !answer.neverBroke || answer.rules.broken !== null
     : !(answer.whatever.neverBroke && answer.whatever.rules);
 
+/** A headline: its words, and its colour, which is `safe`, `risky` or none. */
+export type Headline = { text: string; tone: "safe" | "risky" | "" };
+
+/** The headline of an answer. The verdict shows it, and so does the line of the sheet, so the two cannot differ. */
+export function headlineOf(plan: Plan, answer: Answer): Headline {
+  if (!answer.settled) {
+    const { whatever, right } = answer;
+    if (whatever.neverBroke) return { text: text.answer.openAlways, tone: "safe" };
+    if (!right) return { text: text.answer.openTooMany, tone: "" };
+    if (right.neverBroke) return { text: text.answer.openYes, tone: "safe" };
+    // Without any money coming in, the headline says so, and the sentence below says what follows.
+    return hasIncome(plan)
+      ? { text: text.answer.openNo, tone: "risky" }
+      : { text: text.answer.noIncome, tone: "" };
+  }
+  if (!answer.failure) return { text: text.answer.yes, tone: "safe" };
+  return hasIncome(plan)
+    ? { text: text.answer.no, tone: "risky" }
+    : { text: text.answer.noIncome, tone: "" };
+}
+
+/** A field is still empty. The line says what to fill in, and whether it updates an earlier answer. */
+export const missingLine = (where: string, before: boolean): Headline => ({
+  text: fill(before ? text.answer.fillIn : text.answer.fillFirst, { where }),
+  tone: "",
+});
+
+/** Lean cannot use part of the plan. */
+export const troubleLine: Headline = { text: text.answer.trouble, tone: "risky" };
+
 /** The answer in one sentence. */
 export function Verdict({ plan, answer, showMe }: { plan: Plan; answer: Answer; showMe?: ShowMe }) {
   const action =
@@ -36,12 +66,14 @@ export function Verdict({ plan, answer, showMe }: { plan: Plan; answer: Answer; 
         </button>
       </p>
     ) : null;
+  const headline = headlineOf(plan, answer);
+  const colour = headline.tone || undefined;
   if (!answer.settled) {
     const { whatever, right, alike } = answer;
     if (whatever.neverBroke) {
       return (
         <>
-          <h2 className="safe">{text.answer.openAlways}</h2>
+          <h2 className={colour}>{headline.text}</h2>
           {!whatever.rules && <p className="error">{text.answer.openRules}</p>}
           {action}
         </>
@@ -50,26 +82,17 @@ export function Verdict({ plan, answer, showMe }: { plan: Plan; answer: Answer; 
     if (!right) {
       return (
         <>
-          <h2>{text.answer.openTooMany}</h2>
+          <h2>{headline.text}</h2>
           <p>{text.answer.openTooManyDetail}</p>
           {action}
         </>
       );
     }
-    // Without any money coming in, the headline says so, and the sentence below says what follows.
     const noIncome = !right.neverBroke && !hasIncome(plan);
     return (
       <>
-        {right.neverBroke ? (
-          <h2 className="safe">{text.answer.openYes}</h2>
-        ) : noIncome ? (
-          <>
-            <h2>{text.answer.noIncome}</h2>
-            <p>{text.answer.noIncomeOpen}</p>
-          </>
-        ) : (
-          <h2 className="risky">{text.answer.openNo}</h2>
-        )}
+        <h2 className={colour}>{headline.text}</h2>
+        {noIncome && <p>{text.answer.noIncomeOpen}</p>}
         {right.neverBroke && <p>{text.answer.openYesDetail}</p>}
         {alike && <p>{text.answer.openAlike}</p>}
         {action}
@@ -90,7 +113,7 @@ export function Verdict({ plan, answer, showMe }: { plan: Plan; answer: Answer; 
     const broke = answer.rules.broken;
     return (
       <>
-        <h2 className="safe">{text.answer.yes}</h2>
+        <h2 className={colour}>{headline.text}</h2>
         <p>
           {fill(sentence, {
             floor: money(answer.floor, plan.home),
@@ -113,7 +136,7 @@ export function Verdict({ plan, answer, showMe }: { plan: Plan; answer: Answer; 
   const { trail, day, short } = answer.failure;
   return (
     <>
-      {hasIncome(plan) ? <h2 className="risky">{text.answer.no}</h2> : <h2>{text.answer.noIncome}</h2>}
+      <h2 className={colour}>{headline.text}</h2>
       <p>
         {fill(trail.length > 0 ? text.answer.noDetail : text.answer.noDetailPlain, {
           trail: trailText(trail),
@@ -222,7 +245,7 @@ export function Mistake({
 }) {
   return (
     <>
-      <h2 className="risky">{text.answer.trouble}</h2>
+      <h2 className={troubleLine.tone}>{troubleLine.text}</h2>
       <p>
         {where && problem.code !== "offline"
           ? fill(text.answer.missingDetail, { where, message })
@@ -257,7 +280,7 @@ export function Waiting({
         <h2 className="soft">{text.answer.later}</h2>
       )}
       <p className="soft">
-        {fill(before ? text.answer.fillIn : text.answer.fillFirst, { where })}{" "}
+        {missingLine(where, before !== null).text}{" "}
         {onGo && (
           <button type="button" className="small" onClick={onGo}>
             {text.actions.goThere}

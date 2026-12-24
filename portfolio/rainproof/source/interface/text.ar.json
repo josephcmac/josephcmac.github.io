@@ -50,6 +50,10 @@
   "tree": {
     "title": "شجرتك",
     "help": "يسير الزمن من اليسار إلى اليمين. اختر جزءًا لتغييره. وتتنقل مفاتيح الأسهم بين الأجزاء.",
+    "helpList": "⟦en⟧ Time runs from top to bottom. Select a part to change it.",
+    "view": "⟦en⟧ How the tree is shown",
+    "asList": "⟦en⟧ List",
+    "asDrawing": "⟦en⟧ Drawing",
     "start": "حيث أنت الآن",
     "bank": "في المصرف",
     "nothing": "لا يحدث شيء هنا",

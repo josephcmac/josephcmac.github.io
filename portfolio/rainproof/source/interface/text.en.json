@@ -50,6 +50,10 @@
   "tree": {
     "title": "Your tree",
     "help": "Time runs from left to right. Select a part to change it. The arrow keys move between parts.",
+    "helpList": "Time runs from top to bottom. Select a part to change it.",
+    "view": "How the tree is shown",
+    "asList": "List",
+    "asDrawing": "Drawing",
     "start": "Where you stand",
     "bank": "In the bank",
     "nothing": "Nothing happens here",

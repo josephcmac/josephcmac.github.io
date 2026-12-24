@@ -47,7 +47,17 @@ import { Start } from "./Start";
 import { Summary } from "./Summary";
 import { text, today, word } from "./text";
 import { type Arranged, Tree, cardSizes, tidy } from "./Tree";
-import { Mistake, NextDecision, type ShowMe, Verdict, Waiting } from "./Verdict";
+import {
+  Mistake,
+  NextDecision,
+  type ShowMe,
+  Verdict,
+  Waiting,
+  headlineOf,
+  missingLine,
+  troubleLine,
+} from "./Verdict";
+import type { Headline } from "./Verdict";
 import { Trouble } from "./Trouble";
 
 const start: Selected = { turns: [], part: "stretch" };
@@ -349,6 +359,18 @@ export function App() {
   );
   /** The plan as the last answer has it, while it is still the one on the screen. */
   const ready = isAnswered ? answered : null;
+  /** The line at the foot of the form on a phone: what the page behind says, in the words of its headline. */
+  const sheetLine: Headline = missing
+    ? missingLine(place ? whereText(place, work.plan, isOpen(place)) : text.plan, answered !== null && !isEmpty(answered.work.plan))
+    : wrongNow && message
+      ? troubleLine
+      : empty
+        ? { text: text.answer.nothing, tone: "" }
+        : isAnswered
+          ? headlineOf(work.plan, answered.answer)
+          : answered && !isEmpty(answered.work.plan)
+            ? headlineOf(answered.work.plan, answered.answer)
+            : { text: text.answer.working, tone: "" };
 
   return (
     <div className="rainproof" style={cardSizes} ref={root}>
@@ -478,6 +500,7 @@ export function App() {
                   selected={selected}
                   fresh={fresh}
                   wrong={wrong}
+                  line={sheetLine}
                   onEdit={edit}
                   onSelect={select}
                 />

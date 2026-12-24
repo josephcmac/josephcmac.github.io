@@ -50,6 +50,10 @@
   "tree": {
     "title": "あなたの木構造",
     "help": "時間は左から右へ流れます。部分を選ぶと変更できます。矢印キーで部分の間を移動できます。",
+    "helpList": "⟦en⟧ Time runs from top to bottom. Select a part to change it.",
+    "view": "⟦en⟧ How the tree is shown",
+    "asList": "⟦en⟧ List",
+    "asDrawing": "⟦en⟧ Drawing",
     "start": "現在の状況",
     "bank": "銀行口座",
     "nothing": "ここでは何も起きません",

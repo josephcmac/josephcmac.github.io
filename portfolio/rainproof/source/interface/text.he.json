@@ -50,6 +50,10 @@
   "tree": {
     "title": "העץ שלך",
     "help": "הזמן זורם משמאל לימין. בחרו חלק כדי לשנות אותו. מקשי החצים עוברים בין החלקים.",
+    "helpList": "⟦en⟧ Time runs from top to bottom. Select a part to change it.",
+    "view": "⟦en⟧ How the tree is shown",
+    "asList": "⟦en⟧ List",
+    "asDrawing": "⟦en⟧ Drawing",
     "start": "המצב הנוכחי שלך",
     "bank": "בבנק",
     "nothing": "כאן לא קורה דבר",
