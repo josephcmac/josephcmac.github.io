@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type RefObject,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   type Along,
   type Answer,
@@ -19,7 +27,7 @@ import { Chart } from "./Chart";
 import { Checks } from "./Checks";
 import { Compare } from "./Compare";
 import { applyFix } from "./fixes";
-import { Form, type Selected, type Wrong } from "./Form";
+import { Form, type Selected, type Wrong, formKeyOf } from "./Form";
 import { type History, begin, change, pause, redo, undo } from "./history";
 import { explain, isMissing, partOf, stillEmpty, whereText } from "./mistakes";
 import { Mathematics } from "./Mathematics";
@@ -41,6 +49,7 @@ import {
 import { Proof } from "./Proof";
 import { Quick } from "./Quick";
 import { downloadPlan } from "./plan-file";
+import { stuckQuery, useMedia } from "./narrow";
 import { useSaving } from "./saving";
 import { stemOf } from "./shelf";
 import { TermsLink } from "./Terms";
@@ -66,6 +75,9 @@ const freshWork = (): Work => newWork(emptyPlan(today(), today(1), "EUR"));
 
 const screens = ["start", "tree", "compare", "month", "summary", "proof", "mathematics"] as const;
 export type Screen = (typeof screens)[number];
+/** The screens of the plan, and the two that show how the answers are got. */
+const mine: Screen[] = ["start", "tree", "compare", "month", "summary"];
+const behind: Screen[] = ["proof", "mathematics"];
 
 /** An answer, with the plan and the picks that it is about. */
 export type Answered = { work: Work; answer: Answer };
@@ -79,6 +91,30 @@ const waitFor = (ms: number, signal: AbortSignal) =>
     const timer = setTimeout(done, ms);
     signal.addEventListener("abort", () => (clearTimeout(timer), done()), { once: true });
   });
+
+/** The site's header is 4.25rem high on a desktop: the column of the form stays under it, and the headline counts as out
+ * of sight when it is under it. */
+const underHeader = 68;
+
+/** Whether the headline of the answer is out of sight. Looked for again after each render, since a change may give it
+ * another element. */
+function useHeadlineOut(enabled: boolean, scope: RefObject<HTMLElement | null>): boolean {
+  const [head, setHead] = useState<Element | null>(null);
+  const [out, setOut] = useState(false);
+  useLayoutEffect(() => {
+    const found = enabled ? (scope.current?.querySelector(".verdict h2") ?? null) : null;
+    setHead((old) => (old === found ? old : found));
+  });
+  useEffect(() => {
+    if (!head) return;
+    const watch = new IntersectionObserver((entries) => setOut(!entries[0]?.isIntersecting), {
+      rootMargin: `-${underHeader}px 0px 0px 0px`,
+    });
+    watch.observe(head);
+    return () => watch.disconnect();
+  }, [head]);
+  return head !== null && out;
+}
 
 /** No random runs yet. It is always the same list, so that the chart is not drawn again. */
 const none: Run[] = [];
@@ -244,6 +280,10 @@ export function App() {
   // Undoing may take away the part that is selected.
   const there = selected && stretchAt(work.plan.tree, selected.turns);
   const exists = there ? selected.part === "stretch" || there.next.kind !== "stop" : false;
+  /** On a desktop that is wide and tall, the column of the form stays in place while the page scrolls. */
+  const stuck = useMedia(stuckQuery);
+  const column = stuck && screen === "tree" && selected !== null && exists;
+  const headGone = useHeadlineOut(column, root);
   useEffect(() => {
     if (selected && !exists) setSelected(null);
   }, [selected, exists]);
@@ -382,23 +422,34 @@ export function App() {
             ? headlineOf(answered.work.plan, answered.answer)
             : { text: text.answer.working, tone: "" };
 
+  /** A tab of the screens: one click, and the current one is marked. */
+  const tab = (name: Screen) => (
+    <button
+      key={name}
+      type="button"
+      aria-current={screen === name ? "page" : undefined}
+      onClick={() => {
+        setMaking(false);
+        go(name);
+      }}
+    >
+      {word(text.screens, name)}
+    </button>
+  );
+
   return (
     <div className="rainproof" style={cardSizes} ref={root}>
       {(screen !== "start" || opened > 0) && (
         <nav aria-label={text.screens.label}>
-          {screens.map((name) => (
-            <button
-              key={name}
-              type="button"
-              aria-current={screen === name ? "page" : undefined}
-              onClick={() => {
-                setMaking(false);
-                go(name);
-              }}
-            >
-              {word(text.screens, name)}
-            </button>
-          ))}
+          <div role="group" aria-label={text.screens.mine} className="screen-group">
+            {mine.map(tab)}
+          </div>
+          <div role="group" aria-labelledby="behind-label" className="screen-group behind">
+            <span id="behind-label" className="group-label">
+              {text.screens.behind}
+            </span>
+            {behind.map(tab)}
+          </div>
         </nav>
       )}
       {screen !== "start" && (
@@ -518,27 +569,35 @@ export function App() {
               />
             </div>
             <div className="side">
-              {selected && exists && (
-                <Form
-                  work={work}
-                  selected={selected}
-                  fresh={fresh}
-                  wrong={wrong}
-                  line={sheetLine}
-                  onEdit={edit}
-                  onSelect={select}
-                />
-              )}
-              {answered && !isEmpty(answered.work.plan) && (
-                <Checks
-                  work={answered.work}
-                  answer={answered.answer}
-                  ranged={rates?.work === answered.work ? rates.ranged : null}
-                  stale={wrongNow ? "old" : stale && "working"}
-                  old={old}
-                  onOld={(place) => goTo(place, '.form [name="sourceDay"]')}
-                  onProof={() => go("proof")}
-                />
+              <div className="side-scroll" data-form={selected && exists ? formKeyOf(selected) : ""}>
+                {selected && exists && (
+                  <Form
+                    work={work}
+                    selected={selected}
+                    fresh={fresh}
+                    wrong={wrong}
+                    line={sheetLine}
+                    onEdit={edit}
+                    onSelect={select}
+                  />
+                )}
+                {answered && !isEmpty(answered.work.plan) && (
+                  <Checks
+                    work={answered.work}
+                    answer={answered.answer}
+                    ranged={rates?.work === answered.work ? rates.ranged : null}
+                    stale={wrongNow ? "old" : stale && "working"}
+                    old={old}
+                    onOld={(place) => goTo(place, '.form [name="sourceDay"]')}
+                    onProof={() => go("proof")}
+                  />
+                )}
+              </div>
+              {column && headGone && (
+                // The headline says the same, above, so the screen reader does not read it twice.
+                <p className={["sheet-answer", sheetLine.tone].filter(Boolean).join(" ")} aria-hidden="true">
+                  {sheetLine.text}
+                </p>
               )}
             </div>
           </>

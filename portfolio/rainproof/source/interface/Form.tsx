@@ -24,7 +24,7 @@ import {
   useOptions,
 } from "./Field";
 import { ItemForm } from "./ItemForm";
-import { useNarrow } from "./narrow";
+import { stuckQuery, useNarrow } from "./narrow";
 import { Sheet } from "./Sheet";
 import { ReferenceRate, useReference } from "./Reference";
 import {
@@ -95,6 +95,9 @@ import {
 /** The part of the tree that is being changed. */
 export type Selected = { turns: Turns; part: "stretch" | "next"; item?: number };
 
+/** Names the form of a part: it changes when another form opens. */
+export const formKeyOf = ({ part, turns, item }: Selected) => `${part}/${turns.join(".")}/${item ?? ""}`;
+
 /** What Lean cannot use, and where. Something `missing` is not a mistake. */
 export type Wrong = { place: Place; message: string; missing: boolean } | null;
 
@@ -120,14 +123,17 @@ export function Form(props: Props) {
   const { turns, part, item } = selected;
   const heading = useRef<HTMLHeadingElement>(null);
   const box = useRef<HTMLElement>(null);
-  const opened = `${part}/${turns.join(".")}/${item ?? ""}`;
+  const opened = formKeyOf(selected);
   const narrow = useNarrow();
 
-  // Moves the keyboard to the form each time that it opens for another part.
+  // Moves the keyboard to the form each time that it opens for another part, and the form starts at its top. Where the
+  // column of the form stays in sight, the page does not move. In a lower window it goes to the form.
   // `opened` is the trigger, and `fresh` is read only then.
   useEffect(() => {
     const field = box.current?.querySelector<HTMLElement>(".fields input, .fields select");
-    (fresh ? field : heading.current)?.focus();
+    const column = box.current?.closest<HTMLElement>(".side-scroll");
+    if (column) column.scrollTop = 0;
+    (fresh ? field : heading.current)?.focus({ preventScroll: window.matchMedia(stuckQuery).matches });
   }, [opened]);
 
   const stretch = stretchAt(work.plan.tree, turns);

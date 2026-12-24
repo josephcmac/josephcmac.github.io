@@ -153,7 +153,7 @@ describe("Ana's tree, from an empty screen", () => {
   });
   after(async () => shared?.close());
 
-  const safe = "You can pay every bill on every branch.";
+  const safe = "Whatever happens, you can pay every bill.";
   const risky = "This plan can run out of money.";
   const nothing = "Add what comes in and what goes out, and see whether your money lasts.";
   /** Goes to another screen. */
@@ -283,7 +283,7 @@ describe("Ana's tree, from an empty screen", () => {
     await press("Done");
     await press("Close");
 
-    await heading("The money can last, with the right choices.");
+    await heading("Your money lasts if you choose well.");
     await saved();
     assert.deepEqual(meaning((await kept())[0].saved.plan), meaning(example));
     await shot("built");
@@ -550,7 +550,7 @@ describe("Ana's tree, from an empty screen", () => {
       on.setDefaultTimeout(8000);
       await on.goto(server.url);
       await openExample(on);
-      await safeToo(on, "The money can last, with the right choices.");
+      await safeToo(on, "Your money lasts if you choose well.");
       const next = on.locator(".next");
       assert.match(await next.locator("p").innerText(), /^By 1 March 2027: How does Ana earn her living\?$/);
       await next.getByRole("button", { name: "See which is best", exact: true }).click();
@@ -567,10 +567,10 @@ describe("Ana's tree, from an empty screen", () => {
       on.setDefaultTimeout(8000);
       await on.goto(server.url);
       await openExample(on);
-      await safeToo(on, "The money can last, with the right choices.");
+      await safeToo(on, "Your money lasts if you choose well.");
       await on.locator('[data-spot="n"]').click();
       await on.locator(".form").getByRole("radio", { name: "A steady job", exact: true }).check();
-      await on.locator(".verdict").getByRole("heading", { name: "You can pay every bill on every branch.", exact: true }).waitFor();
+      await on.locator(".verdict").getByRole("heading", { name: "Whatever happens, you can pay every bill.", exact: true }).waitFor();
       const next = on.locator(".next");
       assert.equal(await next.locator("p").innerText(), "Print your plan, or put its dates in your calendar.");
       await next.getByRole("button", { name: "Go to the summary", exact: true }).click();
@@ -588,7 +588,7 @@ describe("Ana's tree, from an empty screen", () => {
       on.setDefaultTimeout(8000);
       await on.goto(server.url);
       await openExample(on);
-      await safeToo(on, "The money can last, with the right choices.");
+      await safeToo(on, "Your money lasts if you choose well.");
       await on.locator('[data-spot="n"]').click();
       await on.locator(".form").getByRole("radio", { name: "Freelance work", exact: true }).check();
       await on.locator(".verdict").getByRole("heading", { name: "This plan can run out of money.", exact: true }).waitFor();
@@ -620,7 +620,7 @@ describe("Ana's tree, from an empty screen", () => {
       [
         ["The money never runs out", "✕ No", "✓ Yes"],
         ["Safe to spend today", "€400.01 short", "€599.99"],
-        ["Worst final money", "−€412.87", "€1,700.00"],
+        ["Left at the end, at worst", "−€412.87", "€1,700.00"],
       ],
     );
     assert.match(
@@ -645,8 +645,8 @@ describe("Ana's tree, from an empty screen", () => {
       const name = verdict === safe ? "Safe to spend today" : "Needed today, to be safe";
       assert.equal(shown["The money never runs out"].status, verdict === safe ? "✓ Holds" : "✕ Fails");
       assert.deepEqual(shown[name], { status: "✓ Holds", value: spare });
-      assert.equal(shown["Average final money"].value, average);
-      assert.equal(shown["Worst final money"].value, worst);
+      assert.equal(shown["Left at the end, on average"].value, average);
+      assert.equal(shown["Left at the end, at worst"].value, worst);
       assert.equal(shown["Chance of running out"].value, chance);
       // With a plan that fails, the box points at “Show me”. Otherwise the plan is finished, and the summary is next.
       assert.equal(
@@ -853,7 +853,7 @@ describe("Ana's tree, from an empty screen", () => {
     const shown = await checks();
     assert.equal(shown["Safe to spend today"].value, "€99.99");
     assert.equal(shown["Needed on the first day, to never use the overdraft"].value, "€400.01");
-    assert.equal(shown["Worst final money"].value, "−€406.12");
+    assert.equal(shown["Left at the end, at worst"].value, "−€406.12");
     assert.match(await page.locator(".checks").innerText(), /An overdraft is not your money/);
     // The plan has no floor, so the engine uses the smallest amount above zero, and the sentence says only that money is left.
     assert.match(await page.locator(".verdict").innerText(), /With your overdraft, there is always money left from 1 March 2027 to 31 May 2027/);
@@ -899,13 +899,13 @@ describe("Ana's tree, from an empty screen", () => {
     await fill("Tax, in %", "30", 1);
     // Bands change nothing until an income uses them.
     await heading(safe);
-    assert.equal((await checks())["Worst final money"].value, "€1,700.00");
+    assert.equal((await checks())["Left at the end, at worst"].value, "€1,700.00");
     await go("s0");
     await form().getByRole("button", { name: /Wages/ }).click();
     await form().getByRole("radio", { name: "By my tax bands" }).check();
     await heading(safe);
     // Three wages of €700: 10% of the first €1,000 and 30% of the other €1,100.
-    assert.equal((await checks())["Worst final money"].value, "€1,270.00");
+    assert.equal((await checks())["Left at the end, at worst"].value, "€1,270.00");
     await go("s");
     await form().getByText(/^Tax bands \(2\)$/).click();
     await shot("bands");
@@ -913,7 +913,7 @@ describe("Ana's tree, from an empty screen", () => {
     await page.locator(".verdict").getByText("Each band must start above the one before.").waitFor();
     await undo(7);
     await heading(safe);
-    assert.equal((await checks())["Worst final money"].value, "€1,700.00");
+    assert.equal((await checks())["Left at the end, at worst"].value, "€1,700.00");
     assert.equal(await form().getByText("Tax bands", { exact: true }).count(), 1);
   });
 
@@ -922,7 +922,7 @@ describe("Ana's tree, from an empty screen", () => {
   const saved = () => page.getByRole("status").getByText("Saved in this browser").waitFor();
   /** Picks one of Ana's four plans. */
   const choose = async (option) => {
-    await visit("Tree");
+    await visit("This plan");
     await go("n");
     await form().getByRole("radio", { name: option, exact: true }).check();
   };
@@ -976,7 +976,7 @@ describe("Ana's tree, from an empty screen", () => {
   const card = (goal) => page.locator(".rainproof article").filter({ has: page.locator(`#goal-${goal}`) });
 
   onceBuilt("Rainproof chooses A for safety and C for the average", async () => {
-    await visit("Compare");
+    await visit("Best choice");
     const chosen = (goal) => card(goal).locator(".picks strong").innerText();
     assert.equal(await chosen("safest"), "A steady job");
     assert.equal(await chosen("richest"), "Freelance work, with her aunt's help");
@@ -987,9 +987,9 @@ describe("Ana's tree, from an empty screen", () => {
     await shot("compare");
     await card("safest").getByRole("button", { name: "Use this plan" }).click();
     await card("safest").getByRole("button", { name: "These are your picks" }).waitFor();
-    await visit("Tree");
+    await visit("This plan");
     await heading(safe);
-    assert.equal((await checks())["Worst final money"].value, "€1,700.00");
+    assert.equal((await checks())["Left at the end, at worst"].value, "€1,700.00");
   });
 
   onceBuilt("a wish is worth something only when Rainproof compares", async () => {
@@ -1008,7 +1008,7 @@ describe("Ana's tree, from an empty screen", () => {
     await heading(safe);
     await checks();
     assert.equal(await without(), false);
-    await visit("Compare");
+    await visit("Best choice");
     await card("richest").getByText("Freelance work, with a loan").waitFor();
     assert.match(await card("richest").innerText(), /What the kept wishes are worth\s+€600\.00/);
     for (let n = 0; n < 5; n++) await page.keyboard.press("Control+z");
@@ -1160,7 +1160,7 @@ describe("Ana's tree, from an empty screen", () => {
     await heading(safe, later);
     // €85.50 and €450 from her aunt, minus €500.
     await later.waitForFunction(() => !document.querySelector(".checks .working, .checks .old"));
-    assert.match(await later.locator(".checks").innerText(), /Worst final money\s+€35\.50/);
+    assert.match(await later.locator(".checks").innerText(), /Left at the end, at worst\s+€35\.50/);
     await later.getByText("Saved in this browser").waitFor();
     await later.close();
   });
@@ -1328,7 +1328,7 @@ describe("choices that look alike", () => {
   }
 
   const [north, south] = ["She will live in the north", "She will live in the south"];
-  const possible = "The money can last, with the right choices.";
+  const possible = "Your money lasts if you choose well.";
   // Nothing comes in here, so the headline is the same whether or not a choice is still open. The sentence is not.
   const risky = ["No money is coming in yet.", /You are €[\d,.]+ short on/];
   const never = ["No money is coming in yet.", "Without any, this plan can run out of money, whatever you choose."];
@@ -1338,7 +1338,7 @@ describe("choices that look alike", () => {
     assert.deepEqual(await table(), [
       ["The money never runs out", "✕ No", "✓ Yes"],
       ["Safe to spend today", "€900.01 short", "€1,099.99"],
-      ["Worst final money", "−€900.00", "€1,100.00"],
+      ["Left at the end, at worst", "−€900.00", "€1,100.00"],
     ]);
     assert.equal(await page.locator(".look").count(), 0);
     await go("n0");
@@ -1349,7 +1349,7 @@ describe("choices that look alike", () => {
     assert.deepEqual(await table(), [
       ["The money never runs out", "✕ No", "✕ No"],
       ["Safe to spend today", "€900.01 short", "€900.01 short"],
-      ["Worst final money", "−€900.00", "−€900.00"],
+      ["Left at the end, at worst", "−€900.00", "−€900.00"],
     ]);
     await page.locator(".checks").getByText("The right choices make one pick for all choices that look alike.").waitFor();
     // The tree shows which they are, also to those who hear it.
@@ -1436,7 +1436,7 @@ describe("choices that look alike", () => {
     await visit("This month");
     await page.getByLabel("Today's date").fill("2027-04-20");
     await page.getByText("Some of your choices look alike, so you may not know yet what happened.").waitFor();
-    await visit("Tree");
+    await visit("This plan");
   });
 
   /** The options that a plan for some goal takes, each with the name of its choice. */
@@ -1451,16 +1451,16 @@ describe("choices that look alike", () => {
     page = await open("Ana's sign");
     const [job, aunt] = ["A steady job", "Freelance work, with her aunt's help"];
     await heading(possible);
-    await visit("Compare");
+    await visit("Best choice");
     assert.deepEqual(await chosen("richest"), [aunt, job]);
     await page.getByLabel("The highest chance that you accept, in %").waitFor();
-    await visit("Tree");
+    await visit("This plan");
     await go("n1");
     await box("A good sign").check();
     await page.locator(".checks").getByText("The right choices make one pick").waitFor();
     await heading(possible);
     assert.deepEqual((await table())[1], ["Safe to spend today", "€400.01 short", "€599.99"]);
-    await visit("Compare");
+    await visit("Best choice");
     await page.getByText("Each of them makes one pick for all choices that look alike.").waitFor();
     assert.deepEqual([await chosen("safest"), await chosen("richest")], [[job], [aunt]]);
     assert.match(await page.locator(".rainproof article").filter({ has: page.locator("#goal-richest") }).innerText(), /€2,143\.505/);
@@ -1473,8 +1473,8 @@ describe("choices that look alike", () => {
     await card.getByRole("button", { name: "These are your picks" }).waitFor();
     await page.getByLabel("Keep the picks that I have made, and choose only what is still open").check();
     await page.getByLabel("The highest chance that you accept, in %").waitFor();
-    await visit("Tree");
-    await heading("You can pay every bill on every branch.");
+    await visit("This plan");
+    await heading("Whatever happens, you can pay every bill.");
     for (const spot of ["n0", "n1"]) {
       await page.locator(`[data-spot="${spot}"]`).press("Enter");
       assert.equal(await pick(aunt).isChecked(), true);
@@ -1497,15 +1497,15 @@ describe("choices that look alike", () => {
     assert.deepEqual(await table(), [
       ["The money never runs out", "✕ No"],
       ["Safe to spend today", "€900.01 short"],
-      ["Worst final money", "−€900.00"],
+      ["Left at the end, at worst", "−€900.00"],
     ]);
     const names = new Set(await page.locator(".look").allInnerTexts());
     assert.deepEqual([...names].sort(), [..."ABCDEFGHIJ"].map((letter) => `Alike ${letter}`));
-    await visit("Compare");
+    await visit("Best choice");
     await page.getByText("Rainproof cannot compare the ways to choose.").waitFor();
     assert.equal(await page.locator(".rainproof article").count(), 0);
     // One more pick at two of the pairs, and it looks again.
-    await visit("Tree");
+    await visit("This plan");
     await page.getByRole("button", { name: "Show the whole tree" }).click();
     for (const spot of ["n0.0", "n1.0"]) {
       await go(spot);
@@ -1550,7 +1550,7 @@ describe("everyone can use the page", () => {
     const sign = JSON.parse(readFileSync(join(original, "examples/alike/sign.json"), "utf8"));
     await seed(page, { sign });
     await page.getByRole("button", { name: /^Ana's plan The example/ }).click();
-    await heading(page, "The money can last, with the right choices.");
+    await heading(page, "Your money lasts if you choose well.");
     return page;
   }
   const visit = (page, name) =>
@@ -1592,7 +1592,7 @@ describe("everyone can use the page", () => {
     },
     trouble: async (page) => {
       for (let n = 0; n < 5; n++) await page.keyboard.press("Control+z");
-      await heading(page, "The money can last, with the right choices.");
+      await heading(page, "Your money lasts if you choose well.");
       await settle(page);
       await page.getByRole("button", { name: "Show me" }).click();
       await page.locator(".failure").waitFor();
@@ -1635,7 +1635,7 @@ describe("everyone can use the page", () => {
       await unfold(page, ".checks", "How each branch ends");
     },
     compare: async (page) => {
-      await visit(page, "Compare");
+      await visit(page, "Best choice");
       await page.getByLabel("The highest chance that you accept, in %").fill("30");
       await page.locator(".limit .picks").waitFor();
     },
@@ -1668,7 +1668,7 @@ describe("everyone can use the page", () => {
     alike: async (page) => {
       await page.getByRole("button", { name: "Keep it" }).click();
       await page.locator(".plans").getByText("Ana's sign", { exact: true }).click();
-      await heading(page, "The money can last, with the right choices.");
+      await heading(page, "Your money lasts if you choose well.");
       await page.locator('[data-spot="n0"]').press("Enter");
       await page.getByRole("checkbox", { name: /^After A bad sign/ }).waitFor();
       await settle(page);
@@ -1678,7 +1678,7 @@ describe("everyone can use the page", () => {
       await page.getByText("Rainproof offers no changes for a plan in which choices look alike.").waitFor();
     },
     alikeCompare: async (page) => {
-      await visit(page, "Compare");
+      await visit(page, "Best choice");
       await page.getByText("This has no answer while choices that look alike are open.").waitFor();
       await page.locator("article .picks").first().waitFor();
     },
@@ -1768,7 +1768,7 @@ describe("everyone can use the page", () => {
       await page.keyboard.press("Tab");
     }
     await page.keyboard.press("ArrowDown");
-    await heading(page, "You can pay every bill on every branch.");
+    await heading(page, "Whatever happens, you can pay every bill.");
     await page.locator(".form").getByRole("button", { name: "Close" }).press("Enter");
     assert.equal(await focused(), "n", "the tree has the keyboard again");
     await page.locator(".plot").focus();
@@ -1963,8 +1963,8 @@ describe("everyone can use the page", () => {
       await page.keyboard.press("Tab");
     }
     await page.keyboard.press("ArrowDown");
-    await page.locator(".sheet-answer.safe", { hasText: "You can pay every bill on every branch." }).waitFor();
-    await heading(page, "You can pay every bill on every branch.");
+    await page.locator(".sheet-answer.safe", { hasText: "Whatever happens, you can pay every bill." }).waitFor();
+    await heading(page, "Whatever happens, you can pay every bill.");
     await page.keyboard.press("Escape");
     await page.locator("dialog[open]").waitFor({ state: "detached" });
     assert.equal(await focused(), "n", "the list has the keyboard again");
@@ -2041,7 +2041,7 @@ describe("everyone can use the page", () => {
     await page.locator(".views").getByRole("button", { name: "List", exact: true }).click();
     await page.reload();
     await page.getByRole("button", { name: /^Ana's plan The example/ }).click();
-    await heading(page, "The money can last, with the right choices.");
+    await heading(page, "Your money lasts if you choose well.");
     assert.equal(await page.locator(".views button[aria-pressed='true']", { hasText: "List" }).count(), 1);
     assert.equal(await page.locator(".outline").count(), 1, "the list is shown again");
     await page.close();
@@ -2065,7 +2065,7 @@ describe("everyone can use the page", () => {
     });
     await page.goto(server.url);
     await openExample(page);
-    await heading(page, "The money can last, with the right choices.");
+    await heading(page, "Your money lasts if you choose well.");
     await page.locator(".views").getByRole("button", { name: "List", exact: true }).click();
     assert.equal(await page.locator(".outline").count(), 1);
     await page.locator('[data-spot="n"]').click();
@@ -2107,7 +2107,7 @@ describe("everyone can use the page", () => {
     await field("What is it?").pressSequentially("Rent", { delay: 250 });
     assert.deepEqual(await said(), ["First, fill in: Bill, “How much?”."]);
     await field("How much?").fill("50");
-    await on.locator(".sheet-answer.safe", { hasText: "You can pay every bill on every branch." }).waitFor();
+    await on.locator(".sheet-answer.safe", { hasText: "Whatever happens, you can pay every bill." }).waitFor();
     await said();
     await form.getByRole("button", { name: "Bill", exact: true }).click();
     await field("What is it?").pressSequentially("Phone", { delay: 250 });
@@ -2135,7 +2135,7 @@ describe("everyone can use the page", () => {
 
   test("moving to a screen leaves the page where it is", async () => {
     const page = await open();
-    for (const name of ["Proof", "Summary", "Compare", "Tree"]) {
+    for (const name of ["Proof", "Summary", "Best choice", "This plan"]) {
       const button = page.locator(".rainproof nav").getByRole("button", { name, exact: true });
       await button.scrollIntoViewIfNeeded();
       const before = await page.evaluate(() => scrollY);
@@ -2145,14 +2145,65 @@ describe("everyone can use the page", () => {
     }
     await page.close();
   });
-});
 
+  test("on a desktop, the form stays in place while the page scrolls, and the line at its foot says the headline", async () => {
+    const page = await open({ viewport: { width: 1366, height: 768 } });
+    const form = page.locator(".form");
+    const line = page.locator(".side > .sheet-answer");
+    const scrollTo = (top) => page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+    await page.locator('[data-spot="s3"]').click();
+    await page.waitForFunction(() => document.querySelector(".side-scroll")?.dataset.form === "stretch/3/");
+    // The headline is in sight: no line at the foot of the column. Opening the form may have scrolled the page.
+    await scrollTo(0);
+    await line.waitFor({ state: "detached" });
+    // The headline is out of sight: the same words, at the foot of the column, hidden from screen readers.
+    await scrollTo(900);
+    await line.waitFor();
+    assert.equal(await line.getAttribute("aria-hidden"), "true");
+    assert.equal(await line.innerText(), await page.locator(".verdict h2").innerText());
+    // A long form, scrolled to its end, and an item low in it opened: what is on the screen beside it does not move.
+    // The answer above may change its height, so this is about what a person sees and not about the scroll position.
+    await page.locator(".side-scroll").evaluate((column) => (column.scrollTop = column.scrollHeight));
+    const seen = () => page.locator(".plot").evaluate((plot) => Math.round(plot.getBoundingClientRect().top));
+    const before = await seen();
+    await form.getByRole("button", { name: /A loan/ }).click();
+    await page.waitForFunction(() => document.querySelector(".side-scroll")?.dataset.form === "stretch/3/0");
+    assert.ok(Math.abs((await seen()) - before) <= 1, `${before} to ${await seen()}`);
+    // Another form opens from the first, and it starts at its top. The new item has no amount, so the answer above says
+    // what to fill in, on a line more.
+    // The plus sign is not read out, so the name of the button is its words.
+    await form.getByRole("button", { name: "Money in", exact: true }).click();
+    await page.locator(".side > .sheet-answer", { hasText: "To update this, fill in" }).waitFor();
+    assert.ok(Math.abs((await seen()) - before) <= 1, `${before} to ${await seen()}`);
+    assert.equal(await page.locator(".side-scroll").evaluate((column) => column.scrollTop), 0);
+    // Back at the top, the headline is in sight again and the line goes.
+    await scrollTo(0);
+    await line.waitFor({ state: "detached" });
+    await page.close();
+  });
+
+  test("in a window 500 px high, the column of the form is not sticky, and there is no line at its foot", async () => {
+    const page = await open({ viewport: { width: 1366, height: 500 } });
+    await page.locator('[data-spot="s3"]').click();
+    await page.waitForFunction(() => document.querySelector(".side-scroll")?.dataset.form === "stretch/3/");
+    await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+    assert.equal(await page.locator(".side").evaluate((column) => getComputedStyle(column).position), "static");
+    assert.equal(await page.locator(".side > .sheet-answer").count(), 0);
+    // A form that opens from the end of a long one is brought into sight.
+    await page.locator(".form").getByRole("button", { name: /A loan/ }).click();
+    await page.waitForFunction(() => {
+      const title = document.querySelector("#form-title").getBoundingClientRect();
+      return document.querySelector(".side-scroll").dataset.form === "stretch/3/0" && title.top >= 0 && title.bottom <= innerHeight;
+    });
+    await page.close();
+  });
+});
 
 /* ---------- What a page without a server has of its own ---------- */
 
 const openExample = (on) => on.locator(".templates button").last().click();
 const safeToo = (on, name) => on.locator(".verdict").getByRole("heading", { name, exact: true }).waitFor();
-const possible = "The money can last, with the right choices.";
+const possible = "Your money lasts if you choose well.";
 
 describe("plans without a server", () => {
   let context;
@@ -2462,7 +2513,7 @@ describe("the mathematics behind a plan", () => {
   });
 
   test("the logic says what her aunt has to promise, to the cent", async () => {
-    await visit("Tree");
+    await visit("This plan");
     await page.locator('[data-spot="n"]').click();
     await page.locator(".form").getByRole("radio", { name: helped, exact: true }).check();
     await visit("Mathematics");
@@ -2485,7 +2536,7 @@ describe("the mathematics behind a plan", () => {
     await open.getByText("With what your plan has in that part now, the whole is proved.").waitFor();
     // With one cent less than that from her aunt, it is not.
     for (const [amount, whole] of [["400.00", "not proved"], ["400.01", "proved"]]) {
-      await visit("Tree");
+      await visit("This plan");
       await page.locator('[data-spot="s2.1"]').click();
       await page.locator(".form").getByRole("button", { name: /Help from her aunt/ }).click();
       await page.locator(".form").getByLabel("How much?").fill(amount);
@@ -2537,7 +2588,7 @@ test("the page works when it is opened from the disk", { skip: !built_ && "engin
     await on.reload();
     await on.locator(".plans").getByText("From the disk", { exact: true }).click();
     await safeToo(on, possible);
-    for (const name of ["Compare", "Summary"]) {
+    for (const name of ["Best choice", "Summary"]) {
       await on.locator(".rainproof nav").getByRole("button", { name, exact: true }).click();
     }
     await on.locator(".dates tbody tr").first().waitFor();

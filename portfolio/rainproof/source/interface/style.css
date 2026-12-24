@@ -13,6 +13,8 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   margin-top: 1.5rem;
+  /* The site's header, which a column that sticks stays under */
+  --under-header: 4.25rem;
   color: var(--text-main);
   line-height: 1.5;
   overflow-wrap: break-word;
@@ -31,11 +33,15 @@
   /* The screens, and the name of the plan */
   nav { display: flex; flex-wrap: wrap; gap: 0.4rem; padding-bottom: 1rem; border-bottom: 1px solid var(--divider-color); }
   nav button[aria-current], nav button[aria-current]:hover:not(:disabled) { background: var(--electric-cyan); border-color: var(--electric-cyan); color: var(--on-accent); }
+  /* Two groups of tabs: the plan, and then, set apart by a thin line, the pages that show how the answers are got. */
+  nav .screen-group { display: flex; flex-wrap: wrap; gap: 0.4rem; min-inline-size: 0; }
+  nav .screen-group.behind { border-inline-start: 1px solid var(--divider-color); padding-inline-start: 0.4rem; }
+  nav .group-label { align-self: center; font-size: 0.8125rem; color: var(--text-muted); white-space: nowrap; }
   .screen { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); align-items: start; scroll-margin-top: 5rem; }
   .screen:focus { outline: none; }
   .screen.tree { grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); }
   .overview { grid-column: 1 / -1; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); }
-  .wide, .side { display: grid; gap: 1.25rem; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .wide, .side, .side-scroll { display: grid; gap: 1.25rem; min-width: 0; grid-template-columns: minmax(0, 1fr); }
   .panel { background: var(--panel-surface); border: 1px solid var(--panel-border); border-radius: var(--radius-md); padding: 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; }
   .verdict { min-height: 4.5rem; display: grid; gap: 0.25rem; align-content: start; }
   .verdict h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.25; }
@@ -394,11 +400,26 @@
   /* Hebrew and Arabic: the tree and the charts run from left to right, but their words do not. */
   [dir="rtl"] & :is(.canvas button, .tip) { direction: rtl; }
 
+  /* On a desktop that is wide and tall, the column of the form and the answers stays in place while the page scrolls. What
+   * does not fit in the window scrolls inside the column. The padding keeps a focus ring from being cut off. */
+  @media (min-width: 64.0625rem) and (min-height: 40rem) {
+    .side { display: flex; flex-direction: column; position: sticky; inset-block-start: var(--under-header); max-block-size: calc(100dvh - var(--under-header) - 0.5rem); }
+    .side-scroll { flex: 0 1 auto; min-block-size: 0; overflow-y: auto; padding: 0.375rem; margin: -0.375rem; }
+    .side > .sheet-answer { flex: none; }
+  }
   @media (max-width: 64rem) {
     .screen, .screen.tree, .overview { grid-template-columns: minmax(0, 1fr); }
     .canvas { height: 24rem; }
   }
   @media (max-width: 30rem) {
+    /* On a phone the tabs take two rows at most: the groups share their rows, and the label of the second group is
+     * read out but not shown. */
+    nav { gap: 0.25rem; }
+    nav .screen-group { display: contents; }
+    nav button { font-size: 0.875rem; padding-inline: 0.35rem; }
+    nav .screen-group.behind > button:first-of-type { position: relative; margin-inline-start: 0.3rem; }
+    nav .screen-group.behind > button:first-of-type::before { content: ""; position: absolute; inset-block: 0.3rem; inset-inline-start: -0.2rem; inline-size: 1px; background: var(--divider-color); }
+    nav .group-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
     .panel { padding: 0.875rem 0.7rem; }
     .list li { grid-template-columns: minmax(0, 1fr) auto; }
     .status { grid-column: 1 / -1; }

@@ -456,3 +456,25 @@ test("spoiled documents get the same first error", { skip: missing }, async () =
   assert.deepEqual(wrong.slice(0, 5), []);
   assert.ok(codes.size > 40, `only ${codes.size} kinds of answer`);
 });
+
+/** The words that FRIENDLY-PLAN.md, Task 8, replaced. The proof and the mathematics keep "final money" on purpose. */
+const replaced = [
+  "Tree", "Compare", "Checks", "Worst final money", "Average final money", "Average final money, rounded down",
+  "You can pay every bill on every branch.", "The money can last, with the right choices.",
+  "No choice makes the money last.", "From the worst to the best branch",
+];
+
+test("the plain words replace the old ones, outside the proof and the mathematics", () => {
+  const english = JSON.parse(readFileSync(new URL("../interface/text.en.json", import.meta.url), "utf8"));
+  const { proof, mathematics, ...rest } = english;
+  const left = [];
+  const walk = (value, path) => {
+    if (typeof value === "string") {
+      for (const old of replaced) if (value === old || value.includes(old)) left.push(`${path}: ${value}`);
+    } else if (value && typeof value === "object") {
+      for (const [key, inner] of Object.entries(value)) walk(inner, path ? `${path}.${key}` : key);
+    }
+  };
+  walk(rest, "");
+  assert.deepEqual(left, []);
+});
