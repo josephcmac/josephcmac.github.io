@@ -1,6 +1,6 @@
 // How easy the page is to use, measured by building one plan by the shortest route, on a desktop and on a phone at the
-// same time. The truth checks must always pass. Each target of FRIENDLY-PLAN.md is marked todo until its task is done,
-// and then the mark must come off. Its numbers are printed in the failure messages, so they can be read from there.
+// same time. The answers must be right, and the numbers must not get worse than the targets that the page was changed for.
+// The numbers are printed in the failure messages, so they can be read from there.
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import { chromium } from "playwright-core";
@@ -270,7 +270,7 @@ after(async () => {
 describe("Mira's plan, built by the shortest route", () => {
   const both = (name, value) => `${name}: desktop ${desktop[value]}, phone ${phone[value]}`;
 
-  // The targets of FRIENDLY-PLAN.md. Each fails until its task is done.
+  // The targets.
   test("the first useful button is above 600 px on a desktop", () => {
     assert.ok(desktop.firstButton < 600, `first useful button is ${desktop.firstButton} px down, want under 600`);
   });
@@ -280,7 +280,7 @@ describe("Mira's plan, built by the shortest route", () => {
   test("Mira's plan takes 20 clicks or fewer", () => {
     assert.ok(Math.max(desktop.clicks, phone.clicks) <= 20, both("clicks", "clicks"));
   });
-  test("no headline reports a fault while the plan is being typed", () => {
+  test("while the plan is being typed, the only alarm is one that is true", () => {
     // One alarm is no fault of typing but true. The sales of the stall end in May, and nothing else that comes in has
     // been entered yet, so at that moment the money does run out with every choice. The target was no alarm at all.
     const known = ["Whatever you choose, the money can run out."];

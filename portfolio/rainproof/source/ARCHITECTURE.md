@@ -74,6 +74,27 @@ the disk, the same script is loaded into the page and answers there.
 that the original's page would have sent. `mathematics`, `model` and `open` are new, and `complete` says whether a plan
 has everything that it needs. The answer is `{ ok: true, answer }` or `{ ok: false, problem: { code, place, found } }`.
 
+## The interface
+
+`App.tsx` holds the plan, asks the engine a moment after each change, and shows one screen. `plan.ts` has every change that
+can be made to a plan, without a browser. These parts make it easier to use, and each has a rule that must stay true:
+
+| Module | What it does | What must stay true |
+|---|---|---|
+| `quick.ts`, `Quick.tsx` | four questions that make a first plan | a bill or an answer without its amount is asked for, never dropped |
+| `Tree.tsx`, `Outline.tsx`, `treeFacts.ts` | the plan as a drawing or as a list | both say the same, part by part. The list comes first up to 64rem |
+| `Sheet.tsx`, `narrow.ts` | the form as a sheet at the bottom of a phone or a tablet | the page behind does not move, and "Done" stays in sight |
+| `Verdict.tsx` | the headline, what to do next, and the same headline beside the form | an answer about another plan, or about an older one, is never shown as if it were new |
+| `Trouble.tsx` | "Show me": the branch that goes wrong, and what would help | |
+| `mistakes.ts` | what is missing or wrong, and where | an empty field is not a mistake: it is reported once the person has left it |
+| `numbers.ts` | amounts as people write them: `1.100,50`, `1 100,50`, `€1100` | an amount that can be read in two ways is explained and not guessed |
+
+A bill or money in repeats every month to the end of the plan unless the form says once. When the end of the plan moves, the
+repeats that ended with it move too: otherwise a longer plan would have months without rent.
+
+All words are in `text.<language>.json`, with the same keys in each. `node tools/words.mjs` adds a new English text to the
+other nine, marked `⟦en⟧`, and `--check` fails while a mark is left.
+
 ## Markov decision process
 
 A plan is a finite Markov decision process whose graph is a tree. A choice is a state with one action for each option.
@@ -128,6 +149,8 @@ opened from the disk may not read files. Parts 4 to 8 come from `engine/proof-fi
 * A plan that gives a choice, an event or a loan a number of 9,007,199,254,740,991 or more is refused with `does-not-fit`.
   The original takes it. The page numbers them itself, from 1.
 * The interface speaks ten languages, and there is a seventh screen, *Mathematics*.
+* A plan can begin with four questions, and the tree is also a list. The answers have everyday names: what the original and
+  the proof call "final money" is "left at the end" there.
 
 ## Building and testing
 
@@ -135,6 +158,7 @@ opened from the disk may not read files. Parts 4 to 8 come from `engine/proof-fi
 npm ci                         once
 npm run build                  checks the types, and writes app.js, app.css and engine.js
 npm test                       every test
+node tools/words.mjs           adds new English texts to the other languages, marked; with --check it only looks
 node tools/join-lean.mjs       writes the files in lean/, after a change in Rainproof or in source/lean
 node tools/update-from-rainproof.mjs    takes over the example and the approved statements
 ```
@@ -152,6 +176,7 @@ where the variable `RAINPROOF` says, with its program built. Without it, those t
 | `lean` | nothing: Lean checks whole files, and its report must give the engine's answers |
 | `plan` | the interface's own functions |
 | `browser` | the page in Chrome, in ten languages, on a phone, with the keyboard, and from the disk |
+| `friendly` | nothing: it builds one plan by the shortest way, and counts clicks, scrolling and alarms, and measures the smallest text |
 
 `SEED` and `PLANS` give other random plans, and more of them.
 
@@ -160,3 +185,6 @@ where the variable `RAINPROOF` says, with its program built. Without it, those t
 The architecture, the core of the engine, the two mathematical modules, the added Lean lemmas and the review were done
 with Claude Opus 5.6. The ports that have an exact original to compare with, the styles, the translations and the pages
 were done with Claude Sonnet 5.6.
+
+The easier interface (the four questions, the list, the sheet, the plainer words and their translations) was planned,
+reviewed and corrected with Claude Opus 5.6 and written with Claude Haiku. No native speaker has checked its texts.

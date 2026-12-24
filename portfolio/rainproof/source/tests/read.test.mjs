@@ -457,7 +457,7 @@ test("spoiled documents get the same first error", { skip: missing }, async () =
   assert.ok(codes.size > 40, `only ${codes.size} kinds of answer`);
 });
 
-/** The words that FRIENDLY-PLAN.md, Task 8, replaced. The proof and the mathematics keep "final money" on purpose. */
+/** Words that plainer ones replaced. The proof and the mathematics keep "final money" on purpose. */
 const replaced = [
   "Tree", "Compare", "Checks", "Worst final money", "Average final money", "Average final money, rounded down",
   "You can pay every bill on every branch.", "The money can last, with the right choices.",
