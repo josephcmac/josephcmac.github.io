@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="כרטיס תצוגה מקדימה של האתר עבור José Manuel Rodríguez Caballero: סטטיסטיקה חישובית &amp; אימות פורמלי">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Rainproof | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="מתכנן לכסף ולהחלטות הפועל בדפדפן, עם תשובות ש-Lean 4 מוכיח במחשב האישי.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="כרטיס תצוגה מקדימה של האתר עבור José Manuel Rodríguez Caballero: סטטיסטיקה חישובית &amp; אימות פורמלי">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/project.css">
@@ -139,14 +140,22 @@
 <body>
     <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper project-page-wrapper" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="ניווט ראשי">
-                <div class="nav-settings">
-                    <a href="../../?lang=he" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=he" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="ניווט ראשי">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=he#services">שירותים</a></li>
+                        <li><a href="../../?lang=he#experience">ניסיון</a></li>
+                        <li><a href="../../?lang=he#portfolio" aria-current="true">תוכנה</a></li>
+                        <li><a href="../../?lang=he#blog">בלוג</a></li>
+                        <li><a href="../../?lang=he#publications">פרסומים</a></li>
+                        <li><a href="../../?lang=he#contact">יצירת קשר</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="הגדרות האתר">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">ערכת נושא</label>
                         <select id="theme-select">
                             <option value="light">בהיר</option>
@@ -154,12 +163,12 @@
                             <option value="system" selected>מערכת</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">שפה</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -170,25 +179,25 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card project-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="נתיב ניווט">
                     <a href="../../?lang=he#portfolio">&rarr; חזרה לתיק העבודות</a>
                 </nav>
 
-                <header class="project-header">
-                    <p class="project-kicker">תיק פיתוח תוכנה</p>
+                <header class="article-header">
                     <h1>Rainproof</h1>
-                    <p class="lead-text">
+                    <p class="article-meta">תיק פיתוח תוכנה</p>
+                    <p class="lead">
                         האם הכסף יחזיק מעמד? ציינו מה נכנס, מה יוצא ומה עשוי לקרות, וראו מה יקרה.
                     </p>
                 </header>
 
                 <noscript>
-                    <p class="body-text">
+                    <p class="text">
                         המתכנן זקוק ל-JavaScript. הטקסט שלהלן והקבצים ל-Lean אינם זקוקים לו.
                     </p>
                 </noscript>
@@ -201,11 +210,11 @@
                             <h2 class="section-title">בדיקת התשובות במחשב האישי עם Lean 4</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 עמוד זה מחשב את תשובותיו בדפדפן, ב-TypeScript. אין צורך לסמוך עליו. הקובץ שהוא כותב כולל את כל מה ש-Lean זקוק לו: ההגדרות והמשפטים של Rainproof, התוכנית כנתונים, ומשפט לכל תשובה. הוא אינו מייבא דבר. Lean בודק כל הוכחה במחשב האישי, והתוכנית נשארת שם.
                             </p>
-                            <ol class="project-steps">
+                            <ol>
                                 <li>
                                     התקנת Lean, פעם אחת. המתקין שלו נקרא elan, ו<a href="https://lean-lang.org/install/manual" rel="noreferrer">פרויקט Lean מסביר אותו</a>. ב-Linux וב-macOS, בטרמינל:
                                     <pre tabindex="0"><code>curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
@@ -278,10 +287,10 @@ The lative logic of the plan
 …</code></pre>
                                 </li>
                             </ol>
-                            <p class="body-text">
+                            <p>
                                 במחשב נייד, זה לקח כחצי דקה ו-1.6 GB זיכרון. לתוכנית עם ענפים רבים לוקח יותר זמן.
                             </p>
-                            <p class="body-text">
+                            <p>
                                 <strong>קבצים של אנשים אחרים.</strong> Lean יכול להריץ תוכניות בזמן בדיקת קובץ. אם מישהו שולח קובץ הוכחה, פותחים אותו קודם במסך “הוכחה”. העמוד כותב את הקובץ מחדש מהתוכנית שבשורתו האחרונה, ומציין אם שניהם זהים.
                             </p>
                         </div>
@@ -292,8 +301,8 @@ The lative logic of the plan
                             <h2 class="section-title">תוכנית היא תהליך החלטה מרקובי</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 בחלק מנקודות התוכנית מחליטים, ובאחרות המקרה מחליט. כך התוכנית הופכת לתהליך החלטה מרקובי בעל מספר סופי של צעדים.
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="תוכנית כתהליך החלטה">
@@ -315,24 +324,24 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>המדיניות הטובה ביותר, באינדוקציה לאחור</h3>
-                            <p class="body-text">
+                            <p>
                                 Rainproof עובר על התוכנית מהסופים אל היום, ועובד עם שברים מדויקים. כאשר <var>V</var> הוא שווי המצב:
                             </p>
                             <p class="project-formula">
                                 <var>V</var>(סוף) = התגמול שלו<br> <var>V</var>(אירוע) = הממוצע של <var>V</var> על התוצאות, לפי הסתברותן<br> <var>V</var>(בחירה) = ה-<var>V</var> הגבוה ביותר מבין האפשרויות
                             </p>
-                            <p class="body-text">אפשר לבקש ארבעה דברים:</p>
-                            <ul class="project-list">
+                            <p>אפשר לבקש ארבעה דברים:</p>
+                            <ul>
                                 <li><strong>הבטוחה ביותר:</strong> הכסף הסופי הגבוה ביותר במקרה הגרוע. כאן המקרה נחשב ליריב, ולכן אירוע שווה כמו התוצאה הגרועה שבו.</li>
                                 <li><strong>העשירה ביותר:</strong> הממוצע הגבוה ביותר של הכסף הסופי ושל שווי המשאלות שלך, מבין המדיניות שבהן הכסף לעולם אינו אוזל.</li>
                                 <li><strong>הכי הרבה זמן פנוי:</strong> מספר השעות הנמוך ביותר של עבודה בשכר ולימודים, מבין אותן מדיניות.</li>
                                 <li><strong>הסיכון הנמוך ביותר:</strong> הסיכוי הנמוך ביותר שהכסף יאזל.</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 מדיניות שמפרה אחד מההכרחיים שלך אינה נחשבת לעולם. Lean מוכיח שמדיניות שנמצאה כך היא הטובה ביותר. המשפט <code>best_some</code> קובע זאת לכל תוכנית, והקובץ על התוכנית שלך קובע זאת שוב לגבי כל מטרה, עם המספרים שלך.
                             </p>
                             <h3>חוות דעת שנייה</h3>
-                            <p class="body-text">
+                            <p>
                                 המסך “מתמטיקה” מפרט את המצבים ואת שווי כל אחד. הוא גם כותב את התהליך בשפת PRISM, עבור <a href="https://www.stormchecker.org" rel="noreferrer">Storm</a>, בודק מודלים שאנשים אחרים פיתחו. עבור 1,000 תוכניות אקראיות, מה שהעמוד הזה עונה הוא בדיוק מה ש-Storm ענה. לתוכניות אלה לא הייתה ריבית על יתרת הבנק ולא מדרגות מס, משום שהמספרים של בודק מודלים אינם יכולים לאחסן אותם במדויק.
                             </p>
                         </div>
@@ -343,8 +352,8 @@ The lative logic of the plan
                             <h2 class="section-title">הלוגיקה הלאטיבית של תוכנית</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 בלוגיקה לאטיבית, חלקי הלוגיקה נבנים בסדר קבוע, כל אחד מתוך אלה שלפניו. חתימות נותנות מונחים, משפטים מדברים על מונחים, ורק אז משפט אחד נובע מאחרים. מונחים נכנסים למשפטים ואינם חוזרים לאחור. Patrik Eklund, Ulrich Höhle ו-Jari Kortelainen כותבים לוגיקה כזו כטופל (Sign, <var>C</var>, Θ, <var>D</var>, Sen, Mod, Φ, <var>L</var>, ⊢, ⊨) [1]. כל תוכנית נותנת אחת כזו:
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="חלקי הלוגיקה">
@@ -370,23 +379,23 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>מה משמעות התשובות</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li><strong>מה שלא תבחר</strong> פירושו שהמשפט מוכח.</li>
                                 <li><strong>עם הבחירות הנכונות</strong> פירושו שכישלונו אינו מוכח.</li>
                                 <li><strong>בטוח להוציא</strong> הוא עד כמה מגיע ערך האמת של “הכסף לעולם אינו אוזל”. עבור אנה בעזרת דודתה, זה עד €49.99, ולא אגורה יותר.</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 כאשר בחירות נראות לך דומות, ללוגיקה יש כלל נוסף, לפי מקרים: מה שמוכח לכל דרך בחירה בהן הוא מוכח.
                             </p>
                             <h3>תוכניות שכמה אנשים מכינים</h3>
-                            <p class="body-text">
+                            <p>
                                 אנה עובדת כעצמאית, ומשאירה לדודתה להחליט מה קורה אם הלקוח אינו משלם. החלק הזה הוא קצה פתוח, משתנה של הלוגיקה. הלוגיקה קובעת בדיוק מה הדודה צריכה להבטיח. €400.01 ב-30 באפריל מספיקים, ו-€400.00 אינם מספיקים. המשפט <code>parts_exact</code> קובע שרשימת הבטחות כזו תמיד מדויקת: לא חסרה בה אף אחת, ואף אחת אינה דורשת יותר ממה שהתוכנית צריכה. זוהי אחת משתי הדרכים לחבר מערכת של מערכות ב-[2]: מונחים תופסים את מקומם של המשתנים. המסך “מתמטיקה” מכין את הרשימה לכל חלק בתוכנית שלך.
                             </p>
                             <h3>מקורות</h3>
-                            <p class="reference-block">
+                            <p>
                                 [1] P. Eklund, U. Höhle ו-J. Kortelainen, <cite>The fundamentals of lative logic</cite>. מצגת, הסמינר ה-35 של Linz בתורת הקבוצות המעורפלות, לינץ, פברואר 2014.
                             </p>
-                            <p class="reference-block">
+                            <p>
                                 [2] P. Eklund ו-J. Kortelainen, <cite>Two approaches to System-of-Systems from Lative Logic point of view</cite>. Procedia Computer Science 119 (2017), 16–21. <a href="https://doi.org/10.1016/j.procs.2017.11.155" rel="noreferrer">doi:10.1016/j.procs.2017.11.155</a>
                             </p>
                         </div>
@@ -397,25 +406,25 @@ The lative logic of the plan
                             <h2 class="section-title">מה מוכח ומה לא</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <h3>מוכח ב-Lean, לכל תוכנית</h3>
-                            <p class="body-text">
+                            <p>
                                 המשפטים הללו עוסקים בהגדרות של Rainproof ב-Lean, וכולם נמצאים בקבצים שלמעלה.
                             </p>
-                            <ul class="project-list">
+                            <ul>
                                 <li>כל תשובה פירושה מה שהיא אומרת. למשל, התשובה היא שהכסף לעולם אינו אוזל בדיוק כאשר הוא נשאר מעל הגבול שלך, או בשוויון, בכל יום ובכל ענף.</li>
                                 <li>המדיניות הטובה ביותר לכל מטרה היא הטובה ביותר, גם כאשר בחירות נראות דומות.</li>
                                 <li>כללי הלוגיקה מוכיחים רק את מה שנכון. במקום שבו אין חלק פתוח, הם מוכיחים את כולו, ובמקום שבו יש, הם מוכיחים כל מה שנובע מההבטחות לגביו.</li>
                                 <li>תוכנית ששומרים ופותחים שוב היא אותה תוכנית.</li>
                             </ul>
                             <h3>נבדק, אך לא הוכח</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>שה-TypeScript של עמוד זה עושה את אותו הדבר כמו ההגדרות הללו. הוא הושווה לתוכנית המקורית, המריצה אותן, על אלפי תוכניות אקראיות, ולא נמצא הבדל.</li>
                                 <li>שהעמוד מבין את מה שמקלידים, ומציג את התשובות כפי שהן.</li>
                                 <li>התרשים, רשימת התאריכים, העדכון החודשי והשינויים ש“הראה לי” מציע.</li>
                             </ul>
                             <h3>תלוי בך</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>שהמספרים שלך נכונים, ושהחיים הולכים לפי התוכנית שלך. Rainproof אינו ייעוץ פיננסי.</li>
                             </ul>
                         </div>
@@ -426,18 +435,18 @@ The lative logic of the plan
                             <h2 class="section-title">איך הוא בנוי</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <p class="lead-text">
                                 שרטטו את הכסף ואת התוכניות כעץ: מה אפשר לבחור, ומה עשוי לקרות. Rainproof אומר מה התוכנית מבטיחה ואילו בחירות הן הטובות ביותר, וכותב קובץ שבעזרתו Lean 4 מוכיח את התשובות במחשב האישי.
                             </p>
-                            <ul class="project-meta" role="list" aria-label="ממה הוא עשוי">
+                            <ul class="inline-list" role="list" aria-label="ממה הוא עשוי">
                                 <li>TypeScript</li>
                                 <li>Lean 4</li>
                                 <li>תהליך החלטה מרקובי</li>
                                 <li>לוגיקה לאטיבית</li>
                                 <li>פועל בדפדפן, ללא שרת</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 Rainproof המקורי הוא תוכנה ב-Lean 4 שמשיבה לעמוד שלה מהמחשב האישי. לגרסה זו אין תוכנה כזו. התשובות שלה מחושבות בידי העמוד, וזקוקים ל-Lean רק כדי להוכיח אותן.
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="חלקי התוכנה">
@@ -468,10 +477,10 @@ The lative logic of the plan
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="body-text">
+                            <p>
                                 דבר אחד חסר כאן: המקור יכול לבקש מהבנק המרכזי האירופי שערי חליפין חדשים. עמוד זה כולל את שערי יום אחד, ואפשר להזין שערים אחרים.
                             </p>
-                            <div class="pub-links">
+                            <div class="links">
                                 <a href="https://github.com/josephcmac/josephcmac.github.io/tree/main/portfolio/rainproof/source" rel="noreferrer">קוד המקור</a> <a href="LICENSE">רישיון: Apache 2.0</a> <a href="THIRD-PARTY.txt">רישיונות הספריות</a>
                             </div>
                         </div>
@@ -485,14 +494,18 @@ The lative logic of the plan
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a> · <a href="../../terms/index.he.html">תנאי שימוש</a></p>
-            <a href="#top" class="back-to-top">חזרה לראש העמוד &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=he#contact">יצירת קשר</a></li>
+                <li><a href="../../terms/index.he.html">תנאי שימוש</a></li>
+                <li><a href="#top">חזרה לראש העמוד &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
     <script src="app.js" defer></script>
     <script src="../../assets/js/sections.js" defer></script>
-    <script src="../../assets/js/brownian.js" defer></script>
     <script src="../../assets/js/i18n.js"></script>
 </body>
 </html>

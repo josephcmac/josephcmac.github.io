@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Vorschaukarte der Website von José Manuel Rodríguez Caballero: Computergestützte Statistik &amp; Formale Verifikation">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Beratung in Mathematik, Statistik und Informatik, einschließlich formaler Verifikation.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Nutzungsbedingungen | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="Die Bedingungen für die Nutzung dieser Website, ihrer Programme und Dateien: keine Beratung, keine Gewährleistung, Haftungsbeschränkungen, Datenschutz und Lizenzen.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="Vorschaukarte der Website von José Manuel Rodríguez Caballero: Computergestützte Statistik &amp; Formale Verifikation">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Beratung in Mathematik, Statistik und Informatik, einschließlich formaler Verifikation.">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/project.css">
@@ -138,14 +139,22 @@
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
     <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Hauptnavigation">
-                <div class="nav-settings">
-                    <a href="../?lang=de" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../?lang=de" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Hauptnavigation">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=de#services">Leistungen</a></li>
+                        <li><a href="../?lang=de#experience">Erfahrung</a></li>
+                        <li><a href="../?lang=de#portfolio">Software</a></li>
+                        <li><a href="../?lang=de#blog">Blog</a></li>
+                        <li><a href="../?lang=de#publications">Veröffentlichungen</a></li>
+                        <li><a href="../?lang=de#contact">Kontakt</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Website-Einstellungen">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">Design</label>
                         <select id="theme-select">
                             <option value="light">Hell</option>
@@ -153,12 +162,12 @@
                             <option value="system" selected>System</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">Sprache</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -169,54 +178,54 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card project-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="Navigationspfad">
                     <a href="../?lang=de">&larr; Zurück zur Startseite</a>
                 </nav>
 
-                <header class="project-header">
+                <header class="article-header">
                     <h1>Nutzungsbedingungen</h1>
-                    <p class="lead-text">Diese Bedingungen gelten für diese Website, ihre Programme und die Dateien, die Sie von ihr herunterladen können. Sie gelten insbesondere für Rainproof, den Planer im Portfolio.</p>
-                    <p class="body-text">Zuletzt geändert am 24. Dezember 2026</p>
+                    <p class="article-meta">Zuletzt geändert am 24. Dezember 2026</p>
+                    <p class="lead">Diese Bedingungen gelten für diese Website, ihre Programme und die Dateien, die Sie von ihr herunterladen können. Sie gelten insbesondere für Rainproof, den Planer im Portfolio.</p>
                 </header>
 
-                <div class="project-about">
-                    <h2 class="terms-heading">1. Zustimmung</h2>
-                    <p class="body-text">José Manuel Rodríguez Caballero („ich“) betreibt diese Website als persönliche Seite, kostenlos. Mit der Nutzung eines ihrer Programme oder einer heruntergeladenen Datei akzeptieren Sie diese Bedingungen. Wenn Sie sie nicht akzeptieren, nutzen Sie bitte die Programme oder Dateien nicht.</p>
+                <div class="terms prose">
+                    <h2>1. Zustimmung</h2>
+                    <p>José Manuel Rodríguez Caballero („ich“) betreibt diese Website als persönliche Seite, kostenlos. Mit der Nutzung eines ihrer Programme oder einer heruntergeladenen Datei akzeptieren Sie diese Bedingungen. Wenn Sie sie nicht akzeptieren, nutzen Sie bitte die Programme oder Dateien nicht.</p>
 
-                    <h2 class="terms-heading">2. Keine Beratung</h2>
-                    <p class="body-text">Rainproof ist eine Demonstration für Forschung und Lehre. Nichts auf dieser Website ist Finanz-, Anlage-, Steuer-, Rechts- oder sonstige professionelle Beratung, und die Nutzung macht Sie nicht zu meinem Kunden.</p>
-                    <p class="body-text">Stützen Sie eine Entscheidung über Geld, Arbeit oder Schulden nicht allein auf Rainproof. Fragen Sie eine qualifizierte Fachperson, die Ihre Lage und das Recht an Ihrem Wohnort kennt.</p>
+                    <h2>2. Keine Beratung</h2>
+                    <p>Rainproof ist eine Demonstration für Forschung und Lehre. Nichts auf dieser Website ist Finanz-, Anlage-, Steuer-, Rechts- oder sonstige professionelle Beratung, und die Nutzung macht Sie nicht zu meinem Kunden.</p>
+                    <p>Stützen Sie eine Entscheidung über Geld, Arbeit oder Schulden nicht allein auf Rainproof. Fragen Sie eine qualifizierte Fachperson, die Ihre Lage und das Recht an Ihrem Wohnort kennt.</p>
 
-                    <h2 class="terms-heading">3. Was Rainproof sagen kann und was nicht</h2>
-                    <ul class="project-list">
+                    <h2>3. Was Rainproof sagen kann und was nicht</h2>
+                    <ul>
                         <li>Seine Antworten hängen davon ab, was Sie eingeben. Ist ein Betrag, ein Datum oder eine Wahrscheinlichkeit falsch oder fehlt, kann die Antwort ebenfalls falsch sein.</li>
                         <li>Es ist ein vereinfachtes Bild des wirklichen Lebens. Seine Regeln für Steuern, Kredite, Gebühren und Wechselkurse lassen Dinge aus, und die Kurse können veraltet sein.</li>
                         <li>„Bewiesen“ bedeutet, dass eine Aussage aus den Definitionen von Rainproof und aus Ihren Zahlen folgt. Es bedeutet nicht, dass die Ereignisse so eintreten werden oder dass der Plan zu Ihnen passt.</li>
                         <li>Die Antworten im Browser werden von einem TypeScript-Programm berechnet, das getestet, aber nicht bewiesen ist. Es kann Fehler enthalten.</li>
                     </ul>
 
-                    <h2 class="terms-heading">4. Ihre Verantwortung</h2>
-                    <ul class="project-list">
+                    <h2>4. Ihre Verantwortung</h2>
+                    <ul>
                         <li>Prüfen, was Sie eingeben und was Sie mit den Antworten tun.</li>
                         <li>Kopien Ihrer Pläne aufbewahren. Der Browser kann sie verlieren.</li>
                         <li>Was Sie auf Ihrem eigenen Computer installieren und ausführen. Lean kann beim Prüfen einer Datei Programme ausführen, daher prüfen Sie keine Datei von jemandem, dem Sie nicht vertrauen.</li>
                     </ul>
 
-                    <h2 class="terms-heading">5. Keine Garantien</h2>
-                    <p class="body-text"><strong>Ich gebe keine Garantien in Bezug auf die Artefakte oder die Informationen auf dieser Website. Zu den Artefakten gehören ihre Programme, ihr Quellcode, Beweise, Lean-Dateien und andere Downloads. Zu den Informationen gehören ihre Artikel, Beispiele, Abbildungen und Antworten. Alles wird „wie besehen“ und „wie verfügbar“ bereitgestellt. Soweit das Gesetz es zulässt, gebe ich keinerlei Gewährleistung, ausdrücklich oder stillschweigend, einschließlich dafür, dass sie korrekt, vollständig, aktuell, fehlerfrei, jederzeit verfügbar oder marktgängig sind („Marktgängigkeit“), für einen bestimmten Zweck geeignet sind oder frei von Rechtsverletzungen an den Rechten anderer.</strong></p>
+                    <h2>5. Keine Garantien</h2>
+                    <p><strong>Ich gebe keine Garantien in Bezug auf die Artefakte oder die Informationen auf dieser Website. Zu den Artefakten gehören ihre Programme, ihr Quellcode, Beweise, Lean-Dateien und andere Downloads. Zu den Informationen gehören ihre Artikel, Beispiele, Abbildungen und Antworten. Alles wird „wie besehen“ und „wie verfügbar“ bereitgestellt. Soweit das Gesetz es zulässt, gebe ich keinerlei Gewährleistung, ausdrücklich oder stillschweigend, einschließlich dafür, dass sie korrekt, vollständig, aktuell, fehlerfrei, jederzeit verfügbar oder marktgängig sind („Marktgängigkeit“), für einen bestimmten Zweck geeignet sind oder frei von Rechtsverletzungen an den Rechten anderer.</strong></p>
 
-                    <h2 class="terms-heading">6. Haftung</h2>
-                    <p class="body-text"><strong>Soweit das Gesetz es zulässt, hafte ich nicht für Verluste oder Schäden, die aus der Nutzung dieser Website, ihrer Programme oder Dateien entstehen oder daraus, dass sie nicht genutzt werden können. Dazu gehören verlorenes Geld, Einkommen, Chancen oder Daten, Steuern, Gebühren, Strafen und Entscheidungen, die aufgrund einer Antwort getroffen wurden.</strong></p>
-                    <p class="body-text">Diese Bedingungen schließen keine Haftung aus und beschränken sie nicht, die das Gesetz nicht ausschließen oder beschränken lässt, etwa für Betrug, Vorsatz, grobe Fahrlässigkeit oder grobes Verschulden oder für Tod oder Körper- oder seelische Schäden. Ihre Rechte als Verbraucher bleiben bestehen.</p>
+                    <h2>6. Haftung</h2>
+                    <p><strong>Soweit das Gesetz es zulässt, hafte ich nicht für Verluste oder Schäden, die aus der Nutzung dieser Website, ihrer Programme oder Dateien entstehen oder daraus, dass sie nicht genutzt werden können. Dazu gehören verlorenes Geld, Einkommen, Chancen oder Daten, Steuern, Gebühren, Strafen und Entscheidungen, die aufgrund einer Antwort getroffen wurden.</strong></p>
+                    <p>Diese Bedingungen schließen keine Haftung aus und beschränken sie nicht, die das Gesetz nicht ausschließen oder beschränken lässt, etwa für Betrug, Vorsatz, grobe Fahrlässigkeit oder grobes Verschulden oder für Tod oder Körper- oder seelische Schäden. Ihre Rechte als Verbraucher bleiben bestehen.</p>
 
-                    <h2 class="terms-heading">7. Ihre Rechte an Ihrem Wohnort</h2>
-                    <p class="body-text">Menschen in vielen Ländern nutzen diese Website. Was auch immer diese Bedingungen sagen, Sie behalten jedes Recht, das das Recht des Ortes, an dem Sie wohnen, Ihnen gibt und das ein Vertrag nicht nehmen kann. Insbesondere:</p>
-                    <ul class="project-list">
+                    <h2>7. Ihre Rechte an Ihrem Wohnort</h2>
+                    <p>Menschen in vielen Ländern nutzen diese Website. Was auch immer diese Bedingungen sagen, Sie behalten jedes Recht, das das Recht des Ortes, an dem Sie wohnen, Ihnen gibt und das ein Vertrag nicht nehmen kann. Insbesondere:</p>
+                    <ul>
                         <li><strong>Kanada</strong>: Ihre Rechte nach dem Verbraucherrecht Ihrer Provinz oder Ihres Territoriums bleiben bestehen. In Québec schließt hier nichts meine Haftung für Körper- oder seelische Schäden oder für vorsätzliches oder grob fahrlässiges Verschulden aus.</li>
                         <li><strong>Vereinigte Staaten</strong>: Ihre Rechte nach Bundesrecht und dem Recht Ihres Bundesstaates, auf die nicht verzichtet werden kann, bleiben bestehen.</li>
                         <li><strong>Europäische Union</strong>: Ihre Rechte nach dem Verbraucher-, Datenschutz- und Produkthaftungsrecht bleiben bestehen, und Sie können sich auf das zwingende Recht des Landes berufen, in dem Sie wohnen, und dort vor Gericht gehen.</li>
@@ -226,35 +235,39 @@
                         <li><strong>Neuseeland</strong>: Wo der Consumer Guarantees Act 1993 und der Fair Trading Act 1986 gelten, nimmt nichts hier Ihnen die Rechte daraus.</li>
                     </ul>
 
-                    <h2 class="terms-heading">8. Datenschutz</h2>
-                    <p class="body-text">Ihre Pläne sowie Einstellungen wie Sprache und Darstellung werden in Ihrem eigenen Browser gespeichert. Die Website sendet sie weder an mich noch an sonst jemanden. Sie hat keine Konten, keine Werbung und keine Analyse-Tools. Um das Gespeicherte zu löschen, löschen Sie die Daten dieser Website in Ihrem Browser.</p>
-                    <p class="body-text">Die Website wird auf GitHub Pages gehostet. Wie jeder Hoster erhält GitHub technische Daten zu jedem Aufruf, etwa Ihre IP-Adresse, und verarbeitet sie gemäß <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">seiner eigenen Datenschutzerklärung</a>.</p>
-                    <p class="body-text">Ich biete keinen Support für diese Website oder ihre Programme an; bitte schreiben Sie mir deshalb nicht dazu. Die öffentliche E-Mail-Adresse auf der Startseite dient akademischen Anfragen, Zusammenarbeit und Arbeitsangeboten. Die einzigen anderen Gründe, <a href="../?lang=de#contact">mir zu schreiben</a>, sind rechtlicher Natur: eine Anfrage zu Ihren personenbezogenen Daten oder ein Fehler über eine Person, eine Veröffentlichung oder ein Produkt.</p>
-                    <p class="body-text">Wenn Sie mir schreiben, bin ich für die personenbezogenen Daten in Ihrer Nachricht verantwortlich, und ich verwende sie nur, um das Anliegen zu bearbeiten. Die Grundlage dafür ist mein berechtigtes Interesse. Ich lösche Ihre Nachricht und Ihre E-Mail-Adresse, sobald die Angelegenheit erledigt ist. Ich bewahre sie länger nur auf, wenn Sie mich persönlich kontaktieren, etwa um mir Arbeit anzubieten, und dann nur so lange, wie dieser Kontakt es erfordert. Auch mein E-Mail-Anbieter verarbeitet sie, und sie können außerhalb Ihres Landes gespeichert werden.</p>
-                    <p class="body-text">Je nach Wohnort können Sie verlangen, dass die personenbezogenen Daten, die ich über Sie habe, Ihnen kopiert, berichtigt oder gelöscht werden, oder der Verarbeitung widersprechen. Sie können sich außerdem bei der Datenschutzbehörde Ihres Landes beschweren.</p>
+                    <h2>8. Datenschutz</h2>
+                    <p>Ihre Pläne sowie Einstellungen wie Sprache und Darstellung werden in Ihrem eigenen Browser gespeichert. Die Website sendet sie weder an mich noch an sonst jemanden. Sie hat keine Konten, keine Werbung und keine Analyse-Tools. Um das Gespeicherte zu löschen, löschen Sie die Daten dieser Website in Ihrem Browser.</p>
+                    <p>Die Website wird auf GitHub Pages gehostet. Wie jeder Hoster erhält GitHub technische Daten zu jedem Aufruf, etwa Ihre IP-Adresse, und verarbeitet sie gemäß <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">seiner eigenen Datenschutzerklärung</a>.</p>
+                    <p>Ich biete keinen Support für diese Website oder ihre Programme an; bitte schreiben Sie mir deshalb nicht dazu. Die öffentliche E-Mail-Adresse auf der Startseite dient akademischen Anfragen, Zusammenarbeit und Arbeitsangeboten. Die einzigen anderen Gründe, <a href="../?lang=de#contact">mir zu schreiben</a>, sind rechtlicher Natur: eine Anfrage zu Ihren personenbezogenen Daten oder ein Fehler über eine Person, eine Veröffentlichung oder ein Produkt.</p>
+                    <p>Wenn Sie mir schreiben, bin ich für die personenbezogenen Daten in Ihrer Nachricht verantwortlich, und ich verwende sie nur, um das Anliegen zu bearbeiten. Die Grundlage dafür ist mein berechtigtes Interesse. Ich lösche Ihre Nachricht und Ihre E-Mail-Adresse, sobald die Angelegenheit erledigt ist. Ich bewahre sie länger nur auf, wenn Sie mich persönlich kontaktieren, etwa um mir Arbeit anzubieten, und dann nur so lange, wie dieser Kontakt es erfordert. Auch mein E-Mail-Anbieter verarbeitet sie, und sie können außerhalb Ihres Landes gespeichert werden.</p>
+                    <p>Je nach Wohnort können Sie verlangen, dass die personenbezogenen Daten, die ich über Sie habe, Ihnen kopiert, berichtigt oder gelöscht werden, oder der Verarbeitung widersprechen. Sie können sich außerdem bei der Datenschutzbehörde Ihres Landes beschweren.</p>
 
-                    <h2 class="terms-heading">9. Artikel, Namen und Links</h2>
-                    <p class="body-text">Meinungen auf dieser Website sind meine eigenen. Sie entsprechen nicht denen der Universität Porto oder einer anderen Organisation.</p>
-                    <p class="body-text">Lean, Storm und andere Produkte gehören ihren Eigentümern, die diese Website nicht unterstützt haben. Ich bin nicht verantwortlich für Inhalte anderer Websites, auf die sie verlinkt.</p>
+                    <h2>9. Artikel, Namen und Links</h2>
+                    <p>Meinungen auf dieser Website sind meine eigenen. Sie entsprechen nicht denen der Universität Porto oder einer anderen Organisation.</p>
+                    <p>Lean, Storm und andere Produkte gehören ihren Eigentümern, die diese Website nicht unterstützt haben. Ich bin nicht verantwortlich für Inhalte anderer Websites, auf die sie verlinkt.</p>
 
-                    <h2 class="terms-heading">10. Lizenzen</h2>
-                    <p class="body-text">Der eigene Code der Website steht unter der <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/LICENSE">MIT License</a>. Rainproof, einschließlich seiner Lean-Dateien, steht unter der <a href="../portfolio/rainproof/LICENSE">Apache License 2.0</a>, und die darin enthaltenen Bibliotheken stehen unter <a href="../portfolio/rainproof/THIRD-PARTY.txt">eigenen Lizenzen</a>. Diese Bedingungen nehmen Ihnen keines der Rechte, die diese Lizenzen Ihnen geben.</p>
+                    <h2>10. Lizenzen</h2>
+                    <p>Der eigene Code der Website steht unter der <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/LICENSE">MIT License</a>. Rainproof, einschließlich seiner Lean-Dateien, steht unter der <a href="../portfolio/rainproof/LICENSE">Apache License 2.0</a>, und die darin enthaltenen Bibliotheken stehen unter <a href="../portfolio/rainproof/THIRD-PARTY.txt">eigenen Lizenzen</a>. Diese Bedingungen nehmen Ihnen keines der Rechte, die diese Lizenzen Ihnen geben.</p>
 
-                    <h2 class="terms-heading">11. Anwendbares Recht, Änderungen und Gültigkeit</h2>
-                    <p class="body-text">Für diese Bedingungen gilt das Recht von Québec und das anwendbare Bundesrecht Kanadas. Wenn Sie Verbraucher sind, behalten Sie zudem den Schutz des zwingenden Rechts des Landes, in dem Sie wohnen, und können dort vor Gericht gehen.</p>
-                    <p class="body-text">Ich kann diese Bedingungen ändern. Das Datum oben zeigt, wann sie zuletzt geändert wurden; die Fassung auf dieser Seite gilt ab dann für die Nutzung. Ist ein Teil dieser Bedingungen unwirksam, gilt der Rest weiter.</p>
+                    <h2>11. Anwendbares Recht, Änderungen und Gültigkeit</h2>
+                    <p>Für diese Bedingungen gilt das Recht von Québec und das anwendbare Bundesrecht Kanadas. Wenn Sie Verbraucher sind, behalten Sie zudem den Schutz des zwingenden Rechts des Landes, in dem Sie wohnen, und können dort vor Gericht gehen.</p>
+                    <p>Ich kann diese Bedingungen ändern. Das Datum oben zeigt, wann sie zuletzt geändert wurden; die Fassung auf dieser Seite gilt ab dann für die Nutzung. Ist ein Teil dieser Bedingungen unwirksam, gilt der Rest weiter.</p>
                 </div>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>Gehostet bei</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Nach oben &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Gehostet bei</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Beratung in Mathematik, Statistik und Informatik, einschließlich formaler Verifikation.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=de#contact">Kontakt</a></li>
+                <li><a href="../terms/index.de.html" aria-current="page">Nutzungsbedingungen</a></li>
+                <li><a href="#top">Nach oben &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
     <script src="../assets/js/sections.js" defer></script>
-    <script src="../assets/js/brownian.js" defer></script>
     <script src="../assets/js/i18n.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.fr.html">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="theme-color" content="#ffffff">
     <script>
         (() => {
             'use strict';
@@ -28,7 +28,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -57,31 +57,10 @@
             }, { once: true });
         })();
     </script>
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
-    <style>
-        .detail-entry {
-            margin: 1.5rem 0;
-            padding: 1.25rem;
-            border: 1px solid rgba(128, 148, 180, 0.3);
-            border-radius: 8px;
-            scroll-margin-top: 1rem;
-        }
-
-        .detail-entry h3 {
-            margin-top: 0;
-        }
-
-        .detail-entry p {
-            max-width: 78ch;
-            line-height: 1.65;
-        }
-
-        .detail-entry .citation-list {
-            margin-bottom: 0;
-        }
-    </style>
-    <script src="../../assets/js/brownian.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/blog.css">
     <!-- Open Graph and social sharing -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
@@ -111,14 +90,23 @@
 </head>
 <body>
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
 
-    <div class="page-wrapper directory-wide" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Navigation principale">
-                <div class="nav-settings">
-                    <a href="../../?lang=fr" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=fr" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navigation principale">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=fr#services">Services</a></li>
+                        <li><a href="../../?lang=fr#experience">Expérience</a></li>
+                        <li><a href="../../?lang=fr#portfolio">Logiciels</a></li>
+                        <li><a href="../../?lang=fr#blog" aria-current="true">Blog</a></li>
+                        <li><a href="../../?lang=fr#publications">Publications</a></li>
+                        <li><a href="../../?lang=fr#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Paramètres du site">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">Thème</label>
                         <select id="theme-select">
                             <option value="light">Clair</option>
@@ -126,12 +114,12 @@
                             <option value="system" selected>Système</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">Langue</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -142,11 +130,11 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card blog-article">
+            <article>
                 <nav class="article-breadcrumb" aria-label="Fil d'Ariane">
                     <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits de terrain</a>
                 </nav>
@@ -154,18 +142,16 @@
                     <h1>Cornwall &amp; Hurd (2016)&nbsp;: expériences sur l'acidification des océans</h1>
                     <p class="article-meta">
                         <span>Par <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span aria-hidden="true">&middot;</span>
                         <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
                     </p>
+                    <aside class="disclaimer-box" role="note" aria-label="Note de portée">
+                        <p>Cette page décrit l'audit et le problème de plan qu'il documente. Elle oriente le lecteur vers les publications citées sans les remplacer. Le répertoire reflète une compilation personnelle destinée à la discussion scientifique et pédagogique.</p>
+                    </aside>
                 </header>
 
-                <aside class="disclaimer-box" role="note" aria-label="Note de portée">
-                    <p>Cette page décrit l'audit et le problème de plan qu'il documente. Elle oriente le lecteur vers les publications citées sans les remplacer. Le répertoire reflète une compilation personnelle destinée à la discussion scientifique et pédagogique.</p>
-                </aside>
-
-                <section class="directory-section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading">Audit et critique</h2>
-                    <section class="detail-entry" id="cornwall-hurd-2016">
+                <section class="section" id="study-details" aria-labelledby="study-details-heading">
+                    <h2 id="study-details-heading" class="section-title">Audit et critique</h2>
+                    <section class="section-body prose" id="cornwall-hurd-2016">
                         <p><strong>Audit.</strong> La revue a évalué 465 études sur l'acidification des océans publiées entre 1993 et 2014, en examinant si les répliques de traitement étaient indépendantes et spatialement entremêlées.</p>
                         <p><strong>Critique.</strong> Environ 95&nbsp;% des études utilisaient soit des répliques de traitement interdépendantes ou non entremêlées, soit fournissaient trop peu d'informations pour juger du plan&nbsp;; 17&nbsp;% maintenaient toutes les répliques d'un traitement spatialement séparées. Des bacs de stockage communs, par exemple, peuvent faire fonctionner plusieurs contenants expérimentaux comme une seule unité de traitement. Les auteurs discutent des pratiques de conception et de compte rendu nécessaires pour garantir une inférence valide.</p>
                         <ul class="citation-list"><li><a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">Cornwall &amp; Hurd (2016), ICES Journal of Marine Science</a></li></ul>
@@ -181,8 +167,13 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero &middot; <span>Hébergé sur</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Retour en haut &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Hébergé sur</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Conseil en mathématiques, en statistique et en ingénierie informatique, y compris la vérification formelle.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=fr#contact">Contact</a></li>
+                <li><a href="../../terms/index.fr.html">Conditions d'utilisation</a></li>
+                <li><a href="#top">Retour en haut &uarr;</a></li>
+            </ul>
         </footer>
     </div>
     <script src="../../assets/js/i18n.js"></script>

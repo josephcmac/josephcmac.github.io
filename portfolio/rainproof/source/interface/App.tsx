@@ -92,9 +92,9 @@ const waitFor = (ms: number, signal: AbortSignal) =>
     signal.addEventListener("abort", () => (clearTimeout(timer), done()), { once: true });
   });
 
-/** The site's header is 4.25rem high on a desktop: the column of the form stays under it, and the headline counts as out
- * of sight when it is under it. */
-const underHeader = 68;
+/** The site's header is 65 pixels high where it stays in sight, which is on a wide window. The headline counts as out of
+ * sight when it is under it. */
+const underHeader = 65;
 
 /** Whether the headline of the answer is out of sight. Looked for again after each render, since a change may give it
  * another element. */

@@ -8,7 +8,7 @@
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.ja.html">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="theme-color" content="#ffffff">
     <script>
         (() => {
             'use strict';
@@ -28,7 +28,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -57,31 +57,10 @@
             }, { once: true });
         })();
     </script>
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
-    <style>
-        .detail-entry {
-            margin: 1.5rem 0;
-            padding: 1.25rem;
-            border: 1px solid rgba(128, 148, 180, 0.3);
-            border-radius: 8px;
-            scroll-margin-top: 1rem;
-        }
-
-        .detail-entry h3 {
-            margin-top: 0;
-        }
-
-        .detail-entry p {
-            max-width: 78ch;
-            line-height: 1.65;
-        }
-
-        .detail-entry .citation-list {
-            margin-bottom: 0;
-        }
-    </style>
-    <script src="../../assets/js/brownian.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/blog.css">
     <!-- Open Graph and social sharing -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
@@ -110,14 +89,23 @@
 </head>
 <body>
     <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
 
-    <div class="page-wrapper directory-wide" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="メインナビゲーション">
-                <div class="nav-settings">
-                    <a href="../../?lang=ja" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=ja" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="メインナビゲーション">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=ja#services">サービス</a></li>
+                        <li><a href="../../?lang=ja#experience">経歴</a></li>
+                        <li><a href="../../?lang=ja#portfolio">ソフトウェア</a></li>
+                        <li><a href="../../?lang=ja#blog" aria-current="true">ブログ</a></li>
+                        <li><a href="../../?lang=ja#publications">論文</a></li>
+                        <li><a href="../../?lang=ja#contact">連絡先</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="サイトの設定">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">テーマ</label>
                         <select id="theme-select">
                             <option value="light">ライト</option>
@@ -125,12 +113,12 @@
                             <option value="system" selected>システム</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">言語</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -141,28 +129,27 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card blog-article">
+            <article>
                 <nav class="article-breadcrumb" aria-label="パンくずリスト">
                     <a href="../erroneous-designs-of-experiments-field-audits.ja.html">&larr; 分野監査の表に戻る</a>
                 </nav>
                 <header class="article-header">
                     <h1>Barbacki &amp; Fisher (1936): 系統的な圃場配置</h1>
                     <p class="article-meta">
-                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span aria-hidden="true">&middot;</span> <span>更新日: <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span>更新日: <time datetime="2026-12-11">2026年12月11日</time></span>
                     </p>
+                    <aside class="disclaimer-box" role="note" aria-label="適用範囲について">
+                        <p>このページでは、監査の内容と、それが記録している実験計画上の問題を説明します。リンクされた出版物の代わりにはならず、読者をそれらへ案内するものです。このディレクトリは、科学的・教育的な議論のための個人的な取りまとめです。</p>
+                    </aside>
                 </header>
 
-                <aside class="disclaimer-box" role="note" aria-label="適用範囲について">
-                    <p>このページでは、監査の内容と、それが記録している実験計画上の問題を説明します。リンクされた出版物の代わりにはならず、読者をそれらへ案内するものです。このディレクトリは、科学的・教育的な議論のための個人的な取りまとめです。</p>
-                </aside>
-
-                <section class="directory-section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading">監査と批判</h2>
-                    <section class="detail-entry" id="barbacki-fisher-1936">
+                <section class="section" id="study-details" aria-labelledby="study-details-heading">
+                    <h2 id="study-details-heading" class="section-title">監査と批判</h2>
+                    <section class="section-body prose" id="barbacki-fisher-1936">
                         <p><strong>監査。</strong> 著者らは、Wiebe の1,500行の小麦の均一性データを用いて、系統的な ABBA の半ドリル帯配置を検証し、その見かけ上の精度を無作為化計画と比較しました。</p>
                         <p><strong>批判。</strong> 系統的な配置に沿って生じる土壌の変動は、処置の順序と一致しうります。この論文は、系統的配置による推定値が示唆していたよりも大きな真の誤差を見出しました。無作為化計画の標準誤差0.699%に対し、真の誤差は約1.745%でした。これは、規則的な配置が不確実性を過小評価しうることを示しています。</p>
                         <ul class="citation-list"><li><a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">Barbacki &amp; Fisher (1936), Annals of Eugenics</a></li></ul>
@@ -176,8 +163,13 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>ホスト先:</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">ページの先頭へ &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>ホスティング先：</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">数学・統計学・情報工学のコンサルティング（形式検証を含む）。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=ja#contact">連絡先</a></li>
+                <li><a href="../../terms/index.ja.html">利用規約</a></li>
+                <li><a href="#top">ページの先頭へ &uarr;</a></li>
+            </ul>
         </footer>
     </div>
     <script src="../../assets/js/i18n.js"></script>

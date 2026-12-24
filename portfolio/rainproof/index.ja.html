@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero のサイトのプレビューカード：計算統計学 &amp; 形式検証">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. 数学・統計学・情報工学のコンサルティング（形式検証を含む）。">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Rainproof | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="ブラウザ内で動作する、お金と意思決定のためのプランナーです。答えは Lean 4 が、ご自身のコンピュータ上で証明します。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero のサイトのプレビューカード：計算統計学 &amp; 形式検証">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. 数学・統計学・情報工学のコンサルティング（形式検証を含む）。">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/project.css">
@@ -139,14 +140,22 @@
 <body>
     <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper project-page-wrapper" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="メインナビゲーション">
-                <div class="nav-settings">
-                    <a href="../../?lang=ja" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=ja" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="メインナビゲーション">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=ja#services">サービス</a></li>
+                        <li><a href="../../?lang=ja#experience">経歴</a></li>
+                        <li><a href="../../?lang=ja#portfolio" aria-current="true">ソフトウェア</a></li>
+                        <li><a href="../../?lang=ja#blog">ブログ</a></li>
+                        <li><a href="../../?lang=ja#publications">論文</a></li>
+                        <li><a href="../../?lang=ja#contact">連絡先</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="サイトの設定">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">テーマ</label>
                         <select id="theme-select">
                             <option value="light">ライト</option>
@@ -154,12 +163,12 @@
                             <option value="system" selected>システム</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">言語</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -170,25 +179,25 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card project-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="パンくずリスト">
                     <a href="../../?lang=ja#portfolio">&larr; ポートフォリオに戻る</a>
                 </nav>
 
-                <header class="project-header">
-                    <p class="project-kicker">ソフトウェア開発のポートフォリオ</p>
+                <header class="article-header">
                     <h1>Rainproof</h1>
-                    <p class="lead-text">
+                    <p class="article-meta">ソフトウェア開発のポートフォリオ</p>
+                    <p class="lead">
                         お金は足りるでしょうか？入ってくるお金、出ていくお金、起こりうることを入力して、確かめてください。
                     </p>
                 </header>
 
                 <noscript>
-                    <p class="body-text">
+                    <p class="text">
                         プランナーには JavaScript が必要です。以下の文章と Lean 用のファイルには必要ありません。
                     </p>
                 </noscript>
@@ -201,11 +210,11 @@
                             <h2 class="section-title">Lean 4 でご自身のコンピュータ上で答えを検査する</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 このページは、答えを TypeScript でブラウザ内で計算します。信頼する必要はありません。書き出されるファイルには、Lean に必要なものがすべて含まれています。Rainproof の定義と定理、データとしてのあなたの計画、そして各答えについての定理です。他のファイルは読み込みません。Lean は各証明をご自身のコンピュータ上で検査し、あなたの計画もそこにとどまります。
                             </p>
-                            <ol class="project-steps">
+                            <ol>
                                 <li>
                                     Lean を一度インストールしてください。インストーラーの名前は elan で、<a href="https://lean-lang.org/install/manual" rel="noreferrer">Lean のプロジェクトによる説明</a>があります。Linux と macOS では、ターミナルで：
                                     <pre tabindex="0"><code>curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
@@ -278,10 +287,10 @@ The lative logic of the plan
 …</code></pre>
                                 </li>
                             </ol>
-                            <p class="body-text">
+                            <p>
                                 ノートパソコンでは、この検査に約30秒と1.6 GBのメモリがかかりました。枝の多い計画では、さらに時間がかかります。
                             </p>
-                            <p class="body-text">
+                            <p>
                                 <strong>他の人から受け取ったファイル。</strong> Lean はファイルを検査する間にプログラムを実行できます。誰かが証明ファイルを送ってきた場合は、まず「証明」画面で開いてください。このページは、ファイル最後の行の計画からファイルを書き直し、二つが同じかどうかを示します。
                             </p>
                         </div>
@@ -292,8 +301,8 @@ The lative logic of the plan
                             <h2 class="section-title">計画はマルコフ決定過程である</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 計画の一部の時点ではあなたが決め、別の時点では偶然が決めます。そのため、計画は有限の段階を持つマルコフ決定過程になります。
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="決定過程としての計画">
@@ -315,24 +324,24 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>最善の方針：後ろ向きの帰納法による</h3>
-                            <p class="body-text">
+                            <p>
                                 Rainproof は、計画を終端から今日へ向かって、厳密な分数を用いてたどります。状態の価値を <var>V</var> と書くと：
                             </p>
                             <p class="project-formula">
                                 <var>V</var>(終端) = その報酬<br> <var>V</var>(出来事) = 各結果にわたる <var>V</var> の、その確率による平均<br> <var>V</var>(選択) = 選択肢の <var>V</var> の最大値
                             </p>
-                            <p class="body-text">四つのことを求めることができます：</p>
-                            <ul class="project-list">
+                            <p>四つのことを求めることができます：</p>
+                            <ul>
                                 <li><strong>最も安全：</strong> 最悪の場合に最終残高が最も高いもの。ここでは偶然を敵とみなすため、出来事の価値はその最悪の結果と同じになります。</li>
                                 <li><strong>最も豊か：</strong> お金が底をつかない方針の中で、最終残高と、あなたにとっての希望の価値の平均が最も高いもの。</li>
                                 <li><strong>最も自由な時間：</strong> 同じ方針の中で、有償の仕事と勉強の時間が最も少ないもの。</li>
                                 <li><strong>最もリスクが低い：</strong> お金が底をつく確率が最も低いもの。</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 必須条件のどれかを破る方針は、決して数えられません。Lean は、この方法で見つかった方針が最善であることを証明します。定理 <code>best_some</code> はすべての計画についてそれを述べており、あなたの計画についてのファイルは、あなたの数値を用いて各目標についてそれを再度述べています。
                             </p>
                             <h3>二つ目の見解</h3>
-                            <p class="body-text">
+                            <p>
                                 「数学」画面は、各状態とその価値を一覧にします。また、他の人が作ったモデル検査器である <a href="https://www.stormchecker.org" rel="noreferrer">Storm</a> 用に、過程を PRISM 言語で書き出します。1,000 の無作為な計画について、このページが答えたことは、Storm が答えたことと正確に一致しました。Storm 用のモデルには、銀行残高の利息も税率の区分も含めていません。モデル検査器の整数では、それらを正確に表せないためです。
                             </p>
                         </div>
@@ -343,8 +352,8 @@ The lative logic of the plan
                             <h2 class="section-title">計画の lative 論理</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 lative 論理では、論理の各部分が固定された順序で作られ、それぞれが前のものから構成されます。署名が項を与え、文は項について語り、その後に初めて一つの文が他の文から導かれます。項は文に入りますが、文から項へ戻ることはありません。Patrik Eklund、Ulrich Höhle、Jari Kortelainen は、そのような論理を次の組として記述しています [1]： (Sign, <var>C</var>, Θ, <var>D</var>, Sen, Mod, Φ, <var>L</var>, ⊢, ⊨)。どの計画も一つの論理を与えます：
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="論理の部分">
@@ -370,23 +379,23 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>答えの意味</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li><strong>どの選択をしても</strong>は、その文が証明されていることを意味します。</li>
                                 <li><strong>適切な選択をすれば</strong>は、その失敗が証明されていないことを意味します。</li>
                                 <li><strong>使っても安全な金額</strong>は、「お金が底をつかない」という文の真理値がどこまで届くかを示します。おばの援助を受けるアナの場合、それは49.99ユーロまでであり、1セントも多くはありません。</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 区別できない選択がある場合、論理にはもう一つ規則があります。場合分けです。それらの選択の各選び方について証明されたことは、証明されたものとなります。
                             </p>
                             <h3>複数の人が作る計画</h3>
-                            <p class="body-text">
+                            <p>
                                 アナはフリーランスで働いており、依頼主が支払わない場合にどうするかはおばに任せています。その部分は未定の端、すなわち論理の変数です。論理は、おばが約束しなければならないことを正確に示します。4月30日の400.01ユーロで十分ですが、400.00ユーロでは足りません。定理 <code>parts_exact</code> は、そのような約束の一覧が常に正確であることを述べています。何も欠けず、計画に必要な以上のものを求めることもありません。これは [2] で示された、システムのシステムを組み合わせる二つの方法のうちの一つです。項が変数の役割を担います。「数学」画面では、計画の任意の部分についてその一覧を作成できます。
                             </p>
                             <h3>参考文献</h3>
-                            <p class="reference-block">
+                            <p>
                                 [1] P. Eklund, U. Höhle and J. Kortelainen, <cite>The fundamentals of lative logic</cite>. Slides, 35th Linz Seminar on Fuzzy Set Theory, Linz, February 2014.
                             </p>
-                            <p class="reference-block">
+                            <p>
                                 [2] P. Eklund and J. Kortelainen, <cite>Two approaches to System-of-Systems from Lative Logic point of view</cite>. Procedia Computer Science 119 (2017), 16–21. <a href="https://doi.org/10.1016/j.procs.2017.11.155" rel="noreferrer">doi:10.1016/j.procs.2017.11.155</a>
                             </p>
                         </div>
@@ -397,25 +406,25 @@ The lative logic of the plan
                             <h2 class="section-title">Lean で証明されていることと、されていないこと</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <h3>Lean で証明済み、すべての計画について</h3>
-                            <p class="body-text">
+                            <p>
                                 これらの定理は、Rainproof の定義を Lean で述べたものであり、そのすべてが上のファイルに含まれています。
                             </p>
-                            <ul class="project-list">
+                            <ul>
                                 <li>各答えは、言っている通りの意味を持ちます。たとえば、答えは、すべての枝のすべての日について残高が必須の下限以上にとどまるときに限り、お金が底をつかないというものです。</li>
                                 <li>各目標についての最善の方針は、区別できない選択がある場合にも、最善のものです。</li>
                                 <li>論理の規則が証明するのは、真であることだけです。未定の部分がなければ、規則はすべてを証明します。未定の部分がある場合は、それについての約束から導かれるすべてを証明します。</li>
                                 <li>保存して再度開いた計画は、同じ計画です。</li>
                             </ul>
                             <h3>テストによって確認済み、証明はされていない</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>このページの TypeScript が、上記の定義と同じことを行うこと。これは、それらを実行する元のプログラムと、数千の無作為な計画で比較され、差は見られませんでした。</li>
                                 <li>このページが、入力された内容を正しく理解し、答えをそのまま表示すること。</li>
                                 <li>グラフ、日付の一覧、月ごとの更新、そして「見せる」が提案する変更。</li>
                             </ul>
                             <h3>あなた次第</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>あなたの数値が正しいこと、そして実際の生活があなたの計画どおりに進むこと。Rainproof は金融アドバイスではありません。</li>
                             </ul>
                         </div>
@@ -426,18 +435,18 @@ The lative logic of the plan
                             <h2 class="section-title">構成</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <p class="lead-text">
                                 お金と計画を木構造として描いてください。選べること、起こりうることを示します。Rainproof は、計画が保証する内容と最善の選択を示し、Lean 4 がその答えをご自身のコンピュータ上で証明するファイルを書き出します。
                             </p>
-                            <ul class="project-meta" role="list" aria-label="構成要素">
+                            <ul class="inline-list" role="list" aria-label="構成要素">
                                 <li>TypeScript</li>
                                 <li>Lean 4</li>
                                 <li>マルコフ決定過程</li>
                                 <li>lative 論理</li>
                                 <li>サーバーなしで、ブラウザ上で動作</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 元の Rainproof は、Lean 4 で書かれたプログラムで、ご自身のコンピュータからページに答えを返します。このバージョンにはそのようなプログラムはありません。答えはページ自身が計算し、Lean は証明のためだけに必要です。
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="プログラムの部分">
@@ -468,10 +477,10 @@ The lative logic of the plan
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="body-text">
+                            <p>
                                 一つ足りないものがあります。元のプログラムは、欧州中央銀行に新しい為替レートを問い合わせることができます。このページには一日分のレートがあり、ほかのレートは入力できます。
                             </p>
-                            <div class="pub-links">
+                            <div class="links">
                                 <a href="https://github.com/josephcmac/josephcmac.github.io/tree/main/portfolio/rainproof/source" rel="noreferrer">ソースコード</a> <a href="LICENSE">ライセンス：Apache 2.0</a> <a href="THIRD-PARTY.txt">ライブラリのライセンス</a>
                             </div>
                         </div>
@@ -485,14 +494,18 @@ The lative logic of the plan
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>ホスティング先</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a> · <a href="../../terms/index.ja.html">利用規約</a></p>
-            <a href="#top" class="back-to-top">ページの先頭へ &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>ホスティング先：</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">数学・統計学・情報工学のコンサルティング（形式検証を含む）。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=ja#contact">連絡先</a></li>
+                <li><a href="../../terms/index.ja.html">利用規約</a></li>
+                <li><a href="#top">ページの先頭へ &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
     <script src="app.js" defer></script>
     <script src="../../assets/js/sections.js" defer></script>
-    <script src="../../assets/js/brownian.js" defer></script>
     <script src="../../assets/js/i18n.js"></script>
 </body>
 </html>

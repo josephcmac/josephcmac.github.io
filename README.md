@@ -8,12 +8,13 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Homepage (profile, research, publications, blog list, contact) |
-| `assets/css/` | `style.css`, shared by every page, and `project.css`, shared by the pages of projects and the terms |
+| `index.html` | Homepage (services, evidence, experience, software, blog list, publications, contact) |
+| `assets/css/` | `style.css`, the look of the whole site; `blog.css`, for the directories of the blog; and `project.css`, for the pages of projects and the terms (see [Design](#design)) |
 | `assets/js/i18n.js` | Language switcher and the translations of the homepage |
 | `assets/js/sections.js` / `sections.ts` | Section toggles, link handling |
-| `assets/js/brownian.js` / `brownian.ts` | Animated background and its speed control |
-| `assets/fonts/`, `assets/images/` | Fonts, icon, portrait and the picture for social sharing |
+| `assets/js/walks.js` / `walks.ts` | The figure of random walks on the homepage, and its speed control |
+| `assets/js/brownian.js` / `brownian.ts` | The former animated background. No page uses it now |
+| `assets/fonts/`, `assets/images/` | Fonts with their licences, icon, portrait and the picture for social sharing |
 | `blog/` | Scientific blog entries and their detail pages |
 | `portfolio/` | Software development portfolio: one folder for each project |
 | `portfolio/rainproof/` | Rainproof, a planner for money and decisions, with its sources in `source/` (Apache-2.0) |
@@ -23,6 +24,17 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `sitemap.xml`, `robots.txt` | Search engine files |
 
 The `.ts` files are the sources of the `.js` files that the pages load. There is no compiler in the repository, so when you change a `.ts` file, make the same change in its `.js` file (or compile it with `tsc` and commit the output).
+
+## Design
+
+The site follows the Swiss (International Typographic) Style: a grid, large type set flush to one side, thin black lines, much empty space, and one red.
+
+- **Grid.** On a wide window the page has twelve columns. Titles start on the first, and texts on the fifth.
+- **Colours** are variables at the top of `style.css`, in one list for the light theme and one for the dark theme. Use the variables, never a colour of your own. Red is for the one thing on a page that matters most, and for what is wrong or withdrawn.
+- **Typefaces.** `--font-display` is for titles and `--font-text` for everything else.
+- **No** shadows, gradients or round corners, unless a shape has a meaning.
+- **Tables in the blog.** On a wide window a directory is a table. On a narrower one each row becomes an entry, with the name of the column in front of each value. Those names come from the `--label-…` variables in the `style` attribute of the table, so when you rename a column, change its label too. The `role` attributes keep it a table for screen readers in both forms. In DOIs and web addresses, put `<wbr>` after each slash, so that they break there.
+- **Accessibility.** Keep it when you change something: visible focus, targets of at least 44 pixels, contrast of at least 4.5 to 1, no information by colour alone, and no motion for visitors who ask their system for less of it.
 
 ## Languages
 
@@ -53,7 +65,7 @@ To add a project:
 
 1. Make a folder in `portfolio/`.
 2. Give it a page that uses `assets/css/style.css` and `assets/css/project.css`.
-3. Add a card to the section `id="portfolio"` of `index.html`.
+3. Add an entry to the section `id="portfolio"` of `index.html`.
 4. Add the translation keys to `assets/js/i18n.js`, for every language.
 5. Add the page to `sitemap.xml`.
 6. Add the folder to the list `themedPages` in the theme script of `index.html`, so that links take the theme along.

@@ -1,181 +1,58 @@
-/* The pages of the software development portfolio. Everything else about them is in the site's style.css, and a project
- * may have a stylesheet of its own for what only it needs. */
-
-.project-page-wrapper {
-    max-width: min(1240px, 100%);
-    margin-inline: auto;
-}
-
-.project-page-wrapper .content-container {
-    max-width: 100%;
-}
-
-/* A project draws a lot inside this card. The blur behind it would be worked out again each time, so the card is nearly
- * opaque instead, as the site's cards are on small screens. */
-.project-page {
-    padding: 2.25rem 2.25rem 2rem;
-    background-color: var(--storm-card-solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-}
-
-.project-header {
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--divider-color);
-}
-
-.project-kicker {
-    margin-bottom: 0.4rem;
-    color: var(--electric-cyan);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.project-header h1 {
-    margin-bottom: 0.7rem;
-    color: var(--text-main);
-    font-size: clamp(1.9rem, 4vw, 2.7rem);
-    line-height: 1.15;
-    text-shadow: 0 0 22px rgba(36, 240, 255, 0.16);
-}
-
-.project-header .lead-text {
-    max-width: 52rem;
-}
-
-.project-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-block: 0.9rem;
-    list-style: none;
-}
-
-.project-meta li {
-    padding: 0.15rem 0.65rem;
-    border: 1px solid var(--panel-border);
-    border-radius: var(--radius-pill);
-    background: var(--badge-gradient);
-    color: var(--text-main);
-    font-size: 0.72rem;
-    font-weight: 600;
-}
+/* The explanations on the pages of projects, and the terms. Everything else about these pages is in style.css, and a
+ * project may have a stylesheet of its own for what only it needs. */
 
 /* What the project is about, under the program itself */
-
 .project-about {
-    margin-top: 2rem;
+    margin-block-start: var(--section-space);
 }
 
-/* Lines of text are kept short enough to read, while tables and commands may use the whole page. */
-.project-about :is(.lead-text, .body-text, .project-list, .project-steps, .reference-block) {
-    max-width: 52rem;
-}
-
-.project-about h3 {
-    margin: 1.5rem 0 0.6rem;
-    color: var(--text-main);
-    font-size: 1rem;
-    font-weight: 600;
-}
-
-.terms-heading {
-    margin: 1.75rem 0 0.6rem;
-    color: var(--text-main);
-    font-size: 1.1rem;
-    font-weight: 600;
-}
-
-.project-list,
-.project-steps {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-    margin-bottom: 0.95rem;
-    padding-inline-start: 1.3rem;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-}
-
-.project-steps {
-    gap: 1rem;
-}
-
-.project-steps > li::marker {
-    color: var(--electric-cyan);
-    font-weight: 700;
-}
-
-.project-about strong {
-    color: var(--text-main);
-}
-
-.project-about code,
-.project-about pre {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-.project-about code {
-    color: var(--text-main);
-    font-size: 0.875em;
-    overflow-wrap: anywhere;
-}
-
-.project-about pre {
-    max-width: 100%;
-    margin: 0.5rem 0;
-    padding: 0.75rem 0.9rem;
-    overflow-x: auto;
-    border: 1px solid var(--panel-border);
-    border-radius: var(--radius-sm);
-    background-color: var(--panel-surface);
-    color: var(--text-main);
-    font-size: 0.8125rem;
-    line-height: 1.55;
-}
-
-.project-about pre code {
-    font-size: inherit;
-    overflow-wrap: normal;
-}
-
-.project-about pre:focus-visible,
-.project-about .table-wrap:focus-visible {
-    outline: 3px solid var(--electric-cyan);
-    outline-offset: 2px;
-}
-
-.project-about .data-table {
-    min-width: 34rem;
-}
-
-/* The first column names something, so it is never broken inside a word. */
-.project-about .data-table :is(th, td):first-child {
-    overflow-wrap: normal;
-}
-
-.project-about .data-table td:first-child a {
-    white-space: nowrap;
-}
-
-.project-formula {
-    margin: 0.5rem 0 0.95rem;
-    padding-inline-start: 1.3rem;
-    color: var(--text-main);
-    font-size: 0.98rem;
+.prose > .project-formula {
+    padding-inline-start: 1.25rem;
     line-height: 1.9;
 }
 
-@media (max-width: 40rem) {
-    .project-page {
-        padding: 1.5rem 1.15rem;
-    }
+.prose .data-table td:first-child a {
+    white-space: nowrap;
 }
 
-@media (max-width: 30rem) {
-    .project-page {
-        padding: 1.15rem 0.85rem 1.25rem;
+/* The terms: a line and a heading for each point. On a wide screen the text stands beside the heading. */
+.terms {
+    position: relative;
+}
+
+.terms > h2 {
+    margin-block-start: 3.5rem;
+    font-size: var(--size-lead);
+    letter-spacing: var(--tracking-title);
+    line-height: 1.25;
+}
+
+.terms > h2::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    margin-block-start: -0.875rem;
+    border-block-start: 1px solid var(--ink);
+}
+
+.terms > h2:first-child {
+    margin-block-start: 0.875rem;
+}
+
+@media (min-width: 64rem) {
+    .terms {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--gap);
+        align-items: baseline;
+    }
+
+    .terms > * {
+        grid-column: 5 / -1;
+    }
+
+    .terms > h2 {
+        grid-column: 1 / span 4;
+        padding-inline-end: 1rem;
     }
 }

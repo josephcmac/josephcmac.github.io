@@ -8,7 +8,7 @@
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gautret-2020.pt.html">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="theme-color" content="#ffffff">
     <script>
         (() => {
             'use strict';
@@ -28,7 +28,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -57,31 +57,10 @@
             }, { once: true });
         })();
     </script>
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
-    <style>
-        .detail-entry {
-            margin: 1.5rem 0;
-            padding: 1.25rem;
-            border: 1px solid rgba(128, 148, 180, 0.3);
-            border-radius: 8px;
-            scroll-margin-top: 1rem;
-        }
-
-        .detail-entry h3 {
-            margin-top: 0;
-        }
-
-        .detail-entry p {
-            max-width: 78ch;
-            line-height: 1.65;
-        }
-
-        .detail-entry .citation-list {
-            margin-bottom: 0;
-        }
-    </style>
-    <script src="../../assets/js/brownian.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/blog.css">
     <!-- Open Graph and social sharing -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
@@ -111,14 +90,23 @@
 </head>
 <body>
     <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
 
-    <div class="page-wrapper directory-wide" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Navegação principal">
-                <div class="nav-settings">
-                    <a href="../../?lang=pt" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=pt" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navegação principal">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=pt#services">Serviços</a></li>
+                        <li><a href="../../?lang=pt#experience">Experiência</a></li>
+                        <li><a href="../../?lang=pt#portfolio">Software</a></li>
+                        <li><a href="../../?lang=pt#blog" aria-current="true">Blogue</a></li>
+                        <li><a href="../../?lang=pt#publications">Publicações</a></li>
+                        <li><a href="../../?lang=pt#contact">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Definições do sítio">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">Tema</label>
                         <select id="theme-select">
                             <option value="light">Claro</option>
@@ -126,12 +114,12 @@
                             <option value="system" selected>Sistema</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">Idioma</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -142,11 +130,11 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card blog-article">
+            <article>
                 <nav class="article-breadcrumb" aria-label="Percurso de navegação">
                     <a href="../erroneous-designs-of-experiments.pt.html">&larr; Voltar à tabela de estudos emparelhados</a>
                 </nav>
@@ -154,18 +142,16 @@
                     <h1>Gautret et al. (2020): ensaio de hidroxicloroquina e azitromicina</h1>
                     <p class="article-meta">
                         <span>Por <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span aria-hidden="true">&middot;</span>
                         <span>Atualizado em <time datetime="2026-12-11">11 de dezembro de 2026</time></span>
                     </p>
+                    <aside class="disclaimer-box" role="note" aria-label="Nota sobre o âmbito">
+                        <p>Esta página descreve o estudo e as críticas publicadas a seu respeito. Orienta os leitores para as publicações ligadas, mas não as substitui. O diretório reflete uma compilação pessoal para discussão científica e pedagógica.</p>
+                    </aside>
                 </header>
 
-                <aside class="disclaimer-box" role="note" aria-label="Nota sobre o âmbito">
-                    <p>Esta página descreve o estudo e as críticas publicadas a seu respeito. Orienta os leitores para as publicações ligadas, mas não as substitui. O diretório reflete uma compilação pessoal para discussão científica e pedagógica.</p>
-                </aside>
-
-                <section class="directory-section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading">Experiência e crítica</h2>
-                    <section class="detail-entry" id="gautret-2020">
+                <section class="section" id="study-details" aria-labelledby="study-details-heading">
+                    <h2 id="study-details-heading" class="section-title">Experiência e crítica</h2>
+                    <section class="section-body prose" id="gautret-2020">
 
                         <p><strong>Experiência.</strong> Este estudo clínico aberto, não randomizado, examinou a hidroxicloroquina, isolada ou com azitromicina, em doentes com COVID-19, usando doentes de comparação que não foram atribuídos através de um protocolo randomizado comum.</p>
                         <p><strong>Críticas e historial de publicação.</strong> Os críticos apontaram a amostra reduzida, os controlos não randomizados, a alteração do número de doentes e a perda diferencial de doentes tratados, incluindo pessoas transferidas para cuidados intensivos ou que faleceram. A revista retirou o artigo em 2024/2025. As críticas revistas por pares incluíram Barraud et al. (2023), juntamente com avaliações rápidas como intensiveblog.com. Cinco coautores&mdash;Gautret, Parola, Brouqui, Colson e La Scola&mdash;contestaram a retratação e os seus fundamentos, pelo que o aviso e as respostas devem ser lidos em conjunto com as críticas metodológicas.</p>
@@ -185,8 +171,13 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero &middot; Alojado em <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Voltar ao topo &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Alojado em</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Consultoria em matemática, estatística e engenharia informática, incluindo verificação formal.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=pt#contact">Contacto</a></li>
+                <li><a href="../../terms/index.pt.html">Termos e condições</a></li>
+                <li><a href="#top">Voltar ao topo &uarr;</a></li>
+            </ul>
         </footer>
     </div>
     <script src="../../assets/js/i18n.js"></script>

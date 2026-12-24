@@ -8,7 +8,7 @@
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.he.html">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -32,7 +32,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -67,441 +67,10 @@
         })();
     </script>
 
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/style.css">
-    <style>
-        :root {
-            --badge-unretracted-bg: #edf2f7;
-            --badge-unretracted-fg: #334155;
-            --badge-unretracted-border: #cbd5e1;
-
-            --badge-corrected-bg: #e0f2fe;
-            --badge-corrected-fg: #075985;
-            --badge-corrected-border: #7dd3fc;
-
-            --badge-republished-bg: #fef3c7;
-            --badge-republished-fg: #92400e;
-            --badge-republished-border: #fcd34d;
-
-            --badge-retracted-bg: #fee2e2;
-            --badge-retracted-fg: #991b1b;
-            --badge-retracted-border: #fca5a5;
-
-            --badge-case-study-bg: #ede9fe;
-            --badge-case-study-fg: #5b21b6;
-            --badge-case-study-border: #c4b5fd;
-
-            --filter-option-bg: #ffffff;
-            --filter-option-fg: #0f172a;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:not([data-theme="light"]) {
-                --badge-unretracted-bg: rgba(148, 163, 184, 0.16);
-                --badge-unretracted-fg: #cbd5e1;
-                --badge-unretracted-border: rgba(148, 163, 184, 0.34);
-
-                --badge-corrected-bg: rgba(56, 189, 248, 0.16);
-                --badge-corrected-fg: #7dd3fc;
-                --badge-corrected-border: rgba(56, 189, 248, 0.38);
-
-                --badge-republished-bg: rgba(251, 191, 36, 0.16);
-                --badge-republished-fg: #fcd34d;
-                --badge-republished-border: rgba(251, 191, 36, 0.38);
-
-                --badge-retracted-bg: rgba(248, 113, 113, 0.16);
-                --badge-retracted-fg: #fca5a5;
-                --badge-retracted-border: rgba(248, 113, 113, 0.38);
-
-                --badge-case-study-bg: rgba(167, 139, 250, 0.16);
-                --badge-case-study-fg: #c4b5fd;
-                --badge-case-study-border: rgba(167, 139, 250, 0.38);
-
-                --filter-option-bg: #0c1729;
-                --filter-option-fg: #e6eefb;
-            }
-        }
-
-        html[data-theme="dark"] {
-            --badge-unretracted-bg: rgba(148, 163, 184, 0.16);
-            --badge-unretracted-fg: #cbd5e1;
-            --badge-unretracted-border: rgba(148, 163, 184, 0.34);
-
-            --badge-corrected-bg: rgba(56, 189, 248, 0.16);
-            --badge-corrected-fg: #7dd3fc;
-            --badge-corrected-border: rgba(56, 189, 248, 0.38);
-
-            --badge-republished-bg: rgba(251, 191, 36, 0.16);
-            --badge-republished-fg: #fcd34d;
-            --badge-republished-border: rgba(251, 191, 36, 0.38);
-
-            --badge-retracted-bg: rgba(248, 113, 113, 0.16);
-            --badge-retracted-fg: #fca5a5;
-            --badge-retracted-border: rgba(248, 113, 113, 0.38);
-
-            --badge-case-study-bg: rgba(167, 139, 250, 0.16);
-            --badge-case-study-fg: #c4b5fd;
-            --badge-case-study-border: rgba(167, 139, 250, 0.38);
-
-            --filter-option-bg: #0c1729;
-            --filter-option-fg: #e6eefb;
-        }
-
-        .directory-sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
-            border: 0;
-        }
-
-        .page-wrapper.directory-wide {
-            max-width: min(1320px, 100%);
-        }
-
-        .directory-wide .content-container,
-        .directory-wide .profile-card.blog-article {
-            max-width: 100%;
-        }
-
-        .directory-wide .lead-text,
-        .directory-wide .section-intro {
-            max-width: 78ch;
-        }
-
-        .directory-section {
-            margin-top: 2rem;
-        }
-
-        .directory-section h2 {
-            margin-bottom: 0.5rem;
-        }
-
-        .section-intro {
-            margin-top: 0;
-            margin-bottom: 1rem;
-        }
-
-        /* Progressive-enhancement filter bar */
-        .directory-filters {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            gap: 0.85rem 1.15rem;
-            margin: 1.5rem 0 1.25rem;
-            padding: 0.9rem 1.05rem;
-            border: 1px solid rgba(128, 148, 180, 0.28);
-            border-radius: 10px;
-            background: rgba(128, 148, 180, 0.06);
-        }
-
-        .directory-filters.is-pending {
-            display: none;
-        }
-
-        .filter-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-            min-width: min(185px, 100%);
-            flex: 1 1 200px;
-        }
-
-        .filter-group label {
-            font-size: 0.82rem;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            opacity: 0.88;
-        }
-
-        .filter-group select,
-        .filter-reset-btn {
-            font: inherit;
-            font-size: 0.88rem;
-            padding: 0.45rem 0.65rem;
-            border-radius: 6px;
-            border: 1px solid rgba(128, 148, 180, 0.4);
-            background: transparent;
-            color: inherit;
-        }
-
-        .filter-group select,
-        .directory-table-wrap {
-            color-scheme: light;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:not([data-theme="light"]) .filter-group select,
-            html:not([data-theme="light"]) .directory-table-wrap {
-                color-scheme: dark;
-            }
-        }
-
-        html[data-theme="dark"] .filter-group select,
-        html[data-theme="dark"] .directory-table-wrap {
-            color-scheme: dark;
-        }
-
-        .filter-group select:focus-visible,
-        .filter-reset-btn:focus-visible,
-        .directory-table-wrap:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 2px;
-        }
-
-        .filter-group select option {
-            background: var(--filter-option-bg);
-            color: var(--filter-option-fg);
-        }
-
-        .filter-reset-btn {
-            cursor: pointer;
-            font-weight: 600;
-            white-space: nowrap;
-            padding: 0.45rem 0.85rem;
-        }
-
-        .filter-reset-btn:hover:not(:disabled) {
-            background: rgba(128, 148, 180, 0.14);
-        }
-
-        .filter-reset-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-
-        .filter-status {
-            width: 100%;
-            margin: 0.15rem 0 0;
-            font-size: 0.85rem;
-            opacity: 0.82;
-        }
-
-        /* Responsive scrollable directory tables */
-        .directory-table-wrap {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            border-radius: 6px;
-        }
-
-        .directory-table {
-            width: 100%;
-            min-width: 1400px;
-            table-layout: auto;
-            border-collapse: collapse;
-        }
-
-        .directory-table.audits-table {
-            min-width: 1300px;
-        }
-
-        .directory-table th,
-        .directory-table td {
-            vertical-align: top;
-            word-break: normal;
-            overflow-wrap: break-word;
-            hyphens: none;
-        }
-
-        .directory-table thead th {
-            white-space: nowrap;
-        }
-
-        .directory-table .col-year {
-            width: 1%;
-            white-space: nowrap;
-            text-align: center;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Column proportions: Table 1 (Paired Studies) */
-        .paired-table .col-paper {
-            width: 21%;
-            min-width: 230px;
-        }
-
-        .paired-table .col-authors {
-            width: 12%;
-            min-width: 140px;
-        }
-
-        .paired-table .col-domain {
-            width: 10%;
-            min-width: 120px;
-        }
-
-        .paired-table .col-flaw {
-            width: 18%;
-            min-width: 210px;
-        }
-
-        .paired-table .col-journal {
-            width: 12%;
-            min-width: 140px;
-        }
-
-        .paired-table .col-source {
-            width: 11%;
-            min-width: 135px;
-        }
-
-        .paired-table .col-critique {
-            width: 15%;
-            min-width: 195px;
-        }
-
-        /* Column proportions: Table 2 (Field-Wide Audits) */
-        .audits-table .col-paper {
-            width: 21%;
-            min-width: 220px;
-        }
-
-        .audits-table .col-authors {
-            width: 13%;
-            min-width: 145px;
-        }
-
-        .audits-table .col-domain {
-            width: 12%;
-            min-width: 135px;
-        }
-
-        .audits-table .col-pathology {
-            width: 27%;
-            min-width: 280px;
-        }
-
-        .audits-table .col-journal {
-            width: 14%;
-            min-width: 150px;
-        }
-
-        .audits-table .col-source {
-            width: 12%;
-            min-width: 145px;
-        }
-
-        .directory-table .col-details {
-            min-width: 115px;
-            white-space: nowrap;
-        }
-
-        .directory-table td.col-source a,
-        .directory-table td.col-critique a {
-            overflow-wrap: break-word;
-            word-break: normal;
-        }
-
-        /* Paper title + status badges */
-        .paper-title {
-            display: block;
-            margin-bottom: 0.4rem;
-        }
-
-        .paper-subnote {
-            display: block;
-            font-size: 0.84em;
-            font-weight: 400;
-            opacity: 0.85;
-            margin-top: 0.15rem;
-        }
-
-        .status-badge {
-            display: inline-block;
-            font-size: 0.74rem;
-            font-weight: 600;
-            line-height: 1.3;
-            padding: 0.16rem 0.5rem;
-            border-radius: 999px;
-            border: 1px solid transparent;
-            letter-spacing: 0.01em;
-        }
-
-        .status-unretracted {
-            background: var(--badge-unretracted-bg);
-            color: var(--badge-unretracted-fg);
-            border-color: var(--badge-unretracted-border);
-        }
-
-        .status-corrected {
-            background: var(--badge-corrected-bg);
-            color: var(--badge-corrected-fg);
-            border-color: var(--badge-corrected-border);
-        }
-
-        .status-republished {
-            background: var(--badge-republished-bg);
-            color: var(--badge-republished-fg);
-            border-color: var(--badge-republished-border);
-        }
-
-        .status-retracted {
-            background: var(--badge-retracted-bg);
-            color: var(--badge-retracted-fg);
-            border-color: var(--badge-retracted-border);
-        }
-
-        .status-case-study {
-            background: var(--badge-case-study-bg);
-            color: var(--badge-case-study-fg);
-            border-color: var(--badge-case-study-border);
-        }
-
-        /* Compact citation lists inside cells */
-        .citation-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-        }
-
-        .citation-list li {
-            margin: 0;
-            line-height: 1.4;
-        }
-
-        .link-note {
-            display: block;
-            font-size: 0.8rem;
-            opacity: 0.78;
-            margin-top: 0.15rem;
-        }
-
-        .empty-filter-row td {
-            text-align: center;
-            font-style: italic;
-            padding: 1.25rem;
-            opacity: 0.8;
-        }
-
-        @media print {
-            .directory-filters {
-                display: none !important;
-            }
-
-            .directory-table-wrap {
-                overflow: visible;
-            }
-
-            .directory-table,
-            .directory-table.audits-table {
-                min-width: 0;
-                font-size: 0.82rem;
-            }
-
-            .directory-table th,
-            .directory-table td {
-                min-width: 0 !important;
-            }
-        }
-    </style>
-    <script src="../assets/js/brownian.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/blog.css">
 
     <script type="application/ld+json">
     {
@@ -833,14 +402,22 @@
 <body>
     <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper directory-wide" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="ניווט ראשי">
-                <div class="nav-settings">
-                    <a href="../?lang=he" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../?lang=he" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="ניווט ראשי">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=he#services">שירותים</a></li>
+                        <li><a href="../?lang=he#experience">ניסיון</a></li>
+                        <li><a href="../?lang=he#portfolio">תוכנה</a></li>
+                        <li><a href="../?lang=he#blog" aria-current="true">בלוג</a></li>
+                        <li><a href="../?lang=he#publications">פרסומים</a></li>
+                        <li><a href="../?lang=he#contact">יצירת קשר</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="הגדרות האתר">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">ערכת נושא</label>
                         <select id="theme-select">
                             <option value="light">בהיר</option>
@@ -848,12 +425,12 @@
                             <option value="system" selected>מערכת</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">שפה</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -864,11 +441,11 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card blog-article">
+            <article>
 
                 <nav class="article-breadcrumb" aria-label="נתיב ניווט">
                     <a href="../?lang=he">&rarr; חזרה לעמוד הבית</a>
@@ -876,25 +453,22 @@
                 <header class="article-header">
                     <h1>ניסויים אמפיריים מזווגים וביקורות שפורסמו</h1>
                     <p class="article-meta">
-                        <span>מאת <strong>José Manuel Rodríguez Caballero</strong></span> <span aria-hidden="true">&middot;</span> <span>פורסם <time datetime="2026-11-28">28 בנובמבר 2026</time></span> <span aria-hidden="true">&middot;</span> <span>עודכן לאחרונה <time datetime="2026-12-11">11 בדצמבר 2026</time></span> <span aria-hidden="true">&middot;</span> <span>ספרייה חיה (מתעדכנת באופן שוטף)</span>
+                        <span>מאת <strong>José Manuel Rodríguez Caballero</strong></span> <span>פורסם <time datetime="2026-11-28">28 בנובמבר 2026</time></span> <span>עודכן לאחרונה <time datetime="2026-12-11">11 בדצמבר 2026</time></span> <span>ספרייה חיה (מתעדכנת באופן שוטף)</span>
                     </p>
+                    <p class="lead">
+                        ספרייה של מחקרים אמפיריים שפורסמו עם כשלים מתועדים בתכנון הסטטיסטי של הניסויים, מזווגים לכל מקור מקורי ולביקורות, לתיקונים או להודעות ריטרקציה. <a href="erroneous-designs-of-experiments-field-audits.he.html">ביקורות מתודולוגיות כלל-תחומיות</a> מופיעות בעמוד נפרד.
+                    </p>
+                    <aside class="disclaimer-box" role="note" aria-label="הצהרת המחבר">
+                        <p>
+                            <strong>הבהרה:</strong> בחירת הפרסומים והביקורות המתודולוגיות המופיעות בעמוד זה משקפת קומפילציה אישית של המחבר למטרות דיון מדעי ופדגוגי, ואינה מייצגת את העמדה הרשמית של שום מוסד, מעסיק או גוף מקצועי.
+                        </p>
+                    </aside>
+                    <aside class="disclaimer-box" role="note" aria-label="הצהרה בדבר בינה מלאכותית">
+                        <p>
+                            <strong>הצהרה בדבר בינה מלאכותית:</strong> עוזר הבינה המלאכותית Claude של Anthropic שימש לעזור בבדיקת הפרטים הביבליוגרפיים והטענות העובדתיות בטבלה שלהלן מול המקורות שצוינו, ולעריכת חלק מהרשומות. בדיקה בסיוע בינה מלאכותית עלולה עדיין לפספס שגיאות או להכניס שגיאות חדשות, ולכן יש לעיין במקורות הראשוניים המקושרים לפני שמסתמכים על רשומה כלשהי. בחירת המחקרים והאחריות לתוכן נותרות בידי המחבר.
+                        </p>
+                    </aside>
                 </header>
-
-                <aside class="disclaimer-box" role="note" aria-label="הצהרת המחבר">
-                    <p>
-                        <strong>הבהרה:</strong> בחירת הפרסומים והביקורות המתודולוגיות המופיעות בעמוד זה משקפת קומפילציה אישית של המחבר למטרות דיון מדעי ופדגוגי, ואינה מייצגת את העמדה הרשמית של שום מוסד, מעסיק או גוף מקצועי.
-                    </p>
-                </aside>
-
-                <aside class="disclaimer-box" role="note" aria-label="הצהרה בדבר בינה מלאכותית">
-                    <p>
-                        <strong>הצהרה בדבר בינה מלאכותית:</strong> עוזר הבינה המלאכותית Claude של Anthropic שימש לעזור בבדיקת הפרטים הביבליוגרפיים והטענות העובדתיות בטבלה שלהלן מול המקורות שצוינו, ולעריכת חלק מהרשומות. בדיקה בסיוע בינה מלאכותית עלולה עדיין לפספס שגיאות או להכניס שגיאות חדשות, ולכן יש לעיין במקורות הראשוניים המקושרים לפני שמסתמכים על רשומה כלשהי. בחירת המחקרים והאחריות לתוכן נותרות בידי המחבר.
-                    </p>
-                </aside>
-
-                <p class="lead-text">
-                    ספרייה של מחקרים אמפיריים שפורסמו עם כשלים מתועדים בתכנון הסטטיסטי של הניסויים, מזווגים לכל מקור מקורי ולביקורות, לתיקונים או להודעות ריטרקציה. <a href="erroneous-designs-of-experiments-field-audits.he.html">ביקורות מתודולוגיות כלל-תחומיות</a> מופיעות בעמוד נפרד.
-                </p>
 
                 <div class="directory-filters is-pending" id="directory-filters" role="search" aria-label="סינון רשומות הספרייה">
                     <div class="filter-group">
@@ -934,292 +508,292 @@
                         </select>
                     </div>
 
-                    <button type="button" class="filter-reset-btn" id="filter-reset" disabled>איפוס מסננים</button>
+                    <button type="button" class="button-plain" id="filter-reset" disabled>איפוס מסננים</button>
                     <p class="filter-status" id="filter-summary" aria-live="polite" aria-atomic="true">מוצגים 11 מתוך 11 מחקרים מזווגים.</p>
                 </div>
 
-                <section class="directory-section" id="paired-studies" aria-labelledby="paired-studies-heading">
-                    <h2 id="paired-studies-heading">מחקרים מזווגים</h2>
-                    <p class="section-intro">
+                <section class="section" id="paired-studies" aria-labelledby="paired-studies-heading">
+                    <h2 id="paired-studies-heading" class="section-title">מחקרים מזווגים</h2>
+                    <p class="section-body text">
                         מחקרים אמפיריים בודדים (1930&ndash;2020) מזווגים לניתוחים חוזרים שפורסמו, לתיקונים רשמיים או להודעות ריטרקציה. הרשומות כוללות גם כשלי תכנון קטלניים וגם מקרים שבהם המסקנות המהותיות שרדו לאחר שטופלו כשלי יישום או הקצאה. השתמשו בעמודת הפרטים לתיאור תמציתי של כל מחקר ושל הביקורת עליו.
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="טבלה הניתנת לגלילה של מחקרים אמפיריים מזווגים וביקורות שפורסמו">
-                        <table class="data-table directory-table paired-table" id="paired-studies-table" aria-labelledby="paired-studies-heading">
-                            <thead>
-                                <tr>
-                                    <th scope="col" class="col-paper">מאמר (סטטוס)</th>
-                                    <th scope="col" class="col-authors">מחברים</th>
-                                    <th scope="col" class="col-year">שנה</th>
-                                    <th scope="col" class="col-domain">תחום</th>
-                                    <th scope="col" class="col-flaw">כשל עיקרי בתכנון ניסוי</th>
-                                    <th scope="col" class="col-journal">כתב עת / מוציא לאור</th>
-                                    <th scope="col" class="col-source">מקור מקורי</th>
-                                    <th scope="col" class="col-critique">תיקון / ביקורת</th>
-                                    <th scope="col" class="col-details">פרטים</th>
+                        <table class="data-table directory-table paired-table" id="paired-studies-table" aria-labelledby="paired-studies-heading" role="table" style="--label-authors: 'מחברים'; --label-year: 'שנה'; --label-domain: 'תחום'; --label-flaw: 'כשל עיקרי בתכנון ניסוי'; --label-journal: 'כתב עת / מוציא לאור'; --label-source: 'מקור מקורי'; --label-critique: 'תיקון / ביקורת'; --label-details: 'פרטים'">
+                            <thead role="rowgroup">
+                                <tr role="row">
+                                    <th role="columnheader" scope="col" class="col-paper">מאמר (סטטוס)</th>
+                                    <th role="columnheader" scope="col" class="col-authors">מחברים</th>
+                                    <th role="columnheader" scope="col" class="col-year">שנה</th>
+                                    <th role="columnheader" scope="col" class="col-domain">תחום</th>
+                                    <th role="columnheader" scope="col" class="col-flaw">כשל עיקרי בתכנון ניסוי</th>
+                                    <th role="columnheader" scope="col" class="col-journal">כתב עת / מוציא לאור</th>
+                                    <th role="columnheader" scope="col" class="col-source">מקור מקורי</th>
+                                    <th role="columnheader" scope="col" class="col-critique">תיקון / ביקורת</th>
+                                    <th role="columnheader" scope="col" class="col-details">פרטים</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr data-domain="biomedical-clinical" data-flaw="randomisation" data-status="unretracted">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Milk Consumption and the Growth of School Children: Report on an Investigation in Lanarkshire Schools</strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל</span>
+                            <tbody role="rowgroup">
+                                <tr role="row" data-domain="biomedical-clinical" data-flaw="randomisation" data-status="unretracted">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Milk Consumption and the Growth of School Children: Report on an Investigation in Lanarkshire Schools</strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל</span>
                                     </td>
-                                    <td class="col-authors">G. Leighton &amp; P. L. McKinlay</td>
-                                    <td class="col-year"><time datetime="1930">1930</time></td>
-                                    <td class="col-domain">בריאות הציבור ותזונה</td>
-                                    <td class="col-flaw">היעדר הקצאה אקראית ראויה בהתערבות תזונתית גדולה בבני אדם</td>
-                                    <td class="col-journal">Department of Health for Scotland (HMSO)</td>
-                                    <td class="col-source">
+                                    <td role="cell" class="col-authors">G. Leighton &amp; P. L. McKinlay</td>
+                                    <td role="cell" class="col-year"><time datetime="1930">1930</time></td>
+                                    <td role="cell" class="col-domain">בריאות הציבור ותזונה</td>
+                                    <td role="cell" class="col-flaw">היעדר הקצאה אקראית ראויה בהתערבות תזונתית גדולה בבני אדם</td>
+                                    <td role="cell" class="col-journal">Department of Health for Scotland (HMSO)</td>
+                                    <td role="cell" class="col-source">
                                         <ul class="citation-list">
                                             <li>
                                                 <a href="https://jhanley.biostat.mcgill.ca/bios601/CaseStudies/LanarkshireMilkExptLeightonMcKinlayReport1930.pdf" target="_blank" rel="noopener noreferrer">PDF המתארח בקורס</a> <span class="link-note">מומלץ מראה (<a href="https://web.archive.org/web/*/https://jhanley.biostat.mcgill.ca/bios601/CaseStudies/LanarkshireMilkExptLeightonMcKinlayReport1930.pdf" target="_blank" rel="noopener noreferrer">ארכיון Wayback</a>)</span>
                                             </li>
                                         </ul>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>&ldquo;Student&rdquo; [W. S. Gosset] (1931), <em>Biometrika</em> 23(3/4):398&ndash;406 (<a href="https://doi.org/10.2307/2332424" target="_blank" rel="noopener noreferrer">DOI: 10.2307/2332424</a>)</li>
+                                            <li>&ldquo;Student&rdquo; [W. S. Gosset] (1931), <em>Biometrika</em> 23(3/4):398&ndash;406 (<a href="https://doi.org/10.2307/2332424" target="_blank" rel="noopener noreferrer">DOI: 10.2307/<wbr>2332424</a>)</li>
                                             <li>Fisher &amp; Bartlett (1931), <em>Nature</em> 127:591&ndash;592</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="social-behavioural" data-flaw="confounding-batch" data-status="unretracted">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Management and the Worker: An Account of a Research Program Conducted by the Western Electric Company, Hawthorne Works, Chicago</strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל; פרשנות קנונית מחודשת</span>
+                                <tr role="row" data-domain="social-behavioural" data-flaw="confounding-batch" data-status="unretracted">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Management and the Worker: An Account of a Research Program Conducted by the Western Electric Company, Hawthorne Works, Chicago</strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל; פרשנות קנונית מחודשת</span>
                                     </td>
-                                    <td class="col-authors">F. J. Roethlisberger &amp; W. J. Dickson</td>
-                                    <td class="col-year"><time datetime="1939">1939</time></td>
-                                    <td class="col-domain">מדע ארגוני ותעשייתי</td>
-                                    <td class="col-flaw">גורמי עבודה מעורבבים (החלפת מפעילים, כללי שכר, משמעת, המשבר הגדול); נתוני התאורה מעולם לא נותחו באופן פורמלי ותוארו בצורה שגויה בתיאורים משניים מאוחרים</td>
-                                    <td class="col-journal">Harvard University Press</td>
-                                    <td class="col-source">
+                                    <td role="cell" class="col-authors">F. J. Roethlisberger &amp; W. J. Dickson</td>
+                                    <td role="cell" class="col-year"><time datetime="1939">1939</time></td>
+                                    <td role="cell" class="col-domain">מדע ארגוני ותעשייתי</td>
+                                    <td role="cell" class="col-flaw">גורמי עבודה מעורבבים (החלפת מפעילים, כללי שכר, משמעת, המשבר הגדול); נתוני התאורה מעולם לא נותחו באופן פורמלי ותוארו בצורה שגויה בתיאורים משניים מאוחרים</td>
+                                    <td role="cell" class="col-journal">Harvard University Press</td>
+                                    <td role="cell" class="col-source">
                                         <a href="https://archive.org/details/managementworker00roet" target="_blank" rel="noopener noreferrer">Internet Archive</a>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>Carey (1967), <em>ASR</em> 32(3):403&ndash;416 (<a href="https://doi.org/10.2307/2091087" target="_blank" rel="noopener noreferrer">DOI: 10.2307/2091087</a>)</li>
-                                            <li>Parsons (1974), <em>Science</em> 183(4128):922&ndash;932 (<a href="https://doi.org/10.1126/science.183.4128.922" target="_blank" rel="noopener noreferrer">DOI: 10.1126/science.183.4128.922</a>)</li>
-                                            <li>Franke &amp; Kaul (1978), <em>ASR</em> 43(5):623&ndash;643 (<a href="https://doi.org/10.2307/2094540" target="_blank" rel="noopener noreferrer">DOI: 10.2307/2094540</a>)</li>
-                                            <li>Levitt &amp; List (2011), <em>AEJ: Appl. Econ.</em> 3(1):224&ndash;238 (<a href="https://doi.org/10.1257/app.3.1.224" target="_blank" rel="noopener noreferrer">DOI: 10.1257/app.3.1.224</a>)</li>
+                                            <li>Carey (1967), <em>ASR</em> 32(3):403&ndash;416 (<a href="https://doi.org/10.2307/2091087" target="_blank" rel="noopener noreferrer">DOI: 10.2307/<wbr>2091087</a>)</li>
+                                            <li>Parsons (1974), <em>Science</em> 183(4128):922&ndash;932 (<a href="https://doi.org/10.1126/science.183.4128.922" target="_blank" rel="noopener noreferrer">DOI: 10.1126/<wbr>science.183.4128.922</a>)</li>
+                                            <li>Franke &amp; Kaul (1978), <em>ASR</em> 43(5):623&ndash;643 (<a href="https://doi.org/10.2307/2094540" target="_blank" rel="noopener noreferrer">DOI: 10.2307/<wbr>2094540</a>)</li>
+                                            <li>Levitt &amp; List (2011), <em>AEJ: Appl. Econ.</em> 3(1):224&ndash;238 (<a href="https://doi.org/10.1257/app.3.1.224" target="_blank" rel="noopener noreferrer">DOI: 10.1257/<wbr>app.3.1.224</a>)</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="engineering-agriculture" data-flaw="analysis-inference" data-status="case-study">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Product improvement by application of Taguchi methods</strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-case-study">מקרה בוחן מתודולוגי</span>
+                                <tr role="row" data-domain="engineering-agriculture" data-flaw="analysis-inference" data-status="case-study">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Product improvement by application of Taguchi methods</strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-case-study">מקרה בוחן מתודולוגי</span>
                                     </td>
-                                    <td class="col-authors">J. Quinlan</td>
-                                    <td class="col-year"><time datetime="1985">1985</time></td>
-                                    <td class="col-domain">הנדסה תעשייתית ואיכות</td>
-                                    <td class="col-flaw">ניתוח לא יעיל של יחס S/N מסוג „קטן יותר טוב יותר“ עבור ארבע בדיקות ההתכווצות בכל הרצה (קריטריון שנקבע מראש, שעלול להיות מדד לא יעיל למיקום ולטשטש השפעות של מיקום לעומת פיזור), וכך הוא מסכן בחירה לא אופטימלית של פרמטרים</td>
-                                    <td class="col-journal"><em>Third Supplier Symposium on Taguchi Methods</em> (ASI)</td>
-                                    <td class="col-source">
+                                    <td role="cell" class="col-authors">J. Quinlan</td>
+                                    <td role="cell" class="col-year"><time datetime="1985">1985</time></td>
+                                    <td role="cell" class="col-domain">הנדסה תעשייתית ואיכות</td>
+                                    <td role="cell" class="col-flaw">ניתוח לא יעיל של יחס S/N מסוג „קטן יותר טוב יותר“ עבור ארבע בדיקות ההתכווצות בכל הרצה (קריטריון שנקבע מראש, שעלול להיות מדד לא יעיל למיקום ולטשטש השפעות של מיקום לעומת פיזור), וכך הוא מסכן בחירה לא אופטימלית של פרמטרים</td>
+                                    <td role="cell" class="col-journal"><em>Third Supplier Symposium on Taguchi Methods</em> (ASI)</td>
+                                    <td role="cell" class="col-source">
                                         <ul class="citation-list">
                                             <li>
                                                 <a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">PDF המתארח בקורס (הדפסה מחודשת מתוקנת של <em>Target</em> משנת 1988)</a> <span class="link-note">סיכון גבוה לקישורים שבורים; לא נמצא עותק בארכיון Wayback נכון ל-28 בנובמבר 2026 (<a href="https://web.archive.org/web/*/https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">בדיקת הארכיון</a>)</span>
                                             </li>
                                         </ul>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>Box (1988), <em>Technometrics</em> 30(1):1&ndash;17 (<a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">DOI: 10.1080/00401706.1988.10488313</a>)</li>
-                                            <li>Box, Bisgaard &amp; Fung (1988), <em>Qual. Reliab. Eng. Int.</em> 4(2):123&ndash;131 (<a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">DOI: 10.1002/qre.4680040207</a>)</li>
+                                            <li>Box (1988), <em>Technometrics</em> 30(1):1&ndash;17 (<a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">DOI: 10.1080/<wbr>00401706.1988.10488313</a>)</li>
+                                            <li>Box, Bisgaard &amp; Fung (1988), <em>Qual. Reliab. Eng. Int.</em> 4(2):123&ndash;131 (<a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">DOI: 10.1002/<wbr>qre.4680040207</a>)</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="social-behavioural" data-flaw="randomisation implementation-protocol" data-status="corrected">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">The Effects of Canvassing, Telephone Calls, and Direct Mail on Voter Turnout: A Field Experiment</strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-corrected">תוקן ב-2005</span>
+                                <tr role="row" data-domain="social-behavioural" data-flaw="randomisation implementation-protocol" data-status="corrected">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">The Effects of Canvassing, Telephone Calls, and Direct Mail on Voter Turnout: A Field Experiment</strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-corrected">תוקן ב-2005</span>
                                     </td>
-                                    <td class="col-authors">A. S. Gerber &amp; D. P. Green</td>
-                                    <td class="col-year"><time datetime="2000">2000</time></td>
-                                    <td class="col-domain">מדע המדינה</td>
-                                    <td class="col-flaw">אי-התאמות בין היישום לבין הנתונים ושגיאות עיבוד נתונים ברשימות המצביעים של מרכז הטלפונים; שלמות ההקצאה האקראית של שיחות הטלפון שנויה במחלוקת</td>
-                                    <td class="col-journal"><em>American Political Science Review</em> 94(3):653&ndash;663</td>
-                                    <td class="col-source">
+                                    <td role="cell" class="col-authors">A. S. Gerber &amp; D. P. Green</td>
+                                    <td role="cell" class="col-year"><time datetime="2000">2000</time></td>
+                                    <td role="cell" class="col-domain">מדע המדינה</td>
+                                    <td role="cell" class="col-flaw">אי-התאמות בין היישום לבין הנתונים ושגיאות עיבוד נתונים ברשימות המצביעים של מרכז הטלפונים; שלמות ההקצאה האקראית של שיחות הטלפון שנויה במחלוקת</td>
+                                    <td role="cell" class="col-journal"><em>American Political Science Review</em> 94(3):653&ndash;663</td>
+                                    <td role="cell" class="col-source">
                                         <ul class="citation-list">
-                                            <li><a href="https://doi.org/10.2307/2585837" target="_blank" rel="noopener noreferrer">DOI: 10.2307/2585837</a></li>
+                                            <li><a href="https://doi.org/10.2307/2585837" target="_blank" rel="noopener noreferrer">DOI: 10.2307/<wbr>2585837</a></li>
                                             <li><span class="link-note">רשומת הארכיון של Yale ISPS</span></li>
                                         </ul>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>Imai (2005), <em>APSR</em> 99(2):283&ndash;300 (<a href="https://doi.org/10.1017/S0003055405051658" target="_blank" rel="noopener noreferrer">DOI: 10.1017/S0003055405051658</a>)</li>
-                                            <li>Gerber &amp; Green (2005) Correction &amp; Reply, <em>APSR</em> 99(2):301&ndash;313 (<a href="https://doi.org/10.1017/S000305540505166X" target="_blank" rel="noopener noreferrer">DOI: 10.1017/S000305540505166X</a>)</li>
+                                            <li>Imai (2005), <em>APSR</em> 99(2):283&ndash;300 (<a href="https://doi.org/10.1017/S0003055405051658" target="_blank" rel="noopener noreferrer">DOI: 10.1017/<wbr>S0003055405051658</a>)</li>
+                                            <li>Gerber &amp; Green (2005) Correction &amp; Reply, <em>APSR</em> 99(2):301&ndash;313 (<a href="https://doi.org/10.1017/S000305540505166X" target="_blank" rel="noopener noreferrer">DOI: 10.1017/<wbr>S000305540505166X</a>)</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="biomedical-clinical genomics-omics" data-flaw="confounding-batch randomisation" data-status="unretracted">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Use of proteomic patterns in serum to identify ovarian cancer<span class="paper-subnote">(and follow-up Conrads et al., 2004)</span></strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל</span>
+                                <tr role="row" data-domain="biomedical-clinical genomics-omics" data-flaw="confounding-batch randomisation" data-status="unretracted">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Use of proteomic patterns in serum to identify ovarian cancer<span class="paper-subnote">(and follow-up Conrads et al., 2004)</span></strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל</span>
                                     </td>
-                                    <td class="col-authors">E. F. Petricoin III, A. M. Ardekani, B. A. Hitt, et al.</td>
-                                    <td class="col-year"><time datetime="2002">2002</time></td>
-                                    <td class="col-domain">Clinical Proteomics &amp; Mass Spectrometry</td>
-                                    <td class="col-flaw">הטיה שיטתית לא-ביולוגית וכיול מסה חשוד במערכי הנתונים של Petricoin; ב-Conrads et al. (2004) סדר ההרצה לא היה אקראי, וכל הביקורות הורצו לפני הסרטנים לאורך תקלה במכשיר</td>
-                                    <td class="col-journal"><em>The Lancet</em> 359(9306):572&ndash;577</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">DOI: 10.1016/S0140-6736(02)07746-2</a>
+                                    <td role="cell" class="col-authors">E. F. Petricoin III, A. M. Ardekani, B. A. Hitt, et al.</td>
+                                    <td role="cell" class="col-year"><time datetime="2002">2002</time></td>
+                                    <td role="cell" class="col-domain">Clinical Proteomics &amp; Mass Spectrometry</td>
+                                    <td role="cell" class="col-flaw">הטיה שיטתית לא-ביולוגית וכיול מסה חשוד במערכי הנתונים של Petricoin; ב-Conrads et al. (2004) סדר ההרצה לא היה אקראי, וכל הביקורות הורצו לפני הסרטנים לאורך תקלה במכשיר</td>
+                                    <td role="cell" class="col-journal"><em>The Lancet</em> 359(9306):572&ndash;577</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>S0140-6736(02)07746-2</a>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>Baggerly, Morris &amp; Coombes (2004), <em>Bioinformatics</em> 20(5):777&ndash;785 (<a href="https://doi.org/10.1093/bioinformatics/btg484" target="_blank" rel="noopener noreferrer">DOI: 10.1093/bioinformatics/btg484</a>)</li>
-                                            <li>Baggerly et al. (2004), <em>Endocr. Relat. Cancer</em> 11(4):583&ndash;584 (<a href="https://doi.org/10.1677/erc.1.00868" target="_blank" rel="noopener noreferrer">DOI: 10.1677/erc.1.00868</a>)</li>
-                                            <li>Sorace &amp; Zhan (2003), <em>BMC Bioinformatics</em> 4:24 (<a href="https://doi.org/10.1186/1471-2105-4-24" target="_blank" rel="noopener noreferrer">DOI: 10.1186/1471-2105-4-24</a>)</li>
+                                            <li>Baggerly, Morris &amp; Coombes (2004), <em>Bioinformatics</em> 20(5):777&ndash;785 (<a href="https://doi.org/10.1093/bioinformatics/btg484" target="_blank" rel="noopener noreferrer">DOI: 10.1093/<wbr>bioinformatics/<wbr>btg484</a>)</li>
+                                            <li>Baggerly et al. (2004), <em>Endocr. Relat. Cancer</em> 11(4):583&ndash;584 (<a href="https://doi.org/10.1677/erc.1.00868" target="_blank" rel="noopener noreferrer">DOI: 10.1677/<wbr>erc.1.00868</a>)</li>
+                                            <li>Sorace &amp; Zhan (2003), <em>BMC Bioinformatics</em> 4:24 (<a href="https://doi.org/10.1186/1471-2105-4-24" target="_blank" rel="noopener noreferrer">DOI: 10.1186/<wbr>1471-2105-4-24</a>)</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="genomics-omics" data-flaw="confounding-batch" data-status="unretracted">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Common genetic variants account for differences in gene expression among ethnic groups</strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל; פורסמה תגובת המחברים</span>
+                                <tr role="row" data-domain="genomics-omics" data-flaw="confounding-batch" data-status="unretracted">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Common genetic variants account for differences in gene expression among ethnic groups</strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל; פורסמה תגובת המחברים</span>
                                     </td>
-                                    <td class="col-authors">R. S. Spielman, L. A. Bastone, J. T. Burdick, M. Morley, W. J. Ewens &amp; V. G. Cheung</td>
-                                    <td class="col-year"><time datetime="2007">2007</time></td>
-                                    <td class="col-domain">גנומיקה של אוכלוסיות</td>
-                                    <td class="col-flaw">עירוב אצוות: רוב נתוני הביטוי של הקבוצה האירופית הופקו בנפרד מדגימות ההשוואה</td>
-                                    <td class="col-journal"><em>Nature Genetics</em> 39(2):226&ndash;231</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1038/ng1955" target="_blank" rel="noopener noreferrer">DOI: 10.1038/ng1955</a>
+                                    <td role="cell" class="col-authors">R. S. Spielman, L. A. Bastone, J. T. Burdick, M. Morley, W. J. Ewens &amp; V. G. Cheung</td>
+                                    <td role="cell" class="col-year"><time datetime="2007">2007</time></td>
+                                    <td role="cell" class="col-domain">גנומיקה של אוכלוסיות</td>
+                                    <td role="cell" class="col-flaw">עירוב אצוות: רוב נתוני הביטוי של הקבוצה האירופית הופקו בנפרד מדגימות ההשוואה</td>
+                                    <td role="cell" class="col-journal"><em>Nature Genetics</em> 39(2):226&ndash;231</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1038/ng1955" target="_blank" rel="noopener noreferrer">DOI: 10.1038/<wbr>ng1955</a>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>Akey, Biswas, Leek &amp; Storey (2007), <em>Nature Genetics</em> 39(7):807&ndash;808 (<a href="https://doi.org/10.1038/ng0707-807" target="_blank" rel="noopener noreferrer">DOI: 10.1038/ng0707-807</a>); תגובת המחברים 808&ndash;809</li>
+                                            <li>Akey, Biswas, Leek &amp; Storey (2007), <em>Nature Genetics</em> 39(7):807&ndash;808 (<a href="https://doi.org/10.1038/ng0707-807" target="_blank" rel="noopener noreferrer">DOI: 10.1038/<wbr>ng0707-807</a>); תגובת המחברים 808&ndash;809</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/spielman-2007.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/spielman-2007.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="social-behavioural" data-flaw="analysis-inference" data-status="unretracted">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect</strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל; שנוי במחלוקת</span>
+                                <tr role="row" data-domain="social-behavioural" data-flaw="analysis-inference" data-status="unretracted">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect</strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל; שנוי במחלוקת</span>
                                     </td>
-                                    <td class="col-authors">D. J. Bem</td>
-                                    <td class="col-year"><time datetime="2011">2011</time></td>
-                                    <td class="col-domain">פסיכולוגיה ניסויית</td>
-                                    <td class="col-flaw">ערבוב בין חקרני למאשר, חלוקה לתתי-קבוצות בדיעבד, שימוש שגוי במבחני NHST והיעדר שכפול קרוב לאורך 9 פרוטוקולים מגוונים</td>
-                                    <td class="col-journal"><em>Journal of Personality and Social Psychology</em> 100(3):407&ndash;425</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1037/a0021524" target="_blank" rel="noopener noreferrer">DOI: 10.1037/a0021524</a>
+                                    <td role="cell" class="col-authors">D. J. Bem</td>
+                                    <td role="cell" class="col-year"><time datetime="2011">2011</time></td>
+                                    <td role="cell" class="col-domain">פסיכולוגיה ניסויית</td>
+                                    <td role="cell" class="col-flaw">ערבוב בין חקרני למאשר, חלוקה לתתי-קבוצות בדיעבד, שימוש שגוי במבחני NHST והיעדר שכפול קרוב לאורך 9 פרוטוקולים מגוונים</td>
+                                    <td role="cell" class="col-journal"><em>Journal of Personality and Social Psychology</em> 100(3):407&ndash;425</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1037/a0021524" target="_blank" rel="noopener noreferrer">DOI: 10.1037/<wbr>a0021524</a>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>Wagenmakers et al. (2011), <em>JPSP</em> 100(3):426&ndash;432 (<a href="https://doi.org/10.1037/a0022790" target="_blank" rel="noopener noreferrer">DOI: 10.1037/a0022790</a>)</li>
-                                            <li>LeBel &amp; Peters (2011), <em>Rev. Gen. Psychol.</em> 15(4):371&ndash;379 (<a href="https://doi.org/10.1037/a0025172" target="_blank" rel="noopener noreferrer">DOI: 10.1037/a0025172</a>)</li>
-                                            <li>Galak et al. (2012), <em>JPSP</em> 103(6):933&ndash;948 (<a href="https://doi.org/10.1037/a0029709" target="_blank" rel="noopener noreferrer">DOI: 10.1037/a0029709</a>)</li>
+                                            <li>Wagenmakers et al. (2011), <em>JPSP</em> 100(3):426&ndash;432 (<a href="https://doi.org/10.1037/a0022790" target="_blank" rel="noopener noreferrer">DOI: 10.1037/<wbr>a0022790</a>)</li>
+                                            <li>LeBel &amp; Peters (2011), <em>Rev. Gen. Psychol.</em> 15(4):371&ndash;379 (<a href="https://doi.org/10.1037/a0025172" target="_blank" rel="noopener noreferrer">DOI: 10.1037/<wbr>a0025172</a>)</li>
+                                            <li>Galak et al. (2012), <em>JPSP</em> 103(6):933&ndash;948 (<a href="https://doi.org/10.1037/a0029709" target="_blank" rel="noopener noreferrer">DOI: 10.1037/<wbr>a0029709</a>)</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/bem-2011.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/bem-2011.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="biomedical-clinical" data-flaw="sample-attrition" data-status="retracted-republished">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Long term toxicity of a Roundup herbicide and a Roundup-tolerant genetically modified maize</strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-republished">בוטל 2013 / ינואר 2014; פורסם מחדש ביוני 2014</span>
+                                <tr role="row" data-domain="biomedical-clinical" data-flaw="sample-attrition" data-status="retracted-republished">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Long term toxicity of a Roundup herbicide and a Roundup-tolerant genetically modified maize</strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-republished">בוטל 2013 / ינואר 2014; פורסם מחדש ביוני 2014</span>
                                     </td>
-                                    <td class="col-authors">G.-É. Séralini, E. Clair, R. Mesnage, S. Gress, N. Defarge, M. Malatesta, D. Hennequin &amp; J. Spiroux de Vendômois</td>
-                                    <td class="col-year"><time datetime="2012">2012</time></td>
-                                    <td class="col-domain">טוקסיקולוגיה</td>
-                                    <td class="col-flaw">גודל מדגם לא מספיק ותכנון מחקר פגום, שהניבו ממצאים לא חד-משמעיים לגבי יצירת גידולים</td>
-                                    <td class="col-journal"><em>Food and Chemical Toxicology</em> 50(11):4221&ndash;4231</td>
-                                    <td class="col-source">
+                                    <td role="cell" class="col-authors">G.-É. Séralini, E. Clair, R. Mesnage, S. Gress, N. Defarge, M. Malatesta, D. Hennequin &amp; J. Spiroux de Vendômois</td>
+                                    <td role="cell" class="col-year"><time datetime="2012">2012</time></td>
+                                    <td role="cell" class="col-domain">טוקסיקולוגיה</td>
+                                    <td role="cell" class="col-flaw">גודל מדגם לא מספיק ותכנון מחקר פגום, שהניבו ממצאים לא חד-משמעיים לגבי יצירת גידולים</td>
+                                    <td role="cell" class="col-journal"><em>Food and Chemical Toxicology</em> 50(11):4221&ndash;4231</td>
+                                    <td role="cell" class="col-source">
                                         <ul class="citation-list">
-                                            <li><a href="https://doi.org/10.1016/j.fct.2012.08.005" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.fct.2012.08.005</a></li>
-                                            <li>פורסם מחדש (2014), <em>Environ. Sci. Eur.</em> 26(1):14 (<a href="https://doi.org/10.1186/s12302-014-0014-5" target="_blank" rel="noopener noreferrer">DOI: 10.1186/s12302-014-0014-5</a>)</li>
+                                            <li><a href="https://doi.org/10.1016/j.fct.2012.08.005" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>j.fct.2012.08.005</a></li>
+                                            <li>פורסם מחדש (2014), <em>Environ. Sci. Eur.</em> 26(1):14 (<a href="https://doi.org/10.1186/s12302-014-0014-5" target="_blank" rel="noopener noreferrer">DOI: 10.1186/<wbr>s12302-014-0014-5</a>)</li>
                                         </ul>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>EFSA (2012), <em>EFSA Journal</em> 10(11):2986 (<a href="https://doi.org/10.2903/j.efsa.2012.2986" target="_blank" rel="noopener noreferrer">DOI: 10.2903/j.efsa.2012.2986</a>)</li>
-                                            <li>הודעת ריטרקציה של FCT (ינואר 2014), 63:244 (<a href="https://doi.org/10.1016/j.fct.2013.11.047" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.fct.2013.11.047</a>)</li>
+                                            <li>EFSA (2012), <em>EFSA Journal</em> 10(11):2986 (<a href="https://doi.org/10.2903/j.efsa.2012.2986" target="_blank" rel="noopener noreferrer">DOI: 10.2903/<wbr>j.efsa.2012.2986</a>)</li>
+                                            <li>הודעת ריטרקציה של FCT (ינואר 2014), 63:244 (<a href="https://doi.org/10.1016/j.fct.2013.11.047" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>j.fct.2013.11.047</a>)</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="biomedical-clinical" data-flaw="randomisation implementation-protocol" data-status="retracted-republished">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Primary Prevention of Cardiovascular Disease with a Mediterranean Diet</strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-republished">בוטל ופורסם מחדש ב-2018</span>
+                                <tr role="row" data-domain="biomedical-clinical" data-flaw="randomisation implementation-protocol" data-status="retracted-republished">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Primary Prevention of Cardiovascular Disease with a Mediterranean Diet</strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-republished">בוטל ופורסם מחדש ב-2018</span>
                                     </td>
-                                    <td class="col-authors">R. Estruch, E. Ros, J. Salas-Salvadó, M.-I. Covas, D. Corella, F. Arós, et al.</td>
-                                    <td class="col-year"><time datetime="2013">2013</time></td>
-                                    <td class="col-domain">קרדיולוגיה מונעת ותזונה</td>
-                                    <td class="col-flaw">סטיות מפרוטוקול שלא דווחו והתרחקות מהקצאה אקראית אישית בתת-מדגם של הניסוי</td>
-                                    <td class="col-journal"><em>The New England Journal of Medicine</em> 368(14):1279&ndash;1290</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1056/NEJMoa1200303" target="_blank" rel="noopener noreferrer">DOI: 10.1056/NEJMoa1200303</a>
+                                    <td role="cell" class="col-authors">R. Estruch, E. Ros, J. Salas-Salvadó, M.-I. Covas, D. Corella, F. Arós, et al.</td>
+                                    <td role="cell" class="col-year"><time datetime="2013">2013</time></td>
+                                    <td role="cell" class="col-domain">קרדיולוגיה מונעת ותזונה</td>
+                                    <td role="cell" class="col-flaw">סטיות מפרוטוקול שלא דווחו והתרחקות מהקצאה אקראית אישית בתת-מדגם של הניסוי</td>
+                                    <td role="cell" class="col-journal"><em>The New England Journal of Medicine</em> 368(14):1279&ndash;1290</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1056/NEJMoa1200303" target="_blank" rel="noopener noreferrer">DOI: 10.1056/<wbr>NEJMoa1200303</a>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>Estruch et al. (2018), הודעת ריטרקציה ופרסום מחדש, <em>NEJM</em> 378(25):2441&ndash;2442 (<a href="https://doi.org/10.1056/NEJMc1806491" target="_blank" rel="noopener noreferrer">DOI: 10.1056/NEJMc1806491</a>)</li>
-                                            <li>ניתוח שפורסם מחדש (2018), <em>NEJM</em> 378(25):e34 (<a href="https://doi.org/10.1056/NEJMoa1800389" target="_blank" rel="noopener noreferrer">DOI: 10.1056/NEJMoa1800389</a>)</li>
+                                            <li>Estruch et al. (2018), הודעת ריטרקציה ופרסום מחדש, <em>NEJM</em> 378(25):2441&ndash;2442 (<a href="https://doi.org/10.1056/NEJMc1806491" target="_blank" rel="noopener noreferrer">DOI: 10.1056/<wbr>NEJMc1806491</a>)</li>
+                                            <li>ניתוח שפורסם מחדש (2018), <em>NEJM</em> 378(25):e34 (<a href="https://doi.org/10.1056/NEJMoa1800389" target="_blank" rel="noopener noreferrer">DOI: 10.1056/<wbr>NEJMoa1800389</a>)</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/predimed-2013.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/predimed-2013.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="genomics-omics" data-flaw="confounding-batch" data-status="unretracted">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Comparison of the transcriptional landscapes between human and mouse tissues<span class="paper-subnote">(and Yue et al., 2014)</span></strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל</span>
+                                <tr role="row" data-domain="genomics-omics" data-flaw="confounding-batch" data-status="unretracted">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Comparison of the transcriptional landscapes between human and mouse tissues<span class="paper-subnote">(and Yue et al., 2014)</span></strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-unretracted">לא בוטל</span>
                                     </td>
-                                    <td class="col-authors">S. Lin, Y. Lin, J. R. Nery, et al. (Mouse ENCODE)</td>
-                                    <td class="col-year"><time datetime="2014">2014</time></td>
-                                    <td class="col-domain">טרנסקריפטומיקה השוואתית (RNA-seq)</td>
-                                    <td class="col-flaw">אצוות ריצוף כמעט מעורבבות לגמרי עם המין (ובמערכי הנתונים הציבוריים המאוחדים, מעבדות ומועדים שונים); לאחר תיקון האצוות, הדגימות נוטות להתקבץ לפי רקמה ולא לפי מין</td>
-                                    <td class="col-journal"><em>PNAS</em> 111(48):17224&ndash;17229</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1073/pnas.1413624111" target="_blank" rel="noopener noreferrer">DOI: 10.1073/pnas.1413624111</a>
+                                    <td role="cell" class="col-authors">S. Lin, Y. Lin, J. R. Nery, et al. (Mouse ENCODE)</td>
+                                    <td role="cell" class="col-year"><time datetime="2014">2014</time></td>
+                                    <td role="cell" class="col-domain">טרנסקריפטומיקה השוואתית (RNA-seq)</td>
+                                    <td role="cell" class="col-flaw">אצוות ריצוף כמעט מעורבבות לגמרי עם המין (ובמערכי הנתונים הציבוריים המאוחדים, מעבדות ומועדים שונים); לאחר תיקון האצוות, הדגימות נוטות להתקבץ לפי רקמה ולא לפי מין</td>
+                                    <td role="cell" class="col-journal"><em>PNAS</em> 111(48):17224&ndash;17229</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1073/pnas.1413624111" target="_blank" rel="noopener noreferrer">DOI: 10.1073/<wbr>pnas.1413624111</a>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>Gilad &amp; Mizrahi-Man (2015), <em>F1000Research</em> 4:121 (<a href="https://doi.org/10.12688/f1000research.6536.1" target="_blank" rel="noopener noreferrer">DOI: 10.12688/f1000research.6536.1</a>)</li>
+                                            <li>Gilad &amp; Mizrahi-Man (2015), <em>F1000Research</em> 4:121 (<a href="https://doi.org/10.12688/f1000research.6536.1" target="_blank" rel="noopener noreferrer">DOI: 10.12688/<wbr>f1000research.6536.1</a>)</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr data-domain="biomedical-clinical" data-flaw="randomisation sample-attrition" data-status="retracted">
-                                    <td class="col-paper">
-                                        <strong class="paper-title">Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial</strong> <span class="directory-sr-only"> &mdash; סטטוס: </span><span class="status-badge status-retracted">בוטל בדצמבר 2024 / ינואר 2025</span>
+                                <tr role="row" data-domain="biomedical-clinical" data-flaw="randomisation sample-attrition" data-status="retracted">
+                                    <td role="cell" class="col-paper">
+                                        <strong class="paper-title">Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial</strong> <span class="visually-hidden"> &mdash; סטטוס: </span><span class="status-badge status-retracted">בוטל בדצמבר 2024 / ינואר 2025</span>
                                     </td>
-                                    <td class="col-authors">P. Gautret, J.-C. Lagier, P. Parola, V. T. Hoang, L. Meddeb, M. Mailhe, et al.</td>
-                                    <td class="col-year"><time datetime="2020">2020</time></td>
-                                    <td class="col-domain">מחלות זיהומיות קליניות</td>
-                                    <td class="col-flaw">ביקורות חיצוניות או מוחרגות שלא נבחרו באקראי, תכנון פתוח ללא סמיות, מדגם לא מספיק, אי-התאמות במספרי החולים ונשירה דיפרנציאלית (הפסדים של מטופלים בטיפול נמרץ או מוות הושמטו)</td>
-                                    <td class="col-journal"><em>International Journal of Antimicrobial Agents</em> 56(1):105949</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1016/j.ijantimicag.2020.105949" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.ijantimicag.2020.105949</a>
+                                    <td role="cell" class="col-authors">P. Gautret, J.-C. Lagier, P. Parola, V. T. Hoang, L. Meddeb, M. Mailhe, et al.</td>
+                                    <td role="cell" class="col-year"><time datetime="2020">2020</time></td>
+                                    <td role="cell" class="col-domain">מחלות זיהומיות קליניות</td>
+                                    <td role="cell" class="col-flaw">ביקורות חיצוניות או מוחרגות שלא נבחרו באקראי, תכנון פתוח ללא סמיות, מדגם לא מספיק, אי-התאמות במספרי החולים ונשירה דיפרנציאלית (הפסדים של מטופלים בטיפול נמרץ או מוות הושמטו)</td>
+                                    <td role="cell" class="col-journal"><em>International Journal of Antimicrobial Agents</em> 56(1):105949</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1016/j.ijantimicag.2020.105949" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>j.ijantimicag.2020.105949</a>
                                     </td>
-                                    <td class="col-critique">
+                                    <td role="cell" class="col-critique">
                                         <ul class="citation-list">
-                                            <li>Barraud et al. (2023), <em>Therapies</em> 78(4):437&ndash;440 (<a href="https://doi.org/10.1016/j.therap.2023.06.001" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.therap.2023.06.001</a>)</li>
-                                            <li>הודעת ריטרקציה (2025), <em>IJAA</em> 65(1):107416 (<a href="https://doi.org/10.1016/j.ijantimicag.2024.107416" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.ijantimicag.2024.107416</a>)</li>
+                                            <li>Barraud et al. (2023), <em>Therapies</em> 78(4):437&ndash;440 (<a href="https://doi.org/10.1016/j.therap.2023.06.001" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>j.therap.2023.06.001</a>)</li>
+                                            <li>הודעת ריטרקציה (2025), <em>IJAA</em> 65(1):107416 (<a href="https://doi.org/10.1016/j.ijantimicag.2024.107416" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>j.ijantimicag.2024.107416</a>)</li>
                                         </ul>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/gautret-2020.he.html">זמין כאן</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-paired-studies-details/gautret-2020.he.html">זמין כאן</a></td>
                                 </tr>
 
-                                <tr class="empty-filter-row" id="paired-empty-row" hidden>
-                                    <td colspan="9">אין מחקרים מזווגים התואמים את המסננים שנבחרו.</td>
+                                <tr role="row" class="empty-filter-row" id="paired-empty-row" hidden>
+                                    <td role="cell" colspan="9">אין מחקרים מזווגים התואמים את המסננים שנבחרו.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1240,8 +814,13 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">חזרה לראש העמוד &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=he#contact">יצירת קשר</a></li>
+                <li><a href="../terms/index.he.html">תנאי שימוש</a></li>
+                <li><a href="#top">חזרה לראש העמוד &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 

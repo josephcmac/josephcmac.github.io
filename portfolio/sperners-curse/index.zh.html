@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero 的网站预览卡片：计算统计 &amp; 形式化验证">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. 数学、统计学与信息工程咨询，包括形式化验证。">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="斯佩纳的诅咒 | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="一款双人组合游戏，涉及三角剖分、着色与不可避免的彩虹三角形。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero 的网站预览卡片：计算统计 &amp; 形式化验证">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. 数学、统计学与信息工程咨询，包括形式化验证。">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="game.css">
@@ -138,14 +139,22 @@
 <body>
     <a href="#main-content" class="skip-link">跳至主要内容</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper game-page-wrapper" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="主导航">
-                <div class="nav-settings">
-                    <a href="../../?lang=zh" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=zh" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="主导航">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=zh#services">服务</a></li>
+                        <li><a href="../../?lang=zh#experience">经历</a></li>
+                        <li><a href="../../?lang=zh#portfolio" aria-current="true">软件</a></li>
+                        <li><a href="../../?lang=zh#blog">博客</a></li>
+                        <li><a href="../../?lang=zh#publications">出版物</a></li>
+                        <li><a href="../../?lang=zh#contact">联系</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="网站设置">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">主题</label>
                         <select id="theme-select">
                             <option value="light">浅色</option>
@@ -153,12 +162,12 @@
                             <option value="system" selected>跟随系统</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">语言</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -169,28 +178,28 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card game-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="面包屑导航">
                     <a href="../../?lang=zh">&larr; 返回首页</a>
                 </nav>
 
                 <noscript>
-                    <p class="body-text">
+                    <p class="text">
                         斯佩纳的诅咒需要 JavaScript 来绘制棋盘并运行游戏。请启用 JavaScript，或返回<a href="../../?lang=zh">首页</a>。
                     </p>
                 </noscript>
 
-                <header class="game-header">
-                    <p class="games-kicker">双人组合游戏</p>
+                <header class="article-header">
                     <h1>斯佩纳的诅咒</h1>
-                    <p class="lead-text">
+                    <p class="article-meta">双人组合游戏</p>
+                    <p class="lead">
                         将三角形细分，为其顶点着色，并尽量不完成彩虹三角形。每个完整的着色都必定包含一个红—绿—蓝三角形，因此游戏只能以一种方式结束：总有人要承受这份诅咒。
                     </p>
-                    <ul class="game-meta" role="list" aria-label="游戏特点">
+                    <ul class="inline-list" role="list" aria-label="游戏特点">
                         <li>人机对战</li>
                         <li>本地轮流操作</li>
                         <li>无平局</li>
@@ -199,7 +208,7 @@
 
                 <div class="game-layout">
                     <section class="game-board-panel" aria-labelledby="board-heading">
-                        <h2 id="board-heading" class="sr-only">游戏棋盘</h2>
+                        <h2 id="board-heading" class="visually-hidden">游戏棋盘</h2>
 
                         <div class="game-status-bar">
                             <div class="turn-indicator" id="turn-indicator" role="status" aria-live="polite">
@@ -241,7 +250,7 @@
                             </ul>
                         </div>
 
-                        <div class="game-announcer sr-only" id="game-announcer" role="status" aria-live="polite"></div>
+                        <div class="game-announcer visually-hidden" id="game-announcer" role="status" aria-live="polite"></div>
 
                         <div class="result-banner" id="result-banner" role="alert" hidden>
                             <strong id="result-title">游戏结束</strong>
@@ -250,7 +259,7 @@
                     </section>
 
                     <aside class="game-controls-panel" aria-labelledby="controls-heading">
-                        <h2 id="controls-heading" class="subsection-title controls-heading">对局设置</h2>
+                        <h2 id="controls-heading" class="controls-heading">对局设置</h2>
 
                         <form id="setup-form" class="setup-form">
                             <label class="control-field">
@@ -293,10 +302,10 @@
                             </p>
 
                             <div class="button-row">
-                                <button type="button" class="game-button game-button-primary" id="new-game">新游戏</button>
-                                <button type="button" class="game-button" id="new-board">新的随机棋盘</button>
-                                <button type="button" class="game-button" id="reset-board">重置相同棋盘</button>
-                                <button type="button" class="game-button" id="undo-button">撤销走法</button>
+                                <button type="button" class="button-plain button-strong" id="new-game">新游戏</button>
+                                <button type="button" class="button-plain" id="new-board">新的随机棋盘</button>
+                                <button type="button" class="button-plain" id="reset-board">重置相同棋盘</button>
+                                <button type="button" class="button-plain" id="undo-button">撤销走法</button>
                             </div>
                         </form>
 
@@ -321,57 +330,62 @@
                     </aside>
                 </div>
 
-                <details id="rules" class="content-section game-rules">
+                <details id="rules" class="content-section">
                     <summary class="section-toggle">
                         <h2 class="section-title">规则与斯佩纳引理</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
-                    <div class="section-content">
-                        <h3 class="rules-subheading">棋盘</h3>
-                        <p class="body-text">
+                    <div class="section-content prose">
+                        <h3>棋盘</h3>
+                        <p>
                             外三角形有三个固定的角顶点，分别着红、绿、蓝色。内部被细分为一个随机的有效三角剖分：基本三角形恰好覆盖外三角形，任意两个三角形只能交于一个公共顶点或一条完整的公共边。
                         </p>
 
-                        <h3 class="rules-subheading">着色规则</h3>
-                        <ul class="rules-list">
+                        <h3>着色规则</h3>
+                        <ul>
                             <li>红—绿边上的顶点只能着红色或绿色；此处禁止使用蓝色角的颜色。其余两条边界边同理。</li>
                             <li>内部顶点可着红、绿或蓝色。</li>
                             <li>顶点一旦着色，便不可再改色。</li>
                         </ul>
 
-                        <h3 class="rules-subheading">轮次与失败</h3>
-                        <p class="body-text">
+                        <h3>轮次与失败</h3>
+                        <p>
                             双方轮流走棋。轮到您时，选择一个未着色的顶点，并为其赋予一个合法颜色。若您的走法使某个<strong>彩虹三角形</strong>（即三个顶点颜色两两不同的基本三角形）完成，您将立即失败。游戏结束时，已完成的彩虹三角形会以高亮显示。
                         </p>
 
-                        <h3 class="rules-subheading">为何不可能出现平局</h3>
-                        <p class="body-text">
+                        <h3>为何不可能出现平局</h3>
+                        <p>
                             满足边界规则的完整着色称为<strong>斯佩纳着色</strong>。斯佩纳引理断言，每一个这样的着色都恰好包含奇数个全色三角形，因而至少包含一个。因此，最终的着色不可能避开彩虹：从数学上讲，平局是不可能的。
                         </p>
-                        <p class="body-text">
+                        <p>
                             理解此引理的一种有效方法是：选定一组颜色对，例如红—绿，并计算红—绿边的数量。红—绿外边含有奇数条红—绿边界边，而其余两条外边则不含此类边。每条边界边属于一个基本三角形，每条内部红—绿边则被两个三角形共享，因此三角形与红—绿边的关联总次数为奇数。当且仅当一个三角形恰有奇数条红—绿边时，它才是彩虹三角形。因此，彩虹三角形的数量为奇数。
                         </p>
 
-                        <h3 class="rules-subheading">策略说明</h3>
-                        <p class="body-text">
+                        <h3>策略说明</h3>
+                        <p>
                             战术型对手在存在安全走法时，绝不走会立即导致失败的棋，并偏好那些让您可选的安全应对更少的走法。策略型对手则利用限时前瞻搜索，试图把您逼入这样一种局面：每一个合法走法都会完成彩虹三角形。
                         </p>
 
-                        <p class="rules-references">
+                        <p>
                             延伸阅读：<a href="https://en.wikipedia.org/wiki/Sperner%27s_lemma" rel="noreferrer">维基百科上的斯佩纳引理</a>与 <a href="https://mathworld.wolfram.com/SpernersLemma.html" rel="noreferrer">MathWorld 上的斯佩纳引理</a>。
                         </p>
                     </div>
                 </details>
 
-                <nav class="article-footer-nav game-footer-nav" aria-label="游戏导航">
+                <nav class="article-footer-nav" aria-label="游戏导航">
                     <a href="../../?lang=zh">返回首页 &rarr;</a>
                 </nav>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">返回顶部 &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">数学、统计学与信息工程咨询，包括形式化验证。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=zh#contact">联系</a></li>
+                <li><a href="../../terms/index.zh.html">条款与条件</a></li>
+                <li><a href="#top">返回顶部 &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
@@ -381,7 +395,6 @@
     <script src="ai.js" defer></script>
     <script src="ui.js" defer></script>
     <script src="../../assets/js/sections.js" defer></script>
-    <script src="../../assets/js/brownian.js" defer></script>
     <script src="../../assets/js/i18n.js"></script>
 </body>
 </html>

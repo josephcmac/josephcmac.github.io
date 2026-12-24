@@ -9,7 +9,8 @@ plan, the whole core of Rainproof and a theorem for each answer.
 ## The parts
 
 ```
-assets/css/project.css      the look that all project pages share
+assets/css/style.css        the look of the whole site, with its colours and typefaces
+assets/css/project.css      the explanations under a project, on every project page
 portfolio/
   rainproof/
     index.html              the page, in English; index.pt.html, index.fr.html and so on are its translations
@@ -38,7 +39,9 @@ no build step and works without a connection, and also when `index.html` is open
 5. The interface keeps plain words. Only the screen *Mathematics* speaks of processes, policies and sentences.
 6. British English and the nine other languages of the site. Hebrew and Arabic are written from right to left, but the
    tree and the charts run from left to right in every language.
-7. One style sheet for the site. Pages of projects use its variables and classes, and add only what they need.
+7. One style sheet for the site. Pages of projects use its variables and classes, and add only what they need. In
+   `interface/style.css`, green and red mean only that the money lasts or that it may run out, and corners are round only
+   where the shape has a meaning: a choice is a pill, and an event is a circle.
 
 ## The engine
 

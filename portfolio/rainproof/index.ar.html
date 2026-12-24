@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="بطاقة معاينة الموقع لـ José Manuel Rodríguez Caballero: الإحصاء الحسابي &amp; التحقق الصوري">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. استشارات في الرياضيات والإحصاء وهندسة المعلوماتية، بما في ذلك التحقق الصوري.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Rainproof | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="مخطِّط للمال والقرارات يعمل في متصفحك، مع أجوبة يُثبتها Lean 4 على حاسوبك.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="بطاقة معاينة الموقع لـ José Manuel Rodríguez Caballero: الإحصاء الحسابي &amp; التحقق الصوري">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. استشارات في الرياضيات والإحصاء وهندسة المعلوماتية، بما في ذلك التحقق الصوري.">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/project.css">
@@ -139,14 +140,22 @@
 <body>
     <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper project-page-wrapper" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="التنقل الرئيسي">
-                <div class="nav-settings">
-                    <a href="../../?lang=ar" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=ar" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="التنقل الرئيسي">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=ar#services">الخدمات</a></li>
+                        <li><a href="../../?lang=ar#experience">الخبرة</a></li>
+                        <li><a href="../../?lang=ar#portfolio" aria-current="true">البرمجيات</a></li>
+                        <li><a href="../../?lang=ar#blog">المدونة</a></li>
+                        <li><a href="../../?lang=ar#publications">المنشورات</a></li>
+                        <li><a href="../../?lang=ar#contact">التواصل</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="إعدادات الموقع">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">السمة</label>
                         <select id="theme-select">
                             <option value="light">فاتح</option>
@@ -154,12 +163,12 @@
                             <option value="system" selected>النظام</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">اللغة</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -170,25 +179,25 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card project-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="مسار التنقل">
                     <a href="../../?lang=ar#portfolio">&rarr; العودة إلى المحفظة</a>
                 </nav>
 
-                <header class="project-header">
-                    <p class="project-kicker">محفظة تطوير البرمجيات</p>
+                <header class="article-header">
                     <h1>Rainproof</h1>
-                    <p class="lead-text">
+                    <p class="article-meta">محفظة تطوير البرمجيات</p>
+                    <p class="lead">
                         هل سيدوم مالك؟ اذكر ما يدخل وما يخرج وما قد يحدث، ثم تحقّق.
                     </p>
                 </header>
 
                 <noscript>
-                    <p class="body-text">
+                    <p class="text">
                         يحتاج المخطِّط إلى JavaScript. أما النص أدناه وملفات Lean فلا تحتاج إلى ذلك.
                     </p>
                 </noscript>
@@ -201,11 +210,11 @@
                             <h2 class="section-title">تحقّق من الأجوبة على حاسوبك باستخدام Lean 4</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 تحسب هذه الصفحة أجوبتها في متصفحك، بلغة TypeScript. ولا يلزمك أن تثق بها. فالملف الذي تكتبه يحتوي كل ما يحتاجه Lean: تعريفات Rainproof ومبرهناته، وخطتك كبيانات، ومبرهنة لكل جواب. ولا يستورد أي شيء. ويتحقق Lean من كل برهان على حاسوبك، وتبقى خطتك هناك.
                             </p>
-                            <ol class="project-steps">
+                            <ol>
                                 <li>
                                     ثبّت Lean مرة واحدة. مثبّته اسمه elan، و<a href="https://lean-lang.org/install/manual" rel="noreferrer">يشرح مشروع Lean ذلك</a>. على Linux وmacOS، في الطرفية:
                                     <pre tabindex="0"><code>curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
@@ -278,10 +287,10 @@ The lative logic of the plan
 …</code></pre>
                                 </li>
                             </ol>
-                            <p class="body-text">
+                            <p>
                                 على حاسوب محمول، استغرق هذا نحو نصف دقيقة و1.6 غيغابايت من الذاكرة. وتستغرق الخطة ذات الفروع الكثيرة وقتًا أطول.
                             </p>
-                            <p class="body-text">
+                            <p>
                                 <strong>ملفات من أشخاص آخرين.</strong> يستطيع Lean تشغيل برامج أثناء تحقق الملف. فإذا أرسل إليك شخص ملف برهان، فافتحه أولًا في الشاشة «البرهان». تعيد الصفحة كتابة الملف من الخطة الواردة في سطره الأخير، وتخبرك بما إذا كانت النسختان متطابقتين.
                             </p>
                         </div>
@@ -292,8 +301,8 @@ The lative logic of the plan
                             <h2 class="section-title">الخطة عملية قرار ماركوف</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 في بعض نقاط الخطة تقرر أنت، وفي غيرها يقرر الاحتمال. وهذا ما يجعل الخطة عملية قرار ماركوف ذات خطوات منتهية.
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="الخطة كعملية قرار">
@@ -315,24 +324,24 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>أفضل سياسة، بالاستقراء الخلفي</h3>
-                            <p class="body-text">
+                            <p>
                                 يمرّ Rainproof على الخطة من النهايات إلى اليوم، ويعمل بالكسور الدقيقة. وبالرمز <var>V</var> لقيمة الحالة:
                             </p>
                             <p class="project-formula">
                                 <var>V</var>(نهاية) = مكافأتها<br> <var>V</var>(حدث) = متوسط <var>V</var> عبر النتائج، بحسب احتمالاتها<br> <var>V</var>(خيار) = أعلى <var>V</var> بين الاختيارات
                             </p>
-                            <p class="body-text">يمكنك أن تطلب أربعة أشياء:</p>
-                            <ul class="project-list">
+                            <p>يمكنك أن تطلب أربعة أشياء:</p>
+                            <ul>
                                 <li><strong>الأكثر أمانًا:</strong> أعلى مال نهائي في أسوأ الحالات. وهنا يُعدّ الاحتمال خصمًا، فيُقدَّر الحدث بقدر أسوأ نتائجه.</li>
                                 <li><strong>الأغنى:</strong> أعلى متوسط للمال النهائي وقيمة ما تتمناه، بين السياسات التي لا ينفد معها المال أبدًا.</li>
                                 <li><strong>أكثر وقتًا حرًا:</strong> أقل ساعات من العمل المأجور والدراسة، بين السياسات نفسها.</li>
                                 <li><strong>أقل مخاطرة:</strong> أقل احتمال لنفاد المال.</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 لا تُحسب السياسات التي تكسر أحد شروطك الملزمة أبدًا. ويثبت Lean أن السياسة الموجودة بهذه الطريقة هي الأفضل. وتقول المبرهنة <code>best_some</code> ذلك لكل خطة، ويكرره الملف الخاص بخطتك لكل هدف، بأرقامك أنت.
                             </p>
                             <h3>رأي ثانٍ</h3>
-                            <p class="body-text">
+                            <p>
                                 تسرد الشاشة «الرياضيات» الحالات مع قيمة كل منها. كما تكتب العملية بلغة PRISM لأجل <a href="https://www.stormchecker.org" rel="noreferrer">Storm</a>، وهو مدقق نماذج صنعه أشخاص آخرون. ولـ1,000 خطة عشوائية، ما تجيب به هذه الصفحة هو بالضبط ما أجاب به Storm. ولم يكن لديهم فائدة على الرصيد المصرفي ولا شرائح ضريبية، لأن أعداد مدقق النماذج لا تستطيع حمل ذلك بدقة.
                             </p>
                         </div>
@@ -343,8 +352,8 @@ The lative logic of the plan
                             <h2 class="section-title">المنطق اللاتيفي للخطة</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 في المنطق اللاتيفي تُبنى أجزاء المنطق بترتيب ثابت، كل جزء على ما قبله. تعطي التواقيع الحدود، وتتحدث الجمل عن الحدود، وعندئذ فقط تلزم جملة عن جمل أخرى. تدخل الحدود في الجمل ولا تعود منها أبدًا. وقد كتب باتريك إيكلوند وأولريش هوله ويارِي كورتيلاينن منطقًا كهذا على هيئة صف (Sign, <var>C</var>, Θ, <var>D</var>, Sen, Mod, Φ, <var>L</var>, ⊢, ⊨) [1]. وكل خطة تعطي واحدًا منه:
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="أجزاء المنطق">
@@ -370,23 +379,23 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>ماذا تعني الأجوبة</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li><strong>مهما اخترت</strong> تعني أن الجملة مُثبتة.</li>
                                 <li><strong>مع الاختيارات الصحيحة</strong> تعني أن فشلها غير مُثبت.</li>
                                 <li><strong>آمن للإنفاق</strong> هو المدى الذي تبلغه قيمة الصدق للجملة «المال لا ينفد أبدًا». وبالنسبة لآنا مع مساعدة عمّتها، فهو حتى €49.99، ولا سنتًا أكثر.</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 عندما تتشابه الخيارات في نظرك، تضيف المنطق قاعدة أخرى، هي الحالات: ما يُثبت لكل طريقة اختيار عندها يُثبت.
                             </p>
                             <h3>خطط يكتبها أكثر من شخص</h3>
-                            <p class="body-text">
+                            <p>
                                 تعمل آنا لحسابها الخاص، وتترك لعمّتها ما يحدث إذا لم يدفع العميل. وذلك الجزء نهاية مفتوحة، أي متغير في المنطق. ويحدد المنطق بالضبط ما يجب أن تعد به العمة. فـ€400.01 في 30 أبريل تكفي، أما €400.00 فلا تكفي. وتقول المبرهنة <code>parts_exact</code> إن مثل هذه القائمة من الوعود دقيقة دائمًا: فلا يغيب منها شيء، ولا تطلب أكثر مما تحتاج إليه الخطة. وهذه إحدى الطريقتين لتركيب نظام من الأنظمة في [2]: تحل الحدود محل المتغيرات. وتصنع الشاشة «الرياضيات» القائمة لأي جزء من خطتك.
                             </p>
                             <h3>المراجع</h3>
-                            <p class="reference-block">
+                            <p>
                                 [1] P. Eklund, U. Höhle and J. Kortelainen, <cite>The fundamentals of lative logic</cite>. Slides, 35th Linz Seminar on Fuzzy Set Theory, Linz, February 2014.
                             </p>
-                            <p class="reference-block">
+                            <p>
                                 [2] P. Eklund and J. Kortelainen, <cite>Two approaches to System-of-Systems from Lative Logic point of view</cite>. Procedia Computer Science 119 (2017), 16–21. <a href="https://doi.org/10.1016/j.procs.2017.11.155" rel="noreferrer">doi:10.1016/j.procs.2017.11.155</a>
                             </p>
                         </div>
@@ -397,25 +406,25 @@ The lative logic of the plan
                             <h2 class="section-title">ما تثبته، وما لا تثبته</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <h3>مُثبت في Lean، لكل خطة</h3>
-                            <p class="body-text">
+                            <p>
                                 هذه المبرهنات تتعلق بتعريفات Rainproof في Lean، وكلها موجودة في الملفات أعلاه.
                             </p>
-                            <ul class="project-list">
+                            <ul>
                                 <li>كل جواب يعني ما يقوله. فمثلًا: الجواب بأن المال لا ينفد أبدًا يعني تحديدًا أنه يبقى عند حدك أو فوقه في كل يوم من كل فرع.</li>
                                 <li>أفضل سياسة لكل هدف هي الأفضل، حتى حين تتشابه الخيارات.</li>
                                 <li>القواعد المنطقية لا تثبت إلا ما هو صادق. وحيث لا يكون أي جزء مفتوحًا، تثبت كل شيء، وحيث يكون جزء مفتوحًا، تثبت كل ما يلزم عن الوعود المتعلقة به.</li>
                                 <li>الخطة التي تُحفظ ثم تُفتح من جديد هي الخطة نفسها.</li>
                             </ul>
                             <h3>مُختبَر، لكنه غير مُثبت</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>أن TypeScript في هذه الصفحة يفعل ما تفعله تلك التعريفات. وقد قورن بالبرنامج الأصلي الذي يشغّلها، على آلاف الخطط العشوائية، فلم يُلاحظ أي فرق.</li>
                                 <li>أن الصفحة تفهم ما تكتبه، وتعرض الأجوبة كما هي.</li>
                                 <li>الرسم البياني، وقائمة التواريخ، والتحديث الشهري، والتعديلات التي يقترحها «أرني».</li>
                             </ul>
                             <h3>متروك لك</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>أن أرقامك صحيحة، وأن الحياة تتبع خطتك. Rainproof ليس نصيحة مالية.</li>
                             </ul>
                         </div>
@@ -426,18 +435,18 @@ The lative logic of the plan
                             <h2 class="section-title">كيف بُني</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <p class="lead-text">
                                 ارسم أموالك وخططك كشجرة: ما يمكنك اختياره، وما قد يحدث. يبيّن Rainproof ما تضمنه الخطة وأي الخيارات أفضل، ويكتب ملفًا يُثبت Lean 4 به الأجوبة على حاسوبك.
                             </p>
-                            <ul class="project-meta" role="list" aria-label="مم تتكون">
+                            <ul class="inline-list" role="list" aria-label="مم تتكون">
                                 <li>TypeScript</li>
                                 <li>Lean 4</li>
                                 <li>عملية قرار ماركوف</li>
                                 <li>المنطق اللاتيفي</li>
                                 <li>يعمل في متصفحك دون خادم</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 Rainproof الأصلي برنامج بلغة Lean 4 يجيب عن صفحته من حاسوبك. وليس لهذه النسخة مثل هذا البرنامج: فأجوبتها تُحسب بالصفحة نفسها، ولا يُحتاج إلى Lean إلا لإثباتها.
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="أجزاء البرنامج">
@@ -468,10 +477,10 @@ The lative logic of the plan
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="body-text">
+                            <p>
                                 شيء واحد غير موجود هنا: فالنسخة الأصلية تستطيع أن تطلب من البنك المركزي الأوروبي أسعار صرف جديدة. أما هذه الصفحة فتحمل أسعار يوم واحد، ويمكنك كتابة أسعار أخرى.
                             </p>
-                            <div class="pub-links">
+                            <div class="links">
                                 <a href="https://github.com/josephcmac/josephcmac.github.io/tree/main/portfolio/rainproof/source" rel="noreferrer">الشيفرة المصدرية</a> <a href="LICENSE">الترخيص: Apache 2.0</a> <a href="THIRD-PARTY.txt">تراخيص المكتبات</a>
                             </div>
                         </div>
@@ -485,14 +494,18 @@ The lative logic of the plan
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>مستضاف على</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a> · <a href="../../terms/index.ar.html">الشروط والأحكام</a></p>
-            <a href="#top" class="back-to-top">العودة إلى الأعلى &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>مستضاف على</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">استشارات في الرياضيات والإحصاء وهندسة المعلوماتية، بما في ذلك التحقق الصوري.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=ar#contact">التواصل</a></li>
+                <li><a href="../../terms/index.ar.html">الشروط والأحكام</a></li>
+                <li><a href="#top">العودة إلى الأعلى &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
     <script src="app.js" defer></script>
     <script src="../../assets/js/sections.js" defer></script>
-    <script src="../../assets/js/brownian.js" defer></script>
     <script src="../../assets/js/i18n.js"></script>
 </body>
 </html>
