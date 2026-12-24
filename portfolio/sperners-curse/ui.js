@@ -246,15 +246,14 @@
             });
             for (const [offset, colour] of [
                 [0, firstColour],
-                [0.44, firstColour],
-                [0.56, secondColour],
+                [0.5, firstColour],
+                [0.5, secondColour],
                 [1, secondColour],
             ]) {
                 gradient.appendChild(
                     svgElement('stop', {
                         offset,
                         'stop-color': colour,
-                        'stop-opacity': 0.92,
                     }),
                 );
             }

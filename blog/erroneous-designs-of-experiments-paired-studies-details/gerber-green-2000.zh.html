@@ -8,7 +8,7 @@
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.zh.html">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="theme-color" content="#ffffff">
     <script>
         (() => {
             'use strict';
@@ -28,7 +28,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -57,31 +57,10 @@
             }, { once: true });
         })();
     </script>
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
-    <style>
-        .detail-entry {
-            margin: 1.5rem 0;
-            padding: 1.25rem;
-            border: 1px solid rgba(128, 148, 180, 0.3);
-            border-radius: 8px;
-            scroll-margin-top: 1rem;
-        }
-
-        .detail-entry h3 {
-            margin-top: 0;
-        }
-
-        .detail-entry p {
-            max-width: 78ch;
-            line-height: 1.65;
-        }
-
-        .detail-entry .citation-list {
-            margin-bottom: 0;
-        }
-    </style>
-    <script src="../../assets/js/brownian.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/blog.css">
     <!-- Open Graph and social sharing -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
@@ -110,14 +89,23 @@
 </head>
 <body>
     <a href="#main-content" class="skip-link">跳至主要内容</a>
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
 
-    <div class="page-wrapper directory-wide" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="主导航">
-                <div class="nav-settings">
-                    <a href="../../?lang=zh" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=zh" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="主导航">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=zh#services">服务</a></li>
+                        <li><a href="../../?lang=zh#experience">经历</a></li>
+                        <li><a href="../../?lang=zh#portfolio">软件</a></li>
+                        <li><a href="../../?lang=zh#blog" aria-current="true">博客</a></li>
+                        <li><a href="../../?lang=zh#publications">出版物</a></li>
+                        <li><a href="../../?lang=zh#contact">联系</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="网站设置">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">主题</label>
                         <select id="theme-select">
                             <option value="light">浅色</option>
@@ -125,12 +113,12 @@
                             <option value="system" selected>跟随系统</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">语言</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -141,28 +129,27 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card blog-article">
+            <article>
                 <nav class="article-breadcrumb" aria-label="面包屑导航">
                     <a href="../erroneous-designs-of-experiments.zh.html">&larr; 返回配对研究表</a>
                 </nav>
                 <header class="article-header">
                     <h1>Gerber &amp; Green（2000）：选民投票率田间实验</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span aria-hidden="true">&middot;</span> <span>更新于 <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-11">2026年12月11日</time></span>
                     </p>
+                    <aside class="disclaimer-box" role="note" aria-label="范围说明">
+                        <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。</p>
+                    </aside>
                 </header>
 
-                <aside class="disclaimer-box" role="note" aria-label="范围说明">
-                    <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。</p>
-                </aside>
-
-                <section class="directory-section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading">实验与批评</h2>
-                    <section class="detail-entry" id="gerber-green-2000">
+                <section class="section" id="study-details" aria-labelledby="study-details-heading">
+                    <h2 id="study-details-heading" class="section-title">实验与批评</h2>
+                    <section class="section-body prose" id="gerber-green-2000">
 
                         <p><strong>实验。</strong> 这项田间实验比较了上门游说、电话呼吁和直邮三种提高选民投票率的方式。</p>
                         <p><strong>批评与更正。</strong> Imai（2005）发现电话组名单存在差异，并认为电话处理的随机化已经失败。Gerber &amp; Green 2005 年的更正将问题追溯至数据处理，并报告了不显著的随机化检验结果（直邮为 <em>p</em> = 0.95，电话为 0.78，上门游说为 0.39）。两位作者总结认为，在更正之后，核心的投票率结论依然成立。</p>
@@ -180,8 +167,13 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero &middot; <span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">返回顶部 &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">数学、统计学与信息工程咨询，包括形式化验证。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=zh#contact">联系</a></li>
+                <li><a href="../../terms/index.zh.html">条款与条件</a></li>
+                <li><a href="#top">返回顶部 &uarr;</a></li>
+            </ul>
         </footer>
     </div>
     <script src="../../assets/js/i18n.js"></script>

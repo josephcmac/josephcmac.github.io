@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="כרטיס תצוגה מקדימה של האתר עבור José Manuel Rodríguez Caballero: סטטיסטיקה חישובית &amp; אימות פורמלי">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="תנאי שימוש | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="תנאי השימוש באתר זה, בתוכניותיו ובקבציו: ללא ייעוץ, ללא אחריות, הגבלות אחריות, פרטיות ורישיונות.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="כרטיס תצוגה מקדימה של האתר עבור José Manuel Rodríguez Caballero: סטטיסטיקה חישובית &amp; אימות פורמלי">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/project.css">
@@ -138,14 +139,22 @@
 <body>
     <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
     <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="ניווט ראשי">
-                <div class="nav-settings">
-                    <a href="../?lang=he" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../?lang=he" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="ניווט ראשי">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=he#services">שירותים</a></li>
+                        <li><a href="../?lang=he#experience">ניסיון</a></li>
+                        <li><a href="../?lang=he#portfolio">תוכנה</a></li>
+                        <li><a href="../?lang=he#blog">בלוג</a></li>
+                        <li><a href="../?lang=he#publications">פרסומים</a></li>
+                        <li><a href="../?lang=he#contact">יצירת קשר</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="הגדרות האתר">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">ערכת נושא</label>
                         <select id="theme-select">
                             <option value="light">בהיר</option>
@@ -153,12 +162,12 @@
                             <option value="system" selected>מערכת</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">שפה</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -169,54 +178,54 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card project-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="נתיב ניווט">
                     <a href="../?lang=he">&rarr; חזרה לעמוד הבית</a>
                 </nav>
 
-                <header class="project-header">
+                <header class="article-header">
                     <h1>תנאי שימוש</h1>
-                    <p class="lead-text">תנאים אלה חלים על אתר זה, על תוכניותיו ועל הקבצים שניתן להוריד ממנו. הם חלים במיוחד על Rainproof, המתכנן שבתיק העבודות.</p>
-                    <p class="body-text">שונה לאחרונה ב-24 בדצמבר 2026</p>
+                    <p class="article-meta">שונה לאחרונה ב-24 בדצמבר 2026</p>
+                    <p class="lead">תנאים אלה חלים על אתר זה, על תוכניותיו ועל הקבצים שניתן להוריד ממנו. הם חלים במיוחד על Rainproof, המתכנן שבתיק העבודות.</p>
                 </header>
 
-                <div class="project-about">
-                    <h2 class="terms-heading">1. הסכמה</h2>
-                    <p class="body-text">José Manuel Rodríguez Caballero (“אני”) מפעיל אתר זה כאתר אישי, ללא תשלום. בשימוש באחת מתוכניותיו, או בקובץ שהורד ממנו, מקבלים תנאים אלה. מי שאינו מקבל אותם מתבקש שלא להשתמש בתוכניות או בקבצים.</p>
+                <div class="terms prose">
+                    <h2>1. הסכמה</h2>
+                    <p>José Manuel Rodríguez Caballero (“אני”) מפעיל אתר זה כאתר אישי, ללא תשלום. בשימוש באחת מתוכניותיו, או בקובץ שהורד ממנו, מקבלים תנאים אלה. מי שאינו מקבל אותם מתבקש שלא להשתמש בתוכניות או בקבצים.</p>
 
-                    <h2 class="terms-heading">2. אין ייעוץ</h2>
-                    <p class="body-text">Rainproof הוא הדגמה למחקר ולהוראה. שום דבר באתר זה אינו ייעוץ פיננסי, השקעות, מס, משפטי או מקצועי אחר, ושימוש בו אינו הופך את המשתמש ללקוח שלי.</p>
-                    <p class="body-text">אין לבסס החלטה על כסף, עבודה או חובות על Rainproof לבדו. יש לפנות לאיש מקצוע מוסמך, שמכיר את המצב האישי ואת החוק במקום המגורים.</p>
+                    <h2>2. אין ייעוץ</h2>
+                    <p>Rainproof הוא הדגמה למחקר ולהוראה. שום דבר באתר זה אינו ייעוץ פיננסי, השקעות, מס, משפטי או מקצועי אחר, ושימוש בו אינו הופך את המשתמש ללקוח שלי.</p>
+                    <p>אין לבסס החלטה על כסף, עבודה או חובות על Rainproof לבדו. יש לפנות לאיש מקצוע מוסמך, שמכיר את המצב האישי ואת החוק במקום המגורים.</p>
 
-                    <h2 class="terms-heading">3. מה Rainproof יכול ואינו יכול לומר לך</h2>
-                    <ul class="project-list">
+                    <h2>3. מה Rainproof יכול ואינו יכול לומר לך</h2>
+                    <ul>
                         <li>תשובותיו תלויות במה שמוזן. אם סכום, תאריך או הסתברות שגויים או חסרים, גם התשובה עשויה להיות שגויה.</li>
                         <li>זוהי תמונה מפושטת של החיים האמיתיים. כללי המס, ההלוואות, הדמי והשערים שלו משמיטים דברים, והשערים עלולים להיות לא עדכניים.</li>
                         <li>“מוכח” פירושו שטענה נובעת מההגדרות של Rainproof ומהמספרים שהוזנו. זה אינו אומר שהאירועים יתנהלו כך, או שהתוכנית מתאימה.</li>
                         <li>התשובות בדפדפן מחושבות בידי תוכנית TypeScript שנבדקה, אך לא הוכחה. היא עלולה להכיל טעויות.</li>
                     </ul>
 
-                    <h2 class="terms-heading">4. האחריות שלך</h2>
-                    <ul class="project-list">
+                    <h2>4. האחריות שלך</h2>
+                    <ul>
                         <li>בדיקת מה שמוזן ושל מה שעושים עם התשובות.</li>
                         <li>שמירת עותקים של התוכניות. הדפדפן עלול לאבד אותן.</li>
                         <li>מה שמתקינים ומריצים במחשב האישי. Lean יכול להריץ תוכניות בזמן בדיקת קובץ, ולכן אין לבדוק קובץ ממי שאין לסמוך עליו.</li>
                     </ul>
 
-                    <h2 class="terms-heading">5. ללא התחייבויות</h2>
-                    <p class="body-text"><strong>אינני מתחייב דבר לגבי הפריטים או המידע באתר זה. הפריטים כוללים את תוכניותיו, קוד המקור, ההוכחות, קובצי Lean והורדות אחרות. המידע כולל את מאמריו, דוגמאותיו, איוריו ותשובותיו. הכול מסופק “כפי שהוא” ו“כפי שהוא זמין”. במידה שהחוק מתיר, אינני נותן אחריות מכל סוג, מפורשת או במשתמע, לרבות לכך שהם נכונים, שלמים, עדכניים, נטולי שגיאות, זמינים תמיד או בעלי איכות שניתנת לשיווק (“שיווקיות”), מתאימים למטרה מסוימת, או נטולי הפרה של זכויות של אחרים.</strong></p>
+                    <h2>5. ללא התחייבויות</h2>
+                    <p><strong>אינני מתחייב דבר לגבי הפריטים או המידע באתר זה. הפריטים כוללים את תוכניותיו, קוד המקור, ההוכחות, קובצי Lean והורדות אחרות. המידע כולל את מאמריו, דוגמאותיו, איוריו ותשובותיו. הכול מסופק “כפי שהוא” ו“כפי שהוא זמין”. במידה שהחוק מתיר, אינני נותן אחריות מכל סוג, מפורשת או במשתמע, לרבות לכך שהם נכונים, שלמים, עדכניים, נטולי שגיאות, זמינים תמיד או בעלי איכות שניתנת לשיווק (“שיווקיות”), מתאימים למטרה מסוימת, או נטולי הפרה של זכויות של אחרים.</strong></p>
 
-                    <h2 class="terms-heading">6. אחריות</h2>
-                    <p class="body-text"><strong>במידה שהחוק מתיר, אינני אחראי לכל הפסד או נזק הנובעים משימוש באתר זה, בתוכניותיו או בקבצים שלו, או מחוסר יכולת להשתמש בהם. זה כולל כסף שאבד, הכנסה, הזדמנויות או נתונים שאבדו, מסים, דמי טיפול, קנסות והחלטות שהתקבלו בשל תשובה.</strong></p>
-                    <p class="body-text">אין בתנאים אלה דבר המוציא או מגביל אחריות שהחוק אינו מתיר להוציא או להגביל, כגון אחריות להונאה, לכוונה, לרשלנות חמורה או לתקלה חמורה, או למוות או לפגיעה גופנית או מוסרית. זכויותיך כצרכן נשמרות.</p>
+                    <h2>6. אחריות</h2>
+                    <p><strong>במידה שהחוק מתיר, אינני אחראי לכל הפסד או נזק הנובעים משימוש באתר זה, בתוכניותיו או בקבצים שלו, או מחוסר יכולת להשתמש בהם. זה כולל כסף שאבד, הכנסה, הזדמנויות או נתונים שאבדו, מסים, דמי טיפול, קנסות והחלטות שהתקבלו בשל תשובה.</strong></p>
+                    <p>אין בתנאים אלה דבר המוציא או מגביל אחריות שהחוק אינו מתיר להוציא או להגביל, כגון אחריות להונאה, לכוונה, לרשלנות חמורה או לתקלה חמורה, או למוות או לפגיעה גופנית או מוסרית. זכויותיך כצרכן נשמרות.</p>
 
-                    <h2 class="terms-heading">7. זכויותיך במקום המגורים</h2>
-                    <p class="body-text">אנשים במדינות רבות משתמשים באתר זה. מה שלא יאמרו תנאים אלה, נשמרת לך כל זכות שהחוק במקום המגורים מעניק ושחוזה אינו יכול לשלול. בפרט:</p>
-                    <ul class="project-list">
+                    <h2>7. זכויותיך במקום המגורים</h2>
+                    <p>אנשים במדינות רבות משתמשים באתר זה. מה שלא יאמרו תנאים אלה, נשמרת לך כל זכות שהחוק במקום המגורים מעניק ושחוזה אינו יכול לשלול. בפרט:</p>
+                    <ul>
                         <li><strong>קנדה</strong>: זכויותיך לפי חוק הצרכנות של המחוז או השטח שלך נשמרות. בקוויבק, שום דבר כאן אינו מוציא את אחריותי לפגיעה גופנית או מוסרית, או לתקלה מכוונת או חמורה.</li>
                         <li><strong>ארצות הברית</strong>: זכויותיך לפי החוק הפדרלי ולפי חוק המדינה שלך, שאי אפשר לוותר עליהן, נשמרות.</li>
                         <li><strong>האיחוד האירופי</strong>: זכויותיך לפי דיני הצרכנות, הגנת המידע ואחריות המוצר נשמרות, ואפשר להסתמך על הדין הקוגנטי של מקום המגורים ולפנות לבתי המשפט שבו.</li>
@@ -226,35 +235,39 @@
                         <li><strong>ניו זילנד</strong>: במקום שבו חלים חוק הערבויות לצרכן משנת 1993 וחוק הסחר ההוגן משנת 1986, שום דבר כאן אינו נוטל את זכויותיך לפיהם.</li>
                     </ul>
 
-                    <h2 class="terms-heading">8. פרטיות</h2>
-                    <p class="body-text">התוכניות שלך, וההגדרות כגון השפה וערכת הנושא, נשמרות בדפדפן שלך. האתר אינו שולח אותן אליי או לאף אחד אחר. אין בו חשבונות, פרסום או אנליטיקה. כדי למחוק את מה שנשמר, יש לנקות את נתוני האתר בדפדפן.</p>
-                    <p class="body-text">האתר מאוחסן ב-GitHub Pages. כמו בכל מארח, GitHub מקבל נתונים טכניים על כל ביקור, כגון כתובת ה-IP, ומטפל בהם לפי <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">הצהרת הפרטיות שלו</a>.</p>
-                    <p class="body-text">אינני מספק תמיכה לאתר זה או לתוכניותיו, ולכן נא לא לשלוח לי דוא״ל בעניינם. כתובת הדוא״ל הציבורית בעמוד הבית מיועדת לפניות אקדמיות, לשיתוף פעולה ולהצעות עבודה. הסיבות היחידות האחרות <a href="../?lang=he#contact">לפנות אליי</a> הן משפטיות: בקשה בנוגע למידע האישי שלך, או טעות בנוגע לאדם, לפרסום או למוצר.</p>
-                    <p class="body-text">אם כותבים לי, אני אחראי למידע האישי שבהודעה, ומשתמש בו רק כדי לטפל במה שהועלה. הבסיס לכך הוא האינטרס הלגיטימי שלי לעשות זאת. אני מוחק את ההודעה ואת כתובת הדוא״ל לאחר שהעניין טופל. אני שומר אותם זמן רב יותר רק אם נוצר קשר אישי, למשל הצעת עבודה, ואז רק כל עוד הקשר דורש זאת. ספק הדוא״ל שלי מטפל בהם גם הוא, ויתכן שהם מאוחסנים מחוץ למדינה.</p>
-                    <p class="body-text">לפי מקום המגורים, אפשר לקבל עותק של המידע האישי שאני מחזיק לגבי הפונה, לתקן אותו או למחוק אותו, או להתנגד לשימוש בו. אפשר גם לפנות לרשות להגנת המידע או לפרטיות במדינת המגורים.</p>
+                    <h2>8. פרטיות</h2>
+                    <p>התוכניות שלך, וההגדרות כגון השפה וערכת הנושא, נשמרות בדפדפן שלך. האתר אינו שולח אותן אליי או לאף אחד אחר. אין בו חשבונות, פרסום או אנליטיקה. כדי למחוק את מה שנשמר, יש לנקות את נתוני האתר בדפדפן.</p>
+                    <p>האתר מאוחסן ב-GitHub Pages. כמו בכל מארח, GitHub מקבל נתונים טכניים על כל ביקור, כגון כתובת ה-IP, ומטפל בהם לפי <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">הצהרת הפרטיות שלו</a>.</p>
+                    <p>אינני מספק תמיכה לאתר זה או לתוכניותיו, ולכן נא לא לשלוח לי דוא״ל בעניינם. כתובת הדוא״ל הציבורית בעמוד הבית מיועדת לפניות אקדמיות, לשיתוף פעולה ולהצעות עבודה. הסיבות היחידות האחרות <a href="../?lang=he#contact">לפנות אליי</a> הן משפטיות: בקשה בנוגע למידע האישי שלך, או טעות בנוגע לאדם, לפרסום או למוצר.</p>
+                    <p>אם כותבים לי, אני אחראי למידע האישי שבהודעה, ומשתמש בו רק כדי לטפל במה שהועלה. הבסיס לכך הוא האינטרס הלגיטימי שלי לעשות זאת. אני מוחק את ההודעה ואת כתובת הדוא״ל לאחר שהעניין טופל. אני שומר אותם זמן רב יותר רק אם נוצר קשר אישי, למשל הצעת עבודה, ואז רק כל עוד הקשר דורש זאת. ספק הדוא״ל שלי מטפל בהם גם הוא, ויתכן שהם מאוחסנים מחוץ למדינה.</p>
+                    <p>לפי מקום המגורים, אפשר לקבל עותק של המידע האישי שאני מחזיק לגבי הפונה, לתקן אותו או למחוק אותו, או להתנגד לשימוש בו. אפשר גם לפנות לרשות להגנת המידע או לפרטיות במדינת המגורים.</p>
 
-                    <h2 class="terms-heading">9. מאמרים, שמות וקישורים</h2>
-                    <p class="body-text">הדעות באתר זה הן שלי. הן אינן של אוניברסיטת פורטו או של כל ארגון אחר.</p>
-                    <p class="body-text">Lean, Storm ומוצרים אחרים שייכים לבעליהם, שלא אישרו את האתר הזה. אינני אחראי לתוכן של אתרים אחרים שאליהם האתר מקשר.</p>
+                    <h2>9. מאמרים, שמות וקישורים</h2>
+                    <p>הדעות באתר זה הן שלי. הן אינן של אוניברסיטת פורטו או של כל ארגון אחר.</p>
+                    <p>Lean, Storm ומוצרים אחרים שייכים לבעליהם, שלא אישרו את האתר הזה. אינני אחראי לתוכן של אתרים אחרים שאליהם האתר מקשר.</p>
 
-                    <h2 class="terms-heading">10. רישיונות</h2>
-                    <p class="body-text">קוד האתר עצמו מופץ תחת <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/LICENSE">רישיון MIT</a>. Rainproof, לרבות קובצי ה-Lean שלו, מופץ תחת <a href="../portfolio/rainproof/LICENSE">רישיון Apache 2.0</a>, והספריות שבו מופצות תחת <a href="../portfolio/rainproof/THIRD-PARTY.txt">רישיונות משלהן</a>. תנאים אלה אינם שוללים אף אחת מהזכויות שהרישיונות הללו מעניקים.</p>
+                    <h2>10. רישיונות</h2>
+                    <p>קוד האתר עצמו מופץ תחת <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/LICENSE">רישיון MIT</a>. Rainproof, לרבות קובצי ה-Lean שלו, מופץ תחת <a href="../portfolio/rainproof/LICENSE">רישיון Apache 2.0</a>, והספריות שבו מופצות תחת <a href="../portfolio/rainproof/THIRD-PARTY.txt">רישיונות משלהן</a>. תנאים אלה אינם שוללים אף אחת מהזכויות שהרישיונות הללו מעניקים.</p>
 
-                    <h2 class="terms-heading">11. הדין החל, שינויים ותוקף</h2>
-                    <p class="body-text">תנאים אלה כפופים לדין של קוויבק ולחוקים הפדרליים של קנדה החלים שם. צרכן שומר גם על ההגנה של הדין הקוגנטי במקום מגוריו, ורשאי לפנות לבתי המשפט שם.</p>
-                    <p class="body-text">אני עשוי לשנות תנאים אלה. התאריך שבראש העמוד מציין מתי שונו לאחרונה, והגרסה שבעמוד חלה על השימוש מאותו מועד ואילך. אם חלק מהתנאים אינו תקף, שאר התנאים ימשיכו לחול.</p>
+                    <h2>11. הדין החל, שינויים ותוקף</h2>
+                    <p>תנאים אלה כפופים לדין של קוויבק ולחוקים הפדרליים של קנדה החלים שם. צרכן שומר גם על ההגנה של הדין הקוגנטי במקום מגוריו, ורשאי לפנות לבתי המשפט שם.</p>
+                    <p>אני עשוי לשנות תנאים אלה. התאריך שבראש העמוד מציין מתי שונו לאחרונה, והגרסה שבעמוד חלה על השימוש מאותו מועד ואילך. אם חלק מהתנאים אינו תקף, שאר התנאים ימשיכו לחול.</p>
                 </div>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">חזרה לראש העמוד &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=he#contact">יצירת קשר</a></li>
+                <li><a href="../terms/index.he.html" aria-current="page">תנאי שימוש</a></li>
+                <li><a href="#top">חזרה לראש העמוד &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
     <script src="../assets/js/sections.js" defer></script>
-    <script src="../assets/js/brownian.js" defer></script>
     <script src="../assets/js/i18n.js"></script>
 </body>
 </html>

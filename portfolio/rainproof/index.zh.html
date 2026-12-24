@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero 的网站预览卡片：计算统计 &amp; 形式化验证">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. 数学、统计学与信息工程咨询，包括形式化验证。">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Rainproof | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="一款在浏览器中运行的资金与决策规划工具，其结论可由 Lean 4 在您自己的电脑上证明。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero 的网站预览卡片：计算统计 &amp; 形式化验证">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. 数学、统计学与信息工程咨询，包括形式化验证。">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/project.css">
@@ -139,14 +140,22 @@
 <body>
     <a href="#main-content" class="skip-link">跳至主要内容</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper project-page-wrapper" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="主导航">
-                <div class="nav-settings">
-                    <a href="../../?lang=zh" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=zh" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="主导航">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=zh#services">服务</a></li>
+                        <li><a href="../../?lang=zh#experience">经历</a></li>
+                        <li><a href="../../?lang=zh#portfolio" aria-current="true">软件</a></li>
+                        <li><a href="../../?lang=zh#blog">博客</a></li>
+                        <li><a href="../../?lang=zh#publications">出版物</a></li>
+                        <li><a href="../../?lang=zh#contact">联系</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="网站设置">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">主题</label>
                         <select id="theme-select">
                             <option value="light">浅色</option>
@@ -154,12 +163,12 @@
                             <option value="system" selected>跟随系统</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">语言</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -170,25 +179,25 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card project-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="面包屑导航">
                     <a href="../../?lang=zh#portfolio">&larr; 返回作品集</a>
                 </nav>
 
-                <header class="project-header">
-                    <p class="project-kicker">软件开发作品集</p>
+                <header class="article-header">
                     <h1>Rainproof</h1>
-                    <p class="lead-text">
+                    <p class="article-meta">软件开发作品集</p>
+                    <p class="lead">
                         您的钱能撑下去吗？请填入收入、支出以及可能发生的事情，然后看看结果。
                     </p>
                 </header>
 
                 <noscript>
-                    <p class="body-text">
+                    <p class="text">
                         规划工具需要 JavaScript。下文的文字以及供 Lean 使用的文件则不需要。
                     </p>
                 </noscript>
@@ -201,11 +210,11 @@
                             <h2 class="section-title">在您的电脑上用 Lean 4 检查结论</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 本页面在浏览器中以 TypeScript 计算其结论。您无需信任它。它所生成的文件包含 Lean 所需的全部内容：Rainproof 的定义与定理、以数据形式表示的您的计划，以及每项结论的一条定理。该文件不导入任何其他内容。Lean 在您的电脑上检查每一项证明，您的计划也留在您的电脑上。
                             </p>
-                            <ol class="project-steps">
+                            <ol>
                                 <li>
                                     请安装一次 Lean。其安装程序称为 elan，<a href="https://lean-lang.org/install/manual" rel="noreferrer">Lean 项目对此有详细说明</a>。在 Linux 与 macOS 上，于终端中运行：
                                     <pre tabindex="0"><code>curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
@@ -278,10 +287,10 @@ The lative logic of the plan
 …</code></pre>
                                 </li>
                             </ol>
-                            <p class="body-text">
+                            <p>
                                 在一台笔记本电脑上，此操作耗时约半分钟，占用约 1.6 GB 内存。分支众多的计划耗时更长。
                             </p>
-                            <p class="body-text">
+                            <p>
                                 <strong>他人提供的文件。</strong>Lean 在检查文件时可以运行程序。若有人向您发送了证明文件，请先在“证明”页面中打开它。页面会根据该文件最后一行中的计划重新生成文件，并告知两者是否相同。
                             </p>
                         </div>
@@ -292,8 +301,8 @@ The lative logic of the plan
                             <h2 class="section-title">计划即马尔可夫决策过程</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 在计划的某些节点由您决定，在另一些节点则由机会决定。因此，该计划是一个步数有限的马尔可夫决策过程。
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="作为决策过程的计划">
@@ -315,24 +324,24 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>通过逆向归纳得出的最优策略</h3>
-                            <p class="body-text">
+                            <p>
                                 Rainproof 从结局向今日逐步回推整个计划，并以精确分数进行计算。以 <var>V</var> 表示某一状态的价值：
                             </p>
                             <p class="project-formula">
                                 <var>V</var>(结局) = 其奖励<br> <var>V</var>(事件) = 以各结果的概率为权重，对各结果的 <var>V</var> 取平均<br> <var>V</var>(选择) = 各备选项中最高的 <var>V</var>
                             </p>
-                            <p class="body-text">您可以要求以下四种结果：</p>
-                            <ul class="project-list">
+                            <p>您可以要求以下四种结果：</p>
+                            <ul>
                                 <li><strong>最安全：</strong>最坏情况下期末资金最高。此处将机会视为对手，因此一个事件的价值等于其最差结果的价值。</li>
                                 <li><strong>最富足：</strong>在资金永不耗尽的策略中，期末资金与您的愿望价值之平均值最高者。</li>
                                 <li><strong>自由时间最多：</strong>在同样的策略中，有偿工作与学习的小时数最少者。</li>
                                 <li><strong>风险最低：</strong>资金耗尽的概率最低者。</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 违反您任一必须项的策略不予计入。Lean 证明，以此方式找到的策略即为最优策略。定理 <code>best_some</code> 对每个计划都作出了此项断言，而关于您计划的文件则针对每个目标，结合您的数字再次作出说明。
                             </p>
                             <h3>另一种工具的佐证</h3>
-                            <p class="body-text">
+                            <p>
                                 “数学”页面列出各状态及其价值。它还以 PRISM 语言写出该过程，供 <a href="https://www.stormchecker.org" rel="noreferrer">Storm</a>（一款由他人开发的模型检查器）使用。对于 1,000 个随机计划，本页面得出的结论与 Storm 的结论完全一致。这些随机计划不含银行存款利息与税率档，因为模型检查器的数字无法精确表示这些内容。
                             </p>
                         </div>
@@ -343,8 +352,8 @@ The lative logic of the plan
                             <h2 class="section-title">计划的 lative 逻辑</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 在 lative 逻辑中，逻辑的各个组成部分按固定顺序构建，每一部分都以前面的部分为基础。签名给出项，句子对项作出陈述，只有在此之后，一个句子才能从其他句子推出。项进入句子，但绝不会反向。Patrik Eklund、Ulrich Höhle 与 Jari Kortelainen 将此类逻辑写作一个元组 (Sign, <var>C</var>, Θ, <var>D</var>, Sen, Mod, Φ, <var>L</var>, ⊢, ⊨) [1]。每个计划都对应一个这样的逻辑：
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="逻辑的各组成部分">
@@ -370,23 +379,23 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>结论的含义</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li><strong>无论如何选择</strong>即表示该句子已被证明。</li>
                                 <li><strong>做出正确的选择</strong>即表示其不成立尚未被证明。</li>
                                 <li><strong>可安全花费的金额</strong>即“资金永不耗尽”这一句子的真值所能覆盖的范围。对于获得姨妈帮助的安娜而言，该金额为 49.99 欧元，分毫不多。</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 当选择在您看来外观相似时，逻辑多一条分情况讨论的规则：对其每一种选法所证明的结论，即为已被证明的结论。
                             </p>
                             <h3>由多人共同制定的计划</h3>
-                            <p class="body-text">
+                            <p>
                                 安娜从事自由职业，并将客户不付款时的处理交由姨妈决定。该部分是一个待定结局，即逻辑中的一个变量。逻辑精确指出姨妈必须作出的承诺：4月30日的 400.01 欧元即已足够，而 400.00 欧元则不够。定理 <code>parts_exact</code> 表明，此类承诺清单始终是精确的：既无遗漏，也不会要求超出计划所需的内容。这是 [2] 中将系统之系统组合起来的两种方法之一：项代替变量。“数学”页面可为您计划的任何部分生成此清单。
                             </p>
                             <h3>参考文献</h3>
-                            <p class="reference-block">
+                            <p>
                                 [1] P. Eklund, U. Höhle and J. Kortelainen, <cite>The fundamentals of lative logic</cite>. Slides, 35th Linz Seminar on Fuzzy Set Theory, Linz, February 2014.
                             </p>
-                            <p class="reference-block">
+                            <p>
                                 [2] P. Eklund and J. Kortelainen, <cite>Two approaches to System-of-Systems from Lative Logic point of view</cite>. Procedia Computer Science 119 (2017), 16–21. <a href="https://doi.org/10.1016/j.procs.2017.11.155" rel="noreferrer">doi:10.1016/j.procs.2017.11.155</a>
                             </p>
                         </div>
@@ -397,25 +406,25 @@ The lative logic of the plan
                             <h2 class="section-title">已证明与未证明的内容</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <h3>已在 Lean 中为每个计划证明</h3>
-                            <p class="body-text">
+                            <p>
                                 这些定理涉及 Lean 中 Rainproof 的定义，全部包含在上述文件之中。
                             </p>
-                            <ul class="project-list">
+                            <ul>
                                 <li>每项结论的含义与其表述一致。例如，结论为“资金永不耗尽”，当且仅当资金在每个分支的每一天都保持在您的底线或以上。</li>
                                 <li>每个目标的最优策略即为最优策略，即使在选择外观相似时亦然。</li>
                                 <li>逻辑的规则只能证明真实的内容。若无任何部分待定，规则即可证明全部内容；若某部分待定，则可证明由关于该部分的承诺所推出的全部内容。</li>
                                 <li>保存后再打开的计划，仍然是同一个计划。</li>
                             </ul>
                             <h3>已测试，但未证明</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>本页面的 TypeScript 代码与上述定义的作用相同。我们将其与运行这些定义的原始程序在数千个随机计划上进行了比较，未发现任何差异。</li>
                                 <li>本页面能够正确理解您的输入，并如实显示结论。</li>
                                 <li>图表、日期列表、月度更新，以及“给我看”所提供的改动。</li>
                             </ul>
                             <h3>由您自行负责</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>您所输入的数字是否真实，以及现实是否遵循您的计划。Rainproof 不构成理财建议。</li>
                             </ul>
                         </div>
@@ -426,18 +435,18 @@ The lative logic of the plan
                             <h2 class="section-title">构建方式</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <p class="lead-text">
                                 以树形图绘制您的资金与计划：您可以做出哪些选择，以及可能发生什么。Rainproof 说明该计划能够保证什么、哪些选择最佳，并生成一个文件，Lean 4 可借此在您自己的电脑上证明这些结论。
                             </p>
-                            <ul class="project-meta" role="list" aria-label="构成要素">
+                            <ul class="inline-list" role="list" aria-label="构成要素">
                                 <li>TypeScript</li>
                                 <li>Lean 4</li>
                                 <li>马尔可夫决策过程</li>
                                 <li>lative 逻辑</li>
                                 <li>在浏览器中运行，无需服务器</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 原版 Rainproof 是一个用 Lean 4 编写的程序，在您自己的电脑上为其页面提供结论。本版本没有此类程序：其结论由页面本身算出，Lean 仅用于证明这些结论。
                             </p>
                             <div class="table-wrap" tabindex="0" role="group" aria-label="程序的各组成部分">
@@ -468,10 +477,10 @@ The lative logic of the plan
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="body-text">
+                            <p>
                                 本版本缺少一项功能：原版可向欧洲中央银行查询新的汇率。本页面仅提供某一日的汇率，您可以手动输入其他汇率。
                             </p>
-                            <div class="pub-links">
+                            <div class="links">
                                 <a href="https://github.com/josephcmac/josephcmac.github.io/tree/main/portfolio/rainproof/source" rel="noreferrer">源代码</a> <a href="LICENSE">许可证：Apache 2.0</a> <a href="THIRD-PARTY.txt">各库的许可证</a>
                             </div>
                         </div>
@@ -485,14 +494,18 @@ The lative logic of the plan
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a> · <a href="../../terms/index.zh.html">条款与条件</a></p>
-            <a href="#top" class="back-to-top">返回顶部 &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">数学、统计学与信息工程咨询，包括形式化验证。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=zh#contact">联系</a></li>
+                <li><a href="../../terms/index.zh.html">条款与条件</a></li>
+                <li><a href="#top">返回顶部 &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
     <script src="app.js" defer></script>
     <script src="../../assets/js/sections.js" defer></script>
-    <script src="../../assets/js/brownian.js" defer></script>
     <script src="../../assets/js/i18n.js"></script>
 </body>
 </html>

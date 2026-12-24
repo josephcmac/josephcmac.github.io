@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Site preview card for José Manuel Rodríguez Caballero: Computational Statistics &amp; Formal Verification">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Consulting in mathematics, statistics and informatics engineering, including formal verification.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Terms and conditions | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="The terms for using this website, its programs and its files: no advice, no warranty, limits of liability, privacy and licences.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="Site preview card for José Manuel Rodríguez Caballero: Computational Statistics &amp; Formal Verification">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Consulting in mathematics, statistics and informatics engineering, including formal verification.">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/project.css">
@@ -136,29 +137,37 @@
     <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/terms/">
 </head>
 <body>
-    <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
-
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.primary">
-                <div class="nav-settings">
-                    <a href="../" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
-                        <label for="theme-select" data-i18n="theme.label">Theme</label>
+            <div class="site-bar">
+                <a href="../" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Primary navigation">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../#services">Services</a></li>
+                        <li><a href="../#experience">Experience</a></li>
+                        <li><a href="../#portfolio">Software</a></li>
+                        <li><a href="../#blog">Blog</a></li>
+                        <li><a href="../#publications">Publications</a></li>
+                        <li><a href="../#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Site settings">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Theme</label>
                         <select id="theme-select">
-                            <option value="light" data-i18n="theme.light">Light</option>
-                            <option value="dark" data-i18n="theme.dark">Dark</option>
-                            <option value="system" selected data-i18n="theme.system">System</option>
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system" selected>System</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
-                        <label for="language-select" data-i18n="lang.label">Language</label>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Language</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -169,54 +178,54 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card project-page">
-                <nav class="article-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label:page.breadcrumb">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Breadcrumb">
                     <a href="../">&larr; Back to the homepage</a>
                 </nav>
 
-                <header class="project-header">
+                <header class="article-header">
                     <h1>Terms and conditions</h1>
-                    <p class="lead-text">These terms cover this website, its programs and the files that you can download from it. They apply to Rainproof, the planner in the portfolio, in particular.</p>
-                    <p class="body-text">Last changed on 24 December 2026</p>
+                    <p class="article-meta">Last changed on 24 December 2026</p>
+                    <p class="lead">These terms cover this website, its programs and the files that you can download from it. They apply to Rainproof, the planner in the portfolio, in particular.</p>
                 </header>
 
-                <div class="project-about">
-                    <h2 class="terms-heading">1. Agreement</h2>
-                    <p class="body-text">José Manuel Rodríguez Caballero (“I”) runs this website as a personal site, free of charge. By using one of its programs, or a file downloaded from it, you accept these terms. If you do not accept them, please do not use the programs or the files.</p>
+                <div class="terms prose">
+                    <h2>1. Agreement</h2>
+                    <p>José Manuel Rodríguez Caballero (“I”) runs this website as a personal site, free of charge. By using one of its programs, or a file downloaded from it, you accept these terms. If you do not accept them, please do not use the programs or the files.</p>
 
-                    <h2 class="terms-heading">2. No advice</h2>
-                    <p class="body-text">Rainproof is a demonstration for research and education. Nothing on this website is financial, investment, tax, legal or other professional advice, and using it does not make you my client.</p>
-                    <p class="body-text">Do not base a decision about money, work or debts on Rainproof alone. Ask a qualified professional who knows your situation and the law where you live.</p>
+                    <h2>2. No advice</h2>
+                    <p>Rainproof is a demonstration for research and education. Nothing on this website is financial, investment, tax, legal or other professional advice, and using it does not make you my client.</p>
+                    <p>Do not base a decision about money, work or debts on Rainproof alone. Ask a qualified professional who knows your situation and the law where you live.</p>
 
-                    <h2 class="terms-heading">3. What Rainproof can and cannot tell you</h2>
-                    <ul class="project-list">
+                    <h2>3. What Rainproof can and cannot tell you</h2>
+                    <ul>
                         <li>Its answers depend on what you enter. If an amount, a date or a chance is wrong or missing, the answer can be wrong too.</li>
                         <li>It is a simplified picture of real life. Its rules for taxes, loans, fees and exchange rates leave things out, and the rates can be out of date.</li>
                         <li>“Proved” means that a statement follows from Rainproof’s definitions and from your numbers. It does not mean that events will go that way, or that the plan suits you.</li>
                         <li>The answers in the browser are calculated by a TypeScript program that has been tested, not proved. It may contain mistakes.</li>
                     </ul>
 
-                    <h2 class="terms-heading">4. What you are responsible for</h2>
-                    <ul class="project-list">
+                    <h2>4. What you are responsible for</h2>
+                    <ul>
                         <li>Checking what you enter and what you do with the answers.</li>
                         <li>Keeping copies of your plans. The browser can lose them.</li>
                         <li>What you install and run on your own computer. Lean can run programs while it checks a file, so do not check a file from somebody you do not trust.</li>
                     </ul>
 
-                    <h2 class="terms-heading">5. No guarantees</h2>
-                    <p class="body-text"><strong>I offer no guarantees concerning the artifacts or the information on this website. The artifacts include its programs, source code, proofs, Lean files and other downloads. The information includes its articles, examples, figures and answers. All of it is provided “as is” and “as available”. To the extent that the law allows, I give no warranty of any kind, express or implied, including that they are correct, complete, up to date, free of errors, always available or of merchantable quality (“merchantability”), fit for a particular purpose or free of infringement of the rights of others.</strong></p>
+                    <h2>5. No guarantees</h2>
+                    <p><strong>I offer no guarantees concerning the artifacts or the information on this website. The artifacts include its programs, source code, proofs, Lean files and other downloads. The information includes its articles, examples, figures and answers. All of it is provided “as is” and “as available”. To the extent that the law allows, I give no warranty of any kind, express or implied, including that they are correct, complete, up to date, free of errors, always available or of merchantable quality (“merchantability”), fit for a particular purpose or free of infringement of the rights of others.</strong></p>
 
-                    <h2 class="terms-heading">6. Liability</h2>
-                    <p class="body-text"><strong>To the extent that the law allows, I am not liable for any loss or damage that comes from using this website, its programs or its files, or from being unable to use them. This includes lost money, income, opportunities or data, taxes, fees, penalties, and decisions made because of an answer.</strong></p>
-                    <p class="body-text">Nothing in these terms excludes or limits liability that the law does not allow to be excluded or limited, such as liability for fraud, for intent, gross negligence or gross fault, or for death or for bodily or moral injury. Your rights as a consumer remain.</p>
+                    <h2>6. Liability</h2>
+                    <p><strong>To the extent that the law allows, I am not liable for any loss or damage that comes from using this website, its programs or its files, or from being unable to use them. This includes lost money, income, opportunities or data, taxes, fees, penalties, and decisions made because of an answer.</strong></p>
+                    <p>Nothing in these terms excludes or limits liability that the law does not allow to be excluded or limited, such as liability for fraud, for intent, gross negligence or gross fault, or for death or for bodily or moral injury. Your rights as a consumer remain.</p>
 
-                    <h2 class="terms-heading">7. Your rights where you live</h2>
-                    <p class="body-text">People in many countries use this website. Whatever these terms say, you keep every right that the law of the place where you live gives you and that a contract cannot take away. In particular:</p>
-                    <ul class="project-list">
+                    <h2>7. Your rights where you live</h2>
+                    <p>People in many countries use this website. Whatever these terms say, you keep every right that the law of the place where you live gives you and that a contract cannot take away. In particular:</p>
+                    <ul>
                         <li><strong>Canada</strong>: your rights under the consumer law of your province or territory remain. In Quebec, nothing here excludes my liability for bodily or moral injury, or for intentional or gross fault.</li>
                         <li><strong>United States</strong>: your rights under federal law and the law of your state that cannot be waived remain.</li>
                         <li><strong>European Union</strong>: your rights under consumer, data protection and product liability law remain, and you can rely on the mandatory law of the country where you live and go to its courts.</li>
@@ -226,35 +235,39 @@
                         <li><strong>New Zealand</strong>: where the Consumer Guarantees Act 1993 and the Fair Trading Act 1986 apply, nothing here takes away your rights under them.</li>
                     </ul>
 
-                    <h2 class="terms-heading">8. Privacy</h2>
-                    <p class="body-text">Your plans, and settings such as the language and the theme, are stored in your own browser. The website does not send them to me or to anybody else. It has no accounts, no advertising and no analytics. To delete what is stored, clear this site’s data in your browser.</p>
-                    <p class="body-text">The website is hosted on GitHub Pages. As with any host, GitHub receives technical data about each visit, such as your IP address, and handles it under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">its own privacy statement</a>.</p>
-                    <p class="body-text">I offer no support for this website or its programs, so please do not email me about them. The public email address on the homepage is for academic enquiries, collaboration and offers of work. The only other reasons to <a href="../#contact">write to me</a> are legal ones: a request about your personal data, or a mistake about a person, a publication or a product.</p>
-                    <p class="body-text">If you do write, I am responsible for the personal data in your message, and I use it only to deal with what you raise. The basis for this is my legitimate interest in doing so. I delete your message and your email address once the matter is dealt with. I keep them longer only if you contact me personally, for example to offer me work, and then only for as long as that contact needs. My email provider also handles them, and they may be stored outside your country.</p>
-                    <p class="body-text">Depending on where you live, you can have the personal data that I hold about you copied to you, corrected or deleted, or object to its use. You can also complain to the data protection or privacy authority of your country.</p>
+                    <h2>8. Privacy</h2>
+                    <p>Your plans, and settings such as the language and the theme, are stored in your own browser. The website does not send them to me or to anybody else. It has no accounts, no advertising and no analytics. To delete what is stored, clear this site’s data in your browser.</p>
+                    <p>The website is hosted on GitHub Pages. As with any host, GitHub receives technical data about each visit, such as your IP address, and handles it under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">its own privacy statement</a>.</p>
+                    <p>I offer no support for this website or its programs, so please do not email me about them. The public email address on the homepage is for academic enquiries, collaboration and offers of work. The only other reasons to <a href="../#contact">write to me</a> are legal ones: a request about your personal data, or a mistake about a person, a publication or a product.</p>
+                    <p>If you do write, I am responsible for the personal data in your message, and I use it only to deal with what you raise. The basis for this is my legitimate interest in doing so. I delete your message and your email address once the matter is dealt with. I keep them longer only if you contact me personally, for example to offer me work, and then only for as long as that contact needs. My email provider also handles them, and they may be stored outside your country.</p>
+                    <p>Depending on where you live, you can have the personal data that I hold about you copied to you, corrected or deleted, or object to its use. You can also complain to the data protection or privacy authority of your country.</p>
 
-                    <h2 class="terms-heading">9. Articles, names and links</h2>
-                    <p class="body-text">Opinions on this website are mine. They are not those of the University of Porto or of any other organisation.</p>
-                    <p class="body-text">Lean, Storm and other products belong to their owners, who have not endorsed this website. I am not responsible for the content of other websites that it links to.</p>
+                    <h2>9. Articles, names and links</h2>
+                    <p>Opinions on this website are mine. They are not those of the University of Porto or of any other organisation.</p>
+                    <p>Lean, Storm and other products belong to their owners, who have not endorsed this website. I am not responsible for the content of other websites that it links to.</p>
 
-                    <h2 class="terms-heading">10. Licences</h2>
-                    <p class="body-text">The website’s own code is under the <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/LICENSE">MIT License</a>. Rainproof, its Lean files included, is under the <a href="../portfolio/rainproof/LICENSE">Apache License 2.0</a>, and the libraries in it are under <a href="../portfolio/rainproof/THIRD-PARTY.txt">licences of their own</a>. These terms take away none of the rights that those licences give you.</p>
+                    <h2>10. Licences</h2>
+                    <p>The website’s own code is under the <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/LICENSE">MIT License</a>. Rainproof, its Lean files included, is under the <a href="../portfolio/rainproof/LICENSE">Apache License 2.0</a>, and the libraries in it are under <a href="../portfolio/rainproof/THIRD-PARTY.txt">licences of their own</a>. These terms take away none of the rights that those licences give you.</p>
 
-                    <h2 class="terms-heading">11. Governing law, changes and validity</h2>
-                    <p class="body-text">These terms are governed by the law of Quebec and the federal laws of Canada that apply there. If you are a consumer, you also keep the protection of the mandatory law of the place where you live, and you can go to the courts there.</p>
-                    <p class="body-text">I may change these terms. The date at the top says when they last changed, and the version on this page applies to use from then on. If part of these terms is not valid, the rest still applies.</p>
+                    <h2>11. Governing law, changes and validity</h2>
+                    <p>These terms are governed by the law of Quebec and the federal laws of Canada that apply there. If you are a consumer, you also keep the protection of the mandatory law of the place where you live, and you can go to the courts there.</p>
+                    <p>I may change these terms. The date at the top says when they last changed, and the version on this page applies to use from then on. If part of these terms is not valid, the rest still applies.</p>
                 </div>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top" data-i18n-html data-i18n="footer.top">Back to top &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Consulting in mathematics, statistics and informatics engineering, including formal verification.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../#contact">Contact</a></li>
+                <li><a href="../terms/" aria-current="page">Terms and conditions</a></li>
+                <li><a href="#top">Back to top &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
     <script src="../assets/js/sections.js" defer></script>
-    <script src="../assets/js/brownian.js" defer></script>
     <script src="../assets/js/i18n.js"></script>
 </body>
 </html>

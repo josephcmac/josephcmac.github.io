@@ -8,7 +8,7 @@
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.it.html">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -32,7 +32,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -67,465 +67,10 @@
         })();
     </script>
 
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/style.css">
-    <style>
-        :root {
-            --badge-unretracted-bg: #edf2f7;
-            --badge-unretracted-fg: #334155;
-            --badge-unretracted-border: #cbd5e1;
-
-            --badge-corrected-bg: #e0f2fe;
-            --badge-corrected-fg: #075985;
-            --badge-corrected-border: #7dd3fc;
-
-            --badge-republished-bg: #fef3c7;
-            --badge-republished-fg: #92400e;
-            --badge-republished-border: #fcd34d;
-
-            --badge-retracted-bg: #fee2e2;
-            --badge-retracted-fg: #991b1b;
-            --badge-retracted-border: #fca5a5;
-
-            --badge-case-study-bg: #ede9fe;
-            --badge-case-study-fg: #5b21b6;
-            --badge-case-study-border: #c4b5fd;
-
-            --filter-option-bg: #ffffff;
-            --filter-option-fg: #0f172a;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:not([data-theme="light"]) {
-                --badge-unretracted-bg: rgba(148, 163, 184, 0.16);
-                --badge-unretracted-fg: #cbd5e1;
-                --badge-unretracted-border: rgba(148, 163, 184, 0.34);
-
-                --badge-corrected-bg: rgba(56, 189, 248, 0.16);
-                --badge-corrected-fg: #7dd3fc;
-                --badge-corrected-border: rgba(56, 189, 248, 0.38);
-
-                --badge-republished-bg: rgba(251, 191, 36, 0.16);
-                --badge-republished-fg: #fcd34d;
-                --badge-republished-border: rgba(251, 191, 36, 0.38);
-
-                --badge-retracted-bg: rgba(248, 113, 113, 0.16);
-                --badge-retracted-fg: #fca5a5;
-                --badge-retracted-border: rgba(248, 113, 113, 0.38);
-
-                --badge-case-study-bg: rgba(167, 139, 250, 0.16);
-                --badge-case-study-fg: #c4b5fd;
-                --badge-case-study-border: rgba(167, 139, 250, 0.38);
-
-                --filter-option-bg: #0c1729;
-                --filter-option-fg: #e6eefb;
-            }
-        }
-
-        html[data-theme="dark"] {
-            --badge-unretracted-bg: rgba(148, 163, 184, 0.16);
-            --badge-unretracted-fg: #cbd5e1;
-            --badge-unretracted-border: rgba(148, 163, 184, 0.34);
-
-            --badge-corrected-bg: rgba(56, 189, 248, 0.16);
-            --badge-corrected-fg: #7dd3fc;
-            --badge-corrected-border: rgba(56, 189, 248, 0.38);
-
-            --badge-republished-bg: rgba(251, 191, 36, 0.16);
-            --badge-republished-fg: #fcd34d;
-            --badge-republished-border: rgba(251, 191, 36, 0.38);
-
-            --badge-retracted-bg: rgba(248, 113, 113, 0.16);
-            --badge-retracted-fg: #fca5a5;
-            --badge-retracted-border: rgba(248, 113, 113, 0.38);
-
-            --badge-case-study-bg: rgba(167, 139, 250, 0.16);
-            --badge-case-study-fg: #c4b5fd;
-            --badge-case-study-border: rgba(167, 139, 250, 0.38);
-
-            --filter-option-bg: #0c1729;
-            --filter-option-fg: #e6eefb;
-        }
-
-        .directory-sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
-            border: 0;
-        }
-
-        .page-wrapper.directory-wide {
-            max-width: min(1320px, 100%);
-        }
-
-        .directory-wide .content-container,
-        .directory-wide .profile-card.blog-article {
-            max-width: 100%;
-        }
-
-        .directory-wide .lead-text,
-        .directory-wide .section-intro,
-        .directory-wide .method-notes {
-            max-width: 78ch;
-        }
-
-        .directory-section {
-            margin-top: 2rem;
-        }
-
-        .directory-section h2 {
-            margin-bottom: 0.5rem;
-        }
-
-        .section-intro {
-            margin-top: 0;
-            margin-bottom: 1rem;
-        }
-
-        /* Progressive-enhancement filter bar */
-        .directory-filters {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            gap: 0.85rem 1.15rem;
-            margin: 1.5rem 0 1.25rem;
-            padding: 0.9rem 1.05rem;
-            border: 1px solid rgba(128, 148, 180, 0.28);
-            border-radius: 10px;
-            background: rgba(128, 148, 180, 0.06);
-        }
-
-        .directory-filters.is-pending {
-            display: none;
-        }
-
-        .filter-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-            min-width: min(185px, 100%);
-            flex: 1 1 200px;
-        }
-
-        .filter-group label {
-            font-size: 0.82rem;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            opacity: 0.88;
-        }
-
-        .filter-group select,
-        .filter-reset-btn {
-            font: inherit;
-            font-size: 0.88rem;
-            padding: 0.45rem 0.65rem;
-            border-radius: 6px;
-            border: 1px solid rgba(128, 148, 180, 0.4);
-            background: transparent;
-            color: inherit;
-        }
-
-        .filter-group select,
-        .directory-table-wrap {
-            color-scheme: light;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:not([data-theme="light"]) .filter-group select,
-            html:not([data-theme="light"]) .directory-table-wrap {
-                color-scheme: dark;
-            }
-        }
-
-        html[data-theme="dark"] .filter-group select,
-        html[data-theme="dark"] .directory-table-wrap {
-            color-scheme: dark;
-        }
-
-        .filter-group select:focus-visible,
-        .filter-reset-btn:focus-visible,
-        .directory-table-wrap:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 2px;
-        }
-
-        .filter-group select option {
-            background: var(--filter-option-bg);
-            color: var(--filter-option-fg);
-        }
-
-        .filter-reset-btn {
-            cursor: pointer;
-            font-weight: 600;
-            white-space: nowrap;
-            padding: 0.45rem 0.85rem;
-        }
-
-        .filter-reset-btn:hover:not(:disabled) {
-            background: rgba(128, 148, 180, 0.14);
-        }
-
-        .filter-reset-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-
-        .filter-status {
-            width: 100%;
-            margin: 0.15rem 0 0;
-            font-size: 0.85rem;
-            opacity: 0.82;
-        }
-
-        /* Responsive scrollable directory tables */
-        .directory-table-wrap {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            border-radius: 6px;
-        }
-
-        .directory-table {
-            width: 100%;
-            min-width: 1400px;
-            table-layout: auto;
-            border-collapse: collapse;
-        }
-
-        .directory-table.audits-table {
-            min-width: 1300px;
-        }
-
-        .directory-table th,
-        .directory-table td {
-            vertical-align: top;
-            word-break: normal;
-            overflow-wrap: break-word;
-            hyphens: none;
-        }
-
-        .directory-table thead th {
-            white-space: nowrap;
-        }
-
-        .directory-table .col-year {
-            width: 1%;
-            white-space: nowrap;
-            text-align: center;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Column proportions: Table 1 (Paired Studies) */
-        .paired-table .col-paper {
-            width: 21%;
-            min-width: 230px;
-        }
-
-        .paired-table .col-authors {
-            width: 12%;
-            min-width: 140px;
-        }
-
-        .paired-table .col-domain {
-            width: 10%;
-            min-width: 120px;
-        }
-
-        .paired-table .col-flaw {
-            width: 18%;
-            min-width: 210px;
-        }
-
-        .paired-table .col-journal {
-            width: 12%;
-            min-width: 140px;
-        }
-
-        .paired-table .col-source {
-            width: 11%;
-            min-width: 135px;
-        }
-
-        .paired-table .col-critique {
-            width: 15%;
-            min-width: 195px;
-        }
-
-        /* Column proportions: Table 2 (Field-Wide Audits) */
-        .audits-table .col-paper {
-            width: 21%;
-            min-width: 220px;
-        }
-
-        .audits-table .col-authors {
-            width: 13%;
-            min-width: 145px;
-        }
-
-        .audits-table .col-domain {
-            width: 12%;
-            min-width: 135px;
-        }
-
-        .audits-table .col-pathology {
-            width: 27%;
-            min-width: 280px;
-        }
-
-        .audits-table .col-journal {
-            width: 14%;
-            min-width: 150px;
-        }
-
-        .audits-table .col-source {
-            width: 12%;
-            min-width: 145px;
-        }
-
-        .directory-table .col-details {
-            min-width: 115px;
-            white-space: nowrap;
-        }
-
-        .directory-table td.col-source a,
-        .directory-table td.col-critique a {
-            overflow-wrap: break-word;
-            word-break: normal;
-        }
-
-        /* Paper title + status badges */
-        .paper-title {
-            display: block;
-            margin-bottom: 0.4rem;
-        }
-
-        .paper-subnote {
-            display: block;
-            font-size: 0.84em;
-            font-weight: 400;
-            opacity: 0.85;
-            margin-top: 0.15rem;
-        }
-
-        .status-badge {
-            display: inline-block;
-            font-size: 0.74rem;
-            font-weight: 600;
-            line-height: 1.3;
-            padding: 0.16rem 0.5rem;
-            border-radius: 999px;
-            border: 1px solid transparent;
-            letter-spacing: 0.01em;
-        }
-
-        .status-unretracted {
-            background: var(--badge-unretracted-bg);
-            color: var(--badge-unretracted-fg);
-            border-color: var(--badge-unretracted-border);
-        }
-
-        .status-corrected {
-            background: var(--badge-corrected-bg);
-            color: var(--badge-corrected-fg);
-            border-color: var(--badge-corrected-border);
-        }
-
-        .status-republished {
-            background: var(--badge-republished-bg);
-            color: var(--badge-republished-fg);
-            border-color: var(--badge-republished-border);
-        }
-
-        .status-retracted {
-            background: var(--badge-retracted-bg);
-            color: var(--badge-retracted-fg);
-            border-color: var(--badge-retracted-border);
-        }
-
-        .status-case-study {
-            background: var(--badge-case-study-bg);
-            color: var(--badge-case-study-fg);
-            border-color: var(--badge-case-study-border);
-        }
-
-        /* Compact citation lists inside cells */
-        .citation-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-        }
-
-        .citation-list li {
-            margin: 0;
-            line-height: 1.4;
-        }
-
-        .link-note {
-            display: block;
-            font-size: 0.8rem;
-            opacity: 0.78;
-            margin-top: 0.15rem;
-        }
-
-        .empty-filter-row td {
-            text-align: center;
-            font-style: italic;
-            padding: 1.25rem;
-            opacity: 0.8;
-        }
-
-        /* Editorial and methodological notes */
-        .method-notes {
-            margin-top: 1.5rem;
-            padding-top: 1.1rem;
-            border-top: 1px solid rgba(128, 148, 180, 0.25);
-        }
-
-        .method-notes h3 {
-            margin-top: 0;
-            margin-bottom: 0.65rem;
-            font-size: 1.05rem;
-        }
-
-        .method-notes ul {
-            margin: 0;
-            padding-inline-start: 1.25rem;
-        }
-
-        .method-notes li {
-            margin-bottom: 0.55rem;
-            line-height: 1.55;
-        }
-
-        @media print {
-            .directory-filters {
-                display: none !important;
-            }
-
-            .directory-table-wrap {
-                overflow: visible;
-            }
-
-            .directory-table,
-            .directory-table.audits-table {
-                min-width: 0;
-                font-size: 0.82rem;
-            }
-
-            .directory-table th,
-            .directory-table td {
-                min-width: 0 !important;
-            }
-        }
-    </style>
-    <script src="../assets/js/brownian.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/blog.css">
 
     <script type="application/ld+json">
     {
@@ -579,14 +124,22 @@
 <body>
     <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper directory-wide" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Navigazione principale">
-                <div class="nav-settings">
-                    <a href="../?lang=it" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../?lang=it" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navigazione principale">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=it#services">Servizi</a></li>
+                        <li><a href="../?lang=it#experience">Esperienza</a></li>
+                        <li><a href="../?lang=it#portfolio">Software</a></li>
+                        <li><a href="../?lang=it#blog" aria-current="true">Blog</a></li>
+                        <li><a href="../?lang=it#publications">Pubblicazioni</a></li>
+                        <li><a href="../?lang=it#contact">Contatti</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Impostazioni del sito">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">Tema</label>
                         <select id="theme-select">
                             <option value="light">Chiaro</option>
@@ -594,12 +147,12 @@
                             <option value="system" selected>Sistema</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">Lingua</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -610,11 +163,11 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card blog-article">
+            <article>
 
                 <nav class="article-breadcrumb" aria-label="Percorso di navigazione">
                     <a href="../?lang=it">&larr; Torna alla home page</a>
@@ -622,25 +175,22 @@
                 <header class="article-header">
                     <h1>Audit metodologici di settore e critiche di disegno per classe di esperimenti</h1>
                     <p class="article-meta">
-                        <span>Di <strong>José Manuel Rodríguez Caballero</strong></span> <span aria-hidden="true">&middot;</span> <span>Pubblicato l'<time datetime="2026-12-11">11 dicembre 2026</time></span> <span aria-hidden="true">&middot;</span> <span>Ultimo aggiornamento l'<time datetime="2026-12-11">11 dicembre 2026</time></span> <span aria-hidden="true">&middot;</span> <span>Elenco in aggiornamento continuo</span>
+                        <span>Di <strong>José Manuel Rodríguez Caballero</strong></span> <span>Pubblicato l'<time datetime="2026-12-11">11 dicembre 2026</time></span> <span>Ultimo aggiornamento l'<time datetime="2026-12-11">11 dicembre 2026</time></span> <span>Elenco in aggiornamento continuo</span>
                     </p>
+                    <p class="lead">
+                        Un elenco di audit metodologici di settore e di critiche di disegno per classe di esperimenti, che documentano problemi ricorrenti nel disegno degli esperimenti nelle letterature scientifiche e nelle classi di esperimenti.
+                    </p>
+                    <aside class="disclaimer-box" role="note" aria-label="Dichiarazione dell'autore">
+                        <p>
+                            <strong>Avvertenza:</strong> La selezione di pubblicazioni e di critiche metodologiche riportata in questa pagina riflette la raccolta personale dell'autore a fini di discussione scientifica e didattica, e non rappresenta la posizione ufficiale di alcuna istituzione, datore di lavoro od ordine professionale.
+                        </p>
+                    </aside>
+                    <aside class="disclaimer-box" role="note" aria-label="Dichiarazione sull'IA">
+                        <p>
+                            <strong>Dichiarazione sull'IA:</strong> L'assistente IA Claude di Anthropic è stato usato per aiutare a verificare i dettagli bibliografici e le affermazioni fattuali della tabella seguente rispetto alle fonti citate, e per aiutare a redigere alcune voci. La verifica assistita dall'IA può comunque lasciare sfuggire errori o introdurne di nuovi, perciò si raccomanda di consultare le fonti primarie collegate prima di fare affidamento su una voce. La selezione degli studi e la responsabilità del contenuto restano dell'autore.
+                        </p>
+                    </aside>
                 </header>
-
-                <aside class="disclaimer-box" role="note" aria-label="Dichiarazione dell'autore">
-                    <p>
-                        <strong>Avvertenza:</strong> La selezione di pubblicazioni e di critiche metodologiche riportata in questa pagina riflette la raccolta personale dell'autore a fini di discussione scientifica e didattica, e non rappresenta la posizione ufficiale di alcuna istituzione, datore di lavoro od ordine professionale.
-                    </p>
-                </aside>
-
-                <aside class="disclaimer-box" role="note" aria-label="Dichiarazione sull'IA">
-                    <p>
-                        <strong>Dichiarazione sull'IA:</strong> L'assistente IA Claude di Anthropic è stato usato per aiutare a verificare i dettagli bibliografici e le affermazioni fattuali della tabella seguente rispetto alle fonti citate, e per aiutare a redigere alcune voci. La verifica assistita dall'IA può comunque lasciare sfuggire errori o introdurne di nuovi, perciò si raccomanda di consultare le fonti primarie collegate prima di fare affidamento su una voce. La selezione degli studi e la responsabilità del contenuto restano dell'autore.
-                    </p>
-                </aside>
-
-                <p class="lead-text">
-                    Un elenco di audit metodologici di settore e di critiche di disegno per classe di esperimenti, che documentano problemi ricorrenti nel disegno degli esperimenti nelle letterature scientifiche e nelle classi di esperimenti.
-                </p>
 
                 <div class="directory-filters is-pending" id="directory-filters" role="search" aria-label="Filtra gli audit di settore">
                     <div class="filter-group">
@@ -676,113 +226,113 @@
                         </select>
                     </div>
 
-                    <button type="button" class="filter-reset-btn" id="filter-reset" disabled>Reimposta i filtri</button>
+                    <button type="button" class="button-plain" id="filter-reset" disabled>Reimposta i filtri</button>
                     <p class="filter-status" id="filter-summary" aria-live="polite" aria-atomic="true">Mostrati 5 audit di settore su 5.</p>
                 </div>
 
-                <section class="directory-section" id="field-audits" aria-labelledby="field-audits-heading">
-                    <h2 id="field-audits-heading">Voci degli audit di settore</h2>
-                    <p class="section-intro">
+                <section class="section" id="field-audits" aria-labelledby="field-audits-heading">
+                    <h2 id="field-audits-heading" class="section-title">Voci degli audit di settore</h2>
+                    <p class="section-body text">
                         Audit empirici fondamentali e dimostrazioni per classe di disegno che diagnosticano patologie ricorrenti del disegno degli esperimenti — distorsione da disposizione sistematica, pseudoreplicazione, confondimento nei modelli animali preclinici e interferenza tra test e controllo — su intere letterature o classi di esperimenti, anziché come confutazioni di singoli articoli. Usa la colonna Dettagli per un riassunto conciso di ciascun audit e del problema di disegno che documenta.
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Tabella scorrevole degli audit metodologici di settore e delle critiche di disegno per classe">
-                        <table class="data-table directory-table audits-table" id="field-audits-table" aria-labelledby="field-audits-heading">
-                            <thead>
-                                <tr>
-                                    <th scope="col" class="col-paper">Studio / articolo di audit</th>
-                                    <th scope="col" class="col-authors">Autori</th>
-                                    <th scope="col" class="col-year">Anno</th>
-                                    <th scope="col" class="col-domain">Dominio</th>
-                                    <th scope="col" class="col-pathology">Patologia del disegno e ambito esaminato</th>
-                                    <th scope="col" class="col-journal">Rivista / sede</th>
-                                    <th scope="col" class="col-source">Fonte / DOI</th>
-                                    <th scope="col" class="col-details">Dettagli</th>
+                        <table class="data-table directory-table audits-table" id="field-audits-table" aria-labelledby="field-audits-heading" role="table" style="--label-authors: 'Autori'; --label-year: 'Anno'; --label-domain: 'Dominio'; --label-pathology: 'Patologia del disegno e ambito esaminato'; --label-journal: 'Rivista / sede'; --label-source: 'Fonte / DOI'; --label-details: 'Dettagli'">
+                            <thead role="rowgroup">
+                                <tr role="row">
+                                    <th role="columnheader" scope="col" class="col-paper">Studio / articolo di audit</th>
+                                    <th role="columnheader" scope="col" class="col-authors">Autori</th>
+                                    <th role="columnheader" scope="col" class="col-year">Anno</th>
+                                    <th role="columnheader" scope="col" class="col-domain">Dominio</th>
+                                    <th role="columnheader" scope="col" class="col-pathology">Patologia del disegno e ambito esaminato</th>
+                                    <th role="columnheader" scope="col" class="col-journal">Rivista / sede</th>
+                                    <th role="columnheader" scope="col" class="col-source">Fonte / DOI</th>
+                                    <th role="columnheader" scope="col" class="col-details">Dettagli</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr data-domain="engineering-agriculture" data-flaw="randomisation" data-status="field-audit">
-                                    <td class="col-paper">
+                            <tbody role="rowgroup">
+                                <tr role="row" data-domain="engineering-agriculture" data-flaw="randomisation" data-status="field-audit">
+                                    <td role="cell" class="col-paper">
                                         <strong class="paper-title">A Test of the Supposed Precision of Systematic Arrangements</strong>
                                     </td>
-                                    <td class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
-                                    <td class="col-year"><time datetime="1936">1936</time></td>
-                                    <td class="col-domain">Prove di campo agrarie</td>
-                                    <td class="col-pathology">Testa strisce ABBA a semina dimezzata sistematiche sui dati di uniformità di Wiebe su frumento con 1.500 file; mostra un errore effettivo circa 2,5&times; maggiore (1,745% contro 0,699% di errore standard randomizzato), abbinato a stime dell'errore distorte verso il basso</td>
-                                    <td class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI: 10.1111/j.1469-1809.1936.tb02138.x</a>
+                                    <td role="cell" class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
+                                    <td role="cell" class="col-year"><time datetime="1936">1936</time></td>
+                                    <td role="cell" class="col-domain">Prove di campo agrarie</td>
+                                    <td role="cell" class="col-pathology">Testa strisce ABBA a semina dimezzata sistematiche sui dati di uniformità di Wiebe su frumento con 1.500 file; mostra un errore effettivo circa 2,5&times; maggiore (1,745% contro 0,699% di errore standard randomizzato), abbinato a stime dell'errore distorte verso il basso</td>
+                                    <td role="cell" class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI: 10.1111/<wbr>j.1469-1809.1936.tb02138.x</a>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.it.html">disponibile qui</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.it.html">disponibile qui</a></td>
                                 </tr>
 
-                                <tr data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
-                                    <td class="col-paper">
+                                <tr role="row" data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
+                                    <td role="cell" class="col-paper">
                                         <strong class="paper-title">Pseudoreplication and the Design of Ecological Field Experiments</strong>
                                     </td>
-                                    <td class="col-authors">S. H. Hurlbert</td>
-                                    <td class="col-year"><time datetime="1984">1984</time></td>
-                                    <td class="col-domain">Ecologia e biologia di campo</td>
-                                    <td class="col-pathology">Esamina 176 studi sperimentali tratti da 156 articoli di ecologia (dopo il 1960, per lo più alla fine degli anni 1970; pseudoreplicazione nel 27% complessivamente e nel 48% di quelli che usano la statistica inferenziale), definendo la pseudoreplicazione come verifica degli effetti di trattamento con un termine d'errore inappropriato (incluse le varianti semplice, temporale e sacrificale, tutte definite nell'articolo del 1984)</td>
-                                    <td class="col-journal"><em>Ecological Monographs</em> 54(2):187&ndash;211</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">DOI: 10.2307/1942661</a>
+                                    <td role="cell" class="col-authors">S. H. Hurlbert</td>
+                                    <td role="cell" class="col-year"><time datetime="1984">1984</time></td>
+                                    <td role="cell" class="col-domain">Ecologia e biologia di campo</td>
+                                    <td role="cell" class="col-pathology">Esamina 176 studi sperimentali tratti da 156 articoli di ecologia (dopo il 1960, per lo più alla fine degli anni 1970; pseudoreplicazione nel 27% complessivamente e nel 48% di quelli che usano la statistica inferenziale), definendo la pseudoreplicazione come verifica degli effetti di trattamento con un termine d'errore inappropriato (incluse le varianti semplice, temporale e sacrificale, tutte definite nell'articolo del 1984)</td>
+                                    <td role="cell" class="col-journal"><em>Ecological Monographs</em> 54(2):187&ndash;211</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">DOI: 10.2307/<wbr>1942661</a>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.it.html">disponibile qui</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.it.html">disponibile qui</a></td>
                                 </tr>
 
-                                <tr data-domain="biomedical-clinical" data-flaw="sample-attrition confounding-batch" data-status="field-audit">
-                                    <td class="col-paper">
+                                <tr role="row" data-domain="biomedical-clinical" data-flaw="sample-attrition confounding-batch" data-status="field-audit">
+                                    <td role="cell" class="col-paper">
                                         <strong class="paper-title">Design, power, and interpretation of studies in the standard murine model of ALS</strong>
                                     </td>
-                                    <td class="col-authors">S. Scott, J. E. Kranz, J. Cole, J. M. Lincecum, K. Thompson, N. Kelly, et al.</td>
-                                    <td class="col-year"><time datetime="2008">2008</time></td>
-                                    <td class="col-domain">Neuroscienze precliniche (SLA)</td>
-                                    <td class="col-pathology">Analizza 5.429 topi SOD1<sup>G93A</sup>, mostrando che decessi non dovuti alla SLA non esclusi, basso numero di copie del transgene, effetti di cucciolata non bloccati e <em>n</em> piccoli generano tassi elevati di effetti spuri di sopravvivenza &gt;5%; i nuovi test degli autori su 8 composti riportati in precedenza (incluso il riluzolo) non hanno trovato alcun beneficio di sopravvivenza per nessuno</td>
-                                    <td class="col-journal"><em>Amyotrophic Lateral Sclerosis</em> 9(1):4&ndash;15</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">DOI: 10.1080/17482960701856300</a>
+                                    <td role="cell" class="col-authors">S. Scott, J. E. Kranz, J. Cole, J. M. Lincecum, K. Thompson, N. Kelly, et al.</td>
+                                    <td role="cell" class="col-year"><time datetime="2008">2008</time></td>
+                                    <td role="cell" class="col-domain">Neuroscienze precliniche (SLA)</td>
+                                    <td role="cell" class="col-pathology">Analizza 5.429 topi SOD1<sup>G93A</sup>, mostrando che decessi non dovuti alla SLA non esclusi, basso numero di copie del transgene, effetti di cucciolata non bloccati e <em>n</em> piccoli generano tassi elevati di effetti spuri di sopravvivenza &gt;5%; i nuovi test degli autori su 8 composti riportati in precedenza (incluso il riluzolo) non hanno trovato alcun beneficio di sopravvivenza per nessuno</td>
+                                    <td role="cell" class="col-journal"><em>Amyotrophic Lateral Sclerosis</em> 9(1):4&ndash;15</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">DOI: 10.1080/<wbr>17482960701856300</a>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/scott-als-2008.it.html">disponibile qui</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/scott-als-2008.it.html">disponibile qui</a></td>
                                 </tr>
 
-                                <tr data-domain="social-behavioural" data-flaw="pseudoreplication-interference" data-status="field-audit">
-                                    <td class="col-paper">
+                                <tr role="row" data-domain="social-behavioural" data-flaw="pseudoreplication-interference" data-status="field-audit">
+                                    <td role="cell" class="col-paper">
                                         <strong class="paper-title">Why Marketplace Experimentation Is Harder than it Seems: The Role of Test-Control Interference</strong>
                                     </td>
-                                    <td class="col-authors">T. Blake &amp; D. Coey</td>
-                                    <td class="col-year"><time datetime="2014">2014</time></td>
-                                    <td class="col-domain">Test A/B nei mercati online</td>
-                                    <td class="col-pathology">Usa un test A/B via email di eBay per mostrare che la randomizzazione a livello di utente viola la SUTVA quando i gruppi di test e di controllo offrono nelle stesse aste, gonfiando l'efficacia stimata della campagna di circa 2&times;</td>
-                                    <td class="col-journal"><em>ACM EC &rsquo;14</em> (Proc. 15th ACM Conf. Econ. &amp; Comput.)</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1145/2600057.2602837" target="_blank" rel="noopener noreferrer">DOI: 10.1145/2600057.2602837</a>
+                                    <td role="cell" class="col-authors">T. Blake &amp; D. Coey</td>
+                                    <td role="cell" class="col-year"><time datetime="2014">2014</time></td>
+                                    <td role="cell" class="col-domain">Test A/B nei mercati online</td>
+                                    <td role="cell" class="col-pathology">Usa un test A/B via email di eBay per mostrare che la randomizzazione a livello di utente viola la SUTVA quando i gruppi di test e di controllo offrono nelle stesse aste, gonfiando l'efficacia stimata della campagna di circa 2&times;</td>
+                                    <td role="cell" class="col-journal"><em>ACM EC &rsquo;14</em> (Proc. 15th ACM Conf. Econ. &amp; Comput.)</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1145/2600057.2602837" target="_blank" rel="noopener noreferrer">DOI: 10.1145/<wbr>2600057.2602837</a>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.it.html">disponibile qui</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.it.html">disponibile qui</a></td>
                                 </tr>
 
-                                <tr data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
-                                    <td class="col-paper">
+                                <tr role="row" data-domain="ecology-marine" data-flaw="pseudoreplication-interference" data-status="field-audit">
+                                    <td role="cell" class="col-paper">
                                         <strong class="paper-title">Experimental design in ocean acidification research: problems and solutions</strong>
                                     </td>
-                                    <td class="col-authors">C. E. Cornwall &amp; C. L. Hurd</td>
-                                    <td class="col-year"><time datetime="2016">2016</time></td>
-                                    <td class="col-domain">Biologia marina e scienze del clima</td>
-                                    <td class="col-pathology">Esamina 465 studi sull'acidificazione degli oceani (1993&ndash;2014); circa il 95% usava repliche di trattamento interdipendenti o non intercalate (come singole vasche di scarico condivise per ogni livello di CO<sub>2</sub>) oppure forniva dettagli insufficienti per giudicare il disegno, e il 17% teneva tutte le repliche di un trattamento separate nello spazio (ad es. in un'unica vasca)</td>
-                                    <td class="col-journal"><em>ICES Journal of Marine Science</em> 73(3):572&ndash;581</td>
-                                    <td class="col-source">
-                                        <a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">DOI: 10.1093/icesjms/fsv118</a>
+                                    <td role="cell" class="col-authors">C. E. Cornwall &amp; C. L. Hurd</td>
+                                    <td role="cell" class="col-year"><time datetime="2016">2016</time></td>
+                                    <td role="cell" class="col-domain">Biologia marina e scienze del clima</td>
+                                    <td role="cell" class="col-pathology">Esamina 465 studi sull'acidificazione degli oceani (1993&ndash;2014); circa il 95% usava repliche di trattamento interdipendenti o non intercalate (come singole vasche di scarico condivise per ogni livello di CO<sub>2</sub>) oppure forniva dettagli insufficienti per giudicare il disegno, e il 17% teneva tutte le repliche di un trattamento separate nello spazio (ad es. in un'unica vasca)</td>
+                                    <td role="cell" class="col-journal"><em>ICES Journal of Marine Science</em> 73(3):572&ndash;581</td>
+                                    <td role="cell" class="col-source">
+                                        <a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">DOI: 10.1093/<wbr>icesjms/<wbr>fsv118</a>
                                     </td>
 
-                                    <td class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.it.html">disponibile qui</a></td>
+                                    <td role="cell" class="col-details"><a href="erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.it.html">disponibile qui</a></td>
                                 </tr>
 
-                                <tr class="empty-filter-row" id="audits-empty-row" hidden>
-                                    <td colspan="8">Nessun audit di settore corrisponde ai filtri selezionati.</td>
+                                <tr role="row" class="empty-filter-row" id="audits-empty-row" hidden>
+                                    <td role="cell" colspan="8">Nessun audit di settore corrisponde ai filtri selezionati.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -803,8 +353,13 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>Ospitato su</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Torna all'inizio &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Ospitato su</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Consulenza in matematica, statistica e ingegneria informatica, compresa la verifica formale.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=it#contact">Contatti</a></li>
+                <li><a href="../terms/index.it.html">Termini e condizioni</a></li>
+                <li><a href="#top">Torna su &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 

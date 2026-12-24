@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="כרטיס תצוגה מקדימה של האתר עבור José Manuel Rodríguez Caballero: סטטיסטיקה חישובית &amp; אימות פורמלי">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="קללת שפרנר | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="משחק קומבינטורי לשני שחקנים של טריאנגולציות, צבעים ומשולשי קשת בלתי נמנעים.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="כרטיס תצוגה מקדימה של האתר עבור José Manuel Rodríguez Caballero: סטטיסטיקה חישובית &amp; אימות פורמלי">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="game.css">
@@ -138,14 +139,22 @@
 <body>
     <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper game-page-wrapper" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="ניווט ראשי">
-                <div class="nav-settings">
-                    <a href="../../?lang=he" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=he" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="ניווט ראשי">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=he#services">שירותים</a></li>
+                        <li><a href="../../?lang=he#experience">ניסיון</a></li>
+                        <li><a href="../../?lang=he#portfolio" aria-current="true">תוכנה</a></li>
+                        <li><a href="../../?lang=he#blog">בלוג</a></li>
+                        <li><a href="../../?lang=he#publications">פרסומים</a></li>
+                        <li><a href="../../?lang=he#contact">יצירת קשר</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="הגדרות האתר">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">ערכת נושא</label>
                         <select id="theme-select">
                             <option value="light">בהיר</option>
@@ -153,12 +162,12 @@
                             <option value="system" selected>מערכת</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">שפה</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -169,28 +178,28 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card game-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="נתיב ניווט">
                     <a href="../../?lang=he">&rarr; חזרה לעמוד הבית</a>
                 </nav>
 
                 <noscript>
-                    <p class="body-text">
+                    <p class="text">
                         קללת שפרנר זקוקה ל-JavaScript כדי לצייר את הלוח ולהפעיל את המשחק. נא להפעיל JavaScript, או לחזור אל <a href="../../?lang=he">עמוד הבית</a>.
                     </p>
                 </noscript>
 
-                <header class="game-header">
-                    <p class="games-kicker">משחק קומבינטורי לשני שחקנים</p>
+                <header class="article-header">
                     <h1>קללת שפרנר</h1>
-                    <p class="lead-text">
+                    <p class="article-meta">משחק קומבינטורי לשני שחקנים</p>
+                    <p class="lead">
                         חלקו משולש, צבעו את קודקודיו, ונסו לא להשלים משולש קשת. כל צביעה שלמה חייבת להכיל משולש אדום–ירוק–כחול, ולכן המשחק יכול להסתיים רק בדרך אחת: מישהו נושא בקללה.
                     </p>
-                    <ul class="game-meta" role="list" aria-label="מאפייני המשחק">
+                    <ul class="inline-list" role="list" aria-label="מאפייני המשחק">
                         <li>אדם נגד מחשב</li>
                         <li>משחק מקומי בתור</li>
                         <li>ללא תיקו</li>
@@ -199,7 +208,7 @@
 
                 <div class="game-layout">
                     <section class="game-board-panel" aria-labelledby="board-heading">
-                        <h2 id="board-heading" class="sr-only">לוח המשחק</h2>
+                        <h2 id="board-heading" class="visually-hidden">לוח המשחק</h2>
 
                         <div class="game-status-bar">
                             <div class="turn-indicator" id="turn-indicator" role="status" aria-live="polite">
@@ -241,7 +250,7 @@
                             </ul>
                         </div>
 
-                        <div class="game-announcer sr-only" id="game-announcer" role="status" aria-live="polite"></div>
+                        <div class="game-announcer visually-hidden" id="game-announcer" role="status" aria-live="polite"></div>
 
                         <div class="result-banner" id="result-banner" role="alert" hidden>
                             <strong id="result-title">המשחק הסתיים</strong>
@@ -250,7 +259,7 @@
                     </section>
 
                     <aside class="game-controls-panel" aria-labelledby="controls-heading">
-                        <h2 id="controls-heading" class="subsection-title controls-heading">הגדרות המשחק</h2>
+                        <h2 id="controls-heading" class="controls-heading">הגדרות המשחק</h2>
 
                         <form id="setup-form" class="setup-form">
                             <label class="control-field">
@@ -293,10 +302,10 @@
                             </p>
 
                             <div class="button-row">
-                                <button type="button" class="game-button game-button-primary" id="new-game">משחק חדש</button>
-                                <button type="button" class="game-button" id="new-board">לוח אקראי חדש</button>
-                                <button type="button" class="game-button" id="reset-board">איפוס הלוח הנוכחי</button>
-                                <button type="button" class="game-button" id="undo-button">ביטול מהלך</button>
+                                <button type="button" class="button-plain button-strong" id="new-game">משחק חדש</button>
+                                <button type="button" class="button-plain" id="new-board">לוח אקראי חדש</button>
+                                <button type="button" class="button-plain" id="reset-board">איפוס הלוח הנוכחי</button>
+                                <button type="button" class="button-plain" id="undo-button">ביטול מהלך</button>
                             </div>
                         </form>
 
@@ -321,57 +330,62 @@
                     </aside>
                 </div>
 
-                <details id="rules" class="content-section game-rules">
+                <details id="rules" class="content-section">
                     <summary class="section-toggle">
                         <h2 class="section-title">חוקים &amp; הלמה של שפרנר</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
-                    <div class="section-content">
-                        <h3 class="rules-subheading">הלוח</h3>
-                        <p class="body-text">
+                    <div class="section-content prose">
+                        <h3>הלוח</h3>
+                        <p>
                             למשולש החיצוני יש שלושה קודקודי פינה קבועים, בצבעים אדום, ירוק וכחול. הפנים מחולק לטריאנגולציה תקינה אקראית: המשולשים היסודיים מכסים בדיוק את המשולש החיצוני, וכל שני משולשים נפגשים רק בקודקוד משותף או בצלע משותפת שלמה.
                         </p>
 
-                        <h3 class="rules-subheading">כללי צביעה</h3>
-                        <ul class="rules-list">
+                        <h3>כללי צביעה</h3>
+                        <ul>
                             <li>קודקוד על הצלע האדום–ירוק יכול להיצבע רק באדום או בירוק; צבע הפינה הכחול אסור שם. שתי הצלעות החיצוניות האחרות פועלות באותו אופן.</li>
                             <li>קודקוד פנימי יכול להיצבע באדום, בירוק או בכחול.</li>
                             <li>לאחר שקודקוד קיבל צבע, אי אפשר לשנות את צבעו.</li>
                         </ul>
 
-                        <h3 class="rules-subheading">תורות והפסד</h3>
-                        <p class="body-text">
+                        <h3>תורות והפסד</h3>
+                        <p>
                             השחקנים מתחלפים בתורות. בתורך, בחר קודקוד אחד שאינו צבוע ותן לו צבע חוקי. אם המהלך משלים <strong>משולש קשת</strong> — משולש יסודי ששלושת קודקודיו בשלושה צבעים שונים — מפסידים מיד. משולשי הקשת שהושלמו מודגשים בסוף המשחק.
                         </p>
 
-                        <h3 class="rules-subheading">מדוע תיקו אינו אפשרי</h3>
-                        <p class="body-text">
+                        <h3>מדוע תיקו אינו אפשרי</h3>
+                        <p>
                             צביעה שלמה המקיימת את כללי הגבול היא <strong>צביעת שפרנר</strong>. הלמה של שפרנר קובעת שכל צביעה כזו מכילה מספר אי-זוגי של משולשים פנכרומטיים, ולכן לפחות אחד. לכן הצביעה הסופית אינה יכולה להימנע מקשת: תיקו אינו אפשרי מבחינה מתמטית.
                         </p>
-                        <p class="body-text">
+                        <p>
                             דרך שימושית לראות את הלמה היא לבחור זוג צבעים אחד, למשל אדום–ירוק, ולספור את הצלעות אדום–ירוק. הצלע החיצונית האדום–ירוק מכילה מספר אי-זוגי של צלעות גבול אדום–ירוק, ואילו שתי הצלעות החיצוניות האחרות אינן מכילות כאלה. כל צלע גבול שייכת למשולש יסודי אחד, וכל צלע פנימית אדום–ירוק משותפת לשני משולשים, ולכן סך ההופעות של צלעות אדום–ירוק במשולשים הוא אי-זוגי. למשולש יש מספר אי-זוגי של צלעות אדום–ירוק בדיוק כשהוא משולש קשת. לכן מספר משולשי הקשת הוא אי-זוגי.
                         </p>
 
-                        <h3 class="rules-subheading">הערות על אסטרטגיה</h3>
-                        <p class="body-text">
+                        <h3>הערות על אסטרטגיה</h3>
+                        <p>
                             היריב הטקטי לעולם אינו משחק מהלך מפסיד מיידי כשקיים מהלך בטוח, ומעדיף מהלכים שמשאירים לך פחות תשובות בטוחות. היריב האסטרטגי משתמש בחישוב קדימה מוגבל בזמן כדי לנסות לכפות עליך עמדה שבה כל מהלך חוקי משלים משולש קשת.
                         </p>
 
-                        <p class="rules-references">
+                        <p>
                             לקריאה נוספת: <a href="https://en.wikipedia.org/wiki/Sperner%27s_lemma" rel="noreferrer">הלמה של שפרנר בוויקיפדיה</a> ו<a href="https://mathworld.wolfram.com/SpernersLemma.html" rel="noreferrer">הלמה של שפרנר ב-MathWorld</a>.
                         </p>
                     </div>
                 </details>
 
-                <nav class="article-footer-nav game-footer-nav" aria-label="ניווט במשחק">
+                <nav class="article-footer-nav" aria-label="ניווט במשחק">
                     <a href="../../?lang=he">חזרה לעמוד הבית &larr;</a>
                 </nav>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">חזרה לראש העמוד &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">ייעוץ במתמטיקה, בסטטיסטיקה ובהנדסת מידע, כולל אימות פורמלי.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=he#contact">יצירת קשר</a></li>
+                <li><a href="../../terms/index.he.html">תנאי שימוש</a></li>
+                <li><a href="#top">חזרה לראש העמוד &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
@@ -381,7 +395,6 @@
     <script src="ai.js" defer></script>
     <script src="ui.js" defer></script>
     <script src="../../assets/js/sections.js" defer></script>
-    <script src="../../assets/js/brownian.js" defer></script>
     <script src="../../assets/js/i18n.js"></script>
 </body>
 </html>

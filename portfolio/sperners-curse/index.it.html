@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Anteprima del sito per José Manuel Rodríguez Caballero: Statistica computazionale &amp; verifica formale">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Consulenza in matematica, statistica e ingegneria informatica, compresa la verifica formale.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="La maledizione di Sperner | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="Un gioco combinatorio per due giocatori su triangolazioni, colori e triangoli arcobaleno inevitabili.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="Anteprima del sito per José Manuel Rodríguez Caballero: Statistica computazionale &amp; verifica formale">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Consulenza in matematica, statistica e ingegneria informatica, compresa la verifica formale.">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="game.css">
@@ -138,14 +139,22 @@
 <body>
     <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper game-page-wrapper" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Navigazione principale">
-                <div class="nav-settings">
-                    <a href="../../?lang=it" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=it" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navigazione principale">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=it#services">Servizi</a></li>
+                        <li><a href="../../?lang=it#experience">Esperienza</a></li>
+                        <li><a href="../../?lang=it#portfolio" aria-current="true">Software</a></li>
+                        <li><a href="../../?lang=it#blog">Blog</a></li>
+                        <li><a href="../../?lang=it#publications">Pubblicazioni</a></li>
+                        <li><a href="../../?lang=it#contact">Contatti</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Impostazioni del sito">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">Tema</label>
                         <select id="theme-select">
                             <option value="light">Chiaro</option>
@@ -153,12 +162,12 @@
                             <option value="system" selected>Sistema</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">Lingua</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -169,28 +178,28 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card game-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="Percorso di navigazione">
                     <a href="../../?lang=it">&larr; Torna alla home page</a>
                 </nav>
 
                 <noscript>
-                    <p class="body-text">
+                    <p class="text">
                         La maledizione di Sperner richiede JavaScript per disegnare il tabellone e far funzionare il gioco. Abiliti JavaScript oppure torni alla <a href="../../?lang=it">pagina iniziale</a>.
                     </p>
                 </noscript>
 
-                <header class="game-header">
-                    <p class="games-kicker">Gioco combinatorio per due giocatori</p>
+                <header class="article-header">
                     <h1>La maledizione di Sperner</h1>
-                    <p class="lead-text">
+                    <p class="article-meta">Gioco combinatorio per due giocatori</p>
+                    <p class="lead">
                         Suddivida un triangolo, colori i suoi vertici e cerchi di non completare un arcobaleno. Ogni colorazione completa deve contenere un triangolo rosso–verde–blu, quindi la partita può finire in un solo modo: qualcuno subisce la maledizione.
                     </p>
-                    <ul class="game-meta" role="list" aria-label="Caratteristiche del gioco">
+                    <ul class="inline-list" role="list" aria-label="Caratteristiche del gioco">
                         <li>Umano contro computer</li>
                         <li>Locale a turno</li>
                         <li>Nessun pareggio</li>
@@ -199,7 +208,7 @@
 
                 <div class="game-layout">
                     <section class="game-board-panel" aria-labelledby="board-heading">
-                        <h2 id="board-heading" class="sr-only">Tabellone di gioco</h2>
+                        <h2 id="board-heading" class="visually-hidden">Tabellone di gioco</h2>
 
                         <div class="game-status-bar">
                             <div class="turn-indicator" id="turn-indicator" role="status" aria-live="polite">
@@ -241,7 +250,7 @@
                             </ul>
                         </div>
 
-                        <div class="game-announcer sr-only" id="game-announcer" role="status" aria-live="polite"></div>
+                        <div class="game-announcer visually-hidden" id="game-announcer" role="status" aria-live="polite"></div>
 
                         <div class="result-banner" id="result-banner" role="alert" hidden>
                             <strong id="result-title">Partita terminata</strong>
@@ -250,7 +259,7 @@
                     </section>
 
                     <aside class="game-controls-panel" aria-labelledby="controls-heading">
-                        <h2 id="controls-heading" class="subsection-title controls-heading">Impostazione della partita</h2>
+                        <h2 id="controls-heading" class="controls-heading">Impostazione della partita</h2>
 
                         <form id="setup-form" class="setup-form">
                             <label class="control-field">
@@ -293,10 +302,10 @@
                             </p>
 
                             <div class="button-row">
-                                <button type="button" class="game-button game-button-primary" id="new-game">Nuova partita</button>
-                                <button type="button" class="game-button" id="new-board">Nuovo tabellone casuale</button>
-                                <button type="button" class="game-button" id="reset-board">Ricomincia sullo stesso tabellone</button>
-                                <button type="button" class="game-button" id="undo-button">Annulla mossa</button>
+                                <button type="button" class="button-plain button-strong" id="new-game">Nuova partita</button>
+                                <button type="button" class="button-plain" id="new-board">Nuovo tabellone casuale</button>
+                                <button type="button" class="button-plain" id="reset-board">Ricomincia sullo stesso tabellone</button>
+                                <button type="button" class="button-plain" id="undo-button">Annulla mossa</button>
                             </div>
                         </form>
 
@@ -321,57 +330,62 @@
                     </aside>
                 </div>
 
-                <details id="rules" class="content-section game-rules">
+                <details id="rules" class="content-section">
                     <summary class="section-toggle">
                         <h2 class="section-title">Regole e lemma di Sperner</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
-                    <div class="section-content">
-                        <h3 class="rules-subheading">Il tabellone</h3>
-                        <p class="body-text">
+                    <div class="section-content prose">
+                        <h3>Il tabellone</h3>
+                        <p>
                             Il triangolo esterno ha tre vertici d'angolo fissi, colorati di rosso, verde e blu. L'interno è suddiviso in una triangolazione valida scelta a caso: i triangoli elementari coprono esattamente il triangolo esterno, e due triangoli qualsiasi si incontrano solo in un vertice comune o in un lato comune per intero.
                         </p>
 
-                        <h3 class="rules-subheading">Regole di colorazione</h3>
-                        <ul class="rules-list">
+                        <h3>Regole di colorazione</h3>
+                        <ul>
                             <li>Un vertice sul lato rosso–verde può essere colorato solo di rosso o di verde; il blu, colore dell'angolo opposto, è vietato lì. Gli altri due lati di bordo funzionano allo stesso modo.</li>
                             <li>Un vertice interno può essere colorato di rosso, verde o blu.</li>
                             <li>Una volta che un vertice ha un colore, non può essere ricolorato.</li>
                         </ul>
 
-                        <h3 class="rules-subheading">Turni e sconfitta</h3>
-                        <p class="body-text">
+                        <h3>Turni e sconfitta</h3>
+                        <p>
                             I giocatori si alternano a turno. Nel proprio turno, selezioni un vertice non colorato e gli assegni un colore ammesso. Se la mossa completa un <strong>triangolo arcobaleno</strong> – un triangolo elementare i cui tre vertici hanno tre colori diversi – perde subito. I triangoli arcobaleno completati sono evidenziati alla fine della partita.
                         </p>
 
-                        <h3 class="rules-subheading">Perché il pareggio è impossibile</h3>
-                        <p class="body-text">
+                        <h3>Perché il pareggio è impossibile</h3>
+                        <p>
                             Una colorazione completa che rispetta le regole di bordo è una <strong>colorazione di Sperner</strong>. Il lemma di Sperner afferma che ogni colorazione di questo tipo contiene un numero dispari di triangoli panromatici, quindi almeno uno. Perciò la colorazione finale non può evitare un arcobaleno: un pareggio è matematicamente impossibile.
                         </p>
-                        <p class="body-text">
+                        <p>
                             Un modo utile per vedere il lemma è scegliere una coppia di colori, per esempio rosso–verde, e contare i lati rosso–verde. Il lato esterno rosso–verde contiene un numero dispari di lati di bordo rosso–verde, mentre gli altri due lati esterni non ne contengono nessuno. Ogni lato di bordo appartiene a un solo triangolo elementare, e ogni lato interno rosso–verde è condiviso da due triangoli, quindi il numero totale delle incidenze tra triangoli e lati rosso–verde è dispari. Un triangolo ha un numero dispari di lati rosso–verde esattamente quando è un triangolo arcobaleno. Quindi il numero di triangoli arcobaleno è dispari.
                         </p>
 
-                        <h3 class="rules-subheading">Note sulla strategia</h3>
-                        <p class="body-text">
+                        <h3>Note sulla strategia</h3>
+                        <p>
                             L'avversario tattico non gioca mai una mossa che porta subito alla sconfitta quando esiste una mossa sicura, e preferisce le mosse che le lasciano meno risposte sicure. L'avversario strategico usa una previsione a tempo limitato per cercare di costringerla in una posizione in cui ogni mossa legale completa un arcobaleno.
                         </p>
 
-                        <p class="rules-references">
+                        <p>
                             Letture di approfondimento: <a href="https://en.wikipedia.org/wiki/Sperner%27s_lemma" rel="noreferrer">Lemma di Sperner su Wikipedia</a> e <a href="https://mathworld.wolfram.com/SpernersLemma.html" rel="noreferrer">Lemma di Sperner su MathWorld</a>.
                         </p>
                     </div>
                 </details>
 
-                <nav class="article-footer-nav game-footer-nav" aria-label="Navigazione del gioco">
+                <nav class="article-footer-nav" aria-label="Navigazione del gioco">
                     <a href="../../?lang=it">Torna alla pagina iniziale &rarr;</a>
                 </nav>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>Ospitato su</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Torna all'inizio &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Ospitato su</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Consulenza in matematica, statistica e ingegneria informatica, compresa la verifica formale.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=it#contact">Contatti</a></li>
+                <li><a href="../../terms/index.it.html">Termini e condizioni</a></li>
+                <li><a href="#top">Torna su &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
@@ -381,7 +395,6 @@
     <script src="ai.js" defer></script>
     <script src="ui.js" defer></script>
     <script src="../../assets/js/sections.js" defer></script>
-    <script src="../../assets/js/brownian.js" defer></script>
     <script src="../../assets/js/i18n.js"></script>
 </body>
 </html>

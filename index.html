@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>José Manuel Rodríguez Caballero | Statistics · Verification</title>
-    <meta name="description" content="University of Porto PhD candidate and Associate Statistician (A.Stat.). Research in computational statistics and formal verification.">
+    <title>José Manuel Rodríguez Caballero | Mathematics · Statistics · Verification</title>
+    <meta name="description" content="Consulting in mathematics, statistics and informatics engineering, including formal verification. Associate Statistician (A.Stat.) and PhD candidate at the University of Porto.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://josephcmac.github.io/">
@@ -16,20 +16,20 @@
     <meta property="og:locale" content="en_GB">
     <meta property="profile:first_name" content="José Manuel">
     <meta property="profile:last_name" content="Rodríguez Caballero">
-    <meta property="og:title" content="José Manuel Rodríguez Caballero | Statistics · Verification">
-    <meta property="og:description" content="PhD candidate (FEUP) and Associate Statistician (A.Stat.). Research in computational statistics and formal verification.">
+    <meta property="og:title" content="José Manuel Rodríguez Caballero | Mathematics · Statistics · Verification">
+    <meta property="og:description" content="Consulting in mathematics, statistics and informatics engineering, including formal verification. Associate Statistician (A.Stat.) and PhD candidate at the University of Porto.">
     <meta property="og:url" content="https://josephcmac.github.io/">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Site preview card for José Manuel Rodríguez Caballero: Computational Statistics &amp; Formal Verification">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Consulting in mathematics, statistics and informatics engineering, including formal verification.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="José Manuel Rodríguez Caballero | Statistics · Verification">
-    <meta name="twitter:description" content="PhD candidate (FEUP) and Associate Statistician (A.Stat.). Research in computational statistics and formal verification.">
+    <meta name="twitter:title" content="José Manuel Rodríguez Caballero | Mathematics · Statistics · Verification">
+    <meta name="twitter:description" content="Consulting in mathematics, statistics and informatics engineering, including formal verification. Associate Statistician (A.Stat.) and PhD candidate at the University of Porto.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="Site preview card for José Manuel Rodríguez Caballero: Computational Statistics &amp; Formal Verification">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Consulting in mathematics, statistics and informatics engineering, including formal verification.">
+    <meta name="theme-color" content="#ffffff">
     <script>
         (() => {
             'use strict';
@@ -70,7 +70,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -129,184 +129,13 @@
         })();
     </script>
 
-    <!-- Fonts & critical above-the-fold styles -->
+    <link rel="preload" href="assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/headline-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <style>
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 400 700;
-            font-display: optional;
-            src: url('assets/fonts/inter-latin.woff2') format('woff2');
-            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-                U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 400 700;
-            font-display: optional;
-            src: url('assets/fonts/inter-latin-ext.woff2') format('woff2');
-            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D7-02FF,
-                U+0300-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+1E00-1EFF, U+2020,
-                U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-        }
-        @font-face {
-            font-family: 'Inter Fallback';
-            src: local('Arial'), local('Roboto'), local('Segoe UI'), local('Helvetica Neue'), local('Liberation Sans');
-            size-adjust: 107%;
-            ascent-override: 90.54%;
-            descent-override: 22.54%;
-            line-gap-override: 0%;
-        }
-        :root {
-            color-scheme: dark;
-            --storm-void: #03020a;
-            --storm-indigo: #0d0724;
-            --storm-card: rgba(8, 11, 28, 0.72);
-            --storm-card-solid: rgba(8, 11, 28, 0.92);
-            --header-surface: rgba(5, 4, 18, 0.74);
-            --header-surface-solid: rgba(5, 4, 18, 0.94);
-            --header-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
-            --control-surface: #14224d;
-            --control-hover: #1d2e60;
-            --control-border: #748abc;
-            --divider-color: rgba(138, 76, 255, 0.3);
-            --frame-border: rgba(110, 145, 255, 0.24);
-            --frame-shadow: 0 28px 60px rgba(0, 0, 0, 0.62), 0 0 40px rgba(132, 36, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            --badge-gradient: linear-gradient(135deg, rgba(20, 34, 77, 0.9), rgba(56, 18, 99, 0.72));
-            --metric-gradient: linear-gradient(160deg, rgba(20, 34, 77, 0.78), rgba(44, 14, 82, 0.65));
-            --page-gradient: radial-gradient(ellipse 80% 55% at 18% 8%, rgba(112, 24, 214, 0.28) 0%, transparent 65%), radial-gradient(ellipse 70% 50% at 85% 18%, rgba(0, 145, 255, 0.22) 0%, transparent 62%), radial-gradient(ellipse 90% 65% at 50% 100%, rgba(45, 12, 92, 0.32) 0%, var(--storm-void) 75%);
-            --canvas-opacity: 0.6;
-            --electric-cyan: #24f0ff;
-            --electric-cyan-border: rgba(36, 240, 255, 0.3);
-            --electric-violet-border: rgba(184, 51, 255, 0.36);
-            --on-accent: #03020a;
-            --text-main: #eef5ff;
-            --text-muted: #b8c5e3;
-            --radius-sm: 6px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-pill: 999px;
-            --page-gutter: 1.25rem;
-            --touch-target: 2.75rem;
-            --ease-standard: cubic-bezier(0.645, 0.045, 0.355, 1);
-            --duration-fast: 0.22s;
-        }
-        :root[data-theme="light"] {
-            color-scheme: light;
-            --storm-void: #eef3fb;
-            --storm-indigo: #ffffff;
-            --storm-card: rgba(255, 255, 255, 0.96);
-            --storm-card-solid: rgba(255, 255, 255, 0.99);
-            --header-surface: rgba(248, 250, 255, 0.94);
-            --header-surface-solid: rgba(248, 250, 255, 0.99);
-            --header-shadow: 0 4px 24px rgba(43, 62, 108, 0.12);
-            --control-surface: #eef4ff;
-            --control-hover: #e5f2f5;
-            --control-border: #6d809c;
-            --divider-color: #cbd5e9;
-            --frame-border: #c4d2e6;
-            --frame-shadow: 0 22px 55px rgba(43, 62, 108, 0.16);
-            --badge-gradient: linear-gradient(135deg, #edf6ff, #f2edff);
-            --metric-gradient: linear-gradient(160deg, #f0f7ff, #f2edff);
-            --page-gradient: radial-gradient(ellipse 80% 60% at 14% 10%, #dedaf9 0%, transparent 68%), radial-gradient(ellipse 75% 55% at 88% 15%, #ceeaf3 0%, transparent 68%), radial-gradient(ellipse 90% 60% at 50% 100%, #e3dff5 0%, var(--storm-void) 80%);
-            --canvas-opacity: 0.48;
-            --electric-cyan: #075d67;
-            --electric-cyan-border: #6e9da4;
-            --electric-violet-border: #c5b6e5;
-            --on-accent: #ffffff;
-            --text-main: #17223b;
-            --text-muted: #42536e;
-        }
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--storm-void);
-            background-image: var(--page-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            min-height: 100svh;
-            line-height: 1.65;
-            overflow-wrap: break-word;
-            overflow-wrap: anywhere;
-            -webkit-font-smoothing: antialiased;
-        }
-        a { color: var(--electric-cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-        .skip-link { position: fixed; top: -100px; left: 1rem; left: calc(1rem + env(safe-area-inset-left, 0px)); z-index: 1000; background-color: var(--electric-cyan); color: var(--on-accent); font-weight: 700; padding: 0.65rem 1rem; border-radius: var(--radius-sm); text-decoration: none; }
-        .skip-link:focus { top: 1rem; top: calc(1rem + env(safe-area-inset-top, 0px)); }
-        .brownian-background { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: var(--canvas-opacity); contain: strict; will-change: auto; }
-        .page-wrapper { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
-        .site-nav, .content-container, .site-footer { padding-left: var(--page-gutter); padding-right: var(--page-gutter); padding-left: calc(var(--page-gutter) + env(safe-area-inset-left, 0px)); padding-right: calc(var(--page-gutter) + env(safe-area-inset-right, 0px)); }
-        .site-header { position: relative; z-index: 100; padding-top: env(safe-area-inset-top, 0px); background-color: var(--header-surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--divider-color); box-shadow: var(--header-shadow); }
-        .site-nav { max-width: 960px; margin-inline: auto; padding-top: 0.5rem; padding-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; flex-wrap: wrap; }
-        .nav-settings, .theme-picker { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.35rem 0.65rem; }
-        .theme-picker { font-size: 0.82rem; color: var(--text-muted); }
-        .is-pending { visibility: hidden; pointer-events: none; }
-        .theme-picker select { min-height: var(--touch-target); min-width: 5rem; padding-inline: 0.4rem; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background-color: var(--control-surface); color: var(--text-main); font: inherit; }
-        .nav-brand { display: flex; align-items: center; min-height: var(--touch-target); color: var(--text-main); font-weight: 700; font-size: 0.95rem; text-decoration: none; letter-spacing: 0.01em; }
-        @media (min-width: 60rem) and (min-height: 25rem) {
-            html { scroll-padding-top: 5rem; scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px)); }
-            .site-header { position: sticky; top: 0; }
-        }
-        .content-container { width: 100%; max-width: 960px; margin: 2rem auto 2.5rem; flex: 1; }
-        .profile-card { position: relative; background-color: var(--storm-card); padding: 3rem 2.75rem; border-radius: var(--radius-lg); box-shadow: var(--frame-shadow); border: 1px solid var(--frame-border); border-top: 4px solid var(--electric-cyan); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
-        .profile-header { display: flex; align-items: center; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--divider-color); }
-        .profile-header > picture { display: block; flex-shrink: 0; }
-        .profile-img { display: block; width: 140px; height: 140px; flex-shrink: 0; border-radius: 50%; border: 3px solid var(--electric-cyan); object-fit: cover; overflow: hidden; box-shadow: 0 0 26px rgba(36, 240, 255, 0.35), 0 0 48px rgba(184, 51, 255, 0.24); }
-        .hero-copy, .pub-body { min-width: 0; }
-        .hero-copy h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.2; margin-bottom: 0.45rem; color: var(--text-main); text-shadow: 0 0 22px rgba(36, 240, 255, 0.16); }
-        .role-subtitle { color: var(--electric-cyan); font-size: 1rem; font-weight: 500; margin-bottom: 0.35rem; }
-        .affiliation-line { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 0.9rem; }
-        .animation-speed { max-width: 23rem; margin-inline: auto; text-align: center; font-size: 0.875rem; }
-        .animation-speed label { font-weight: 600; }
-        .animation-speed-value { color: var(--electric-cyan); }
-        .animation-speed input { display: block; width: 100%; min-height: var(--touch-target); accent-color: var(--electric-cyan); }
-        .credentials-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-        .credentials-badges li { font-size: 0.78rem; font-weight: 600; color: var(--text-main); background: var(--badge-gradient); border: 1px solid var(--electric-violet-border); padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); }
-        .content-section { margin-top: 0.75rem; }
-        .section-toggle { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; min-height: var(--touch-target); padding: 0.65rem clamp(0.7rem, 2vw, 1rem); border: 1px solid var(--control-border); border-radius: var(--radius-sm); background-color: var(--control-surface); color: var(--text-main); list-style: none; font-size: 1.15rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.02em; overflow-wrap: anywhere; text-align: start; cursor: pointer; }
-        .section-toggle::-webkit-details-marker { display: none; }
-        .section-title { font-size: inherit; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; margin: 0; }
-        .section-toggle:hover, .content-section[open] > .section-toggle { background-color: var(--control-hover); border-color: var(--electric-cyan); }
-        .section-indicator { flex: 0 0 1.25em; color: var(--electric-cyan); text-align: center; }
-        .section-indicator::before { content: "+"; }
-        .content-section[open] > .section-toggle .section-indicator::before { content: "−"; }
-        .section-content { padding: 1rem 0.2rem; }
-        .lead-text { font-size: 1rem; color: var(--text-main); margin-bottom: 0.85rem; }
-        .body-text { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.95rem; }
-        .body-text:last-child { margin-bottom: 0; }
-        .body-text strong { color: var(--text-main); }
-        .metrics-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; margin-top: 1.35rem; }
-        .metric-item { background: var(--metric-gradient); border: 1px solid var(--electric-cyan-border); border-radius: var(--radius-md); padding: 0.9rem 1rem; text-align: center; box-shadow: 0 0 18px rgba(132, 36, 255, 0.12); }
-        .metric-item dt { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.25rem; }
-        .metric-item dd { font-size: 1.25rem; font-weight: 700; color: var(--electric-cyan); }
-        .site-footer { max-width: 960px; width: 100%; margin: 0 auto 2rem; padding-bottom: env(safe-area-inset-bottom, 0px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--text-muted); }
-        @media (max-width: 52rem) {
-            .site-header { background-color: var(--header-surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
-            .profile-card { padding: 2.25rem 1.75rem; background-color: var(--storm-card-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
-            .metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (max-width: 44rem) {
-            .site-nav { flex-direction: column; }
-        }
-        @media (max-width: 40rem) {
-            :root { --page-gutter: 0.75rem; }
-            .content-container { margin-top: 1rem; margin-bottom: 1.5rem; }
-            .profile-card { padding: 1.5rem 1rem; }
-            .profile-header { flex-direction: column; gap: 1rem; padding-bottom: 1.5rem; text-align: center; }
-            .profile-img { width: clamp(6rem, 28vw, 8rem); height: clamp(6rem, 28vw, 8rem); }
-            .metric-item { padding-inline: 0.6rem; }
-        }
-        @media (max-width: 44rem), (any-pointer: coarse) {
-            body { background-attachment: scroll; }
-        }
-    </style>
-    <link rel="stylesheet" href="assets/css/style.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="assets/css/style.css"></noscript>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <noscript><style>.walks { display: none; }</style></noscript>
     <script src="assets/js/sections.js" defer></script>
-    <script src="assets/js/brownian.js" defer></script>
+    <script src="assets/js/walks.js" defer></script>
 
     <!-- Structured data for the site and academic profile -->
     <script type="application/ld+json">
@@ -324,8 +153,8 @@
                 "@type": "ProfilePage",
                 "@id": "https://josephcmac.github.io/#profilepage",
                 "url": "https://josephcmac.github.io/",
-                "name": "José Manuel Rodríguez Caballero | Statistics · Verification",
-                "dateModified": "2026-12-03",
+                "name": "José Manuel Rodríguez Caballero | Mathematics · Statistics · Verification",
+                "dateModified": "2026-12-24",
                 "inLanguage": "en-GB",
                 "isPartOf": { "@id": "https://josephcmac.github.io/#website" },
                 "mainEntity": { "@id": "https://josephcmac.github.io/#person" }
@@ -347,7 +176,7 @@
                 ],
                 "url": "https://josephcmac.github.io/",
                 "image": "https://josephcmac.github.io/assets/images/profile-photo.jpg",
-                "description": "Associate Statistician and University of Porto PhD candidate researching computational statistics and formal verification.",
+                "description": "Associate Statistician and University of Porto PhD candidate. Consults in mathematics, statistics and informatics engineering, including formal verification.",
                 "jobTitle": "PhD candidate in Informatics Engineering and Associate Statistician (A.Stat.)",
                 "knowsLanguage": ["es", "en", "fr", "pt"],
                 "identifier": [
@@ -385,6 +214,32 @@
                     { "@type": "CollegeOrUniversity", "name": "Université du Québec à Montréal" },
                     { "@type": "CollegeOrUniversity", "name": "Université de Montréal" }
                 ],
+                "makesOffer": [
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Consulting in mathematics",
+                            "description": "Mathematical modelling, probability, combinatorics, number theory and cryptography, and the checking of arguments and proofs."
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Consulting in statistics",
+                            "description": "Design of experiments, analysis of data, and reviews of the design or the analysis of a study."
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Consulting in informatics engineering and formal verification",
+                            "description": "Formal verification in Isabelle/HOL, Lean and Coq, automatic checks with SMT solvers, scientific software and reproducible data pipelines."
+                        }
+                    }
+                ],
                 "knowsAbout": [
                     "Computational statistics",
                     "Design of experiments",
@@ -421,19 +276,26 @@
         ]
     }
     </script>
-
 </head>
 <body>
     <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
     <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Site settings" data-i18n-attr="aria-label:nav.settings">
-                <div class="nav-settings">
-                    <a href="#about" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="#top" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.primary">
+                    <ul class="nav-links" role="list">
+                        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                        <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+                        <li><a href="#portfolio" data-i18n="nav.software">Software</a></li>
+                        <li><a href="#blog" data-i18n="nav.blog">Blog</a></li>
+                        <li><a href="#publications" data-i18n="nav.publications">Publications</a></li>
+                        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Site settings" data-i18n-attr="aria-label:nav.settings">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select" data-i18n="theme.label">Theme</label>
                         <select id="theme-select">
                             <option value="light" data-i18n="theme.light">Light</option>
@@ -441,12 +303,12 @@
                             <option value="system" selected data-i18n="theme.system">System</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select" data-i18n="lang.label">Language</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -457,720 +319,728 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card">
 
-                <!-- Hero and identity -->
-                <header id="about" class="profile-header">
-                    <picture>
-                        <source srcset="assets/images/profile-photo.webp" type="image/webp">
-                        <img
-                            src="assets/images/profile-photo.jpg"
-                            alt="Portrait of José Manuel Rodríguez Caballero" data-i18n-attr="alt:hero.portraitAlt"
-                            class="profile-img"
-                            width="140"
-                            height="140"
-                            decoding="async"
-                            fetchpriority="high"
-                        >
-                    </picture>
-                    <div class="hero-copy">
-                        <h1>José Manuel Rodríguez Caballero</h1>
-                        <p class="role-subtitle" data-i18n-html data-i18n="hero.role">
-                            PhD candidate in Informatics Engineering (FEUP, University of Porto)
-                            <span aria-hidden="true">·</span>
-                            Associate Statistician (A.Stat.)
-                        </p>
+            <!-- What I offer, and who I am -->
+            <header id="about" class="hero">
+                <div class="hero-statement">
+                    <h1 lang="es">José Manuel Rodríguez Caballero</h1>
+                    <p class="hero-offer" data-i18n="hero.offer">Consulting in mathematics, statistics and informatics engineering, including formal verification.</p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="button" data-i18n="hero.discuss">Discuss a project</a>
+                        <a href="#services" data-i18n="hero.evidence">See services and evidence</a>
+                    </div>
+                </div>
+                <div class="hero-person">
+                    <img
+                        src="assets/images/portrait.webp"
+                        alt="Portrait of José Manuel Rodríguez Caballero" data-i18n-attr="alt:hero.portraitAlt"
+                        class="hero-portrait"
+                        width="424"
+                        height="474"
+                        decoding="async"
+                        fetchpriority="high"
+                    >
+                    <div class="hero-role">
+                        <p data-i18n="hero.role">Associate Statistician (A.Stat.), Statistical Society of Canada</p>
+                        <p data-i18n="hero.phd">PhD candidate in Informatics Engineering</p>
                         <p class="affiliation-line" data-i18n-html data-i18n="hero.affiliation">
                             <a href="https://sr-lab.github.io/author/Jose-Caballero/" rel="noreferrer">Software Reliability Lab</a>,
                             DEI – Faculty of Engineering, University of Porto (FEUP)
                         </p>
-                        <div class="animation-speed is-pending" id="animation-speed">
-                            <label for="animation-speed-slider" data-i18n="anim.label">Background animation speed</label>
-                            <input id="animation-speed-slider" type="range" min="0" max="4" step="1" value="2"
-                                aria-valuetext="Medium" aria-describedby="animation-speed-value">
-                            <span class="animation-speed-value" id="animation-speed-value" data-i18n="speed.medium">Medium</span>
-                        </div>
                     </div>
-                </header>
+                </div>
+            </header>
 
-                <!-- Research profile -->
-                <details id="research" class="content-section" open>
-                    <summary class="section-toggle">
-                        <h2 id="profile-heading" class="section-title" data-i18n="sec.research">Research profile</h2>
-                        <span class="section-indicator" aria-hidden="true"></span>
-                    </summary>
-                    <div id="research-details" class="section-content">
-                        <ul class="credentials-badges" role="list" aria-label="Credentials and degrees" data-i18n-attr="aria-label:badges.aria">
-                            <li>A.Stat. (SSC, 2026)</li>
-                            <li data-i18n="badge.stats">MSc Statistics</li>
-                            <li data-i18n="badge.mathcs">MSc Mathematics (CS specialisation)</li>
-                            <li data-i18n="badge.math">MSc Mathematics</li>
+            <!-- "First exit", drawn by assets/js/walks.js. The picture decorates the page, so screen readers skip it. -->
+            <figure class="walks" id="walks">
+                <figcaption class="walks-caption" data-i18n="walks.caption">
+                    Brownian first exit from a disc. Dirichlet-process posterior, n = 500.
+                </figcaption>
+                <p class="visually-hidden" data-i18n="walks.aria">
+                    Left: 500 particles wander from the centre of a disc until they leave it. Right: the probability of
+                    still being inside after a given time, estimated from these exits. The estimate approaches the exact
+                    curve.
+                </p>
+                <button type="button" class="button-plain walks-pause" id="walks-pause" hidden>
+                    <span data-i18n="walks.pause">Pause</span>
+                    <span data-i18n="walks.play">Play</span>
+                </button>
+                <canvas class="walks-canvas" id="walks-canvas" aria-hidden="true"></canvas>
+            </figure>
+
+            <dl class="facts" aria-label="Research summary" data-i18n-attr="aria-label:metrics.aria">
+                <div class="fact">
+                    <dt><a href="#publications" data-i18n="metric.papers">Peer-reviewed papers</a></dt>
+                    <dd>12</dd>
+                </div>
+                <div class="fact">
+                    <dt><a href="#afp" data-i18n="metric.afp">Entries in the Archive of Formal Proofs</a></dt>
+                    <dd>3</dd>
+                </div>
+                <div class="fact">
+                    <dt><a href="#education" data-i18n="metric.masters">Master's degrees in statistics and mathematics</a></dt>
+                    <dd>3</dd>
+                </div>
+                <div class="fact">
+                    <dt><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer" data-i18n="metric.accreditation">Accreditation by the Statistical Society of Canada</a></dt>
+                    <dd><bdi dir="ltr">A.Stat.</bdi></dd>
+                </div>
+            </dl>
+
+            <!-- Services, each beside its evidence -->
+            <section id="services" class="section" aria-labelledby="services-heading">
+                <h2 id="services-heading" class="section-title" data-i18n="nav.services">Services</h2>
+                <div class="section-body">
+                    <p class="lead" data-i18n="services.lead">
+                        I plan experiments, analyse data, build scientific software and prove that it is correct. Each
+                        service stands beside its evidence, so you can check it.
+                    </p>
+                </div>
+                <div class="services">
+                    <div class="service">
+                        <h3 data-i18n="services.math">Mathematics</h3>
+                        <ul class="service-tasks" role="list">
+                            <li data-i18n="services.math1">Turn a practical question into a mathematical model, and work out what follows from it.</li>
+                            <li data-i18n="services.math2">Solve problems in probability, combinatorics, number theory and cryptography.</li>
+                            <li data-i18n="services.math3">Check an argument or a proof, by hand or with a proof assistant.</li>
                         </ul>
-                        <p class="lead-text" data-i18n-html data-i18n="research.lead">
-                            Doctoral researcher in Informatics Engineering at the Faculty of Engineering of the University of Porto
-                            (PRODEI–FEUP) and accredited Associate Statistician (<strong>A.Stat.</strong>, Statistical Society of Canada, 2026),
-                            holding three master's degrees in statistics, mathematics (computer science specialisation) and mathematics.
-                        </p>
-                        <p class="body-text" data-i18n-html data-i18n="research.body1">
-                            My research lies at the intersection of <strong>computational statistics</strong>,
-                            <strong>statistical design of experiments</strong>, <strong>formal verification</strong> and
-                            <strong>machine learning</strong>. I investigate how mathematical structure – drawing on probability
-                            theory, causal inference, interactive theorem proving and applied category theory – can strengthen
-                            the reliability, transparency and reproducibility of data-driven analyses and scientific software.
-                        </p>
-                        <p class="body-text" data-i18n="research.body2">
-                            My published work spans formalised functional analysis for quantum cryptography in Isabelle/HOL,
-                            combinatorial and analytic number theory, predictive modelling and interdisciplinary statistical
-                            consulting. Across both theoretical and applied work, I am committed to open-source scientific
-                            tooling, empirical rigour and mathematically grounded research with lasting impact in software
-                            reliability, public health and climate resilience.
-                        </p>
-                        <dl class="metrics-bar" aria-label="Research summary" data-i18n-attr="aria-label:metrics.aria">
-                            <div class="metric-item">
-                                <dt data-i18n="metric.papers">Peer-reviewed papers</dt>
-                                <dd>12</dd>
-                            </div>
-                            <div class="metric-item">
-                                <dt>Archive of Formal Proofs</dt>
-                                <dd data-i18n="metric.afpEntries">3 entries</dd>
-                            </div>
-                            <div class="metric-item">
-                                <dt data-i18n="metric.masters">Master's degrees</dt>
-                                <dd data-i18n="metric.mastersValue">3 MSc</dd>
-                            </div>
-                            <div class="metric-item">
-                                <dt data-i18n="metric.accreditation">Accreditation</dt>
-                                <dd>A.Stat. (SSC)</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </details>
-
-                <!-- Official accounts and online references -->
-                <details id="profiles" class="content-section">
-                    <summary class="section-toggle">
-                        <h2 id="profiles-heading" class="section-title" data-i18n="sec.profiles">Official accounts and online references</h2>
-                        <span class="section-indicator" aria-hidden="true"></span>
-                    </summary>
-                    <div id="profiles-details" class="section-content">
-
-                        <div class="link-category">
-                            <h3 class="category-label" data-i18n="cat.identifiers">Research identifiers and indexes</h3>
-                            <nav class="official-links-grid" aria-label="Research identifiers and indexes" data-i18n-attr="aria-label:cat.identifiers">
-                                <a href="https://orcid.org/0000-0002-3100-1722" rel="me noreferrer">ORCID</a>
-                                <a href="https://scholar.google.com/citations?hl=en&amp;user=D8zDZ7IAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="me noreferrer">Google Scholar</a>
-                                <a href="https://www.scopus.com/authid/detail.uri?authorId=57197727062" rel="noreferrer">Scopus</a>
-                                <a href="https://www.cienciavitae.pt/portal/0717-2B10-0D55" rel="me noreferrer">Ciência ID (CIÊNCIAVITAE)</a>
-                                <a href="https://mathscinet.ams.org/mathscinet/MRAuthorID/1230788" rel="noreferrer">MathSciNet (AMS)</a>
-                                <a href="https://www.etis.ee/CV/Jose_Manuel_Rodriguez_Caballero/eng/" rel="noreferrer">ETIS (Estonia)</a>
-                                <a href="https://www.researchgate.net/profile/Jose-Manuel-Rodriguez-Caballero-2" rel="me noreferrer">ResearchGate</a>
-                                <a href="https://arxiv.org/search/physics?searchtype=author&amp;query=Caballero,+J+M+R" rel="noreferrer">arXiv</a>
-                            </nav>
-                        </div>
-
-                        <div class="link-category">
-                            <h3 class="category-label" data-i18n="cat.affiliations">Academic affiliations and formal archives</h3>
-                            <nav class="official-links-grid" aria-label="Academic affiliations and formal archives" data-i18n-attr="aria-label:cat.affiliations">
-                                <a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer" data-i18n="link.sscDirectory">SSC Directory (A.Stat.)</a>
-                                <a href="https://sr-lab.github.io/author/Jose-Caballero/" rel="noreferrer">SR-Lab (FEUP)</a>
-                                <a href="https://isa-afp.org/authors/caballero/" rel="noreferrer">Archive of Formal Proofs</a>
-                                <a href="https://kodu.ut.ee/~unruh/cerqus/people.html" rel="noreferrer">CerQuS (University of Tartu)</a>
-                            </nav>
-                        </div>
-
-                        <div class="link-category">
-                            <h3 class="category-label" data-i18n="cat.code">Code and cryptography</h3>
-                            <nav class="official-links-grid" aria-label="Code and cryptography" data-i18n-attr="aria-label:cat.code">
-                                <a href="https://github.com/josephcmac" rel="me noreferrer">GitHub</a>
-                                <a href="https://cryptohack.org/user/josephcmac" rel="me noreferrer">CryptoHack</a>
-                                <a href="https://www.hackerrank.com/profile/josephcmac" rel="me noreferrer">HackerRank</a>
-                            </nav>
-                        </div>
-                        <div class="link-category">
-                            <h3 class="category-label" data-i18n="cat.social">Social accounts</h3>
-                            <nav class="official-links-grid" aria-label="Social accounts" data-i18n-attr="aria-label:cat.social">
-                                <a href="https://www.linkedin.com/in/jos%C3%A9-manuel-rodr%C3%ADguez-caballero-7b2850452" rel="me noreferrer">LinkedIn</a>
-                                <a href="https://mathstodon.xyz/@josephcmac" rel="me noreferrer">Mathstodon</a>
-                                <a href="https://www.instagram.com/josemrodriguezcaballero" rel="me noreferrer">Instagram</a>
-                                <a href="https://www.facebook.com/profile.php?id=61589570578105" rel="me noreferrer">Facebook</a>
-                            </nav>
+                        <div class="service-evidence">
+                            <h4 data-i18n="services.evidence">Evidence</h4>
+                            <ul role="list">
+                                <li data-i18n-html data-i18n="services.mathE1"><a href="#publications">12 peer-reviewed papers</a>, some of them in the <em>Journal of Number Theory</em> and <em>The American Mathematical Monthly</em></li>
+                                <li data-i18n-html data-i18n="services.mathE2"><a href="#education">Two master's degrees in mathematics</a>, one of them with a specialisation in computer science</li>
+                            </ul>
                         </div>
                     </div>
-                </details>
 
-                <!-- Peer-reviewed publications -->
-                <details id="publications" class="content-section">
-                    <summary class="section-toggle">
-                        <h2 id="publications-heading" class="section-title" data-i18n="sec.publications">Peer-reviewed publications</h2>
-                        <span class="section-indicator" aria-hidden="true"></span>
-                    </summary>
-                    <div id="publications-details" class="section-content">
-                        <p class="section-note" data-i18n-html data-i18n="pub.note">
-                            Listed in reverse chronological order (excluding preprints). Full citation metrics are available on
-                            <a href="https://scholar.google.com/citations?hl=en&amp;user=D8zDZ7IAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noreferrer">Google Scholar</a>
-                            and <a href="https://orcid.org/0000-0002-3100-1722" rel="noreferrer">ORCID</a>.
-                        </p>
-
-                        <h3 class="subsection-title" data-i18n="pub.journalHeading">Journal and conference articles (12)</h3>
-                        <ol class="pub-list" role="list" reversed>
-                            <li class="pub-item" id="itp-2026-complex-bounded-operators" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.4230/LIPIcs.ITP.2026.3">
-                                <time class="pub-year" itemprop="datePublished" datetime="2026-07-16">2026</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.4230/LIPIcs.ITP.2026.3" rel="noreferrer">
-                                            Complex bounded operators in Isabelle/HOL
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-                                            <span itemprop="name">Dominique Unruh</span></span>,
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue">
-                                        <em>17th International Conference on Interactive Theorem Proving (ITP 2026)</em>,
-                                        Leibniz International Proceedings in Informatics (LIPIcs), vol 382, pp 3:1–3:19.
-                                    </p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.4230/LIPIcs.ITP.2026.3" rel="noreferrer" aria-label="DOI for Complex bounded operators in Isabelle/HOL">DOI</a>
-                                        <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2026.3" rel="noreferrer" aria-label="Proceedings (LIPIcs / Dagstuhl) for Complex bounded operators in Isabelle/HOL">Proceedings (LIPIcs / Dagstuhl)</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="jacobi-two-squares" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.46298/hrj.2023.10908">
-                                <time class="pub-year" itemprop="datePublished" datetime="2023">2023</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.46298/hrj.2023.10908" rel="noreferrer">
-                                            A <em>q</em>-analogue of Jacobi's two squares formula and its applications
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>Hardy-Ramanujan Journal</em>, vol 45.</p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.46298/hrj.2023.10908" rel="noreferrer" aria-label="DOI for A q-analogue of Jacobi&#x27;s two squares formula and its applications">DOI</a>
-                                        <a href="https://hrj.episciences.org/" rel="noreferrer" aria-label="Journal website for A q-analogue of Jacobi&#x27;s two squares formula and its applications">Journal website</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="thue-morse-substitutions" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.12958/adm1597">
-                                <time class="pub-year" itemprop="datePublished" datetime="2022">2022</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.12958/adm1597" rel="noreferrer">
-                                            The Thue–Morse substitutions and self-similar groups and algebras
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-                                            <span itemprop="name">Laurent Bartholdi</span></span>,
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong></span>,
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-                                            <span itemprop="name">Tanbir Ahmed</span>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>Algebra and Discrete Mathematics</em>, vol 34, no 1.</p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.12958/adm1597" rel="noreferrer" aria-label="DOI for The Thue–Morse substitutions and self-similar groups and algebras">DOI</a>
-                                        <a href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/1597" rel="noreferrer" aria-label="Journal article for The Thue–Morse substitutions and self-similar groups and algebras">Journal article</a>
-                                        <a href="https://admjournal.luguniv.edu.ua/" rel="noreferrer" aria-label="Journal website for The Thue–Morse substitutions and self-similar groups and algebras">Journal website</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="jordan-theta-expansion" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.5281/zenodo.10717323">
-                                <time class="pub-year" itemprop="datePublished" datetime="2020">2020</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.5281/zenodo.10717323" rel="noreferrer">
-                                            Jordan's expansion of the reciprocal of theta functions and 2-densely divisible numbers
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 20, article A2.</p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.5281/zenodo.10717323" rel="noreferrer" aria-label="DOI for Jordan&#x27;s expansion of the reciprocal of theta functions and 2-densely divisible numbers">DOI</a>
-                                        <a href="https://math.colgate.edu/~integers/vol20.html" rel="noreferrer" aria-label="Journal volume for Jordan&#x27;s expansion of the reciprocal of theta functions and 2-densely divisible numbers">Journal volume</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="erdos-nicolas-function" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.1016/j.jnt.2018.06.018">
-                                <time class="pub-year" itemprop="datePublished" datetime="2019">2019</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.1016/j.jnt.2018.06.018" rel="noreferrer">
-                                            On a function introduced by Erdős and Nicolas
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>Journal of Number Theory</em>, vol 194, pp 381–9.</p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.1016/j.jnt.2018.06.018" rel="noreferrer" aria-label="DOI for On a function introduced by Erdős and Nicolas">DOI</a>
-                                        <a href="https://www.sciencedirect.com/journal/journal-of-number-theory" rel="noreferrer" aria-label="Journal website (Elsevier) for On a function introduced by Erdős and Nicolas">Journal website (Elsevier)</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="pythagorean-hypotenuses" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.1080/00029890.2019.1530555">
-                                <time class="pub-year" itemprop="datePublished" datetime="2019">2019</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.1080/00029890.2019.1530555" rel="noreferrer">
-                                            A characterisation of the hypotenuses of primitive Pythagorean triangles using partitions into consecutive parts
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>The American Mathematical Monthly</em>, vol 126, no 1, pp 74–7.</p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.1080/00029890.2019.1530555" rel="noreferrer" aria-label="DOI for A characterisation of the hypotenuses of primitive Pythagorean triangles using partitions into consecutive parts">DOI</a>
-                                        <a href="https://www.tandfonline.com/journals/uamm20" rel="noreferrer" aria-label="Journal website (Taylor &amp; Francis) for A characterisation of the hypotenuses of primitive Pythagorean triangles using partitions into consecutive parts">Journal website (Taylor &amp; Francis)</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="partitions-even-consecutive-parts" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.5281/zenodo.10705210">
-                                <time class="pub-year" itemprop="datePublished" datetime="2019">2019</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.5281/zenodo.10705210" rel="noreferrer">
-                                            Integers which cannot be partitioned into an even number of consecutive parts
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 19, article A20.</p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.5281/zenodo.10705210" rel="noreferrer" aria-label="DOI for Integers which cannot be partitioned into an even number of consecutive parts">DOI</a>
-                                        <a href="https://math.colgate.edu/~integers/vol19.html" rel="noreferrer" aria-label="Journal volume for Integers which cannot be partitioned into an even number of consecutive parts">Journal volume</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="chebyshev-doubly-stochastic-matrices" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557">
-                                <time class="pub-year" itemprop="datePublished" datetime="2019">2019</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557" rel="noreferrer">
-                                            A family of doubly stochastic matrices involving Chebyshev polynomials
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-                                            <span itemprop="name">Tanbir Ahmed</span></span>,
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>Algebra and Discrete Mathematics</em>, vol 27, no 2, pp 155–64.</p>
-                                    <div class="pub-links">
-                                        <a href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557" rel="noreferrer" aria-label="Journal article for A family of doubly stochastic matrices involving Chebyshev polynomials">Journal article</a>
-                                        <a href="https://admjournal.luguniv.edu.ua/" rel="noreferrer" aria-label="Journal website for A family of doubly stochastic matrices involving Chebyshev polynomials">Journal website</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="kassel-reutenauer-divisor-sum" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.1016/j.ffa.2018.01.010">
-                                <time class="pub-year" itemprop="datePublished" datetime="2018">2018</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.1016/j.ffa.2018.01.010" rel="noreferrer">
-                                            On Kassel–Reutenauer <em>q</em>-analogue of the sum of divisors and the ring &#x1D53D;<sub>3</sub>[X]/X<sup>2</sup>&#x1D53D;<sub>3</sub>[X]
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>Finite Fields and Their Applications</em>, vol 51, pp 183–90.</p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.1016/j.ffa.2018.01.010" rel="noreferrer" aria-label="DOI for On Kassel–Reutenauer q-analogue of the sum of divisors and the ring 𝔽3[X]/X2𝔽3[X]">DOI</a>
-                                        <a href="https://www.sciencedirect.com/journal/finite-fields-and-their-applications" rel="noreferrer" aria-label="Journal website (Elsevier) for On Kassel–Reutenauer q-analogue of the sum of divisors and the ring 𝔽3[X]/X2𝔽3[X]">Journal website (Elsevier)</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="fermat-mersenne-fixed-points" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.5281/zenodo.10677917">
-                                <time class="pub-year" itemprop="datePublished" datetime="2018">2018</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.5281/zenodo.10677917" rel="noreferrer">
-                                            On a set of fixed points related to both Fermat and Mersenne primes
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 18, article A62.</p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.5281/zenodo.10677917" rel="noreferrer" aria-label="DOI for On a set of fixed points related to both Fermat and Mersenne primes">DOI</a>
-                                        <a href="https://math.colgate.edu/~integers/vol18.html" rel="noreferrer" aria-label="Journal volume for On a set of fixed points related to both Fermat and Mersenne primes">Journal volume</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="divisors-on-overlapped-intervals" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html">
-                                <time class="pub-year" itemprop="datePublished" datetime="2017">2017</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html" rel="noreferrer">
-                                            Divisors on overlapped intervals and multiplicative functions
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>Journal of Integer Sequences</em>, vol 20, article 17.9.7.</p>
-                                    <div class="pub-links">
-                                        <a href="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html" rel="noreferrer" aria-label="Journal article for Divisors on overlapped intervals and multiplicative functions">Journal article</a>
-                                        <a href="https://cs.uwaterloo.ca/journals/JIS/" rel="noreferrer" aria-label="Journal website for Divisors on overlapped intervals and multiplicative functions">Journal website</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="symmetric-dyck-paths" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://doi.org/10.1007/978-3-319-66396-8_23">
-                                <time class="pub-year" itemprop="datePublished" datetime="2017">2017</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://doi.org/10.1007/978-3-319-66396-8_23" rel="noreferrer">
-                                            Symmetric Dyck paths and Hooley's &Delta;-function
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue">
-                                        <em>Combinatorics on Words (WORDS 2017)</em>, Lecture Notes in Computer Science (LNCS),
-                                        vol 10432, pp 252–61, Springer.
-                                    </p>
-                                    <div class="pub-links">
-                                        <a href="https://doi.org/10.1007/978-3-319-66396-8_23" rel="noreferrer" aria-label="DOI for Symmetric Dyck paths and Hooley&#x27;s Δ-function">DOI</a>
-                                        <a href="https://link.springer.com/book/10.1007/978-3-319-66396-8" rel="noreferrer" aria-label="Proceedings (Springer LNCS) for Symmetric Dyck paths and Hooley&#x27;s Δ-function">Proceedings (Springer LNCS)</a>
-                                    </div>
-                                </div>
-                            </li>
-                        </ol>
-
-                        <h3 class="subsection-title" data-i18n="pub.afpHeading">Archive of Formal Proofs – peer-reviewed formalisations (three)</h3>
-                        <ol class="pub-list" role="list" reversed>
-                            <li class="pub-item" id="afp-complex-bounded-operators" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://isa-afp.org/entries/Complex_Bounded_Operators.html">
-                                <time class="pub-year" itemprop="datePublished" datetime="2021">2021</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://isa-afp.org/entries/Complex_Bounded_Operators.html" rel="noreferrer">
-                                            Complex bounded operators
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong></span>,
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-                                            <span itemprop="name">Dominique Unruh</span>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>Archive of Formal Proofs</em>, September 2021.</p>
-                                    <div class="pub-links">
-                                        <a href="https://isa-afp.org/entries/Complex_Bounded_Operators.html" rel="noreferrer" aria-label="AFP entry for Complex bounded operators">AFP entry</a>
-                                        <a href="https://isa-afp.org/" rel="noreferrer" aria-label="Journal website (AFP) for Complex bounded operators">Journal website (AFP)</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="afp-banach-steinhaus" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://isa-afp.org/entries/Banach_Steinhaus.html">
-                                <time class="pub-year" itemprop="datePublished" datetime="2020">2020</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://isa-afp.org/entries/Banach_Steinhaus.html" rel="noreferrer">
-                                            Banach–Steinhaus theorem
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person">
-                                            <span itemprop="name">Dominique Unruh</span></span>,
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>Archive of Formal Proofs</em>, May 2020.</p>
-                                    <div class="pub-links">
-                                        <a href="https://isa-afp.org/entries/Banach_Steinhaus.html" rel="noreferrer" aria-label="AFP entry for Banach–Steinhaus theorem">AFP entry</a>
-                                        <a href="https://isa-afp.org/" rel="noreferrer" aria-label="Journal website (AFP) for Banach–Steinhaus theorem">Journal website (AFP)</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="pub-item" id="afp-arithmetic-progressions" itemscope
-                                itemtype="https://schema.org/ScholarlyArticle"
-                                itemid="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html">
-                                <time class="pub-year" itemprop="datePublished" datetime="2020">2020</time>
-                                <div class="pub-body">
-                                    <h4 class="pub-title" itemprop="headline">
-                                        <a itemprop="url" href="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html" rel="noreferrer">
-                                            Arithmetic progressions and relative primes
-                                        </a>
-                                    </h4>
-                                    <p class="pub-authors">
-                                        <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
-                                            <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
-                                        </span>
-                                    </p>
-                                    <p class="pub-venue"><em>Archive of Formal Proofs</em>, February 2020.</p>
-                                    <div class="pub-links">
-                                        <a href="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html" rel="noreferrer" aria-label="AFP entry for Arithmetic progressions and relative primes">AFP entry</a>
-                                        <a href="https://isa-afp.org/" rel="noreferrer" aria-label="Journal website (AFP) for Arithmetic progressions and relative primes">Journal website (AFP)</a>
-                                    </div>
-                                </div>
-                            </li>
-                        </ol>
-                    </div>
-                </details>
-
-                <!-- Scientific blog -->
-                <details id="blog" class="content-section">
-                    <summary class="section-toggle">
-                        <h2 id="blog-heading" class="section-title" data-i18n="sec.blog">Scientific blog</h2>
-                        <span class="section-indicator" aria-hidden="true"></span>
-                    </summary>
-                    <div id="blog-details" class="section-content">
-
-                        <ol class="blog-list" role="list">
-                            <li class="blog-card">
-                                <time class="pub-year" datetime="2026-11-28">2026</time>
-                                <div class="pub-body">
-                                    <h3 class="pub-title">
-                                        <a href="blog/software-for-design-of-experiments.html" data-i18n="blog.title1">
-                                            Software for Design of Experiments: Matching Tools to Experimental Problems
-                                        </a>
-                                    </h3>
-                                    <p class="blog-summary" data-i18n="blog.summary1">
-                                         A directory of open-source libraries, standalone packages and commercial suites for statistical design of experiments (DoE), paired with their official websites. 
-                                    </p>
-                                    <div class="pub-links">
-                                        <a href="blog/software-for-design-of-experiments.html" data-i18n-html data-i18n="blog.read">Read entry &rarr;</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <li class="blog-card">
-                                <time class="pub-year" datetime="2026-11-28">2026</time>
-                                <div class="pub-body">
-                                    <h3 class="pub-title">
-                                        <a href="blog/erroneous-designs-of-experiments.html" data-i18n="blog.title2">
-                                            Published Erroneous Designs of Experiments: Instructive Case Studies
-                                        </a>
-                                    </h3>
-                                    <p class="blog-summary" data-i18n="blog.summary2">
-                                         A directory of published studies with documented flaws in their statistical design of experiments, paired with links to each original source and a published methodological critique or correction.
-                                    </p>
-                                    <div class="pub-links">
-                                        <a href="blog/erroneous-designs-of-experiments.html" data-i18n-html data-i18n="blog.read">Read entry &rarr;</a>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="blog-card">
-                                <time class="pub-year" datetime="2026-12-11">2026</time>
-                                <div class="pub-body">
-                                    <h3 class="pub-title">
-                                        <a href="blog/erroneous-designs-of-experiments-field-audits.html" data-i18n="blog.title3">
-                                            Field-Wide Methodological Audits and Design-Class Critiques
-                                        </a>
-                                    </h3>
-                                    <p class="blog-summary" data-i18n="blog.summary3">
-                                        A directory of field-wide audits documenting recurring experimental design problems, including systematic layouts, pseudoreplication, preclinical confounding, and test-control interference.
-                                    </p>
-                                    <div class="pub-links">
-                                        <a href="blog/erroneous-designs-of-experiments-field-audits.html" data-i18n-html data-i18n="blog.read">Read entry &rarr;</a>
-                                    </div>
-                                </div>
-                            </li>
-                        </ol>
-                    </div>
-                </details>
-
-                <!-- Software development portfolio -->
-                <details id="portfolio" class="content-section">
-                    <summary class="section-toggle">
-                        <h2 id="portfolio-heading" class="section-title" data-i18n="sec.portfolio">Software development portfolio</h2>
-                        <span class="section-indicator" aria-hidden="true"></span>
-                    </summary>
-                    <div id="portfolio-details" class="section-content">
-                        <p class="lead-text" data-i18n="portfolio.lead">
-                            Programs that run in your browser, with their source code. Where a result can be proved, you can check the
-                            proof on your own computer.
-                        </p>
-
-                        <ol class="blog-list" role="list">
-                            <li class="blog-card">
-                                <time class="pub-year" datetime="2026-12-24">2026</time>
-                                <div class="pub-body">
-                                    <h3 class="pub-title">
-                                        <a href="portfolio/rainproof/">Rainproof</a>
-                                    </h3>
-                                    <p class="blog-summary" data-i18n="portfolio.rainproof">
-                                        A planner for money and decisions. You draw a plan as a tree, a Markov decision process finds the
-                                        best choices, and a lative logic says what the plan guarantees. Lean 4 proves the answers on your
-                                        own computer.
-                                    </p>
-                                    <div class="pub-links">
-                                        <a href="portfolio/rainproof/" data-i18n-html data-i18n="portfolio.open">Open the planner &rarr;</a>
-                                        <a href="portfolio/rainproof/#lean" data-i18n="portfolio.lean">Check it with Lean 4</a>
-                                    </div>
-                                </div>
-                            </li>
-
-                            <!-- id="games" keeps old links to the former Games section working. -->
-                            <li id="games" class="blog-card">
-                                <time class="pub-year" datetime="2026-12-03">2026</time>
-                                <div class="pub-body">
-                                    <h3 class="pub-title">
-                                        <a href="portfolio/sperners-curse/" data-i18n="portfolio.spernerName">Sperner's Curse</a>
-                                    </h3>
-                                    <p class="blog-summary" data-i18n="portfolio.sperner">
-                                        A two-player combinatorial game of triangulations, colours and unavoidable rainbow triangles,
-                                        based on Sperner's Lemma.
-                                    </p>
-                                    <div class="pub-links">
-                                        <a href="portfolio/sperners-curse/" data-i18n-html data-i18n="portfolio.play">Play the game &rarr;</a>
-                                    </div>
-                                </div>
-                            </li>
-                        </ol>
-                    </div>
-                </details>
-
-                <!-- Research and academic experience -->
-                <details id="experience" class="content-section">
-                    <summary class="section-toggle">
-                        <h2 id="experience-heading" class="section-title" data-i18n="sec.experience">Research and academic experience</h2>
-                        <span class="section-indicator" aria-hidden="true"></span>
-                    </summary>
-                    <div id="experience-details" class="section-content">
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-header">
-                                    <h3 data-i18n="exp.1.role">Doctoral researcher</h3>
-                                    <span class="timeline-date" data-i18n="exp.1.date">2026 to present</span>
-                                </div>
-                                <p class="timeline-org" data-i18n="exp.1.org">Software Reliability Lab, FEUP – University of Porto, Portugal</p>
-                                <ul class="detail-list">
-                                    <li data-i18n="exp.1.b1">Developing formal and probabilistic foundations for software reliability, statistical experimentation and quantitative risk analysis.</li>
-                                    <li data-i18n="exp.1.b2">Integrating interactive theorem proving, statistical methodology, probabilistic modelling and empirical analysis in scientific software systems.</li>
-                                </ul>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-header">
-                                    <h3 data-i18n="exp.2.role">Statistical consultant</h3>
-                                    <span class="timeline-date">2023–25</span>
-                                </div>
-                                <p class="timeline-org">Université Laval, Canada</p>
-                                <ul class="detail-list">
-                                    <li data-i18n="exp.2.b1">Advised interdisciplinary research teams on statistical modelling, experimental design and structured data architecture.</li>
-                                    <li data-i18n="exp.2.b2">Translated complex mathematical and computational problems into reproducible data pipelines and predictive analyses.</li>
-                                </ul>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-header">
-                                    <h3 data-i18n="exp.3.role">Junior research fellow in quantum cryptography</h3>
-                                    <span class="timeline-date">2019–21</span>
-                                </div>
-                                <p class="timeline-org" data-i18n="exp.3.org">University of Tartu, Estonia</p>
-                                <ul class="detail-list">
-                                    <li data-i18n-html data-i18n="exp.3.b1">Conducted research within the international <em>Verification of Quantum Cryptography</em> project (funded by the Air Force Office of Scientific Research and the EU Horizon 2020 programme).</li>
-                                    <li data-i18n="exp.3.b2">Used interactive theorem provers (Isabelle/HOL) for the formal verification of quantum communication protocols, bridging theoretical physics and software engineering.</li>
-                                </ul>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-header">
-                                    <h3 data-i18n="exp.4.role">Lecturer and teaching assistant</h3>
-                                    <span class="timeline-date">2013–18, 2022</span>
-                                </div>
-                                <p class="timeline-org">Université du Québec à Montréal (UQAM) and Université de Montréal, Canada</p>
-                                <ul class="detail-list">
-                                    <li data-i18n="exp.4.b1">Taught and supported courses in advanced mathematics and computer science applications for engineering and mathematics students.</li>
-                                </ul>
-                            </div>
+                    <div class="service">
+                        <h3 data-i18n="services.stat">Statistics</h3>
+                        <ul class="service-tasks" role="list">
+                            <li data-i18n="services.stat1">Plan an experiment: its design, the randomisation, the sample size and the power.</li>
+                            <li data-i18n="services.stat2">Analyse data with causal inference, machine learning or quantitative risk analysis.</li>
+                            <li data-i18n="services.stat3">Review the design or the analysis of a study, before or after it is published.</li>
+                        </ul>
+                        <div class="service-evidence">
+                            <h4 data-i18n="services.evidence">Evidence</h4>
+                            <ul role="list">
+                                <li data-i18n-html data-i18n="services.statE1"><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">Associate Statistician (A.Stat.)</a>, listed by the Statistical Society of Canada</li>
+                                <li data-i18n-html data-i18n="services.statE2"><a href="#experience">Statistical consultant at Université Laval</a>, 2023–25</li>
+                                <li data-i18n-html data-i18n="services.statE3"><a href="blog/erroneous-designs-of-experiments.html">A directory of design errors in published studies</a>, each with the published critique or correction</li>
+                            </ul>
                         </div>
                     </div>
-                </details>
 
-                <!-- Education and specialised training -->
-                <details id="education" class="content-section">
-                    <summary class="section-toggle">
-                        <h2 id="education-heading" class="section-title" data-i18n="sec.education">Education and specialised training</h2>
-                        <span class="section-indicator" aria-hidden="true"></span>
-                    </summary>
-                    <div id="education-details" class="section-content">
-                        <div class="timeline">
-                            <div class="timeline-item">
-                                <div class="timeline-header">
-                                    <h3 data-i18n="edu.phd.title">PhD in Informatics Engineering (PRODEI)</h3>
-                                    <span class="timeline-date" data-i18n="edu.phd.date">September 2026 to present</span>
+                    <div class="service">
+                        <h3 data-i18n="services.info">Informatics engineering and formal verification</h3>
+                        <ul class="service-tasks" role="list">
+                            <li data-i18n="services.info1">State exactly what a program or a protocol must do, and prove that it does so, in Isabelle/HOL, Lean or Coq.</li>
+                            <li data-i18n="services.info2">Find errors automatically with SMT solvers such as Z3.</li>
+                            <li data-i18n="services.info3">Build scientific software and reproducible data pipelines, for example in Python, R or TypeScript.</li>
+                        </ul>
+                        <div class="service-evidence">
+                            <h4 data-i18n="services.evidence">Evidence</h4>
+                            <ul role="list">
+                                <li data-i18n-html data-i18n="services.infoE1"><a href="https://isa-afp.org/authors/caballero/" rel="noreferrer">Three peer-reviewed formalisations</a> in the Archive of Formal Proofs</li>
+                                <li data-i18n-html data-i18n="services.infoE2"><a href="https://doi.org/10.4230/LIPIcs.ITP.2026.3" rel="noreferrer">Complex bounded operators in Isabelle/HOL</a>, a paper at the ITP 2026 conference</li>
+                                <li data-i18n-html data-i18n="services.infoE3"><a href="portfolio/rainproof/">Rainproof</a>, a planner whose answers you can prove with Lean 4</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Research and academic experience -->
+            <section id="experience" class="section" aria-labelledby="experience-heading">
+                <h2 id="experience-heading" class="section-title" data-i18n="sec.experience">Research and academic experience</h2>
+                <div class="section-body timeline">
+                    <div class="timeline-item">
+                        <p class="timeline-date" data-i18n="exp.1.date">2026 to present</p>
+                        <div>
+                            <h3 data-i18n="exp.1.role">Doctoral researcher</h3>
+                            <p class="timeline-org" data-i18n="exp.1.org">Software Reliability Lab, FEUP – University of Porto, Portugal</p>
+                            <ul class="detail-list" role="list">
+                                <li data-i18n="exp.1.b1">Developing formal and probabilistic foundations for software reliability, statistical experimentation and quantitative risk analysis.</li>
+                                <li data-i18n="exp.1.b2">Integrating interactive theorem proving, statistical methodology, probabilistic modelling and empirical analysis in scientific software systems.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <p class="timeline-date">2023–25</p>
+                        <div>
+                            <h3 data-i18n="exp.2.role">Statistical consultant</h3>
+                            <p class="timeline-org">Université Laval, Canada</p>
+                            <ul class="detail-list" role="list">
+                                <li data-i18n="exp.2.b1">Advised interdisciplinary research teams on statistical modelling, experimental design and structured data architecture.</li>
+                                <li data-i18n="exp.2.b2">Translated complex mathematical and computational problems into reproducible data pipelines and predictive analyses.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <p class="timeline-date">2019–21</p>
+                        <div>
+                            <h3 data-i18n="exp.3.role">Junior research fellow in quantum cryptography</h3>
+                            <p class="timeline-org" data-i18n="exp.3.org">University of Tartu, Estonia</p>
+                            <ul class="detail-list" role="list">
+                                <li data-i18n-html data-i18n="exp.3.b1">Conducted research within the international <em>Verification of Quantum Cryptography</em> project (funded by the Air Force Office of Scientific Research and the EU Horizon 2020 programme).</li>
+                                <li data-i18n="exp.3.b2">Used interactive theorem provers (Isabelle/HOL) for the formal verification of quantum communication protocols, bridging theoretical physics and software engineering.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <p class="timeline-date">2013–18, 2022</p>
+                        <div>
+                            <h3 data-i18n="exp.4.role">Lecturer and teaching assistant</h3>
+                            <p class="timeline-org">Université du Québec à Montréal (UQAM) and Université de Montréal, Canada</p>
+                            <ul class="detail-list" role="list">
+                                <li data-i18n="exp.4.b1">Taught and supported courses in advanced mathematics and computer science applications for engineering and mathematics students.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Software development portfolio -->
+            <section id="portfolio" class="section" aria-labelledby="portfolio-heading">
+                <h2 id="portfolio-heading" class="section-title" data-i18n="sec.portfolio">Software development portfolio</h2>
+                <div class="section-body">
+                    <p class="lead" data-i18n="portfolio.lead">
+                        Programs that run in your browser, with their source code. Where a result can be proved, you can check the
+                        proof on your own computer.
+                    </p>
+                </div>
+                <ol class="projects" role="list">
+                    <li>
+                        <svg class="project-drawing" viewBox="0 0 640 360" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M76 180L226 268M226 268L376 224M226 268L376 312M376 48L526 70M376 136L526 114M376 224L526 202M376 224L526 246M376 312L526 290M376 312L526 334" stroke="currentColor" stroke-width="2"/>
+                            <path d="M76 180L226 92M226 92L376 48M226 92L376 136M376 48L526 26M376 136L526 158" stroke="var(--red)" stroke-width="5"/>
+                            <path d="M211 268a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M526 65h24v10h-24zM526 109h24v10h-24zM363 211h26v26h-26zM526 197h24v10h-24zM526 241h24v10h-24zM363 299h26v26h-26zM526 285h24v10h-24zM526 329h24v10h-24z" fill="currentColor"/>
+                            <path d="M63 167h26v26h-26zM211 92a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M363 35h26v26h-26zM526 21h38v10h-38zM363 123h26v26h-26zM526 153h38v10h-38z" fill="var(--red)"/>
+                        </svg>                        <h3 class="project-title">
+                            <a href="portfolio/rainproof/">Rainproof</a>
+                        </h3>
+                        <p class="project-summary" data-i18n="portfolio.rainproof">
+                            A planner for money and decisions. You draw a plan as a tree, a Markov decision process finds the
+                            best choices, and a lative logic says what the plan guarantees. Lean 4 proves the answers on your
+                            own computer.
+                        </p>
+                        <div class="links">
+                            <a href="portfolio/rainproof/" data-i18n-html data-i18n="portfolio.open">Open the planner &rarr;</a>
+                            <a href="portfolio/rainproof/#lean" data-i18n="portfolio.lean">Check it with Lean 4</a>
+                        </div>
+                    </li>
+
+                    <!-- id="games" keeps old links to the former Games section working. -->
+                    <li id="games">
+                        <svg class="project-drawing" viewBox="0 0 640 360" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M291.9 180L348.1 180L320 228.7z" fill="var(--red)"/>
+                            <path d="M291.9 82.7L348.1 82.7M320 34L488.6 326M320 34L151.4 326M263.8 131.3L376.2 131.3M291.9 82.7L432.4 326M348.1 82.7L207.6 326M235.7 180L404.3 180M263.8 131.3L376.2 326M376.2 131.3L263.8 326M207.6 228.7L432.4 228.7M235.7 180L320 326M404.3 180L320 326M179.5 277.3L460.5 277.3M207.6 228.7L263.8 326M432.4 228.7L376.2 326M151.4 326L488.6 326M179.5 277.3L207.6 326M460.5 277.3L432.4 326" stroke="currentColor" stroke-width="2"/>
+                            <path d="M311 34a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M282.9 82.7a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M311 131.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M339.1 180a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M395.3 180a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M198.6 228.7a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M367.2 228.7a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M170.5 277.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" fill="currentColor"/>
+                            <path d="M254.8 131.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M226.7 180a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M282.9 180a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M254.8 228.7a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M226.7 277.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M282.9 277.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M142.4 326a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M198.6 326a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M311 326a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M367.2 326a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+                            <path d="M339.1 82.7a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M367.2 131.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M311 228.7a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M423.4 228.7a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M339.1 277.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M395.3 277.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M451.5 277.3a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M254.8 326a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M423.4 326a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M479.6 326a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+                            <path d="M344.1 82.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M372.2 131.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M316 228.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M428.4 228.7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M344.1 277.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M400.3 277.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M456.5 277.3a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M259.8 326a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M428.4 326a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M484.6 326a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" fill="currentColor"/>
+                        </svg>                        <h3 class="project-title">
+                            <a href="portfolio/sperners-curse/" data-i18n="portfolio.spernerName">Sperner's Curse</a>
+                        </h3>
+                        <p class="project-summary" data-i18n="portfolio.sperner">
+                            A two-player combinatorial game of triangulations, colours and unavoidable rainbow triangles,
+                            based on Sperner's Lemma.
+                        </p>
+                        <div class="links">
+                            <a href="portfolio/sperners-curse/" data-i18n-html data-i18n="portfolio.play">Play the game &rarr;</a>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Scientific blog -->
+            <section id="blog" class="section" aria-labelledby="blog-heading">
+                <h2 id="blog-heading" class="section-title" data-i18n="sec.blog">Scientific blog</h2>
+                <ol class="section-body record-list" role="list">
+                    <li class="record">
+                        <time class="record-year" datetime="2026-11-28">2026</time>
+                        <div class="pub-body">
+                            <h3 class="record-title">
+                                <a href="blog/software-for-design-of-experiments.html" data-i18n="blog.title1">
+                                    Software for Design of Experiments: Matching Tools to Experimental Problems
+                                </a>
+                            </h3>
+                            <p class="record-summary" data-i18n="blog.summary1">
+                                A directory of open-source libraries, standalone packages and commercial suites for statistical design of experiments (DoE), paired with their official websites.
+                            </p>
+                            <div class="links">
+                                <a href="blog/software-for-design-of-experiments.html" data-i18n-html data-i18n="blog.read">Read entry &rarr;</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="record">
+                        <time class="record-year" datetime="2026-11-28">2026</time>
+                        <div class="pub-body">
+                            <h3 class="record-title">
+                                <a href="blog/erroneous-designs-of-experiments.html" data-i18n="blog.title2">
+                                    Published Erroneous Designs of Experiments: Instructive Case Studies
+                                </a>
+                            </h3>
+                            <p class="record-summary" data-i18n="blog.summary2">
+                                A directory of published studies with documented flaws in their statistical design of experiments, paired with links to each original source and a published methodological critique or correction.
+                            </p>
+                            <div class="links">
+                                <a href="blog/erroneous-designs-of-experiments.html" data-i18n-html data-i18n="blog.read">Read entry &rarr;</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="record">
+                        <time class="record-year" datetime="2026-12-11">2026</time>
+                        <div class="pub-body">
+                            <h3 class="record-title">
+                                <a href="blog/erroneous-designs-of-experiments-field-audits.html" data-i18n="blog.title3">
+                                    Field-Wide Methodological Audits and Design-Class Critiques
+                                </a>
+                            </h3>
+                            <p class="record-summary" data-i18n="blog.summary3">
+                                A directory of field-wide audits documenting recurring experimental design problems, including systematic layouts, pseudoreplication, preclinical confounding, and test-control interference.
+                            </p>
+                            <div class="links">
+                                <a href="blog/erroneous-designs-of-experiments-field-audits.html" data-i18n-html data-i18n="blog.read">Read entry &rarr;</a>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Research profile -->
+            <section id="research" class="section" aria-labelledby="profile-heading">
+                <h2 id="profile-heading" class="section-title" data-i18n="sec.research">Research profile</h2>
+                <div class="section-body">
+                    <p class="text" data-i18n-html data-i18n="research.lead">
+                        Doctoral researcher in Informatics Engineering at the Faculty of Engineering of the University of Porto
+                        (PRODEI–FEUP) and accredited Associate Statistician (<strong>A.Stat.</strong>, Statistical Society of Canada, 2026),
+                        holding three master's degrees in statistics, mathematics (computer science specialisation) and mathematics.
+                    </p>
+                    <p class="text" data-i18n-html data-i18n="research.body1">
+                        My research lies at the intersection of <strong>computational statistics</strong>,
+                        <strong>statistical design of experiments</strong>, <strong>formal verification</strong> and
+                        <strong>machine learning</strong>. I investigate how mathematical structure – drawing on probability
+                        theory, causal inference, interactive theorem proving and applied category theory – can strengthen
+                        the reliability, transparency and reproducibility of data-driven analyses and scientific software.
+                    </p>
+                    <p class="text" data-i18n="research.body2">
+                        My published work spans formalised functional analysis for quantum cryptography in Isabelle/HOL,
+                        combinatorial and analytic number theory, predictive modelling and interdisciplinary statistical
+                        consulting. Across both theoretical and applied work, I am committed to open-source scientific
+                        tooling, empirical rigour and mathematically grounded research with lasting impact in software
+                        reliability, public health and climate resilience.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Peer-reviewed publications -->
+            <details id="publications" class="content-section">
+                <summary class="section-toggle">
+                    <h2 id="publications-heading" class="section-title" data-i18n="sec.publications">Peer-reviewed publications</h2>
+                    <span class="section-summary" data-i18n="pub.summary">12 articles and 3 formalisations, 2017–2026</span>
+                    <span class="section-indicator" aria-hidden="true"></span>
+                </summary>
+                <div id="publications-details" class="section-content">
+                    <p class="text" data-i18n-html data-i18n="pub.note">
+                        Listed in reverse chronological order (excluding preprints). Full citation metrics are available on
+                        <a href="https://scholar.google.com/citations?hl=en&amp;user=D8zDZ7IAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noreferrer">Google Scholar</a>
+                        and <a href="https://orcid.org/0000-0002-3100-1722" rel="noreferrer">ORCID</a>.
+                    </p>
+
+                    <h3 class="subsection-title" data-i18n="pub.journalHeading">Journal and conference articles (12)</h3>
+                    <ol class="record-list publications" role="list" reversed>
+                        <li class="record" id="itp-2026-complex-bounded-operators" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.4230/LIPIcs.ITP.2026.3">
+                            <time class="record-year" itemprop="datePublished" datetime="2026-07-16">2026</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.4230/LIPIcs.ITP.2026.3" rel="noreferrer">
+                                        Complex bounded operators in Isabelle/HOL
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Dominique Unruh</span></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue">
+                                    <em>17th International Conference on Interactive Theorem Proving (ITP 2026)</em>,
+                                    Leibniz International Proceedings in Informatics (LIPIcs), vol 382, pp 3:1–3:19.
+                                </p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.4230/LIPIcs.ITP.2026.3" rel="noreferrer" aria-label="DOI for Complex bounded operators in Isabelle/HOL">DOI</a>
+                                    <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2026.3" rel="noreferrer" aria-label="Proceedings (LIPIcs / Dagstuhl) for Complex bounded operators in Isabelle/HOL">Proceedings (LIPIcs / Dagstuhl)</a>
                                 </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="jacobi-two-squares" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.46298/hrj.2023.10908">
+                            <time class="record-year" itemprop="datePublished" datetime="2023">2023</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.46298/hrj.2023.10908" rel="noreferrer">
+                                        A <em>q</em>-analogue of Jacobi's two squares formula and its applications
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>Hardy-Ramanujan Journal</em>, vol 45.</p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.46298/hrj.2023.10908" rel="noreferrer" aria-label="DOI for A q-analogue of Jacobi&#x27;s two squares formula and its applications">DOI</a>
+                                    <a href="https://hrj.episciences.org/" rel="noreferrer" aria-label="Journal website for A q-analogue of Jacobi&#x27;s two squares formula and its applications">Journal website</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="thue-morse-substitutions" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.12958/adm1597">
+                            <time class="record-year" itemprop="datePublished" datetime="2022">2022</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.12958/adm1597" rel="noreferrer">
+                                        The Thue–Morse substitutions and self-similar groups and algebras
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Laurent Bartholdi</span></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Tanbir Ahmed</span>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>Algebra and Discrete Mathematics</em>, vol 34, no 1.</p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.12958/adm1597" rel="noreferrer" aria-label="DOI for The Thue–Morse substitutions and self-similar groups and algebras">DOI</a>
+                                    <a href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/1597" rel="noreferrer" aria-label="Journal article for The Thue–Morse substitutions and self-similar groups and algebras">Journal article</a>
+                                    <a href="https://admjournal.luguniv.edu.ua/" rel="noreferrer" aria-label="Journal website for The Thue–Morse substitutions and self-similar groups and algebras">Journal website</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="jordan-theta-expansion" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.5281/zenodo.10717323">
+                            <time class="record-year" itemprop="datePublished" datetime="2020">2020</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.5281/zenodo.10717323" rel="noreferrer">
+                                        Jordan's expansion of the reciprocal of theta functions and 2-densely divisible numbers
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 20, article A2.</p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.5281/zenodo.10717323" rel="noreferrer" aria-label="DOI for Jordan&#x27;s expansion of the reciprocal of theta functions and 2-densely divisible numbers">DOI</a>
+                                    <a href="https://math.colgate.edu/~integers/vol20.html" rel="noreferrer" aria-label="Journal volume for Jordan&#x27;s expansion of the reciprocal of theta functions and 2-densely divisible numbers">Journal volume</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="erdos-nicolas-function" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.1016/j.jnt.2018.06.018">
+                            <time class="record-year" itemprop="datePublished" datetime="2019">2019</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.1016/j.jnt.2018.06.018" rel="noreferrer">
+                                        On a function introduced by Erdős and Nicolas
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>Journal of Number Theory</em>, vol 194, pp 381–9.</p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.1016/j.jnt.2018.06.018" rel="noreferrer" aria-label="DOI for On a function introduced by Erdős and Nicolas">DOI</a>
+                                    <a href="https://www.sciencedirect.com/journal/journal-of-number-theory" rel="noreferrer" aria-label="Journal website (Elsevier) for On a function introduced by Erdős and Nicolas">Journal website (Elsevier)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="pythagorean-hypotenuses" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.1080/00029890.2019.1530555">
+                            <time class="record-year" itemprop="datePublished" datetime="2019">2019</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.1080/00029890.2019.1530555" rel="noreferrer">
+                                        A characterisation of the hypotenuses of primitive Pythagorean triangles using partitions into consecutive parts
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>The American Mathematical Monthly</em>, vol 126, no 1, pp 74–7.</p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.1080/00029890.2019.1530555" rel="noreferrer" aria-label="DOI for A characterisation of the hypotenuses of primitive Pythagorean triangles using partitions into consecutive parts">DOI</a>
+                                    <a href="https://www.tandfonline.com/journals/uamm20" rel="noreferrer" aria-label="Journal website (Taylor &amp; Francis) for A characterisation of the hypotenuses of primitive Pythagorean triangles using partitions into consecutive parts">Journal website (Taylor &amp; Francis)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="partitions-even-consecutive-parts" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.5281/zenodo.10705210">
+                            <time class="record-year" itemprop="datePublished" datetime="2019">2019</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.5281/zenodo.10705210" rel="noreferrer">
+                                        Integers which cannot be partitioned into an even number of consecutive parts
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 19, article A20.</p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.5281/zenodo.10705210" rel="noreferrer" aria-label="DOI for Integers which cannot be partitioned into an even number of consecutive parts">DOI</a>
+                                    <a href="https://math.colgate.edu/~integers/vol19.html" rel="noreferrer" aria-label="Journal volume for Integers which cannot be partitioned into an even number of consecutive parts">Journal volume</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="chebyshev-doubly-stochastic-matrices" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557">
+                            <time class="record-year" itemprop="datePublished" datetime="2019">2019</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557" rel="noreferrer">
+                                        A family of doubly stochastic matrices involving Chebyshev polynomials
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Tanbir Ahmed</span></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>Algebra and Discrete Mathematics</em>, vol 27, no 2, pp 155–64.</p>
+                                <div class="links">
+                                    <a href="https://admjournal.luguniv.edu.ua/index.php/adm/article/view/557" rel="noreferrer" aria-label="Journal article for A family of doubly stochastic matrices involving Chebyshev polynomials">Journal article</a>
+                                    <a href="https://admjournal.luguniv.edu.ua/" rel="noreferrer" aria-label="Journal website for A family of doubly stochastic matrices involving Chebyshev polynomials">Journal website</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="kassel-reutenauer-divisor-sum" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.1016/j.ffa.2018.01.010">
+                            <time class="record-year" itemprop="datePublished" datetime="2018">2018</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.1016/j.ffa.2018.01.010" rel="noreferrer">
+                                        On Kassel–Reutenauer <em>q</em>-analogue of the sum of divisors and the ring &#x1D53D;<sub>3</sub>[X]/X<sup>2</sup>&#x1D53D;<sub>3</sub>[X]
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>Finite Fields and Their Applications</em>, vol 51, pp 183–90.</p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.1016/j.ffa.2018.01.010" rel="noreferrer" aria-label="DOI for On Kassel–Reutenauer q-analogue of the sum of divisors and the ring 𝔽3[X]/X2𝔽3[X]">DOI</a>
+                                    <a href="https://www.sciencedirect.com/journal/finite-fields-and-their-applications" rel="noreferrer" aria-label="Journal website (Elsevier) for On Kassel–Reutenauer q-analogue of the sum of divisors and the ring 𝔽3[X]/X2𝔽3[X]">Journal website (Elsevier)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="fermat-mersenne-fixed-points" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.5281/zenodo.10677917">
+                            <time class="record-year" itemprop="datePublished" datetime="2018">2018</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.5281/zenodo.10677917" rel="noreferrer">
+                                        On a set of fixed points related to both Fermat and Mersenne primes
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>INTEGERS: Electronic Journal of Combinatorial Number Theory</em>, vol 18, article A62.</p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.5281/zenodo.10677917" rel="noreferrer" aria-label="DOI for On a set of fixed points related to both Fermat and Mersenne primes">DOI</a>
+                                    <a href="https://math.colgate.edu/~integers/vol18.html" rel="noreferrer" aria-label="Journal volume for On a set of fixed points related to both Fermat and Mersenne primes">Journal volume</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="divisors-on-overlapped-intervals" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html">
+                            <time class="record-year" itemprop="datePublished" datetime="2017">2017</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html" rel="noreferrer">
+                                        Divisors on overlapped intervals and multiplicative functions
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>Journal of Integer Sequences</em>, vol 20, article 17.9.7.</p>
+                                <div class="links">
+                                    <a href="https://cs.uwaterloo.ca/journals/JIS/VOL20/Caballero/cab3.html" rel="noreferrer" aria-label="Journal article for Divisors on overlapped intervals and multiplicative functions">Journal article</a>
+                                    <a href="https://cs.uwaterloo.ca/journals/JIS/" rel="noreferrer" aria-label="Journal website for Divisors on overlapped intervals and multiplicative functions">Journal website</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="symmetric-dyck-paths" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://doi.org/10.1007/978-3-319-66396-8_23">
+                            <time class="record-year" itemprop="datePublished" datetime="2017">2017</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://doi.org/10.1007/978-3-319-66396-8_23" rel="noreferrer">
+                                        Symmetric Dyck paths and Hooley's &Delta;-function
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue">
+                                    <em>Combinatorics on Words (WORDS 2017)</em>, Lecture Notes in Computer Science (LNCS),
+                                    vol 10432, pp 252–61, Springer.
+                                </p>
+                                <div class="links">
+                                    <a href="https://doi.org/10.1007/978-3-319-66396-8_23" rel="noreferrer" aria-label="DOI for Symmetric Dyck paths and Hooley&#x27;s Δ-function">DOI</a>
+                                    <a href="https://link.springer.com/book/10.1007/978-3-319-66396-8" rel="noreferrer" aria-label="Proceedings (Springer LNCS) for Symmetric Dyck paths and Hooley&#x27;s Δ-function">Proceedings (Springer LNCS)</a>
+                                </div>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <h3 id="afp" class="subsection-title" data-i18n="pub.afpHeading">Archive of Formal Proofs – peer-reviewed formalisations (three)</h3>
+                    <ol class="record-list publications" role="list" reversed>
+                        <li class="record" id="afp-complex-bounded-operators" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://isa-afp.org/entries/Complex_Bounded_Operators.html">
+                            <time class="record-year" itemprop="datePublished" datetime="2021">2021</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://isa-afp.org/entries/Complex_Bounded_Operators.html" rel="noreferrer">
+                                        Complex bounded operators
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Dominique Unruh</span>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>Archive of Formal Proofs</em>, September 2021.</p>
+                                <div class="links">
+                                    <a href="https://isa-afp.org/entries/Complex_Bounded_Operators.html" rel="noreferrer" aria-label="AFP entry for Complex bounded operators">AFP entry</a>
+                                    <a href="https://isa-afp.org/" rel="noreferrer" aria-label="Journal website (AFP) for Complex bounded operators">Journal website (AFP)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="afp-banach-steinhaus" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://isa-afp.org/entries/Banach_Steinhaus.html">
+                            <time class="record-year" itemprop="datePublished" datetime="2020">2020</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://isa-afp.org/entries/Banach_Steinhaus.html" rel="noreferrer">
+                                        Banach–Steinhaus theorem
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                                        <span itemprop="name">Dominique Unruh</span></span>,
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>Archive of Formal Proofs</em>, May 2020.</p>
+                                <div class="links">
+                                    <a href="https://isa-afp.org/entries/Banach_Steinhaus.html" rel="noreferrer" aria-label="AFP entry for Banach–Steinhaus theorem">AFP entry</a>
+                                    <a href="https://isa-afp.org/" rel="noreferrer" aria-label="Journal website (AFP) for Banach–Steinhaus theorem">Journal website (AFP)</a>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="record" id="afp-arithmetic-progressions" itemscope
+                            itemtype="https://schema.org/ScholarlyArticle"
+                            itemid="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html">
+                            <time class="record-year" itemprop="datePublished" datetime="2020">2020</time>
+                            <div class="pub-body">
+                                <h4 class="pub-title" itemprop="headline">
+                                    <a itemprop="url" href="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html" rel="noreferrer">
+                                        Arithmetic progressions and relative primes
+                                    </a>
+                                </h4>
+                                <p class="pub-authors">
+                                    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://josephcmac.github.io/#person">
+                                        <strong itemprop="name">José Manuel Rodríguez Caballero</strong>
+                                    </span>
+                                </p>
+                                <p class="pub-venue"><em>Archive of Formal Proofs</em>, February 2020.</p>
+                                <div class="links">
+                                    <a href="https://isa-afp.org/entries/Arith_Prog_Rel_Primes.html" rel="noreferrer" aria-label="AFP entry for Arithmetic progressions and relative primes">AFP entry</a>
+                                    <a href="https://isa-afp.org/" rel="noreferrer" aria-label="Journal website (AFP) for Arithmetic progressions and relative primes">Journal website (AFP)</a>
+                                </div>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </details>
+
+            <!-- Education and specialised training -->
+            <details id="education" class="content-section">
+                <summary class="section-toggle">
+                    <h2 id="education-heading" class="section-title" data-i18n="sec.education">Education and specialised training</h2>
+                    <span class="section-summary" data-i18n="edu.summary">PhD in progress, and three master's degrees</span>
+                    <span class="section-indicator" aria-hidden="true"></span>
+                </summary>
+                <div id="education-details" class="section-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <p class="timeline-date" data-i18n="edu.phd.date">September 2026 to present</p>
+                            <div>
+                                <h3 data-i18n="edu.phd.title">PhD in Informatics Engineering (PRODEI)</h3>
                                 <p class="timeline-org" data-i18n="edu.phd.org">Faculty of Engineering, University of Porto (FEUP), Portugal</p>
                                 <p class="timeline-desc" data-i18n="edu.phd.desc">
                                     Research at the Software Reliability Lab on software reliability under uncertainty, combining
@@ -1182,125 +1052,206 @@
                                     Research Planning (PRODEI036), Social Simulation and Complex Analysis Systems (PRODEI041).
                                 </p>
                             </div>
+                        </div>
 
-                            <div class="timeline-item">
-                                <div class="timeline-header">
-                                    <h3 data-i18n="edu.msc1.title">MSc in Statistics</h3>
-                                    <span class="timeline-date">2025</span>
-                                </div>
+                        <div class="timeline-item">
+                            <p class="timeline-date">2025</p>
+                            <div>
+                                <h3 data-i18n="edu.msc1.title">MSc in Statistics</h3>
                                 <p class="timeline-org">Université Laval, Canada</p>
                                 <p class="timeline-desc" data-i18n="edu.msc1.desc">
                                     Specialised in advanced predictive modelling, computational data analysis, experimental design and statistical inference.
                                 </p>
                             </div>
+                        </div>
 
-                            <div class="timeline-item">
-                                <div class="timeline-header">
-                                    <h3 data-i18n="edu.msc2.title">MSc in Mathematics (Computer Science specialisation)</h3>
-                                    <span class="timeline-date">2018</span>
-                                </div>
+                        <div class="timeline-item">
+                            <p class="timeline-date">2018</p>
+                            <div>
+                                <h3 data-i18n="edu.msc2.title">MSc in Mathematics (Computer Science specialisation)</h3>
                                 <p class="timeline-org">Université du Québec à Montréal (UQAM), Canada</p>
                             </div>
+                        </div>
 
-                            <div class="timeline-item">
-                                <div class="timeline-header">
-                                    <h3 data-i18n="edu.msc3.title">MSc in Mathematics</h3>
-                                    <span class="timeline-date">2015</span>
-                                </div>
+                        <div class="timeline-item">
+                            <p class="timeline-date">2015</p>
+                            <div>
+                                <h3 data-i18n="edu.msc3.title">MSc in Mathematics</h3>
                                 <p class="timeline-org">Université de Montréal, Canada</p>
                             </div>
                         </div>
-
-                        <h3 class="subsection-title" data-i18n="edu.training">Specialised training and fellowships (2018–21)</h3>
-                        <ul class="compact-list">
-                            <li data-i18n-html data-i18n="edu.t1"><strong>Advanced Data Science Specialization</strong>, IBM (2021) – Enterprise machine learning pipelines and big data infrastructure.</li>
-                            <li data-i18n-html data-i18n="edu.t2"><strong>Quantum Information Training (Winter School)</strong>, Hebrew University of Jerusalem (2019) – Mathematical foundations of quantum computing.</li>
-                            <li data-i18n-html data-i18n="edu.t3"><strong>Research Fellowship in Computational Mathematics</strong>, LaBRI, Université de Bordeaux, France (2018) – Algorithmic mathematics and computer engineering applications.</li>
-                        </ul>
                     </div>
-                </details>
 
-                <!-- Technical skills, languages and honours -->
-                <details id="skills" class="content-section">
-                    <summary class="section-toggle">
-                        <h2 id="skills-heading" class="section-title" data-i18n="sec.skills">Technical skills, languages and honours</h2>
-                        <span class="section-indicator" aria-hidden="true"></span>
-                    </summary>
-                    <div id="skills-details" class="section-content">
+                    <h3 class="subsection-title" data-i18n="edu.training">Specialised training and fellowships (2018–21)</h3>
+                    <ul class="compact-list" role="list">
+                        <li data-i18n-html data-i18n="edu.t1"><strong>Advanced Data Science Specialization</strong>, IBM (2021) – Enterprise machine learning pipelines and big data infrastructure.</li>
+                        <li data-i18n-html data-i18n="edu.t2"><strong>Quantum Information Training (Winter School)</strong>, Hebrew University of Jerusalem (2019) – Mathematical foundations of quantum computing.</li>
+                        <li data-i18n-html data-i18n="edu.t3"><strong>Research Fellowship in Computational Mathematics</strong>, LaBRI, Université de Bordeaux, France (2018) – Algorithmic mathematics and computer engineering applications.</li>
+                    </ul>
+                </div>
+            </details>
 
-                        <div class="skills-grid">
-                            <div class="skill-card">
-                                <h3 data-i18n="sk.1.t">Statistics, causal inference and machine learning</h3>
-                                <p data-i18n="sk.1.p">Statistical design of experiments, causal inference, predictive modelling, probabilistic programming, quantitative risk analysis and large-scale data processing.</p>
-                            </div>
-                            <div class="skill-card">
-                                <h3 data-i18n="sk.2.t">Formal methods and symbolic computation</h3>
-                                <p data-i18n="sk.2.p">Interactive theorem proving (Isabelle/HOL, Coq and Lean), SMT solving (Z3), formal verification and symbolic mathematics.</p>
-                            </div>
-                            <div class="skill-card">
-                                <h3 data-i18n="sk.3.t">Programming and software engineering</h3>
-                                <p data-i18n="sk.3.p">Python, R, TypeScript, Scala, Haskell, C++ and Mathematica; scientific software engineering and reproducible data pipelines.</p>
-                            </div>
-                            <div class="skill-card">
-                                <h3 data-i18n="sk.4.t">Mathematical foundations</h3>
-                                <p data-i18n="sk.4.p">Computational statistics, probability theory, applied category theory, classical and quantum cryptography, and number theory.</p>
-                            </div>
+            <!-- Technical skills, languages and honours -->
+            <details id="skills" class="content-section">
+                <summary class="section-toggle">
+                    <h2 id="skills-heading" class="section-title" data-i18n="sec.skills">Technical skills, languages and honours</h2>
+                    <span class="section-summary">Isabelle/HOL, Lean, Coq, Z3, Python, R, TypeScript …</span>
+                    <span class="section-indicator" aria-hidden="true"></span>
+                </summary>
+                <div id="skills-details" class="section-content">
+                    <div class="definition-list">
+                        <div>
+                            <h3 data-i18n="sk.1.t">Statistics, causal inference and machine learning</h3>
+                            <p data-i18n="sk.1.p">Statistical design of experiments, causal inference, predictive modelling, probabilistic programming, quantitative risk analysis and large-scale data processing.</p>
                         </div>
-
-                        <div class="two-col-sub">
-                            <div class="sub-panel">
-                                <h3 class="subsection-title" data-i18n="skills.languages">Languages</h3>
-                                <ul class="language-pills" role="list">
-                                    <li><strong data-i18n="lang.spanish">Spanish</strong> <span data-i18n="lang.native">Native</span></li>
-                                    <li><strong data-i18n="lang.english">English</strong> <span data-i18n="lang.fluent">Fluent</span></li>
-                                    <li><strong data-i18n="lang.french">French</strong> <span data-i18n="lang.fluent">Fluent</span></li>
-                                    <li><strong data-i18n="lang.portuguese">Portuguese</strong> <span data-i18n="lang.learning">Learning</span></li>
-                                </ul>
-                            </div>
-
-                            <div class="sub-panel">
-                                <h3 class="subsection-title" data-i18n="skills.awards">Awards, fellowships and accreditations</h3>
-                                <ul class="compact-list">
-                                    <li data-i18n-html data-i18n="award.1"><strong>Associate Statistician (A.Stat.)</strong>, Statistical Society of Canada (2026) – Professional accreditation in statistics.</li>
-                                    <li data-i18n-html data-i18n="award.2"><strong>Charles-Brindamour Scholarship</strong> – Awarded for data-driven, socially impactful research on the statistical effects of climate change on public health.</li>
-                                    <li data-i18n-html data-i18n="award.3"><strong>ERASMUS+ Fellowship</strong> – Competitive European academic mobility and collaborative research grant.</li>
-                                    <li data-i18n-html data-i18n="award.4"><strong>AARMS–CMS Student Poster Award</strong> – Recognition for research on formal mathematical foundations of scientific publications.</li>
-                                </ul>
-                            </div>
+                        <div>
+                            <h3 data-i18n="sk.2.t">Formal methods and symbolic computation</h3>
+                            <p data-i18n="sk.2.p">Interactive theorem proving (Isabelle/HOL, Coq and Lean), SMT solving (Z3), formal verification and symbolic mathematics.</p>
+                        </div>
+                        <div>
+                            <h3 data-i18n="sk.3.t">Programming and software engineering</h3>
+                            <p data-i18n="sk.3.p">Python, R, TypeScript, Scala, Haskell, C++ and Mathematica; scientific software engineering and reproducible data pipelines.</p>
+                        </div>
+                        <div>
+                            <h3 data-i18n="sk.4.t">Mathematical foundations</h3>
+                            <p data-i18n="sk.4.p">Computational statistics, probability theory, applied category theory, classical and quantum cryptography, and number theory.</p>
                         </div>
                     </div>
-                </details>
 
-                <!-- Contact and security protocol -->
-                <details id="contact" class="content-section">
-                    <summary class="section-toggle">
-                        <h2 id="contact-heading" class="section-title" data-i18n="sec.contact">Contact and verification</h2>
-                        <span class="section-indicator" aria-hidden="true"></span>
-                    </summary>
-                    <div id="contact-details" class="section-content">
-                        <p class="body-text">
-                            <span data-i18n="contact.intro">Public email for academic enquiries and collaboration:</span>
-                            <a href="mailto:josemrcaballeropublic@gmail.com" class="contact-link">josemrcaballeropublic@gmail.com</a>
-                        </p>
+                    <h3 class="subsection-title" data-i18n="skills.languages">Languages</h3>
+                    <dl class="definition-list">
+                        <div>
+                            <dt data-i18n="lang.spanish">Spanish</dt>
+                            <dd data-i18n="lang.native">Native</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="lang.english">English</dt>
+                            <dd data-i18n="lang.fluent">Fluent</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="lang.french">French</dt>
+                            <dd data-i18n="lang.fluent">Fluent</dd>
+                        </div>
+                        <div>
+                            <dt data-i18n="lang.portuguese">Portuguese</dt>
+                            <dd data-i18n="lang.learning">Learning</dd>
+                        </div>
+                    </dl>
 
-                        <div class="warning-box" role="note" aria-label="Security protocol" data-i18n-attr="aria-label:contact.protocolAria">
-                            <p data-i18n-html data-i18n="contact.protocolIntro"><strong>Security protocol:</strong> treat any contact from unlisted accounts as <strong>unverified</strong>:</p>
-                            <ul class="protocol-list">
-                                <li data-i18n="contact.1">Do not click links or download attachments from unverified accounts.</li>
-                                <li data-i18n="contact.2">Never share passwords or personal information.</li>
-                                <li data-i18n="contact.3">Verify the identity using the official accounts listed above.</li>
-                                <li data-i18n="contact.4">If you suspect impersonation, please notify me via the public email on this site.</li>
+                    <h3 class="subsection-title" data-i18n="skills.awards">Awards, fellowships and accreditations</h3>
+                    <ul class="compact-list" role="list">
+                        <li data-i18n-html data-i18n="award.1"><strong>Associate Statistician (A.Stat.)</strong>, Statistical Society of Canada (2026) – Professional accreditation in statistics.</li>
+                        <li data-i18n-html data-i18n="award.2"><strong>Charles-Brindamour Scholarship</strong> – Awarded for data-driven, socially impactful research on the statistical effects of climate change on public health.</li>
+                        <li data-i18n-html data-i18n="award.3"><strong>ERASMUS+ Fellowship</strong> – Competitive European academic mobility and collaborative research grant.</li>
+                        <li data-i18n-html data-i18n="award.4"><strong>AARMS–CMS Student Poster Award</strong> – Recognition for research on formal mathematical foundations of scientific publications.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- Official accounts and online references -->
+            <details id="profiles" class="content-section">
+                <summary class="section-toggle">
+                    <h2 id="profiles-heading" class="section-title" data-i18n="sec.profiles">Official accounts and online references</h2>
+                    <span class="section-summary">ORCID, Google Scholar, Scopus, GitHub, LinkedIn …</span>
+                    <span class="section-indicator" aria-hidden="true"></span>
+                </summary>
+                <div id="profiles-details" class="section-content">
+                    <div class="definition-list">
+                        <div>
+                            <h3 data-i18n="cat.identifiers">Research identifiers and indexes</h3>
+                            <nav class="links" aria-label="Research identifiers and indexes" data-i18n-attr="aria-label:cat.identifiers">
+                                <a href="https://orcid.org/0000-0002-3100-1722" rel="me noreferrer">ORCID</a>
+                                <a href="https://scholar.google.com/citations?hl=en&amp;user=D8zDZ7IAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="me noreferrer">Google Scholar</a>
+                                <a href="https://www.scopus.com/authid/detail.uri?authorId=57197727062" rel="noreferrer">Scopus</a>
+                                <a href="https://www.cienciavitae.pt/portal/0717-2B10-0D55" rel="me noreferrer">Ciência ID (CIÊNCIAVITAE)</a>
+                                <a href="https://mathscinet.ams.org/mathscinet/MRAuthorID/1230788" rel="noreferrer">MathSciNet (AMS)</a>
+                                <a href="https://www.etis.ee/CV/Jose_Manuel_Rodriguez_Caballero/eng/" rel="noreferrer">ETIS (Estonia)</a>
+                                <a href="https://www.researchgate.net/profile/Jose-Manuel-Rodriguez-Caballero-2" rel="me noreferrer">ResearchGate</a>
+                                <a href="https://arxiv.org/search/physics?searchtype=author&amp;query=Caballero,+J+M+R" rel="noreferrer">arXiv</a>
+                            </nav>
+                        </div>
+
+                        <div>
+                            <h3 data-i18n="cat.affiliations">Academic affiliations and formal archives</h3>
+                            <nav class="links" aria-label="Academic affiliations and formal archives" data-i18n-attr="aria-label:cat.affiliations">
+                                <a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer" data-i18n="link.sscDirectory">SSC Directory (A.Stat.)</a>
+                                <a href="https://sr-lab.github.io/author/Jose-Caballero/" rel="noreferrer">SR-Lab (FEUP)</a>
+                                <a href="https://isa-afp.org/authors/caballero/" rel="noreferrer">Archive of Formal Proofs</a>
+                                <a href="https://kodu.ut.ee/~unruh/cerqus/people.html" rel="noreferrer">CerQuS (University of Tartu)</a>
+                            </nav>
+                        </div>
+
+                        <div>
+                            <h3 data-i18n="cat.code">Code and cryptography</h3>
+                            <nav class="links" aria-label="Code and cryptography" data-i18n-attr="aria-label:cat.code">
+                                <a href="https://github.com/josephcmac" rel="me noreferrer">GitHub</a>
+                                <a href="https://cryptohack.org/user/josephcmac" rel="me noreferrer">CryptoHack</a>
+                                <a href="https://www.hackerrank.com/profile/josephcmac" rel="me noreferrer">HackerRank</a>
+                            </nav>
+                        </div>
+
+                        <div>
+                            <h3 data-i18n="cat.social">Social accounts</h3>
+                            <nav class="links" aria-label="Social accounts" data-i18n-attr="aria-label:cat.social">
+                                <a href="https://www.linkedin.com/in/jos%C3%A9-manuel-rodr%C3%ADguez-caballero-7b2850452" rel="me noreferrer">LinkedIn</a>
+                                <a href="https://mathstodon.xyz/@josephcmac" rel="me noreferrer">Mathstodon</a>
+                                <a href="https://www.instagram.com/josemrodriguezcaballero" rel="me noreferrer">Instagram</a>
+                                <a href="https://www.facebook.com/profile.php?id=61589570578105" rel="me noreferrer">Facebook</a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Contact -->
+            <section id="contact" class="contact" aria-labelledby="contact-heading">
+                <h2 id="contact-heading" class="section-title" data-i18n="nav.contact">Contact</h2>
+                <div>
+                    <p class="lead" data-i18n="contact.intro">For consulting, academic enquiries and collaboration:</p>
+                    <p class="contact-address"><a href="mailto:josemrcaballeropublic@gmail.com">josemrcaballeropublic@gmail.com</a></p>
+                    <div class="contact-help">
+                        <div>
+                            <h3 data-i18n="contact.first">What helps in a first message</h3>
+                            <ul>
+                                <li data-i18n="contact.first1">Your question, and what depends on the answer</li>
+                                <li data-i18n="contact.first2">What you have so far: data, code or a proof</li>
+                                <li data-i18n="contact.first3">Your deadline</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 data-i18n="contact.know">Good to know</h3>
+                            <ul>
+                                <li data-i18n="contact.know1">I work in Spanish, English and French.</li>
+                                <li data-i18n="contact.know2">Please leave confidential material out of the first message.</li>
                             </ul>
                         </div>
                     </div>
-                </details>
+                </div>
+            </section>
 
-            </article>
+            <!-- Security protocol -->
+            <div class="security" role="note" aria-label="Security protocol" data-i18n-attr="aria-label:contact.protocolAria">
+                <div>
+                    <p data-i18n-html data-i18n="contact.protocolIntro"><strong>Security protocol:</strong> treat any contact from unlisted accounts as <strong>unverified</strong>:</p>
+                    <ul>
+                        <li data-i18n="contact.1">Do not click links or download attachments from unverified accounts.</li>
+                        <li data-i18n="contact.2">Never share passwords or personal information.</li>
+                        <li data-i18n="contact.3">Verify the identity using the official accounts listed above.</li>
+                        <li data-i18n="contact.4">If you suspect impersonation, please notify me via the public email on this site.</li>
+                    </ul>
+                </div>
+            </div>
+
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a> · <a href="terms/" data-i18n="footer.terms">Terms and conditions</a></p>
-            <a href="#top" class="back-to-top" data-i18n-html data-i18n="footer.top">Back to top &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span data-i18n="footer.hosted">Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer" data-i18n="hero.offer">Consulting in mathematics, statistics and informatics engineering, including formal verification.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                <li><a href="terms/" data-i18n="footer.terms">Terms and conditions</a></li>
+                <li><a href="#top" data-i18n-html data-i18n="footer.top">Back to top &uarr;</a></li>
+            </ul>
         </footer>
     </div>
     <script src="assets/js/i18n.js"></script>

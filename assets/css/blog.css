@@ -1,0 +1,501 @@
+/*
+ * The blog: directories with their filters, and the pages about single studies. Everything else about them is in
+ * style.css.
+ *
+ * A directory is a table. Where the window is too narrow for its columns, each row becomes an entry with a label in
+ * front of every value, so that nobody has to scroll sideways. The words of the labels are in the style attribute of the
+ * table, and its role attributes keep it a table for screen readers in every browser.
+ */
+
+/* --- Filters: they need JavaScript, so they are not there without it --- */
+
+.directory-filters {
+    display: grid;
+    gap: 1rem var(--gap);
+    align-items: end;
+    padding-block: 1rem clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    border-block-start: 1px solid var(--ink);
+}
+
+.directory-filters.is-pending {
+    display: none;
+}
+
+.filter-group {
+    display: grid;
+    gap: 0.375rem;
+}
+
+.filter-group label {
+    font-size: var(--size-note);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.filter-group select {
+    width: 100%;
+}
+
+.filter-status {
+    color: var(--ink-soft);
+    font-size: var(--size-note);
+}
+
+@media (min-width: 40rem) {
+    .directory-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-status {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 64rem) {
+    .directory-filters {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .directory-filters button {
+        justify-self: start;
+    }
+}
+
+/* The fields start on the axis of the page, and the number of results stands beside them. */
+@media (min-width: 75rem) {
+    .directory-filters {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .directory-filters > * {
+        grid-column: span 2;
+    }
+
+    .directory-filters > .filter-group:first-child {
+        grid-column: 5 / span 2;
+    }
+
+    .directory-filters > .filter-status {
+        grid-row: 1;
+        grid-column: 1 / span 4;
+        align-self: start;
+        padding-inline-end: 1rem;
+    }
+}
+
+/* --- Directories --- */
+
+.section > :is(.table-wrap, .method-notes) {
+    margin-block: 1.75rem 0;
+}
+
+.directory-table {
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.directory-table :is(th, td) {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+}
+
+.directory-table td:first-child {
+    color: var(--ink);
+}
+
+.software-name,
+.paper-title {
+    display: block;
+    font-size: var(--size-note);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.software-name {
+    font-size: var(--size-text);
+}
+
+.software-dev,
+.paper-subnote,
+.link-note {
+    display: block;
+    margin-block-start: 0.125rem;
+    color: var(--ink-soft);
+    font-size: var(--size-small);
+    font-weight: 400;
+}
+
+.directory-table time {
+    font-variant-numeric: tabular-nums;
+}
+
+.directory-table :is(.col-website, .col-source, .col-critique) a {
+    overflow-wrap: anywhere;
+}
+
+/* A link is higher than its line, so that it is easy to hit, and never touches the link in the next line. */
+.directory-table a {
+    padding-block: 0.25rem;
+    /* A hyphen would look like a part of an address or of a DOI. */
+    hyphens: none;
+}
+
+.directory-table .link-note:has(a) {
+    margin-block-start: 0.5rem;
+}
+
+/* The licence of a program, and what became of a paper. The words say it, and a filled, half filled or empty square in
+ * front of them makes it quick to find. */
+.licence-badge,
+.status-badge {
+    position: relative;
+    display: block;
+    padding-inline-start: 1.125rem;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.status-badge {
+    margin-block-start: 0.375rem;
+    font-size: var(--size-small);
+}
+
+:is(.licence-badge, .status-badge)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.375em;
+    inset-inline-start: 0;
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 1.5px solid currentColor;
+}
+
+:is(.licence-open-source, .status-retracted, .status-corrected)::before {
+    background-color: currentColor;
+}
+
+:is(.licence-free-proprietary, .status-republished)::before {
+    background-image: linear-gradient(to top, currentColor 50%, transparent 50%);
+}
+
+.status-retracted,
+.status-republished {
+    color: var(--red);
+}
+
+.citation-list {
+    display: grid;
+    gap: 0.75rem;
+    list-style-type: "";
+}
+
+.empty-filter-row td {
+    color: var(--ink);
+}
+
+/* As a table: the columns always fit, and their headings stay in sight under the header of the page. */
+@media (min-width: 80rem) {
+    .directory-table-wrap {
+        overflow: visible;
+    }
+
+    .directory-table {
+        table-layout: fixed;
+    }
+
+    .directory-table :is(th, td) {
+        padding-inline-end: 1rem;
+    }
+
+    .directory-table :is(th, td):last-child {
+        padding-inline-end: 0;
+    }
+
+    .directory-table .col-year {
+        white-space: nowrap;
+    }
+
+    /* References are long. In this size, most of them fit in the line after their slash. */
+    .directory-table td:is(.col-source, .col-critique) {
+        font-size: var(--size-small);
+    }
+
+    .directory-table thead th {
+        position: sticky;
+        inset-block-start: var(--under-header);
+        z-index: 1;
+    }
+
+    .software-table .col-name {
+        width: 16%;
+    }
+
+    .software-table .col-platform {
+        width: 10%;
+    }
+
+    .software-table .col-function {
+        width: 20%;
+    }
+
+    .software-table .col-capabilities {
+        width: 20%;
+    }
+
+    .software-table .col-licence {
+        width: 12%;
+    }
+
+    .software-table .col-status {
+        width: 10%;
+    }
+
+    .paired-table .col-paper {
+        width: 18%;
+    }
+
+    .paired-table .col-authors {
+        width: 11%;
+    }
+
+    .paired-table .col-year {
+        width: 5%;
+    }
+
+    .paired-table .col-domain {
+        width: 10%;
+    }
+
+    .paired-table .col-flaw {
+        width: 16%;
+    }
+
+    .paired-table .col-journal {
+        width: 9%;
+    }
+
+    .paired-table .col-source {
+        width: 10%;
+    }
+
+    .paired-table .col-details {
+        width: 7%;
+    }
+
+    .audits-table .col-paper {
+        width: 20%;
+    }
+
+    .audits-table .col-authors {
+        width: 11%;
+    }
+
+    .audits-table .col-year {
+        width: 5%;
+    }
+
+    .audits-table .col-domain {
+        width: 11%;
+    }
+
+    .audits-table .col-pathology {
+        width: 23%;
+    }
+
+    .audits-table .col-details {
+        width: 8%;
+    }
+}
+
+/* As a list of entries: on phones and tablets, with enlarged text, and on paper. */
+@media not all and (min-width: 80rem) {
+    .directory-table {
+        display: block;
+        border-block-start: 3px solid var(--ink);
+    }
+
+    .directory-table tbody {
+        display: block;
+    }
+
+    .directory-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .directory-table tr {
+        display: block;
+        padding-block: 1rem 1.5rem;
+        border-block-end: 1px solid var(--hairline);
+        break-inside: avoid;
+    }
+
+    .directory-table tr[hidden] {
+        display: none;
+    }
+
+    .directory-table td {
+        --label-width: 8.5rem;
+        display: flow-root;
+        padding-block: 0.25rem;
+        padding-inline: var(--label-width) 0;
+        border: 0;
+        font-size: var(--size-note);
+        line-height: 1.5;
+    }
+
+    .directory-table td::before {
+        content: var(--label);
+        float: inline-start;
+        width: calc(var(--label-width) - 1rem);
+        margin-inline-start: calc(-1 * var(--label-width));
+        color: var(--ink);
+    }
+
+    /* Screen readers have the headings of the columns already. */
+    @supports (content: "x" / "") {
+        .directory-table td::before {
+            content: var(--label) / "";
+        }
+    }
+
+    .directory-table td:first-child {
+        padding-inline-start: 0;
+    }
+
+    .directory-table td:first-child::before {
+        content: none;
+    }
+
+    .software-name,
+    .paper-title {
+        font-size: 1.1875rem;
+        line-height: 1.3;
+    }
+
+    .directory-table .col-authors { --label: var(--label-authors); }
+    .directory-table .col-year { --label: var(--label-year); }
+    .directory-table .col-domain { --label: var(--label-domain); }
+    .directory-table .col-flaw { --label: var(--label-flaw); }
+    .directory-table .col-pathology { --label: var(--label-pathology); }
+    .directory-table .col-journal { --label: var(--label-journal); }
+    .directory-table .col-source { --label: var(--label-source); }
+    .directory-table .col-critique { --label: var(--label-critique); }
+    .directory-table .col-details { --label: var(--label-details); }
+    .directory-table .col-platform { --label: var(--label-platform); }
+    .directory-table .col-function { --label: var(--label-function); }
+    .directory-table .col-capabilities { --label: var(--label-capabilities); }
+    .directory-table .col-licence { --label: var(--label-licence); }
+    .directory-table .col-status { --label: var(--label-status); }
+    .directory-table .col-website { --label: var(--label-website); }
+}
+
+/* The name stands in the first four columns, and its values on the axis of the page. */
+@media (min-width: 40rem) and (max-width: 79.99rem) {
+    .directory-table tr {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--gap);
+    }
+
+    .directory-table td {
+        grid-column: 5 / -1;
+    }
+
+    .directory-table td:first-child {
+        grid-row: 1 / span 9;
+        grid-column: 1 / span 4;
+    }
+
+    .directory-table .empty-filter-row td:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* On a phone, long texts have the full width, under their label. */
+@media (max-width: 39.99rem) {
+    .directory-table :is(.col-function, .col-capabilities, .col-flaw, .col-pathology, .col-critique, .col-website) {
+        padding-inline-start: 0;
+    }
+
+    .directory-table :is(.col-function, .col-capabilities, .col-flaw, .col-pathology, .col-critique, .col-website)::before {
+        display: block;
+        float: none;
+        width: auto;
+        margin: 0;
+    }
+}
+
+/* --- Notes under a directory, and the sources of a study --- */
+
+.method-notes {
+    color: var(--ink-soft);
+    font-size: var(--size-note);
+}
+
+.method-notes :is(h3, strong) {
+    color: var(--ink);
+}
+
+.guide-list {
+    display: grid;
+    gap: 0.75rem;
+    max-width: var(--measure);
+    margin-block-start: 1.5rem;
+    padding-inline-start: 1.25rem;
+}
+
+.prose > .citation-list {
+    gap: 0;
+    margin-block-start: 1.75rem;
+    padding-inline-start: 0;
+    border-block-start: 1px solid var(--ink);
+    font-size: var(--size-note);
+}
+
+.prose > .citation-list > li {
+    padding-block: 0.625rem;
+    border-block-end: 1px solid var(--hairline);
+}
+
+@media (min-width: 64rem) {
+    .section > .method-notes {
+        grid-column: 5 / -1;
+    }
+
+    .section > .table-wrap {
+        grid-column: 1 / -1;
+    }
+}
+
+@media print {
+    .directory-filters {
+        display: none;
+    }
+}
+
+/* --- Touch: a link that stands alone in an entry is large enough for a finger --- */
+
+@media (max-width: 44rem), (any-pointer: coarse) {
+    .directory-table :is(.col-website, .col-details) > a {
+        display: inline-flex;
+        align-items: center;
+        min-width: var(--touch-target);
+        min-height: var(--touch-target);
+    }
+
+    /* The label is level with its link. */
+    .directory-table .col-details::before {
+        line-height: var(--touch-target);
+    }
+}
+
+@media (forced-colors: active) {
+    :is(.licence-badge, .status-badge)::before {
+        forced-color-adjust: none;
+    }
+}

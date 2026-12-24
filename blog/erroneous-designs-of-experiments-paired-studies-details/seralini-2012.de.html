@@ -8,7 +8,7 @@
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/seralini-2012.de.html">
     <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="theme-color" content="#ffffff">
     <script>
         (() => {
             'use strict';
@@ -28,7 +28,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -57,31 +57,10 @@
             }, { once: true });
         })();
     </script>
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
-    <style>
-        .detail-entry {
-            margin: 1.5rem 0;
-            padding: 1.25rem;
-            border: 1px solid rgba(128, 148, 180, 0.3);
-            border-radius: 8px;
-            scroll-margin-top: 1rem;
-        }
-
-        .detail-entry h3 {
-            margin-top: 0;
-        }
-
-        .detail-entry p {
-            max-width: 78ch;
-            line-height: 1.65;
-        }
-
-        .detail-entry .citation-list {
-            margin-bottom: 0;
-        }
-    </style>
-    <script src="../../assets/js/brownian.js" defer></script>
+    <link rel="stylesheet" href="../../assets/css/blog.css">
     <!-- Open Graph and social sharing -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
@@ -110,14 +89,23 @@
 </head>
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
 
-    <div class="page-wrapper directory-wide" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Hauptnavigation">
-                <div class="nav-settings">
-                    <a href="../../?lang=de" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=de" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Hauptnavigation">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=de#services">Leistungen</a></li>
+                        <li><a href="../../?lang=de#experience">Erfahrung</a></li>
+                        <li><a href="../../?lang=de#portfolio">Software</a></li>
+                        <li><a href="../../?lang=de#blog" aria-current="true">Blog</a></li>
+                        <li><a href="../../?lang=de#publications">Veröffentlichungen</a></li>
+                        <li><a href="../../?lang=de#contact">Kontakt</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Website-Einstellungen">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">Design</label>
                         <select id="theme-select">
                             <option value="light">Hell</option>
@@ -125,12 +113,12 @@
                             <option value="system" selected>System</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">Sprache</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -141,28 +129,27 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card blog-article">
+            <article>
                 <nav class="article-breadcrumb" aria-label="Navigationspfad">
                     <a href="../erroneous-designs-of-experiments.de.html">&larr; Zurück zur Tabelle gepaarter Studien</a>
                 </nav>
                 <header class="article-header">
                     <h1>Séralini et al. (2012): Langzeitfütterungsstudie an Ratten</h1>
                     <p class="article-meta">
-                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span aria-hidden="true">&middot;</span> <span>Aktualisiert am <time datetime="2026-12-11">11. Dezember 2026</time></span>
+                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aktualisiert am <time datetime="2026-12-11">11. Dezember 2026</time></span>
                     </p>
+                    <aside class="disclaimer-box" role="note" aria-label="Hinweis zum Umfang">
+                        <p>Diese Seite beschreibt die Studie und ihre veröffentlichte Kritik. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion.</p>
+                    </aside>
                 </header>
 
-                <aside class="disclaimer-box" role="note" aria-label="Hinweis zum Umfang">
-                    <p>Diese Seite beschreibt die Studie und ihre veröffentlichte Kritik. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion.</p>
-                </aside>
-
-                <section class="directory-section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading">Experiment und Kritik</h2>
-                    <section class="detail-entry" id="seralini-2012">
+                <section class="section" id="study-details" aria-labelledby="study-details-heading">
+                    <h2 id="study-details-heading" class="section-title">Experiment und Kritik</h2>
+                    <section class="section-body prose" id="seralini-2012">
 
                         <p><strong>Experiment.</strong> Die Studie beobachtete über einen längeren Zeitraum Sprague-Dawley-Ratten, die mit dem Herbizid Roundup und/oder einem gegen Roundup toleranten gentechnisch veränderten Mais gefüttert wurden, und berichtete über Tumor- und Sterblichkeitsergebnisse.</p>
                         <p><strong>Kritik und Veröffentlichungsgeschichte.</strong> Gutachter und Behörden stellten die kleinen Gruppengrößen für Schlussfolgerungen zur Tumorinzidenz infrage, besonders angesichts der hohen Hintergrund-Tumorrate dieses Stamms. Nach einer Rückzugsankündigung Ende 2013 erschien im Januar 2014 die formale, paginierte Mitteilung, die die Befunde als nicht schlüssig beschrieb. Der Artikel wurde im Juni 2014 erneut veröffentlicht. Einige Kommentatoren, die die statistische Kritik teilten, bestritten weiterhin, dass Nicht-Schlüssigkeit allein die COPE-Kriterien für einen Rückzug erfüllt.</p>
@@ -180,8 +167,13 @@
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>Gehostet bei</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Nach oben &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Gehostet bei</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Beratung in Mathematik, Statistik und Informatik, einschließlich formaler Verifikation.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=de#contact">Kontakt</a></li>
+                <li><a href="../../terms/index.de.html">Nutzungsbedingungen</a></li>
+                <li><a href="#top">Nach oben &uarr;</a></li>
+            </ul>
         </footer>
     </div>
     <script src="../../assets/js/i18n.js"></script>

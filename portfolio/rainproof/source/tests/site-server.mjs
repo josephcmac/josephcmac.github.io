@@ -52,10 +52,10 @@ ${existsSync(join(site, "assets/css/project.css")) ? '<link rel="stylesheet" hre
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="page-wrapper" style="max-width:min(1240px,100%);margin-inline:auto">
-<header class="site-header"><nav class="site-nav" aria-label="Site"><a class="nav-brand" href="../../">José Manuel Rodríguez Caballero</a></nav></header>
-<main class="content-container" id="main-content" style="max-width:100%">
-<article class="profile-card project-page"><h1>Rainproof</h1><div id="rainproof"></div></article>
+<div class="page-wrapper">
+<header class="site-header"><div class="site-bar"><a class="nav-brand" href="../../">José Manuel Rodríguez Caballero</a></div></header>
+<main class="content-container" id="main-content">
+<article><header class="article-header"><h1>Rainproof</h1></header><div id="rainproof"></div></article>
 </main>
 </div>
 <script src="app.js" defer></script>

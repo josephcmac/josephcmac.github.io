@@ -1,7 +1,9 @@
 (() => {
     'use strict';
 
-    function revealFragment(hash: string): { target: HTMLElement; summary: HTMLElement | null } | null {
+    /** Opens the section that a link leads into. Returns the place to scroll to, and what gets the focus: the row of
+     * the section, or the place itself if it is inside the section. */
+    function revealFragment(hash: string): { target: HTMLElement; focus: HTMLElement | null } | null {
         if (!hash || hash.length < 2) {
             return null;
         }
@@ -20,7 +22,13 @@
         }
 
         details.open = true;
-        return { target, summary: details.querySelector<HTMLElement>('summary') };
+        if (target === details) {
+            return { target, focus: details.querySelector<HTMLElement>('summary') };
+        }
+        if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) {
+            target.tabIndex = -1;
+        }
+        return { target, focus: target };
     }
 
     function followLocation(): void {
@@ -30,7 +38,7 @@
     followLocation();
     window.addEventListener('hashchange', followLocation);
 
-    document.querySelector('.site-nav')?.addEventListener('click', (event: Event) => {
+    document.addEventListener('click', (event: Event) => {
         if (!(event instanceof MouseEvent) || !(event.target instanceof Element)) {
             return;
         }
@@ -40,11 +48,10 @@
             return;
         }
 
-        const revealed = revealFragment(link.hash);
-        if (revealed?.summary) {
+        const focus = revealFragment(link.hash)?.focus;
+        if (focus) {
             // Let native fragment navigation update the URL before transferring focus.
-            const summary = revealed.summary;
-            window.requestAnimationFrame(() => summary.focus({ preventScroll: true }));
+            window.requestAnimationFrame(() => focus.focus({ preventScroll: true }));
         }
     });
 

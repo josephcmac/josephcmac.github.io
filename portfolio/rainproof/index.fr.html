@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Carte d'aperçu du site de José Manuel Rodríguez Caballero&nbsp;: statistique computationnelle et vérification formelle">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Conseil en mathématiques, en statistique et en ingénierie informatique, y compris la vérification formelle.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Rainproof | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="Un planificateur d'argent et de décisions qui s'exécute dans votre navigateur, avec des réponses que Lean 4 prouve sur votre propre ordinateur.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="Carte d'aperçu du site de José Manuel Rodríguez Caballero&nbsp;: statistique computationnelle et vérification formelle">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Conseil en mathématiques, en statistique et en ingénierie informatique, y compris la vérification formelle.">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/project.css">
@@ -139,14 +140,22 @@
 <body>
     <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper project-page-wrapper" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Navigation principale">
-                <div class="nav-settings">
-                    <a href="../../?lang=fr" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=fr" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navigation principale">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=fr#services">Services</a></li>
+                        <li><a href="../../?lang=fr#experience">Expérience</a></li>
+                        <li><a href="../../?lang=fr#portfolio" aria-current="true">Logiciels</a></li>
+                        <li><a href="../../?lang=fr#blog">Blog</a></li>
+                        <li><a href="../../?lang=fr#publications">Publications</a></li>
+                        <li><a href="../../?lang=fr#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Paramètres du site">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">Thème</label>
                         <select id="theme-select">
                             <option value="light">Clair</option>
@@ -154,12 +163,12 @@
                             <option value="system" selected>Système</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">Langue</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -170,25 +179,25 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card project-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="Fil d'Ariane">
                     <a href="../../?lang=fr#portfolio">&larr; Retour au portfolio</a>
                 </nav>
 
-                <header class="project-header">
-                    <p class="project-kicker">Portfolio de développement logiciel</p>
+                <header class="article-header">
                     <h1>Rainproof</h1>
-                    <p class="lead-text">
+                    <p class="article-meta">Portfolio de développement logiciel</p>
+                    <p class="lead">
                         Votre argent suffira-t-il&nbsp;? Indiquez ce qui rentre, ce qui sort et ce qui peut arriver, puis voyez.
                     </p>
                 </header>
 
                 <noscript>
-                    <p class="body-text">
+                    <p class="text">
                         Le planificateur a besoin de JavaScript. Le texte ci-dessous et les fichiers pour Lean, non.
                     </p>
                 </noscript>
@@ -201,8 +210,8 @@
                             <h2 class="section-title">Vérifiez les réponses sur votre ordinateur avec Lean 4</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 Cette page calcule ses réponses dans votre navigateur, en TypeScript. Vous n'avez pas à
                                     lui faire
                                 confiance. Le fichier qu'elle écrit contient tout ce qu'il faut à Lean&nbsp;: les
@@ -211,7 +220,7 @@
                                     réponse. Il
                                 n'importe rien. Lean vérifie chaque preuve sur votre ordinateur, et votre plan y reste.
                             </p>
-                            <ol class="project-steps">
+                            <ol>
                                 <li>
                                     Installez Lean, une seule fois. Son installateur s'appelle elan, et
                                     <a href="https://lean-lang.org/install/manual" rel="noreferrer">le projet Lean l'explique</a>.
@@ -305,12 +314,12 @@ The lative logic of the plan
 …</code></pre>
                                 </li>
                             </ol>
-                            <p class="body-text">
+                            <p>
                                 Sur un ordinateur portable, cela a pris environ une demi-minute et 1,6&nbsp;Go de
                                     mémoire. Un plan avec beaucoup de
                                 branches prend plus de temps.
                             </p>
-                            <p class="body-text">
+                            <p>
                                 <strong>Les fichiers d'autres personnes.</strong> Lean peut exécuter des programmes pendant qu'il vérifie un
                                 fichier. Si quelqu'un vous envoie un fichier de preuve, ouvrez-le d'abord sur l'écran
                                     «&nbsp;Preuve&nbsp;».
@@ -326,8 +335,8 @@ The lative logic of the plan
                             <h2 class="section-title">Un plan est un processus de décision markovien</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 À certains points d'un plan, c'est vous qui décidez, et à d'autres c'est le hasard. Cela
                                     fait du plan un
                                 processus de décision markovien avec un nombre fini d'étapes.
@@ -356,7 +365,7 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>La meilleure politique, par induction à rebours</h3>
-                            <p class="body-text">
+                            <p>
                                 Rainproof parcourt le plan depuis les fins jusqu'à aujourd'hui, et travaille avec des
                                     fractions exactes.
                                 Notons <var>V</var> ce que vaut un état&nbsp;:
@@ -366,8 +375,8 @@ The lative logic of the plan
                                 <var>V</var>(événement) = la moyenne de <var>V</var> sur les issues, selon leurs probabilités<br>
                                 <var>V</var>(choix) = le plus grand <var>V</var> parmi les options
                             </p>
-                            <p class="body-text">Vous pouvez demander quatre choses&nbsp;:</p>
-                            <ul class="project-list">
+                            <p>Vous pouvez demander quatre choses&nbsp;:</p>
+                            <ul>
                                 <li><strong>Le plus sûr&nbsp;:</strong> le plus d'argent à la fin dans le pire cas. Ici
                                     le hasard compte comme un adversaire&nbsp;: un événement vaut donc autant que sa
                                     pire issue.</li>
@@ -379,7 +388,7 @@ The lative logic of the plan
                                 <li><strong>Le moins risqué&nbsp;:</strong> la plus faible probabilité de manquer
                                     d'argent.</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 Les politiques qui ne respectent pas l'une de vos exigences ne comptent jamais. Lean
                                     prouve qu'une politique
                                 trouvée de cette façon est la meilleure. Le théorème
@@ -387,7 +396,7 @@ The lative logic of the plan
                                 avec vos nombres.
                             </p>
                             <h3>Un deuxième avis</h3>
-                            <p class="body-text">
+                            <p>
                                 L'écran «&nbsp;Mathématiques&nbsp;» énumère les états avec ce que vaut chacun. Il écrit aussi le processus
                                 dans le langage PRISM, pour
                                 <a href="https://www.stormchecker.org" rel="noreferrer">Storm</a>, un vérificateur de modèles que d'autres
@@ -403,8 +412,8 @@ The lative logic of the plan
                             <h2 class="section-title">La logique lative d'un plan</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
-                            <p class="body-text">
+                        <div class="section-content prose">
+                            <p>
                                 En logique lative, les parties d'une logique sont construites dans un ordre fixe,
                                     chacune à partir de celles
                                 qui la précèdent. Les signatures donnent des termes, les énoncés parlent des termes, et
@@ -455,7 +464,7 @@ The lative logic of the plan
                                 </table>
                             </div>
                             <h3>Ce que veulent dire les réponses</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li><strong>Quoi que vous choisissiez</strong> veut dire que l'énoncé est prouvé.</li>
                                 <li><strong>Avec les bons choix</strong> veut dire qu'il n'est pas prouvé que l'énoncé
                                     peut être faux.</li>
@@ -463,13 +472,13 @@ The lative logic of the plan
                                     «&nbsp;l'argent ne manque jamais&nbsp;». Pour Ana avec l'aide de sa tante, cela va
                                     jusqu'à 49,99&nbsp;€, et pas un centime de plus.</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 Quand des choix se ressemblent pour vous, la logique a une règle de plus, la disjonction
                                     des cas&nbsp;: ce qui est prouvé
                                 pour chaque façon de les décider est prouvé.
                             </p>
                             <h3>Les plans faits à plusieurs</h3>
-                            <p class="body-text">
+                            <p>
                                 Ana travaille en indépendant, et laisse à sa tante le soin de dire ce qui se passe si le
                                     client ne paie pas.
                                 Cette partie est une extrémité ouverte, une variable de la logique. La logique dit
@@ -483,12 +492,12 @@ The lative logic of the plan
                                 «&nbsp;Mathématiques&nbsp;» dresse la liste pour n'importe quelle partie de votre plan.
                             </p>
                             <h3>Références</h3>
-                            <p class="reference-block">
+                            <p>
                                 [1] P. Eklund, U. Höhle et J. Kortelainen, <cite>The fundamentals of lative
                                     logic</cite>.
                                 Diapositives, 35th Linz Seminar on Fuzzy Set Theory, Linz, février 2014.
                             </p>
-                            <p class="reference-block">
+                            <p>
                                 [2] P. Eklund et J. Kortelainen, <cite>Two approaches to System-of-Systems from Lative
                                 Logic point of view</cite>. Procedia Computer Science 119 (2017), 16–21.
                                 <a href="https://doi.org/10.1016/j.procs.2017.11.155" rel="noreferrer">doi:10.1016/j.procs.2017.11.155</a>
@@ -501,14 +510,14 @@ The lative logic of the plan
                             <h2 class="section-title">Ce qui est prouvé, et ce qui ne l'est pas</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <h3>Prouvé en Lean, pour tous les plans</h3>
-                            <p class="body-text">
+                            <p>
                                 Ces théorèmes portent sur les définitions de Rainproof en Lean, et tous sont dans les
                                     fichiers
                                 ci-dessus.
                             </p>
-                            <ul class="project-list">
+                            <ul>
                                 <li>Chaque réponse veut dire ce qu'elle dit. Par exemple, la réponse est que l'argent ne
                                     manque jamais exactement quand il reste égal ou supérieur à votre minimum chaque
                                     jour de chaque branche.</li>
@@ -520,7 +529,7 @@ The lative logic of the plan
                                 <li>Un plan enregistré puis rouvert est le même plan.</li>
                             </ul>
                             <h3>Testé, mais pas prouvé</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>Que le TypeScript de cette page fait la même chose que ces définitions. Il a été
                                     comparé au programme d'origine, qui les exécute, sur des milliers de plans tirés au
                                     hasard, et il n'y a eu aucune différence.</li>
@@ -530,7 +539,7 @@ The lative logic of the plan
                                     propose «&nbsp;Montrez-moi&nbsp;».</li>
                             </ul>
                             <h3>À vous de vous en assurer</h3>
-                            <ul class="project-list">
+                            <ul>
                                 <li>Que vos nombres soient vrais, et que la vie suive votre plan. Rainproof ne donne pas
                                     de conseil financier.</li>
                             </ul>
@@ -542,7 +551,7 @@ The lative logic of the plan
                             <h2 class="section-title">Comment c'est construit</h2>
                             <span class="section-indicator" aria-hidden="true"></span>
                         </summary>
-                        <div class="section-content">
+                        <div class="section-content prose">
                             <p class="lead-text">
                                 Dessinez votre argent et vos projets comme un arbre&nbsp;: ce que vous pouvez choisir, et ce qui
                                     peut
@@ -550,14 +559,14 @@ The lative logic of the plan
                                     fichier
                                 avec lequel Lean 4 prouve les réponses sur votre propre ordinateur.
                             </p>
-                            <ul class="project-meta" role="list" aria-label="Ce qui le compose">
+                            <ul class="inline-list" role="list" aria-label="Ce qui le compose">
                                 <li>TypeScript</li>
                                 <li>Lean 4</li>
                                 <li>Processus de décision markovien</li>
                                 <li>Logique lative</li>
                                 <li>S'exécute dans votre navigateur, sans serveur</li>
                             </ul>
-                            <p class="body-text">
+                            <p>
                                 Le Rainproof d'origine est un programme en Lean&nbsp;4 qui répond à sa page depuis votre
                                     propre
                                 ordinateur. Cette version n'a pas un tel programme. Ses réponses sont calculées par la
@@ -596,12 +605,12 @@ The lative logic of the plan
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="body-text">
+                            <p>
                                 Il manque une chose ici&nbsp;: l'original peut demander de nouveaux taux de change à la
                                     Banque centrale
                                 européenne. Cette page a ceux d'un seul jour, et vous pouvez en saisir d'autres.
                             </p>
-                            <div class="pub-links">
+                            <div class="links">
                                 <a href="https://github.com/josephcmac/josephcmac.github.io/tree/main/portfolio/rainproof/source" rel="noreferrer">Code source</a>
                                 <a href="LICENSE">Licence&nbsp;: Apache 2.0</a>
                                 <a href="THIRD-PARTY.txt">Licences des bibliothèques</a>
@@ -617,14 +626,18 @@ The lative logic of the plan
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · Hébergé sur <a href="https://josephcmac.github.io/">josephcmac.github.io</a> · <a href="../../terms/index.fr.html">Conditions d’utilisation</a></p>
-            <a href="#top" class="back-to-top">Retour en haut &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Hébergé sur</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Conseil en mathématiques, en statistique et en ingénierie informatique, y compris la vérification formelle.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=fr#contact">Contact</a></li>
+                <li><a href="../../terms/index.fr.html">Conditions d'utilisation</a></li>
+                <li><a href="#top">Retour en haut &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
     <script src="app.js" defer></script>
     <script src="../../assets/js/sections.js" defer></script>
-    <script src="../../assets/js/brownian.js" defer></script>
     <script src="../../assets/js/i18n.js"></script>
 </body>
 </html>

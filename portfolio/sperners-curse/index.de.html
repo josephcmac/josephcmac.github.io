@@ -19,13 +19,13 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Vorschaukarte der Website von José Manuel Rodríguez Caballero: Computergestützte Statistik &amp; Formale Verifikation">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Beratung in Mathematik, Statistik und Informatik, einschließlich formaler Verifikation.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sperners Fluch | José Manuel Rodríguez Caballero">
     <meta name="twitter:description" content="Ein Kombinatorikspiel für zwei Personen über Triangulierungen, Farben und unvermeidbare Regenbogendreiecke.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
-    <meta name="twitter:image:alt" content="Vorschaukarte der Website von José Manuel Rodríguez Caballero: Computergestützte Statistik &amp; Formale Verifikation">
-    <meta name="theme-color" content="#040d1a">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Beratung in Mathematik, Statistik und Informatik, einschließlich formaler Verifikation.">
+    <meta name="theme-color" content="#ffffff">
 
     <script>
         (() => {
@@ -65,7 +65,7 @@
             function applyTheme() {
                 const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
                 document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
             }
 
             applyTheme();
@@ -120,6 +120,7 @@
         })();
     </script>
 
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="game.css">
@@ -138,14 +139,22 @@
 <body>
     <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
-    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
-
-    <div class="page-wrapper game-page-wrapper" id="top">
+    <div class="page-wrapper" id="top">
         <header class="site-header">
-            <nav class="site-nav" aria-label="Hauptnavigation">
-                <div class="nav-settings">
-                    <a href="../../?lang=de" class="nav-brand">José Caballero</a>
-                    <div class="theme-picker is-pending" id="theme-picker">
+            <div class="site-bar">
+                <a href="../../?lang=de" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Hauptnavigation">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=de#services">Leistungen</a></li>
+                        <li><a href="../../?lang=de#experience">Erfahrung</a></li>
+                        <li><a href="../../?lang=de#portfolio" aria-current="true">Software</a></li>
+                        <li><a href="../../?lang=de#blog">Blog</a></li>
+                        <li><a href="../../?lang=de#publications">Veröffentlichungen</a></li>
+                        <li><a href="../../?lang=de#contact">Kontakt</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Website-Einstellungen">
+                    <div class="setting is-pending" id="theme-picker">
                         <label for="theme-select">Design</label>
                         <select id="theme-select">
                             <option value="light">Hell</option>
@@ -153,12 +162,12 @@
                             <option value="system" selected>System</option>
                         </select>
                     </div>
-                    <div class="theme-picker is-pending" id="language-picker">
+                    <div class="setting is-pending" id="language-picker">
                         <label for="language-select">Sprache</label>
                         <select id="language-select">
-                            <option value="en-GB">English (UK)</option>
-                            <option value="pt-PT">Português</option>
-                            <option value="fr-FR">Français</option>
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
                             <option value="es-ES" lang="es-ES">Español</option>
                             <option value="it-IT" lang="it-IT">Italiano</option>
                             <option value="de-DE" lang="de-DE">Deutsch</option>
@@ -169,28 +178,28 @@
                         </select>
                     </div>
                 </div>
-            </nav>
+            </div>
         </header>
 
         <main id="main-content" class="content-container" tabindex="-1">
-            <article class="profile-card game-page">
+            <article>
                 <nav class="article-breadcrumb" aria-label="Navigationspfad">
                     <a href="../../?lang=de">&larr; Zurück zur Startseite</a>
                 </nav>
 
                 <noscript>
-                    <p class="body-text">
+                    <p class="text">
                         Sperners Fluch benötigt JavaScript, um das Spielfeld zu zeichnen und das Spiel auszuführen. Bitte aktivieren Sie JavaScript oder kehren Sie zur <a href="../../?lang=de">Startseite</a> zurück.
                     </p>
                 </noscript>
 
-                <header class="game-header">
-                    <p class="games-kicker">Kombinatorisches Spiel für zwei Personen</p>
+                <header class="article-header">
                     <h1>Sperners Fluch</h1>
-                    <p class="lead-text">
+                    <p class="article-meta">Kombinatorisches Spiel für zwei Personen</p>
+                    <p class="lead">
                         Unterteilen Sie ein Dreieck, färben Sie seine Eckpunkte und versuchen Sie, keinen Regenbogen zu vervollständigen. Jede vollständige Färbung muss ein Rot-Grün-Blau-Dreieck enthalten, daher kann das Spiel nur auf eine Weise enden: Jemand erhält den Fluch.
                     </p>
-                    <ul class="game-meta" role="list" aria-label="Spieleigenschaften">
+                    <ul class="inline-list" role="list" aria-label="Spieleigenschaften">
                         <li>Mensch gegen Computer</li>
                         <li>Lokal, am selben Gerät</li>
                         <li>Keine Unentschieden</li>
@@ -199,7 +208,7 @@
 
                 <div class="game-layout">
                     <section class="game-board-panel" aria-labelledby="board-heading">
-                        <h2 id="board-heading" class="sr-only">Spielfeld</h2>
+                        <h2 id="board-heading" class="visually-hidden">Spielfeld</h2>
 
                         <div class="game-status-bar">
                             <div class="turn-indicator" id="turn-indicator" role="status" aria-live="polite">
@@ -241,7 +250,7 @@
                             </ul>
                         </div>
 
-                        <div class="game-announcer sr-only" id="game-announcer" role="status" aria-live="polite"></div>
+                        <div class="game-announcer visually-hidden" id="game-announcer" role="status" aria-live="polite"></div>
 
                         <div class="result-banner" id="result-banner" role="alert" hidden>
                             <strong id="result-title">Spiel vorbei</strong>
@@ -250,7 +259,7 @@
                     </section>
 
                     <aside class="game-controls-panel" aria-labelledby="controls-heading">
-                        <h2 id="controls-heading" class="subsection-title controls-heading">Spielaufbau</h2>
+                        <h2 id="controls-heading" class="controls-heading">Spielaufbau</h2>
 
                         <form id="setup-form" class="setup-form">
                             <label class="control-field">
@@ -293,10 +302,10 @@
                             </p>
 
                             <div class="button-row">
-                                <button type="button" class="game-button game-button-primary" id="new-game">Neues Spiel</button>
-                                <button type="button" class="game-button" id="new-board">Neues zufälliges Spielfeld</button>
-                                <button type="button" class="game-button" id="reset-board">Gleiches Spielfeld zurücksetzen</button>
-                                <button type="button" class="game-button" id="undo-button">Zug rückgängig</button>
+                                <button type="button" class="button-plain button-strong" id="new-game">Neues Spiel</button>
+                                <button type="button" class="button-plain" id="new-board">Neues zufälliges Spielfeld</button>
+                                <button type="button" class="button-plain" id="reset-board">Gleiches Spielfeld zurücksetzen</button>
+                                <button type="button" class="button-plain" id="undo-button">Zug rückgängig</button>
                             </div>
                         </form>
 
@@ -321,57 +330,62 @@
                     </aside>
                 </div>
 
-                <details id="rules" class="content-section game-rules">
+                <details id="rules" class="content-section">
                     <summary class="section-toggle">
                         <h2 class="section-title">Regeln &amp; Spernersches Lemma</h2>
                         <span class="section-indicator" aria-hidden="true"></span>
                     </summary>
-                    <div class="section-content">
-                        <h3 class="rules-subheading">Das Spielfeld</h3>
-                        <p class="body-text">
+                    <div class="section-content prose">
+                        <h3>Das Spielfeld</h3>
+                        <p>
                             Das äußere Dreieck hat drei festgelegte Eckpunkte, in Rot, Grün und Blau. Das Innere ist in eine zufällige gültige Triangulierung unterteilt: Elementardreiecke überdecken das äußere Dreieck genau, und zwei Dreiecke treffen sich nur in einem gemeinsamen Eckpunkt oder einer vollständigen gemeinsamen Kante.
                         </p>
 
-                        <h3 class="rules-subheading">Färberegeln</h3>
-                        <ul class="rules-list">
+                        <h3>Färberegeln</h3>
+                        <ul>
                             <li>Ein Eckpunkt auf der Rot-Grün-Kante darf nur Rot oder Grün erhalten; die blaue Eckfarbe ist dort verboten. Für die beiden anderen Randkanten gilt dasselbe.</li>
                             <li>Ein innerer Eckpunkt darf Rot, Grün oder Blau erhalten.</li>
                             <li>Sobald ein Eckpunkt eine Farbe hat, kann er nicht mehr umgefärbt werden.</li>
                         </ul>
 
-                        <h3 class="rules-subheading">Züge und Niederlage</h3>
-                        <p class="body-text">
+                        <h3>Züge und Niederlage</h3>
+                        <p>
                             Die Spielenden wechseln sich ab. Wählen Sie in Ihrem Zug einen ungefärbten Eckpunkt und geben Sie ihm eine zulässige Farbe. Vervollständigt Ihr Zug ein <strong>Regenbogendreieck</strong> – ein Elementardreieck, dessen drei Eckpunkte drei verschiedene Farben haben –, verlieren Sie sofort. Die vervollständigten Regenbogendreiecke werden am Spielende hervorgehoben.
                         </p>
 
-                        <h3 class="rules-subheading">Warum ein Unentschieden unmöglich ist</h3>
-                        <p class="body-text">
+                        <h3>Warum ein Unentschieden unmöglich ist</h3>
+                        <p>
                             Eine vollständige Färbung, die die Randregeln erfüllt, ist eine <strong>Spernersche Färbung</strong>. Das Spernersche Lemma besagt, dass jede solche Färbung eine ungerade Anzahl panchromatischer Dreiecke enthält, also mindestens eines. Die endgültige Färbung kann daher keinen Regenbogen vermeiden: Ein Unentschieden ist mathematisch unmöglich.
                         </p>
-                        <p class="body-text">
+                        <p>
                             Eine hilfreiche Art, das Lemma zu sehen: Wählen Sie ein Farbpaar, etwa Rot–Grün, und zählen Sie die Rot-Grün-Kanten. Die äußere Seite Rot–Grün enthält eine ungerade Anzahl von Rand-Rot-Grün-Kanten, die beiden anderen äußeren Seiten keine. Jede Randkante gehört zu einem Elementardreieck, und jede innere Rot-Grün-Kante wird von zwei Dreiecken geteilt; die Gesamtzahl der Dreieck-Kanten-Zugehörigkeiten mit Rot-Grün-Kanten ist also ungerade. Ein Dreieck hat genau dann eine ungerade Anzahl Rot-Grün-Kanten, wenn es ein Regenbogendreieck ist. Daher ist die Anzahl der Regenbogendreiecke ungerade.
                         </p>
 
-                        <h3 class="rules-subheading">Strategiehinweise</h3>
-                        <p class="body-text">
+                        <h3>Strategiehinweise</h3>
+                        <p>
                             Der taktische Gegner spielt nie einen sofort verlierenden Zug, wenn ein sicherer Zug existiert, und bevorzugt Züge, die Ihnen weniger sichere Antworten lassen. Der strategische Gegner nutzt zeitlich begrenzte Vorausschau, um Sie in eine Lage zu zwingen, in der jeder zulässige Zug ein Regenbogendreieck vervollständigt.
                         </p>
 
-                        <p class="rules-references">
+                        <p>
                             Weiterführende Literatur: <a href="https://en.wikipedia.org/wiki/Sperner%27s_lemma" rel="noreferrer">Spernersches Lemma auf Wikipedia</a> und <a href="https://mathworld.wolfram.com/SpernersLemma.html" rel="noreferrer">Spernersches Lemma auf MathWorld</a>.
                         </p>
                     </div>
                 </details>
 
-                <nav class="article-footer-nav game-footer-nav" aria-label="Spielnavigation">
+                <nav class="article-footer-nav" aria-label="Spielnavigation">
                     <a href="../../?lang=de">Zurück zur Startseite &rarr;</a>
                 </nav>
             </article>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>Gehostet bei</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
-            <a href="#top" class="back-to-top">Nach oben &uarr;</a>
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Gehostet bei</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Beratung in Mathematik, Statistik und Informatik, einschließlich formaler Verifikation.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=de#contact">Kontakt</a></li>
+                <li><a href="../../terms/index.de.html">Nutzungsbedingungen</a></li>
+                <li><a href="#top">Nach oben &uarr;</a></li>
+            </ul>
         </footer>
     </div>
 
@@ -381,7 +395,6 @@
     <script src="ai.js" defer></script>
     <script src="ui.js" defer></script>
     <script src="../../assets/js/sections.js" defer></script>
-    <script src="../../assets/js/brownian.js" defer></script>
     <script src="../../assets/js/i18n.js"></script>
 </body>
 </html>
