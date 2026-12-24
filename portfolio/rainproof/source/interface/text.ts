@@ -8,7 +8,7 @@ import hebrew from "./text.he.json";
 import arabic from "./text.ar.json";
 import chinese from "./text.zh.json";
 import japanese from "./text.ja.json";
-import { decimalSign, grouped, moneyIn, moneyParts, percentSuffix } from "./numbers.ts";
+import { decimalSign, grouped, moneyIn, moneyParts, percentSuffix, typedDecimalIn } from "./numbers.ts";
 
 type Words = typeof english;
 /** Each translation has to have every key of the English words, or this does not compile. */
@@ -67,8 +67,7 @@ export const decimal = (number: string): string => number.replace(".", decimalSi
 /** What a visitor types in a number field, as the document holds it. In languages with a decimal comma, such as
  * Portuguese and French, the decimal sign may be a comma. In the others a comma stays, and is then a mistake that is
  * explained. */
-export const typedDecimal = (typed: string): string =>
-  decimalSign(locale) === "," ? typed.replaceAll(",", ".") : typed;
+export const typedDecimal = (typed: string): string => typedDecimalIn(typed, locale);
 
 /** A number of a document in a field that shows it: with a comma where the language has one. */
 export const shownDecimal = (value: string): string => (decimalSign(locale) === "," ? value.replaceAll(".", ",") : value);

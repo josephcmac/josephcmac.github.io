@@ -553,7 +553,7 @@
   "errors": {
     "missing": "Compili questo campo.",
     "offline": "Questa pagina non è riuscita a calcolare la risposta. La ricarichi. I piani salvati ci sono ancora.",
-    "not-money": "«{found}» non è un importo. Lo scriva così: 1100 o 1100,50, senza spazi né punti.",
+    "not-money": "⟦en⟧ “{found}” is not an amount. Write it like 1100 or 1100.50.",
     "not-a-date": "Scelga una data.",
     "not-a-percentage": "«{found}» non è una percentuale. Lo scriva così: 12 o 4,25.",
     "not-a-rate": "Deve essere un numero maggiore di zero, per esempio 1,0690.",

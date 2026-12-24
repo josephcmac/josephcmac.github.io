@@ -100,7 +100,8 @@ export function Month({ work, ready, onContinue }: Props) {
                   <TextField
                     name="opening"
                     label={text.month.opening}
-                    kind="decimal"
+                    kind="money"
+                    currency={plan.home}
                     sign={signOf(plan.home)}
                     value={opening}
                     onChange={(value) => {

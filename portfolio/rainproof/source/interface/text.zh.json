@@ -553,7 +553,7 @@
   "errors": {
     "missing": "请填写此项。",
     "offline": "本页面无法算出结果。请重新加载。您保存的计划仍然保留。",
-    "not-money": "“{found}”不是金额。请按 1100 或 1100.50 的格式填写，不要包含空格或逗号。",
+    "not-money": "⟦en⟧ “{found}” is not an amount. Write it like 1100 or 1100.50.",
     "not-a-date": "请选择日期。",
     "not-a-percentage": "“{found}”不是百分比。请按 12 或 4.25 的格式填写。",
     "not-a-rate": "此处必须为大于零的数字，例如 1.0690。",

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { missing, root } from "./original.mjs";
 import { calendarFile } from "../interface/calendar.ts";
+import { moneyIn, typedAmount, typedDecimalIn } from "../interface/numbers.ts";
 import { applyFix } from "../interface/fixes.ts";
 import { begin, change, pause, redo, undo } from "../interface/history.ts";
 import { layOut } from "../interface/layout.ts";
@@ -528,4 +529,87 @@ test("a plan has income when income, help or a loan that is not owed comes in, a
   assert.equal(edit.hasIncome(work.plan), true, "a loan that brings money in counts");
   const helped = edit.addItem(work, [], edit.newItem(work.plan, [], "help", today));
   assert.equal(edit.hasIncome(helped.plan), true);
+});
+
+// What a visitor types in a field of money, and what the engine is given. A thing that is not clearly an amount is kept
+// as it was typed, so that the page explains it. It must never silently become another amount.
+test("an amount typed the usual way is read as the engine reads it, and anything else is kept as typed", () => {
+  const cases = [
+    // English, in pounds
+    ["1,100", "en-GB", "GBP", "1100"],
+    ["£1,100.50", "en-GB", "GBP", "1100.50"],
+    ["1 100", "en-GB", "GBP", "1100"],
+    ["1,100,000", "en-GB", "GBP", "1100000"],
+    ["1'100", "en-GB", "CHF", "1100"],
+    ["1,10", "en-GB", "GBP", "1,10"],
+    ["1.100,50", "en-GB", "GBP", "1.100,50"],
+    ["10 50", "en-GB", "GBP", "10 50"],
+    ["$1100", "en-GB", "EUR", "$1100"],
+    ["1,1000", "en-GB", "GBP", "1,1000"],
+    ["1 100,50", "en-GB", "GBP", "1 100,50"],
+    ["--5", "en-GB", "GBP", "--5"],
+    ["a lot", "en-GB", "GBP", "a lot"],
+    ["", "en-GB", "GBP", ""],
+    ["1 100 ", "en-GB", "GBP", "1100"],
+    ["1,100 1", "en-GB", "GBP", "1,100 1"],
+    // A minus sign before or after the currency sign, or as the minus of mathematics
+    ["-€100", "en-GB", "EUR", "-100"],
+    ["€-100", "en-GB", "EUR", "-100"],
+    ["−100", "en-GB", "EUR", "-100"],
+    ["€1100", "en-GB", "EUR", "1100"],
+    ["EUR 100", "en-GB", "EUR", "100"],
+    ["100 EUR", "en-GB", "EUR", "100"],
+    ["-$100", "en-GB", "USD", "-100"],
+    // Portuguese, in euros, with a decimal comma
+    ["1.100", "pt-PT", "EUR", "1100"],
+    ["1.100,50", "pt-PT", "EUR", "1100.50"],
+    ["1100,50", "pt-PT", "EUR", "1100.50"],
+    ["1100.50", "pt-PT", "EUR", "1100.50"],
+    ["1100 €", "pt-PT", "EUR", "1100"],
+    ["1.10", "pt-PT", "EUR", "1.10"],
+    ["1,5", "pt-PT", "EUR", "1.5"],
+    ["1.10.0", "pt-PT", "EUR", "1.10.0"],
+    ["1,100.50", "pt-PT", "EUR", "1,100.50"],
+    // German, in euros
+    ["1.100", "de-DE", "EUR", "1100"],
+    ["1.100,50", "de-DE", "EUR", "1100.50"],
+    ["1100 €", "de-DE", "EUR", "1100"],
+    // French, with a space of any kind for the thousands
+    ["1 100,50", "fr-FR", "EUR", "1100.50"],
+    ["1\u00a0100,50", "fr-FR", "EUR", "1100.50"],
+    ["1\u202f100,50", "fr-FR", "EUR", "1100.50"],
+    // Other digits, and Japanese
+    ["١١٠٠", "ar", "EUR", "1100"],
+    ["１１００", "ja-JP", "JPY", "1100"],
+    // The Arabic signs for thousands and for decimals
+    ["١٬١٠٠٫٥٠", "ar", "EUR", "1100.50"],
+    ["1٬10", "ar", "EUR", "1٬10"],
+    // Nobody writes thousands with a zero in front: these are fractions, and must not become 500 or 100
+    ["0.500", "pt-PT", "EUR", "0.500"],
+    ["0,100", "en-GB", "EUR", "0,100"],
+    // A damaged currency code is no reason to stop
+    ["1,100", "en-GB", "ZZ", "1100"],
+    ["1,100", "en-GB", "EU", "1100"],
+  ];
+  for (const [typed, locale, currency, engine] of cases) {
+    assert.equal(typedAmount(typed, locale, currency), engine, `${JSON.stringify(typed)} in ${locale}, ${currency}`);
+  }
+});
+
+test("every amount is read back from the way that the page itself writes it", () => {
+  const places = ["en-GB", "pt-PT", "fr-FR", "es-ES", "it-IT", "de-DE", "he-IL", "ar", "zh-CN", "ja-JP"];
+  for (const locale of places) {
+    for (const currency of ["EUR", "GBP", "USD", "JPY", "CHF", "BRL"]) {
+      for (const amount of ["0", "-5", "1100", "1100.50", "-1100.50", "12345.6", "1234567.89"]) {
+        const shown = moneyIn(locale, amount, currency).replace(/[\u2066\u2069]/g, "");
+        assert.equal(typedAmount(shown, locale, currency), amount, `${shown} in ${locale}`);
+      }
+    }
+  }
+});
+
+test("a rate such as 1.069 in German stays 1.069", () => {
+  assert.equal(typedDecimalIn("1.069", "de-DE"), "1.069");
+  assert.equal(typedDecimalIn("1,069", "de-DE"), "1.069");
+  assert.equal(typedDecimalIn("1.069", "en-GB"), "1.069");
 });

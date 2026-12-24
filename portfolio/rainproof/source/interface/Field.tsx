@@ -1,6 +1,7 @@
 import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 import { type Bank, type Range, type Work, isOld, rangeOf } from "./plan";
-import { currencies, currencyName, fill, shownDecimal, signOf, text, today, typedDecimal, word } from "./text";
+import { typedAmount } from "./numbers";
+import { currencies, currencyName, fill, locale, shownDecimal, signOf, text, today, typedDecimal, word } from "./text";
 
 /** What is wrong with one field, if anything. `asked` is for a person who pressed a button that needs the field. */
 export type Complaint = { field: string; message: string; missing: boolean; asked?: boolean } | null;
@@ -68,14 +69,26 @@ export function Fold({ open, children }: { open: boolean; children: ReactNode })
 type Typed = Common & {
   value: string;
   onChange: (value: string) => void;
-  kind?: "text" | "decimal" | "whole" | "date" | undefined;
+  kind?: "text" | "decimal" | "whole" | "date" | "money" | undefined;
+  /** The currency of a money field, in which the typed amount is read. Its `sign` must be the same currency. */
+  currency?: string | undefined;
   /** The sign of a currency, shown where the language puts it. */
   sign?: ReturnType<typeof signOf> | undefined;
   min?: string | undefined;
   max?: string | undefined;
 };
 
-export function TextField({ value, onChange, kind = "text", sign, min, max, ...common }: Typed) {
+export function TextField({ value, onChange, kind = "text", currency = "", sign, min, max, ...common }: Typed) {
+  // What the person types in a money field, kept as it is while it has the keyboard: the dot of a half-typed 1.100 must
+  // not turn into a comma. It is shown only while it still means the amount of the plan, so that an undo is seen at once.
+  const [draft, setDraft] = useState<string | null>(null);
+  const money = kind === "money";
+  const shown =
+    money && draft !== null && typedAmount(draft, locale, currency) === value
+      ? draft
+      : kind === "decimal" || money
+        ? shownDecimal(value)
+        : value;
   return (
     <Frame {...common}>
       {(props) => (
@@ -84,12 +97,20 @@ export function TextField({ value, onChange, kind = "text", sign, min, max, ...c
           <input
             {...props}
             type={kind === "date" ? "date" : "text"}
-            inputMode={kind === "decimal" ? "decimal" : kind === "whole" ? "numeric" : "text"}
+            inputMode={kind === "decimal" || money ? "decimal" : kind === "whole" ? "numeric" : "text"}
             autoComplete="off"
-            value={kind === "decimal" ? shownDecimal(value) : value}
+            value={shown}
             min={min}
             max={max}
-            onChange={(e) => onChange(kind === "decimal" ? typedDecimal(e.target.value) : e.target.value)}
+            onBlur={() => setDraft(null)}
+            onChange={(e) => {
+              if (money) {
+                setDraft(e.target.value);
+                onChange(typedAmount(e.target.value, locale, currency));
+              } else {
+                onChange(kind === "decimal" ? typedDecimal(e.target.value) : e.target.value);
+              }
+            }}
           />
           {sign?.after && (
             <span className="after" aria-hidden="true">
@@ -243,7 +264,8 @@ export function BankFields({
     <TextField
       name={name}
       label={label}
-      kind="decimal"
+      kind={isMoney ? "money" : "decimal"}
+      currency={home}
       sign={isMoney ? signOf(home) : undefined}
       value={String(terms[name] ?? "")}
       onChange={(value) => onChange({ [name]: value })}

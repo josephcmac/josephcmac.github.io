@@ -553,7 +553,7 @@
   "errors": {
     "missing": "Preencha este campo.",
     "offline": "Esta página não conseguiu calcular a resposta. Volte a carregá-la. Os planos que guardou continuam lá.",
-    "not-money": "«{found}» não é um valor. Escreva-o como 1100 ou 1100,50, sem espaços nem pontos.",
+    "not-money": "⟦en⟧ “{found}” is not an amount. Write it like 1100 or 1100.50.",
     "not-a-date": "Escolha uma data.",
     "not-a-percentage": "«{found}» não é uma percentagem. Escreva-a como 12 ou 4,25.",
     "not-a-rate": "Tem de ser um número acima de zero, como 1,0690.",

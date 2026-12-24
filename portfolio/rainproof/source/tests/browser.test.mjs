@@ -1910,7 +1910,9 @@ for (const [language, suffix, money, typed] of [
         await on.getByRole("status").getByText(text.saving.saved).waitFor();
         assert.equal((await keptOn(on))[0].saved.plan.opening, "1100.50");
         assert.equal(await opening.inputValue(), typed);
+        // A dot is as good as a comma. The field shows the language's own sign once it is left.
         await opening.fill("1100.5");
+        await on.keyboard.press("Tab");
         assert.equal(await opening.inputValue(), typed.slice(0, -1));
         await fits("form");
         for (const name of ["compare", "month", "summary", "proof", "mathematics", "start"]) {
@@ -1930,5 +1932,44 @@ for (const [language, suffix, money, typed] of [
     }
   });
 }
+
+test("the page in English reads money as people write it", async () => {
+  const context = await newContext();
+  const on = await context.newPage();
+  on.setDefaultTimeout(5000);
+  await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
+  await on.goto(server.url);
+  try {
+    await on.getByRole("button", { name: "Start with where you stand today" }).click();
+    const form = on.locator(".form");
+    const money = form.getByLabel("Money in the bank on that day", { exact: true });
+    const ends = form.getByLabel("The plan ends on", { exact: true });
+    // Each change of another field starts a new step of undo, so the step before the typed amount is 500.
+    await ends.fill("2027-05-31");
+    await money.fill("500");
+    await ends.fill("2027-06-30");
+    await money.click();
+    await on.keyboard.press("Control+a");
+    await money.pressSequentially("1,100");
+    // While the field has the keyboard, it shows what was typed.
+    assert.equal(await money.inputValue(), "1,100");
+    await on.keyboard.press("Tab");
+    assert.equal(await money.inputValue(), "1100");
+    await on.waitForFunction(() =>
+      Object.keys(localStorage).some((key) => key.startsWith("rainproof:plan:") && localStorage.getItem(key).includes('"opening":"1100"')),
+    );
+    // Undo, from the field itself, shows the earlier value at once.
+    await money.click();
+    await on.keyboard.press("Control+z");
+    assert.equal(await money.inputValue(), "500");
+    // A sign of another currency is not taken away: the page explains it in the field.
+    await money.fill("$1100");
+    await on.keyboard.press("Tab");
+    await form.getByText("“$1100” is not an amount. Write it like 1100 or 1100.50.").waitFor();
+    assert.equal(await money.getAttribute("aria-invalid"), "true");
+  } finally {
+    await context.close();
+  }
+});
 
 test("nothing left the server of the tests", () => assert.deepEqual(outside, []));

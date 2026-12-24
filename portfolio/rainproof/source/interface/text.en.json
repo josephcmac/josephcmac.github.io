@@ -553,7 +553,7 @@
   "errors": {
     "missing": "Fill this in.",
     "offline": "This page could not work out the answer. Load it again. Your saved plans are still there.",
-    "not-money": "“{found}” is not an amount. Write it like 1100 or 1100.50, with no spaces or commas.",
+    "not-money": "“{found}” is not an amount. Write it like 1100 or 1100.50.",
     "not-a-date": "Choose a date.",
     "not-a-percentage": "“{found}” is not a percentage. Write it like 12 or 4.25.",
     "not-a-rate": "This must be a number above zero, like 1.0690.",

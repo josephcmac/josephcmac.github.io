@@ -350,7 +350,8 @@ function StartFields({ work, wrong, onEdit }: Props) {
       <TextField
         name="opening"
         label={text.forms.opening}
-        kind="decimal"
+        kind="money"
+        currency={plan.home}
         sign={signOf(plan.home)}
         value={plan.opening}
         onChange={set("opening")}
@@ -370,7 +371,8 @@ function StartFields({ work, wrong, onEdit }: Props) {
           <TextField
             name="floor"
             label={text.forms.floor}
-            kind="decimal"
+            kind="money"
+            currency={plan.home}
             sign={signOf(plan.home)}
             value={plan.floor}
             onChange={set("floor")}
@@ -496,7 +498,8 @@ function StartTax({ work, wrong, onEdit }: Pick<Props, "work" | "wrong" | "onEdi
             <TextField
               name="above"
               label={text.forms.bandAbove}
-              kind="decimal"
+              kind="money"
+              currency={home}
               sign={signOf(home)}
               value={band.above}
               onChange={(above) => setBand(n, { above }, `band/${n}/above`)}
@@ -553,7 +556,8 @@ function StartTax({ work, wrong, onEdit }: Pick<Props, "work" | "wrong" | "onEdi
             <TextField
               name="before"
               label={text.forms.taxBefore}
-              kind="decimal"
+              kind="money"
+              currency={home}
               sign={signOf(home)}
               value={year.before ?? ""}
               onChange={(before) => onEdit(changeTaxYear(work, { before }), "tax/before")}
@@ -587,7 +591,8 @@ function Accounts({ work, wrong, onEdit }: Pick<Props, "work" | "wrong" | "onEdi
           <TextField
             name="amount"
             label={text.fields.amount}
-            kind="decimal"
+            kind="money"
+            currency={account.currency}
             value={account.amount}
             onChange={(amount) => set(n, { amount }, `account/${n}`)}
             complaint={complaintAt(wrong, (p) => p.at === "account" && p.n === n)}
@@ -746,7 +751,13 @@ function OneRule({
   const typed = (
     name: string,
     label: string,
-    more: { kind?: "decimal" | "date"; hint?: string; sign?: ReturnType<typeof signOf>; optional?: boolean } = {},
+    more: {
+      kind?: "decimal" | "date" | "money";
+      currency?: string;
+      hint?: string;
+      sign?: ReturnType<typeof signOf>;
+      optional?: boolean;
+    } = {},
   ) => {
     const { optional, ...rest } = more;
     return (
@@ -810,7 +821,7 @@ function OneRule({
         </>
       ) : (
         <>
-          {typed("most", text.rules.most, { kind: "decimal" })}
+          {typed("most", text.rules.most, { kind: "money", currency: plan.home, sign: signOf(plan.home) })}
           {typed("who", text.rules.who, { optional: true })}
         </>
       )}

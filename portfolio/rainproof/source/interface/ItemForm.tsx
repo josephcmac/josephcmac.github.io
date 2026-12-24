@@ -66,7 +66,13 @@ export function ItemForm({
   const typed = (
     name: string,
     label: string,
-    more: { kind?: "decimal" | "date"; hint?: string; sign?: ReturnType<typeof signOf>; optional?: boolean } = {},
+    more: {
+      kind?: "decimal" | "date" | "money";
+      currency?: string;
+      hint?: string;
+      sign?: ReturnType<typeof signOf>;
+      optional?: boolean;
+    } = {},
   ) => {
     const { optional, ...rest } = more;
     const inPlan = name !== "first" && name !== "payBack";
@@ -84,7 +90,7 @@ export function ItemForm({
     );
   };
   const amount = (name: string, label: string, more: { hint?: string; optional?: boolean } = {}) =>
-    typed(name, label, { kind: "decimal", sign: signOf(currency), ...more });
+    typed(name, label, { kind: "money", currency, sign: signOf(currency), ...more });
   const percent = (name: string, label: string, optional = false) =>
     typed(name, label, { kind: "decimal", optional });
   const day = (name: string, label: string, more: { hint?: string; optional?: boolean } = {}) =>
@@ -201,7 +207,8 @@ export function ItemForm({
             <TextField
               name="amount"
               label={text.fields.amount}
-              kind="decimal"
+              kind="money"
+              currency={currency}
               sign={signOf(currency)}
               value={value("amount")}
               onChange={(v) => onChange({ amount: v, setUpFee: v })}

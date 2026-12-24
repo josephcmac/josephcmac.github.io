@@ -553,7 +553,7 @@
   "errors": {
     "missing": "Bitte ausfüllen.",
     "offline": "Diese Seite konnte die Antwort nicht berechnen. Laden Sie sie erneut. Ihre gespeicherten Pläne sind weiterhin vorhanden.",
-    "not-money": "„{found}“ ist kein Betrag. Schreiben Sie ihn etwa so: 1100 oder 1100,50, ohne Leerzeichen oder Punkte.",
+    "not-money": "⟦en⟧ “{found}” is not an amount. Write it like 1100 or 1100.50.",
     "not-a-date": "Wählen Sie ein Datum.",
     "not-a-percentage": "„{found}“ ist kein Prozentsatz. Schreiben Sie ihn etwa so: 12 oder 4,25.",
     "not-a-rate": "Dies muss eine Zahl größer als null sein, etwa 1,0690.",

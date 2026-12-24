@@ -13,6 +13,7 @@ const sizes = {
 const locales = [
   ["en-GB", "index.html", "1,100"],
   ["pt-PT", "index.pt.html", "1.100"],
+  ["pt-PT", "index.pt.html", "1.100,50"],
   ["de-DE", "index.de.html", "1.100"],
   ["fr-FR", "index.fr.html", "1 100,50"],
   ["en-GB", "index.html", "€1100"],
@@ -197,7 +198,8 @@ async function refuses(locale, file, value) {
   const { context, page } = await openPage({ locale }, file);
   try {
     await page.locator(".rainproof button.strong").click();
-    await page.locator(".form [name='opening']").fill(value);
+    // Key by key, because a field may rewrite an amount while it is only half typed.
+    await page.locator(".form [name='opening']").pressSequentially(value);
     await page.keyboard.press("Tab");
     await page.waitForTimeout(1500);
     return (await page.locator(".form [aria-invalid='true']").count()) > 0;
@@ -242,7 +244,7 @@ describe("Mira's plan, built by the shortest route", () => {
   test("the smallest text on the tree is 14 px or more on a phone", { todo: "Task 6" }, () => {
     assert.ok(phone.smallestTextPx >= 14, `smallest text on a phone is ${phone.smallestTextPx} px`);
   });
-  test("amounts written the usual way are accepted in every language", { todo: "Task 2" }, async () => {
+  test("amounts written the usual way are accepted in every language", async () => {
     const answers = await Promise.all(locales.map((one) => refuses(...one)));
     const refused = locales.filter((_, n) => answers[n]).map(([, file, value]) => `${value} (${file})`);
     assert.deepEqual(refused, [], `refused: ${refused.join(", ")}`);
