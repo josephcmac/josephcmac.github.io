@@ -22,8 +22,19 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `games/sperners-curse/` | Only redirects from the game's former address, so that old links work |
 | `terms/` | Terms and conditions of the site and its programs, in every language. When you change them, change all versions and the date at the top |
 | `sitemap.xml`, `robots.txt` | Search engine files |
+| `tools/version-marks.mjs` | Updates the version marks in the pages (see [Version marks](#version-marks)) |
 
 The `.ts` files are the sources of the `.js` files that the pages load. There is no compiler in the repository, so when you change a `.ts` file, make the same change in its `.js` file (or compile it with `tsc` and commit the output).
+
+## Version marks
+
+The pages load style sheets and scripts with a version mark, for example `style.css?v=0123456789`. Browsers keep files for some minutes, and without the mark they could combine a new page with an old style sheet. The mark is computed from the content of the file. **After you change any `.css` or `.js` file, or build Rainproof, run this and commit the pages that it updates:**
+
+```bash
+node tools/version-marks.mjs
+```
+
+With `--check` it changes nothing, and fails if a mark is missing or old. New pages can be written without marks: the script adds them. Fonts have no mark, so give a font file a new name when you change it.
 
 ## Design
 
