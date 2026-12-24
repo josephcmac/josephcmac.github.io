@@ -56,6 +56,15 @@ const openMore = (on) =>
     if (!fold.open) fold.querySelector("summary").click();
   });
 
+/** Opens the folds of the form that hide a button, such as "More kinds", so that the button can be pressed. */
+const openHidden = (on, name) =>
+  on.evaluate((name) => {
+    for (const fold of document.querySelectorAll(".form details:not([open])")) {
+      // The sign "+" in front of a button is not part of its name.
+      if ([...fold.querySelectorAll("button")].some((b) => b.textContent.includes(name))) fold.open = true;
+    }
+  }, name);
+
 /** The plans that the page keeps, the newest first. */
 const keptOn = (on) =>
   on.evaluate(() =>
@@ -144,7 +153,10 @@ describe("Ana's tree, from an empty screen", () => {
   const heading = (name, on = page) =>
     on.locator(".verdict").getByRole("heading", { name, exact: true }).waitFor();
   const form = () => page.locator(".form");
-  const press = (name) => form().getByRole("button", { name, exact: true }).click();
+  const press = async (name) => {
+    await openHidden(page, name);
+    await form().getByRole("button", { name, exact: true }).click();
+  };
   /** Types in a field. A radio button may have the same name as a field: "Option 1", for example. */
   const fill = (label, value, n = 0) =>
     form()
@@ -188,7 +200,7 @@ describe("Ana's tree, from an empty screen", () => {
   test("Ana's tree can be built from an empty screen", async () => {
     await page.getByRole("button", { name: "Make my plan", exact: true }).waitFor();
     await page.getByRole("button", { name: "Make my plan", exact: true }).click();
-    await heading(nothing);
+    await heading("Your answer will appear here.");
     await fill("The plan ends on", "2027-05-31");
     await fill("Money in the bank on that day", "1100");
     // Only the bank balance is in the plan, so there is still no answer to give.
@@ -205,7 +217,7 @@ describe("Ana's tree, from an empty screen", () => {
     await fill("What do you choose?", "How does Ana earn her living?");
     await fill("Option 1", "A steady job");
     await fill("Option 2", "Freelance work");
-    await press("Change A steady job");
+    await press("What happens then? A steady job");
     await press("Money in");
     await fill("What is it?", "Wages");
     await fill("How much?", "700");
@@ -227,10 +239,12 @@ describe("Ana's tree, from an empty screen", () => {
     assert.deepEqual(await shares(), ["50%", "50%"]);
     await fill("How likely?", "3", 0);
     await fill("Outcome 2", "The client does not pay");
-    await press("Change The client pays");
+    await press("What happens then? The client pays");
     await press("Money in");
     await fill("What is it?", "The client's payment");
     await fill("How much?", "3500");
+    // Paid once: a money in repeats every month unless the form says otherwise.
+    await form().getByRole("radio", { name: "Once", exact: true }).check();
     await form().getByLabel("In which currency?").selectOption("USD");
     await fill("How many USD for 1 EUR?", "1.0690");
     await fill("The bank keeps, in %", "1");
@@ -294,6 +308,49 @@ describe("Ana's tree, from an empty screen", () => {
     }
   });
 
+  test("the headline keeps still while the name of a bill is typed, and an empty amount is never good news", async () => {
+    const { own, on } = await fresh();
+    const form = on.locator(".form");
+    /** Everything that the headline says from now on, and what it said since the last time. */
+    const watch = () =>
+      on.evaluate(() => {
+        window.said = [];
+        let last;
+        const look = () => {
+          const now = document.querySelector(".verdict")?.innerText.replace(/\n+/g, " / ");
+          if (now !== undefined && now !== last) window.said.push((last = now));
+          requestAnimationFrame(look);
+        };
+        look();
+      });
+    const said = async () => {
+      // Longer than the engine needs to answer.
+      await on.waitForTimeout(600);
+      return on.evaluate(() => window.said.splice(0));
+    };
+    try {
+      await watch();
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      assert.deepEqual(await said(), ["Your answer will appear here. / First, fill in: Money in the bank on that day."]);
+      await field(on, "Money in the bank on that day").fill("1600");
+      await said();
+      await form.getByRole("button", { name: "Bill", exact: true }).click();
+      // Slower than the engine, so that it answers after every letter.
+      await field(on, "What is it?").pressSequentially("Rent", { delay: 250 });
+      assert.deepEqual(await said(), ["Your answer will appear here. / First, fill in: Bill, “How much?”."]);
+      await field(on, "How much?").fill("50");
+      await heading(safe, on);
+      await said();
+      await form.getByRole("button", { name: "Bill", exact: true }).click();
+      await field(on, "What is it?").pressSequentially("Phone", { delay: 250 });
+      const second = await said();
+      assert.equal(second.length, 1, second.join("\n"));
+      assert.match(second[0], /To update this, fill in: Bill, “How much\?”\.$/);
+    } finally {
+      await own.close();
+    }
+  });
+
   test("a plan that is opened never shows the answer of the plan before it", async () => {
     const own = await newContext();
     try {
@@ -305,6 +362,7 @@ describe("Ana's tree, from an empty screen", () => {
       await begin.click();
       await inForm.getByLabel("Money in the bank on that day", { exact: true }).fill("1600");
       await inForm.getByRole("button", { name: "Bill", exact: true }).click();
+      await inForm.getByRole("radio", { name: "Once", exact: true }).check();
       await inForm.getByLabel("How much?", { exact: true }).fill("650");
       await heading(safe, on);
       await visit("Your plans", on);
@@ -333,6 +391,98 @@ describe("Ana's tree, from an empty screen", () => {
     return { own, on };
   }
   const field = (on, label) => on.locator(".form").getByLabel(label, { exact: true }).and(on.locator(":not([type=radio])"));
+
+  test("a bill comes every month to the end of the plan, and a longer plan keeps it", async () => {
+    const { own, on } = await fresh();
+    try {
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await field(on, "The plan ends on").fill("2027-05-31");
+      await field(on, "Money in the bank on that day").fill("2100");
+      await on.locator(".form").getByRole("button", { name: "Bill", exact: true }).click();
+      await field(on, "What is it?").fill("Rent");
+      await field(on, "How much?").fill("500");
+      assert.equal(await field(on, "Until").inputValue(), "2027-05-31");
+      // Three rents fit in 2100. Six do not, and nobody has to remember to make the rent longer.
+      await heading(safe, on);
+      await on.locator(".form").getByRole("button", { name: "Done", exact: true }).click();
+      await field(on, "The plan ends on").fill("2027-08-31");
+      await on.locator(".verdict").getByText("You are €400.01 short on 1 July 2027.").waitFor();
+      const untils = async () => (await keptOn(on))[0].saved.plan.tree.items.map((i) => i.until);
+      await on.getByRole("status").getByText("Saved in this browser").waitFor();
+      assert.deepEqual(await untils(), ["2027-08-31"]);
+      // One Undo takes back the end of the plan and that of the rent.
+      await on.getByRole("button", { name: "Undo", exact: true }).click();
+      await heading(safe, on);
+      await on.getByRole("status").getByText("Saved in this browser").waitFor();
+      assert.deepEqual(await untils(), ["2027-05-31"]);
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("Enter in a field means Done, but not while a word is composed, and a bill leads to the next one", async () => {
+    const { own, on } = await fresh();
+    const form = on.locator(".form");
+    const press = (name) => form.getByRole("button", { name, exact: true }).click();
+    const title = (name) => form.getByRole("heading", { name, exact: true, level: 2 }).waitFor();
+    try {
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await field(on, "Money in the bank on that day").fill("2000");
+      await press("Bill");
+      await field(on, "What is it?").fill("Dentist");
+      // Someone who writes Japanese or Chinese confirms a word with Enter.
+      await field(on, "What is it?").evaluate((e) =>
+        e.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, isComposing: true })),
+      );
+      await title("Bill");
+      await field(on, "How much?").fill("80");
+      await form.getByRole("radio", { name: "Once", exact: true }).check();
+      // The next bill is paid once too. Money in comes every month, whatever the bill before it did.
+      await press("Bill");
+      assert.equal(await field(on, "What is it?").inputValue(), "");
+      assert.equal(await form.getByRole("radio", { name: "Once", exact: true }).isChecked(), true);
+      await field(on, "How much?").fill("20");
+      await press("Money in");
+      assert.equal(await form.getByRole("radio", { name: "Every month", exact: true }).isChecked(), true);
+      await field(on, "How much?").fill("300");
+      await on.keyboard.press("Enter");
+      await title("Where you stand");
+      assert.equal(await form.locator(".rows li").count(), 3);
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("a branch leads on to the next one that is empty, and the path leads back", async () => {
+    const { own, on } = await fresh();
+    const form = on.locator(".form");
+    const press = (name) => form.getByRole("button", { name, exact: true }).click();
+    const path = form.getByRole("navigation", { name: "Where you are" });
+    try {
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await field(on, "Money in the bank on that day").fill("2000");
+      await press("Add a choice of yours");
+      await field(on, "What do you choose?").fill("Where to live?");
+      assert.equal(await path.count(), 0);
+      await field(on, "Option 1").fill("Town");
+      await field(on, "Option 2").fill("Village");
+      await press("What happens then? Town");
+      await press("Bill");
+      await field(on, "How much?").fill("50");
+      await press("Go on with “Village”");
+      assert.equal(await path.locator("[aria-current]").innerText(), "Village");
+      // Town is not empty any more, and nobody is sent to the branch where they are.
+      assert.equal(await form.getByRole("button", { name: /^Go on with/ }).count(), 0);
+      await path.getByRole("button", { name: "Where to live?", exact: true }).click();
+      await form.getByRole("heading", { name: "A choice of yours", exact: true }).waitFor();
+      // A branch without a name is not called a choice.
+      await field(on, "Option 1").fill("");
+      await form.getByRole("button", { name: /^What happens then\?/ }).first().click();
+      assert.equal(await path.locator("[aria-current]").innerText(), "On this branch");
+    } finally {
+      await own.close();
+    }
+  });
 
   test("the box says what to add first, on an empty plan, and its button opens the first form", async () => {
     const { own, on } = await fresh();
@@ -1462,6 +1612,7 @@ describe("everyone can use the page", () => {
     terms: async (page) => {
       const form = page.locator(".form");
       await form.getByRole("button", { name: "Done" }).click();
+      await openHidden(page, "New overdraft or interest");
       await form.getByRole("button", { name: "New overdraft or interest" }).click();
       await form.getByLabel("Interest on savings a year, in %").fill("2");
       await settle(page);

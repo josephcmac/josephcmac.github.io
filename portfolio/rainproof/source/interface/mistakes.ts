@@ -1,6 +1,16 @@
 import type { Problem } from "./api";
 import type { Selected } from "./Form";
-import { type Place, type Plan, type Work, everyStretch, readPlace, sinceDay, stretchAt } from "./plan";
+import {
+  type Place,
+  type Plan,
+  type Turns,
+  type Work,
+  documentOf,
+  everyStretch,
+  readPlace,
+  sinceDay,
+  stretchAt,
+} from "./plan";
 import { decimal, fill, longDay, text, word } from "./text";
 
 /** What is wrong, in words. An empty field is not a mistake but something still to do. */
@@ -24,6 +34,36 @@ export function explain({ code, place, found }: Problem, where: Place | null, pl
 /** Whether a problem is only a field that is still empty, which is not a mistake yet. */
 export function isMissing(problem: Problem, plan: Plan): boolean {
   return explain(problem, readPlace(problem.place), plan) === text.errors.missing;
+}
+
+/** The value at a place that the engine named, such as "plan.tree.items[0].amount". */
+const valueAt = (work: Work, place: string): unknown =>
+  place.split(/[.[\]]+/).filter(Boolean).reduce<unknown>(
+    (at, name) => (typeof at === "object" && at !== null ? (at as Record<string, unknown>)[name] : undefined),
+    documentOf(work),
+  );
+
+/** How the engine names a stretch. */
+function placeOf(plan: Plan, turns: Turns): string {
+  return turns.reduce((path, turn, n) => {
+    const list = stretchAt(plan.tree, turns.slice(0, n))?.next.kind === "choice" ? "options" : "outcomes";
+    return `${path}.next.${list}[${turn}].tree`;
+  }, "plan.tree");
+}
+
+/** A field that the page can see is still empty, before the engine has said so. Without it, the headline would change
+ * back and forth with every letter that is typed. The one that the engine named last comes first. */
+export function stillEmpty(work: Work, last: Problem | null): Problem | null {
+  const { plan } = work;
+  if (last && isMissing(last, plan) && valueAt(work, last.place) === "") return last;
+  if (plan.start === "" || plan.stop === "") return null;
+  if (plan.opening === "") return { code: "not-money", place: "plan.opening", found: "" };
+  let found: Problem | null = null;
+  everyStretch(plan.tree, ({ items }, turns) => {
+    const n = items.findIndex((item) => item.amount === "");
+    if (n >= 0) found ??= { code: "not-money", place: `${placeOf(plan, turns)}.items[${n}].amount`, found: "" };
+  });
+  return found;
 }
 
 /** The form that has the field at a place. */
@@ -59,8 +99,8 @@ export function partOf(place: Place, { plan, ranges, alike }: Work): Selected {
   }
 }
 
-/** The name of a place, as the user knows it. */
-export function whereText(place: Place, plan: Plan): string {
+/** The name of a place, as the user knows it. In the form that is open, it keeps still while a name is typed. */
+export function whereText(place: Place, plan: Plan, isOpen = false): string {
   const fields: Record<string, string> = {
     ...text.fields,
     start: text.forms.start,
@@ -78,7 +118,7 @@ export function whereText(place: Place, plan: Plan): string {
   switch (place.at) {
     case "item": {
       const item = stretchAt(plan.tree, place.turns)?.items[place.item];
-      const name = item?.what || word(text.items, item?.kind ?? "");
+      const name = (!isOpen && item?.what) || word(text.items, item?.kind ?? "");
       return field ? fill(text.punctuation.field, { name, field }) : name;
     }
     case "quote": {
@@ -100,8 +140,9 @@ export function whereText(place: Place, plan: Plan): string {
       return text.forms.weight;
     case "next": {
       const next = stretchAt(plan.tree, place.turns)?.next;
-      const name = next && next.kind !== "stop" ? next.what : "";
-      return name || text.tree.title;
+      if (!next || next.kind === "stop") return text.tree.title;
+      if (isOpen) return next.kind === "choice" ? text.tree.choice : text.tree.event;
+      return next.what || text.tree.title;
     }
     default:
       return field ?? text.plan;

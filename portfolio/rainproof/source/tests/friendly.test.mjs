@@ -81,38 +81,44 @@ function meter(page, size) {
   };
   const press = (name) => click(form.getByRole("button", { name, exact: true }).first());
   const radio = (name) => click(form.getByLabel(name, { exact: true }).first());
-  /** Opens an option of a choice or an event, to build what happens in it. */
-  const change = (name) => click(form.getByRole("button", { name: `Change ${name}`, exact: true }));
+  /** Opens what happens after a choice or an event, from its option or outcome. */
+  const change = (name) => click(form.getByRole("button", { name: `What happens then? ${name}`, exact: true }));
 
-  /** Selects a part of the tree. If it is off the canvas, the whole tree is shown first. */
+  /** Measures the text of a part of the tree, as a person would see it. Nothing is pressed: the part is only read. */
   const spot = async (id) => {
     const inside = await page.evaluate((id) => {
       const canvas = document.querySelector(".canvas").getBoundingClientRect();
       const e = document.querySelector(`[data-spot="${id}"]`).getBoundingClientRect();
       return e.left >= canvas.left && e.right <= canvas.right && e.top >= canvas.top && e.bottom <= canvas.bottom;
     }, id);
-    if (!inside) {
-      count.outOfSight++;
-      await click(page.getByRole("button", { name: "Show the whole tree" }));
-    }
+    if (!inside) count.outOfSight++;
     const px = await page.evaluate((id) => {
       const e = document.querySelector(`[data-spot="${id}"]`);
       const zoom = new DOMMatrix(getComputedStyle(document.querySelector(".react-flow__viewport")).transform).a;
       return +(parseFloat(getComputedStyle(e).fontSize) * zoom).toFixed(1);
     }, id);
     count.treePx.push(px);
-    await click(page.locator(`[data-spot="${id}"]`));
   };
 
-  /** One bill or money in. `monthly` repeats it, and `until` is the last month of the repeats. */
-  const bill = async ({ kind, what, amount, day, monthly, until }) => {
-    await press(kind);
+  /** The fields of one bill or money in. Bills and money in repeat every month unless `once` says otherwise, and
+   * `until` is the last month of the repeats. */
+  const entry = async ({ what, amount, day, once, until }) => {
     await type("what", what);
     await type("amount", amount);
-    if (monthly) await radio("Every month");
+    if (once) await radio("Once");
     if (day) await type("day", day);
     if (until) await type("until", until);
+  };
+  /** One bill or money in, from the form of its stretch, and then Done. */
+  const bill = async (item) => {
+    await press(item.kind);
+    await entry(item);
     await press("Done");
+  };
+  /** One bill or money in, from the form of the item before it: "+ Bill" or "+ Money in". */
+  const plus = async (item) => {
+    await press(item.kind);
+    await entry(item);
   };
   const summary = () => ({
     clicks: count.clicks,
@@ -125,16 +131,16 @@ function meter(page, size) {
     outOfSight: count.outOfSight,
     smallestTextPx: count.treePx.length ? Math.min(...count.treePx) : null,
   });
-  return { click, type, press, radio, change, spot, bill, count, summary, markBuilt: () => (count.building = count.alarms) };
+  return { click, type, press, radio, change, spot, bill, plus, entry, count, summary, markBuilt: () => (count.building = count.alarms) };
 }
 
 /** The route: Mira's plan, by the shortest way that the page allows. Every step is one click or one field. */
 async function buildMirasPlan(m, page) {
-  // An empty plan that ends on 31 August 2027, with 1600 in the bank and a bill that repeats every month.
+  // An empty plan that ends on 31 August 2027, with 1600 in the bank, and a bill: every month, to the end of the plan.
   await m.click(page.locator(".rainproof button.strong"));
   await m.type("stop", "2027-08-31");
   await m.type("opening", "1600");
-  await m.bill({ kind: "Bill", what: "Rent and food", amount: "650", monthly: true });
+  await m.bill({ kind: "Bill", what: "Rent and food", amount: "650" });
 
   // A choice, "How does Mira earn money?", with two options.
   await m.press("Add a choice of yours");
@@ -142,11 +148,14 @@ async function buildMirasPlan(m, page) {
   await m.type("label", "Market stall", 0);
   await m.type("label", "Job in a shop", 1);
 
-  // In the market stall: a bill, money in every month, a bill, and an event: is the summer rainy?
+  // In the market stall: a bill paid once, and from its form another one, which is then paid once too, and money in,
+  // which comes every month. Then an event: is the summer rainy?
   await m.change("Market stall");
-  await m.bill({ kind: "Bill", what: "Stall", amount: "380", day: "2027-03-02" });
-  await m.bill({ kind: "Money in", what: "Sales", amount: "850", day: "2027-03-28", monthly: true, until: "2027-05-31" });
-  await m.bill({ kind: "Bill", what: "Licence", amount: "400", day: "2027-07-10" });
+  await m.press("Bill");
+  await m.entry({ what: "Stall", amount: "380", day: "2027-03-02", once: true });
+  await m.plus({ kind: "Bill", what: "Licence", amount: "400", day: "2027-07-10" });
+  await m.plus({ kind: "Money in", what: "Sales", amount: "850", day: "2027-03-28", until: "2027-05-31" });
+  await m.press("Done");
   await m.press("Add something that can happen");
   await m.type("what", "Is the summer rainy?");
   await m.type("day", "2027-06-01");
@@ -154,16 +163,20 @@ async function buildMirasPlan(m, page) {
   await m.type("label", "Dry", 1);
   await m.type("weight", "3", 1);
   await m.change("Rainy");
-  await m.bill({ kind: "Money in", what: "Sales", amount: "100", day: "2027-06-28", monthly: true });
+  await m.press("Money in");
+  await m.entry({ what: "Sales", amount: "100", day: "2027-06-28" });
   await m.spot("n0");
-  await m.change("Dry");
-  await m.bill({ kind: "Money in", what: "Sales", amount: "850", day: "2027-06-28", monthly: true });
+  await m.press("Go on with “Dry”");
+  await m.press("Money in");
+  await m.entry({ what: "Sales", amount: "850", day: "2027-06-28" });
   await m.spot("n");
 
-  // In the job in a shop: wages every month.
-  await m.change("Job in a shop");
-  await m.bill({ kind: "Money in", what: "Wages", amount: "720", day: "2027-04-28", monthly: true });
+  // In the job in a shop: wages every month. The path leads back to the choice.
+  await m.press("Go on with “Job in a shop”");
+  await m.press("Money in");
+  await m.entry({ what: "Wages", amount: "720", day: "2027-04-28" });
   await m.spot("n");
+  await m.click(page.locator(".form nav").getByRole("button", { name: "How does Mira earn money?", exact: true }));
   m.markBuilt();
 }
 
@@ -231,7 +244,7 @@ describe("Mira's plan, built by the shortest route", () => {
   test("the first useful button is above 700 px on a phone", () => {
     assert.ok(phone.firstButton < 700, `first useful button is ${phone.firstButton} px down, want under 700`);
   });
-  test("Mira's plan takes 20 clicks or fewer", { todo: "Task 5" }, () => {
+  test("Mira's plan takes 20 clicks or fewer", () => {
     assert.ok(Math.max(desktop.clicks, phone.clicks) <= 20, both("clicks", "clicks"));
   });
   test("no headline reports a fault while the plan is being typed", () => {

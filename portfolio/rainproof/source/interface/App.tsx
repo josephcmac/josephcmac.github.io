@@ -21,7 +21,7 @@ import { Compare } from "./Compare";
 import { applyFix } from "./fixes";
 import { Form, type Selected, type Wrong } from "./Form";
 import { type History, begin, change, pause, redo, undo } from "./history";
-import { explain, isMissing, partOf, whereText } from "./mistakes";
+import { explain, isMissing, partOf, stillEmpty, whereText } from "./mistakes";
 import { Mathematics } from "./Mathematics";
 import { Month } from "./Month";
 import {
@@ -125,7 +125,8 @@ export function App() {
   }, [work]);
 
   const isAnswered = answered?.work === work;
-  const wrongNow = problem?.work === work ? problem.problem : null;
+  const wrongNow =
+    problem?.work === work ? problem.problem : isAnswered ? null : stillEmpty(work, problem?.problem ?? null);
   const stale = !isAnswered;
   const showing = shown?.work === work ? shown.shown : null;
   const shownTurns = showing?.money?.turns ?? showing?.rules?.turns ?? null;
@@ -196,6 +197,7 @@ export function App() {
   const begins = (now: Work) => {
     asking.current?.abort();
     setAnswered(null);
+    setProblem(null);
     setHistory(begin(now));
   };
   /** Opens another plan. The one on the screen is saved first. */
@@ -306,7 +308,7 @@ export function App() {
         {missing ? (
           <Waiting
             before={answered && !isEmpty(answered.work.plan) ? answered : null}
-            where={place ? whereText(place, work.plan) : text.plan}
+            where={place ? whereText(place, work.plan, isOpen(place)) : text.plan}
             onGo={place && !isOpen(place) ? () => goTo(place, unfilled) : null}
           />
         ) : wrongNow && message ? (
@@ -324,7 +326,7 @@ export function App() {
             answer={answered.answer}
             {...(on === "tree" && showButton ? { showMe: showButton } : {})}
           />
-        ) : answered ? (
+        ) : answered && !isEmpty(answered.work.plan) ? (
           // Lean is still working: the last answer stays on the screen, faded, until there is something new.
           <div className="fading">
             <Verdict plan={answered.work.plan} answer={answered.answer} />

@@ -73,6 +73,8 @@ export type Work = {
   /** Groups of choices that the user cannot tell apart, by their numbers. The functions here keep their days, their
    * options and their picks the same. */
   alike: number[][];
+  /** While the end of the plan is changed: the end and the tree before that, and the tree as it is now. Not saved. */
+  ends?: { stop: string; tree: Stretch; now: Stretch };
 };
 
 export const newWork = (plan: Plan, name = ""): Work => ({
@@ -441,7 +443,7 @@ export function newItem(plan: Plan, turns: Turns, kind: string, today: string): 
   switch (kind) {
     case "income":
     case "bill":
-      return { ...item, amount: "" };
+      return { ...item, amount: "", until: plan.stop };
     case "help":
       return { ...item, who: "", amount: "" };
     case "loan":
@@ -548,9 +550,49 @@ export function setRange(work: Work, range: Range, there = true): Work {
   return { ...work, ranges: work.ranges.map((r, n) => (n === old ? range : r)) };
 }
 
+/** Every repeat that ends on `from` ends on `to` instead, in this stretch and all after it. */
+function untilMoved(s: Stretch, from: string, to: string): Stretch {
+  const items = s.items.map((item) => (item.until === from ? { ...item, until: to } : item));
+  const next: Next =
+    s.next.kind === "stop"
+      ? s.next
+      : s.next.kind === "choice"
+        ? { ...s.next, options: s.next.options.map((o) => ({ ...o, tree: untilMoved(o.tree, from, to) })) }
+        : { ...s.next, outcomes: s.next.outcomes.map((o) => ({ ...o, tree: untilMoved(o.tree, from, to) })) };
+  return { ...s, items, next };
+}
+
+/** When the end of the plan changes, the repeats that ended on the old end follow it. Someone who types or steps through
+ * a date passes other days on the way, and none at all. So as long as nothing else in the tree changes, the repeats are
+ * worked out from how things were before, and one that ends on a day in passing is not taken along. */
+function movedRepeats(work: Work, stop: string): Work {
+  const { tree } = work.plan;
+  const from = work.ends?.now === tree ? work.ends : { stop: work.plan.stop || work.ends?.stop || "", tree };
+  const now = stop === "" || from.stop === "" ? from.tree : untilMoved(from.tree, from.stop, stop);
+  return { ...work, plan: { ...work.plan, tree: now }, ends: { stop: from.stop, tree: from.tree, now } };
+}
+
 export function changePlan(work: Work, fields: Partial<Plan>): Work {
-  const changed = { ...work, plan: { ...work.plan, ...fields } };
+  const moved = typeof fields.stop === "string" ? movedRepeats(work, fields.stop) : work;
+  const changed = { ...moved, plan: { ...moved.plan, ...fields } };
   return "home" in fields || "accounts" in fields ? withQuotes(changed) : changed;
+}
+
+/** The branch to go on to from `turns`: the next one in the tree, from top to bottom, that has no items and nothing
+ * after it. If none comes after, the first one before it. Never the given one. Null if there is none. */
+export function nextEmpty(plan: Plan, turns: Turns): Turns | null {
+  const after: Turns[] = [];
+  const before: Turns[] = [];
+  let passed = false;
+  everyStretch(plan.tree, (s, t) => {
+    if (key(t) === key(turns)) {
+      passed = true;
+      return;
+    }
+    if (t.length === 0 || s.items.length > 0 || s.next.kind !== "stop") return;
+    (passed ? after : before).push(t);
+  });
+  return after[0] ?? before[0] ?? null;
 }
 
 export const changeQuote = (work: Work, currency: string, fields: Partial<Quote>): Work =>

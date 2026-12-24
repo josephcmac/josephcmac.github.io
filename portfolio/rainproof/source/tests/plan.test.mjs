@@ -639,3 +639,81 @@ test("a chance is a share to a tenth, and at the edges it says under or over", (
   assert.deepEqual(shareOf("1/5000"), { percent: "0.1", side: "under" });
   assert.deepEqual(shareOf("1999/2000"), { percent: "99.9", side: "over" });
 });
+
+// The quicker entry: repeats follow the end of the plan, and the next branch to go on to.
+const rentWork = (stop = "2027-08-31") => {
+  const work = edit.newWork(edit.emptyPlan(today, stop, "EUR"));
+  const rent = { ...edit.newItem(work.plan, [], "bill", today), what: "Rent", amount: "650" };
+  return edit.addItem(work, [], rent);
+};
+const untilsOf = (work) => {
+  const found = [];
+  edit.everyStretch(work.plan.tree, (s) => s.items.forEach((i) => found.push(i.until)));
+  return found;
+};
+
+test("a new bill or money in repeats every month to the end of the plan, and a once one has no end", () => {
+  const plan = edit.emptyPlan(today, "2027-08-31", "EUR");
+  assert.equal(edit.newItem(plan, [], "bill", today).until, "2027-08-31");
+  assert.equal(edit.newItem(plan, [], "income", today).until, "2027-08-31");
+  assert.equal(edit.newItem(plan, [], "time", today).until, "2027-08-31");
+  assert.equal(edit.newItem(plan, [], "help", today).until, undefined);
+});
+
+test("a longer plan keeps the rent of the new months, and a shorter one stops it", () => {
+  assert.deepEqual(untilsOf(edit.changePlan(rentWork(), { stop: "2027-10-31" })), ["2027-10-31"]);
+  assert.deepEqual(untilsOf(edit.changePlan(rentWork(), { stop: "2027-05-31" })), ["2027-05-31"]);
+});
+
+test("the repeats follow the end through an empty date, as a date is typed bit by bit", () => {
+  const emptied = edit.changePlan(rentWork(), { stop: "" });
+  assert.deepEqual(untilsOf(emptied), ["2027-08-31"], "nothing moves while the date is empty");
+  assert.deepEqual(untilsOf(edit.changePlan(emptied, { stop: "2027-11-30" })), ["2027-11-30"]);
+});
+
+test("an item that ends on another day stays where it is", () => {
+  let work = rentWork();
+  const other = { ...edit.newItem(work.plan, [], "bill", today), what: "Gym", amount: "30", until: "2027-06-30" };
+  work = edit.addItem(work, [], other);
+  assert.deepEqual(untilsOf(edit.changePlan(work, { stop: "2027-10-31" })), ["2027-10-31", "2027-06-30"]);
+});
+
+test("a repeat that ends on a day that the end only passes is not taken along", () => {
+  const work = rentWork("2027-12-31");
+  const course = { ...edit.newItem(work.plan, [], "bill", today), what: "Course", amount: "90", until: "2027-06-30" };
+  let now = edit.addItem(work, [], course);
+  for (const stop of ["2027-06-30", "", "2028-06-30", "2028-12-31"]) now = edit.changePlan(now, { stop });
+  assert.deepEqual(untilsOf(now), ["2028-12-31", "2027-06-30"]);
+  // Something else is changed while the end is empty: the rent still follows.
+  now = edit.changeItem(edit.changePlan(now, { stop: "" }), [], 1, { amount: "95" });
+  assert.deepEqual(untilsOf(edit.changePlan(now, { stop: "2029-01-31" })), ["2029-01-31", "2027-06-30"]);
+  // It is not a part of the plan that is saved.
+  assert.ok(!JSON.stringify(edit.documentOf(now)).includes("ends"));
+});
+
+test("the repeats in every branch follow the end, and so do the time items", () => {
+  let work = rentWork();
+  work = edit.branchOut(work, [], "choice", ["Stall", "Shop"]);
+  const sales = { ...edit.newItem(work.plan, [0], "income", today), what: "Sales", amount: "850" };
+  work = edit.addItem(work, [0], sales);
+  const use = { ...edit.newItem(work.plan, [1], "time", today), what: "Teaching", perWeek: "4" };
+  work = edit.addItem(work, [1], use);
+  const moved = edit.changePlan(work, { stop: "2027-10-31" });
+  assert.deepEqual(untilsOf(moved), ["2027-10-31", "2027-10-31", "2027-10-31"]);
+  assert.equal(moved.plan.stop, "2027-10-31");
+});
+
+test("the next branch to go on to is the next empty one below, then the one above, and never the same", () => {
+  let work = edit.newWork(edit.emptyPlan(today, "2027-08-31", "EUR"));
+  work = edit.branchOut(work, [], "choice", ["A", "B"]);
+  work = edit.addBranch(work, [], "C");
+  const bill = (w, turns) => edit.addItem(w, turns, { ...edit.newItem(w.plan, turns, "bill", today), what: "X", amount: "1" });
+  work = bill(work, [0]);
+  assert.deepEqual(edit.nextEmpty(work.plan, [0]), [1]);
+  assert.deepEqual(edit.nextEmpty(work.plan, [1]), [2]);
+  assert.deepEqual(edit.nextEmpty(work.plan, [2]), [1], "none below: the first one above");
+  work = bill(work, [2]);
+  assert.deepEqual(edit.nextEmpty(work.plan, [0]), [1]);
+  assert.equal(edit.nextEmpty(bill(work, [1]).plan, [0]), null, "every branch has an item, so none is left");
+  assert.equal(edit.nextEmpty(work.plan, [1]), null, "the only empty branch is the given one, so none");
+});

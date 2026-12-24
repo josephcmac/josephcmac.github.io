@@ -64,6 +64,16 @@
   :is(button, input, select, summary, a, .plot, .across, pre):focus-visible { outline: 3px solid var(--electric-cyan); outline-offset: 2px; }
   a { display: inline-block; min-height: 1.5rem; }
   .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  /* The buttons of the group that adds an item keep their row. */
+  .group { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; }
+  /* Where the form is. It wraps, and a long name never widens the page. */
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; min-inline-size: 0; }
+  .path > * { max-inline-size: 100%; overflow-wrap: anywhere; font-size: 0.875rem; }
+  .path button { min-height: 1.75rem; padding: 0.125rem 0; text-align: start; text-decoration: underline; text-underline-offset: 0.2em; }
+  .path .sep::before { content: "›"; }
+  :dir(rtl) .path .sep::before { content: "‹"; }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }
+  .folds { display: grid; gap: 0.625rem; }
   .form > header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
   .form > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; border-top: 1px solid var(--panel-border); padding-top: 0.75rem; }
   .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }

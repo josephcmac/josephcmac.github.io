@@ -1,4 +1,12 @@
-import { type CSSProperties, type ReactNode, type RefObject, useEffect, useRef } from "react";
+import {
+  type CSSProperties,
+  Fragment,
+  type KeyboardEvent as ReactKeyboard,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+} from "react";
 import {
   BankFields,
   type Complaint,
@@ -20,6 +28,7 @@ import { ReferenceRate, useReference } from "./Reference";
 import {
   type Band,
   type Item,
+  type Next,
   type Place,
   type Plan,
   type Quote,
@@ -52,6 +61,7 @@ import {
   loansAt,
   moveBranch,
   newItem,
+  nextEmpty,
   pick,
   rangeOf,
   removeBranches,
@@ -132,14 +142,13 @@ export function Form(props: Props) {
         <h2 id="form-title" tabIndex={-1} ref={heading}>
           {title}
         </h2>
-        <button
-          type="button"
-          className="plain"
-          onClick={() => onSelect(isItem ? { turns, part: "stretch" } : null)}
-        >
-          {isItem ? text.actions.done : text.actions.close}
-        </button>
+        {!isItem && (
+          <button type="button" className="plain" onClick={() => onSelect(null)}>
+            {text.actions.close}
+          </button>
+        )}
       </header>
+      <Path work={work} selected={selected} onSelect={onSelect} />
       {isItem ? (
         <OneItem {...props} item={isItem} n={item} />
       ) : part === "next" ? (
@@ -150,6 +159,58 @@ export function Form(props: Props) {
     </section>
   );
 }
+
+/** A step of the path: a button that opens a form, or the form that is open now. */
+type Step = { text: string; to?: Selected; current?: boolean };
+
+/** The name of a choice or event, as the tree shows it. */
+const nameOfNext = (next: Next | undefined): string =>
+  next?.kind === "choice"
+    ? next.what || text.tree.choice
+    : next?.kind === "event"
+      ? next.what || text.tree.event
+      : "";
+
+/** Where the form is: each choice or event above it, and the branch that was taken at it. Not shown on the first
+ * choice, which has nothing above it. */
+function Path({ work, selected, onSelect }: Pick<Props, "work" | "selected" | "onSelect">) {
+  const { turns, part, item } = selected;
+  const { tree } = work.plan;
+  if (turns.length === 0) return null;
+  const steps: Step[] = [];
+  turns.forEach((_, d) => {
+    const before = turns.slice(0, d);
+    const here = turns.slice(0, d + 1);
+    steps.push({ text: nameOfNext(stretchAt(tree, before)?.next), to: { turns: before, part: "next" } });
+    steps.push({ text: branchName(tree, here), to: { turns: here, part: "stretch" } });
+  });
+  if (part === "next") {
+    steps.push({ text: nameOfNext(stretchAt(tree, turns)?.next), current: true });
+  } else if (item === undefined) {
+    steps[steps.length - 1] = { text: steps[steps.length - 1]?.text ?? "", current: true };
+  }
+  return (
+    <nav aria-label={text.forms.path} className="path">
+      {steps.map((step, n) => (
+        // The place in the path is the only name that a step has.
+        <Fragment key={n}>
+          {n > 0 && <span className="sep" aria-hidden="true" />}
+          {step.current || !step.to ? (
+            <span aria-current="step">{step.text}</span>
+          ) : (
+            <button type="button" className="plain" onClick={() => onSelect(step.to ?? null)}>
+              {step.text}
+            </button>
+          )}
+        </Fragment>
+      ))}
+    </nav>
+  );
+}
+
+/** The label of the branch at a place, or the title of its form if it has none yet. */
+const branchName = (tree: Plan["tree"], turns: Turns): string =>
+  branchAt(tree, turns)?.label || text.forms.branchTitle;
 
 function complaintAt(wrong: Wrong, here: (place: Place) => boolean): Complaint {
   return wrong && here(wrong.place)
@@ -173,8 +234,25 @@ function OneItem({
   const { plan } = work;
   const quote = wrong?.place.at === "quote" ? plan.quotes[wrong.place.n] : undefined;
   const tag = `${turns.join(".")}/${n}`;
+  const stretch = stretchAt(plan.tree, turns);
+  const goOn = turns.length > 0 ? nextEmpty(plan, turns) : null;
+  /** Adds an item after this one, and opens it. After a bill that is paid once, the next bill is too. */
+  const addAfter = (kind: string) => {
+    const fresh = newItem(plan, turns, kind, today());
+    const { until: _, ...once } = fresh;
+    onEdit(addItem(work, turns, kind === item.kind && item.until === undefined ? once : fresh));
+    onSelect({ turns, part: "stretch", item: stretch?.items.length ?? 0 }, true);
+  };
+  /** Enter in a text or date field means Done. Not while a word is being composed, and not with a key held. */
+  const enter = (e: ReactKeyboard<HTMLDivElement>) => {
+    const field = e.target as HTMLInputElement;
+    if (e.key !== "Enter" || e.nativeEvent.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (field.tagName !== "INPUT" || (field.type !== "text" && field.type !== "date")) return;
+    e.preventDefault();
+    onSelect({ turns, part: "stretch" });
+  };
   return (
-    <>
+    <div className="item" onKeyDown={enter}>
       <ItemForm
         key={tag}
         work={work}
@@ -199,9 +277,29 @@ function OneItem({
         }
       />
       <div className="buttons">
+        <button type="button" className="strong" onClick={() => onSelect({ turns, part: "stretch" })}>
+          {text.actions.done}
+        </button>
+        <span role="group" aria-label={text.forms.add} className="group">
+          {["bill", "income"].map((kind) => (
+            <button key={kind} type="button" className="small" onClick={() => addAfter(kind)}>
+              <span aria-hidden="true">+ </span>
+              {itemKind(kind)}
+            </button>
+          ))}
+        </span>
+        {goOn && (
+          <button
+            type="button"
+            className="small"
+            onClick={() => onSelect({ turns: goOn, part: "stretch" }, true)}
+          >
+            {fill(text.forms.goOn, { name: branchName(plan.tree, goOn) })}
+          </button>
+        )}
         <button
           type="button"
-          className="danger"
+          className="small danger"
           onClick={() => {
             onEdit(removeItem(work, turns, n));
             onSelect({ turns, part: "stretch" });
@@ -210,7 +308,7 @@ function OneItem({
           {text.actions.remove}
         </button>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -228,9 +326,11 @@ function StretchForm(props: Props) {
     onEdit(addItem(work, turns, newItem(plan, turns, kind, today())));
     onSelect({ turns, part: "stretch", item: items.length }, true);
   };
-  const kinds = ["income", "bill", "help", "loan", "time", "bank"];
-  if (loansAt(plan, turns).length > 0) kinds.push("loan-rate", "repay-early");
-  if (plan.quotes.length > 0) kinds.push("exchange");
+  const kinds = ["income", "bill", "help", "loan"];
+  const more = ["time", "bank"];
+  if (loansAt(plan, turns).length > 0) more.push("loan-rate", "repay-early");
+  if (plan.quotes.length > 0) more.push("exchange");
+  const goOn = first ? null : nextEmpty(plan, turns);
   const branch = (kind: "choice" | "event") => {
     const label = kind === "choice" ? text.forms.optionLabel : text.forms.outcomeLabel;
     onEdit(branchOut(work, turns, kind, [fill(label, { n: 1 }), fill(label, { n: 2 })]));
@@ -270,8 +370,18 @@ function StretchForm(props: Props) {
             </button>
           ))}
         </div>
+        <details>
+          <summary>{text.forms.moreKinds}</summary>
+          <div className="buttons" role="group" aria-label={text.forms.add}>
+            {more.map((kind) => (
+              <button key={kind} type="button" className="small" onClick={() => add(kind)}>
+                <span aria-hidden="true">+ </span>
+                {itemKind(kind)}
+              </button>
+            ))}
+          </div>
+        </details>
       </section>
-      {first && <StartRules work={work} wrong={wrong} onEdit={onEdit} />}
       <section aria-labelledby="after-title">
         <h3 id="after-title">{text.forms.after}</h3>
         {next.kind === "stop" ? (
@@ -302,6 +412,14 @@ function StretchForm(props: Props) {
         </div>
         {next.kind !== "stop" && <small>{text.forms.before}</small>}
       </section>
+      {goOn && (
+        <div className="buttons">
+          <button type="button" className="small" onClick={() => onSelect({ turns: goOn, part: "stretch" }, true)}>
+            {fill(text.forms.goOn, { name: branchName(plan.tree, goOn) })}
+          </button>
+        </div>
+      )}
+      {first && <StartFolds work={work} wrong={wrong} onEdit={onEdit} />}
     </>
   );
 }
@@ -324,8 +442,6 @@ function StartFields({ work, wrong, onEdit }: Props) {
   const complaint = complaintAt(wrong, (p) => p.at === "plan");
   const set = (name: keyof Plan) => (value: string) =>
     onEdit(changePlan(work, { [name]: value }), `plan/${name}`);
-  const inside = ["quote", "account", "range"].includes(wrong?.place.at ?? "");
-  const reference = useReference(plan.home, plan.quotes.length > 0);
   return (
     <div className="fields">
       <div className="pair">
@@ -365,6 +481,22 @@ function StartFields({ work, wrong, onEdit }: Props) {
         onChange={set("home")}
         complaint={complaint}
       />
+    </div>
+  );
+}
+
+/** The folds at the end of the first form: the bank, the tax, the rest of the start, and the must-haves. */
+function StartFolds({ work, wrong, onEdit }: Pick<Props, "work" | "wrong" | "onEdit">) {
+  const { plan } = work;
+  const complaint = complaintAt(wrong, (p) => p.at === "plan");
+  const set = (name: keyof Plan) => (value: string) =>
+    onEdit(changePlan(work, { [name]: value }), `plan/${name}`);
+  const inside = ["quote", "account", "range"].includes(wrong?.place.at ?? "");
+  const reference = useReference(plan.home, plan.quotes.length > 0);
+  return (
+    <div className="folds">
+      <StartBank work={work} wrong={wrong} onEdit={onEdit} />
+      <StartTax work={work} wrong={wrong} onEdit={onEdit} />
       <Fold open={inside || complaint?.field === "floor"}>
         <summary>{text.forms.advanced}</summary>
         <div className="fields">
@@ -431,8 +563,7 @@ function StartFields({ work, wrong, onEdit }: Props) {
           ))}
         </div>
       </Fold>
-      <StartBank work={work} wrong={wrong} onEdit={onEdit} />
-      <StartTax work={work} wrong={wrong} onEdit={onEdit} />
+      <StartRules work={work} wrong={wrong} onEdit={onEdit} />
     </div>
   );
 }
