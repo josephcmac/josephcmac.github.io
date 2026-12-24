@@ -46,6 +46,16 @@ async function newContext(options = {}, origin = server.origin) {
 /** A picture of the whole page. It is no check, so a busy computer may take its time over it. */
 const picture = (on, name) => on.screenshot({ path: join(shots, `${name}.png`), fullPage: true, timeout: 30_000 });
 
+/** The text of every cell of every row, one by one. A table of checks is a grid, whose rows have no tabs in them. */
+const cellsOf = (rows) =>
+  rows.evaluateAll((all) => all.map((row) => [...row.querySelectorAll("th, td")].map((cell) => cell.innerText.trim())));
+
+/** Opens the fold of the chart "More on this chart", unless it is open already. */
+const openMore = (on) =>
+  on.locator(".chart details", { hasText: "More on this chart" }).evaluate((fold) => {
+    if (!fold.open) fold.querySelector("summary").click();
+  });
+
 /** The plans that the page keeps, the newest first. */
 const keptOn = (on) =>
   on.evaluate(() =>
@@ -445,9 +455,9 @@ describe("Ana's tree, from an empty screen", () => {
 
   onceBuilt("with the choice open, the screen has both answers", async () => {
     await checks();
-    const rows = await page.locator(".checks tbody tr").allInnerTexts();
+    const rows = await cellsOf(page.locator(".checks tbody tr"));
     assert.deepEqual(
-      rows.map((r) => r.split("\t").map((cell) => cell.trim())),
+      rows,
       [
         ["The money never runs out", "✕ No", "✓ Yes"],
         ["Safe to spend today", "€400.01 short", "€599.99"],
@@ -545,6 +555,9 @@ describe("Ana's tree, from an empty screen", () => {
   });
 
   onceBuilt("the chart draws random runs, and says that they are not a proof", async () => {
+    // The random runs are not shown at the start, so the fold is opened and everything is shown.
+    await openMore(page);
+    await page.locator(".chart").getByRole("button", { name: "Show everything" }).click();
     await page.locator(".chart").getByText(/^500 random runs of your plan/).waitFor();
     const seen = await page.locator(".runs path").evaluateAll((all) =>
       all.map((e) => Number(getComputedStyle(e).opacity)),
@@ -554,6 +567,8 @@ describe("Ana's tree, from an empty screen", () => {
 
   onceBuilt("each part of the chart can be hidden and shown, and stays so", async () => {
     const chart = page.locator(".chart");
+    await openMore(page);
+    await chart.getByRole("button", { name: "Show everything" }).click();
     const box = (name) => chart.getByRole("checkbox", { name });
     const top = () => chart.locator(".plot svg g:has(> .grid) text").last().textContent();
     const before = await top();
@@ -577,11 +592,11 @@ describe("Ana's tree, from an empty screen", () => {
     assert.equal(await page.evaluate(() => localStorage.getItem("rainproof-chart-hidden")), "band runs middle interval floor");
     await chart.getByRole("button", { name: "Show nothing" }).click();
     assert.equal(await chart.getByRole("checkbox", { checked: true }).count(), 0);
-    await chart.getByText("Tick something above to see it here.").waitFor();
+    await chart.getByText("Tick something below to see it here.").waitFor();
     assert.equal(await chart.locator(".plot path").count(), 0);
     // One thing can then be shown by itself.
     await box(/^Average/).check();
-    assert.equal(await chart.getByText("Tick something above").count(), 0);
+    assert.equal(await chart.getByText("Tick something below").count(), 0);
     assert.ok((await chart.locator("path.average").count()) === 1);
     await chart.getByRole("button", { name: "Show everything" }).click();
     assert.equal(await chart.getByRole("checkbox", { checked: false }).count(), 0);
@@ -689,9 +704,9 @@ describe("Ana's tree, from an empty screen", () => {
     await form().getByRole("radio", { name: "Decide later" }).check();
     await heading("The money lasts, whatever you choose.");
     await checks();
-    const rows = await page.locator(".checks tbody tr").allInnerTexts();
+    const rows = await cellsOf(page.locator(".checks tbody tr"));
     assert.deepEqual(
-      rows.slice(1, 3).map((r) => r.split("\t").map((cell) => cell.trim())),
+      rows.slice(1, 3),
       [
         ["Safe to spend today", "€99.99", "€1,099.99"],
         ["The same, without using the overdraft", "€400.01 short", "€599.99"],
@@ -1001,6 +1016,104 @@ describe("Ana's tree, from an empty screen", () => {
     await later.close();
   });
 
+  /** A page of its own, on Ana's example, at a width. The example is opened from the start, as a visitor does. */
+  const exampleOn = async (width = 1360, options = {}) => {
+    const context = await newContext({ viewport: { width, height: 900 }, ...options });
+    const on = await context.newPage();
+    on.setDefaultTimeout(5000);
+    await on.goto(server.url);
+    await openExample(on);
+    await safeToo(on, possible);
+    return { context, on };
+  };
+
+  test("a first visit draws the band, the average and the limit, and neither the random runs nor the 95% parts", async () => {
+    const { context, on } = await exampleOn();
+    try {
+      const chart = on.locator(".chart");
+      await chart.locator("path.average").waitFor();
+      const drawn = (part) => chart.locator(part).count();
+      assert.equal(await drawn(".area"), 1);
+      assert.equal(await drawn("line.floor"), 1);
+      assert.equal(await drawn("path.average"), 1);
+      assert.equal(await drawn(".runs path"), 0);
+      assert.equal(await drawn("path.middle"), 0);
+      assert.equal(await drawn("path.interval"), 0);
+      // The boxes are in the fold, which is closed.
+      assert.equal(await on.locator(".chart details", { hasText: "More on this chart" }).evaluate((fold) => fold.open), false);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test("a choice that is stored is kept, and an empty one shows everything", async () => {
+    const { context, on } = await exampleOn();
+    try {
+      // An empty choice that is stored is still a choice: everything is shown.
+      await on.evaluate(() => localStorage.setItem("rainproof-chart-hidden", ""));
+      await on.reload();
+      await openExample(on);
+      await safeToo(on, possible);
+      await on.locator(".chart .runs path").first().waitFor();
+      assert.ok((await on.locator(".chart .runs path").count()) > 1);
+      assert.ok((await on.locator(".chart path.middle").count()) === 1);
+      await openMore(on);
+      assert.equal(await on.locator(".chart").getByRole("checkbox", { checked: false }).count(), 0);
+    } finally {
+      await context.close();
+    }
+  });
+
+  for (const width of [1366, 768, 360]) {
+    test(`nothing in the table of checks is wider than its panel, at ${width} pixels`, async () => {
+      const { context, on } = await exampleOn(width, width < 500 ? { isMobile: true, hasTouch: true } : {});
+      try {
+        await on.locator(".checks .answers").waitFor();
+        const wide = await on.evaluate(() => {
+          const panel = document.querySelector(".checks");
+          const edge = panel.getBoundingClientRect();
+          const found = [];
+          for (const e of [panel, ...panel.querySelectorAll("*")]) {
+            if (!e.checkVisibility()) continue;
+            const box = e.getBoundingClientRect();
+            const name = `${e.tagName.toLowerCase()}${e.className ? `.${String(e.className).replace(/ /g, ".")}` : ""}`;
+            if (box.right > edge.right + 0.5 || box.left < edge.left - 0.5) found.push(`${name} sticks out`);
+            if (e.scrollWidth > e.clientWidth + 1) found.push(`${name} scrolls: ${e.scrollWidth} in ${e.clientWidth}`);
+          }
+          return found;
+        });
+        assert.deepEqual(wide, []);
+        assert.ok((await on.evaluate(() => document.documentElement.scrollWidth)) <= width);
+      } finally {
+        await context.close();
+      }
+    });
+  }
+
+  test("with an empty amount, the tree shows no green end, and the green end is back when it is filled in", async () => {
+    const { context, on } = await exampleOn();
+    try {
+      const greens = on.locator(".card.safe");
+      await greens.first().waitFor();
+      const count = await greens.count();
+      assert.ok(count > 0);
+      await on.locator('[data-spot="s"]').click();
+      await on.locator(".form").getByRole("button", { name: /Rent and food/ }).click();
+      const amount = on.locator(".form").getByLabel("How much?");
+      const was = await amount.inputValue();
+      await amount.fill("");
+      await on.waitForFunction(() => document.querySelectorAll(".card.safe").length === 0);
+      assert.equal(await on.locator(".card .foot > span[aria-hidden]").count(), 0);
+      // The old end stays on the card, faded, and is not read out.
+      assert.ok((await on.locator(".card.faded").count()) > 0);
+      await amount.fill(was);
+      await on.waitForFunction(() => document.querySelectorAll(".card.safe").length > 0);
+      assert.equal(await on.locator(".card.safe").count(), count);
+    } finally {
+      await context.close();
+    }
+  });
+
   onceBuilt("the page contacted no other server and reported no errors", () => {
     assert.deepEqual(outside, []);
     assert.deepEqual(complaints, []);
@@ -1052,8 +1165,7 @@ describe("choices that look alike", () => {
   /** What the page says of a plan with open choices: whatever is chosen, and with the right choices. */
   async function table() {
     await settle();
-    const rows = await page.locator(".checks tbody tr").allInnerTexts();
-    return rows.map((r) => r.split("\t").map((cell) => cell.trim()));
+    return cellsOf(page.locator(".checks tbody tr"));
   }
 
   const [north, south] = ["She will live in the north", "She will live in the south"];

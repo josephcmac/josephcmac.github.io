@@ -90,6 +90,13 @@ export function App() {
   const work = history.now;
   const saving = useSaving(work);
   const root = useRef<HTMLDivElement>(null);
+  /** Set when a plan is opened, so that its top is shown, and not the page's header. */
+  const lift = useRef(false);
+  useEffect(() => {
+    if (!lift.current) return;
+    lift.current = false;
+    root.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [opened]);
 
   /* ---------- Asking Lean ---------- */
 
@@ -196,6 +203,7 @@ export function App() {
     if (!(await saving.save()) && saving.state !== "changed-elsewhere") return;
     saving.follow(kept, now);
     begins(now);
+    lift.current = true;
     present(first);
   };
   /** Opens a plan from a file, and keeps it in this browser if it can. */
@@ -441,6 +449,7 @@ export function App() {
                 selected={selected}
                 answer={answered?.answer ?? null}
                 stale={stale && !wrongNow}
+                wrong={wrongNow !== null}
                 shown={shownTurns}
                 opened={opened}
                 arranged={arranged}

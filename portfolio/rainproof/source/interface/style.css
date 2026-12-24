@@ -136,6 +136,8 @@
   .foot { height: calc(var(--card-foot) - 2px); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
   .safe .foot { color: var(--safe); }
   .risky .foot { color: var(--error-red); }
+  /* The end of an answer from before the last change: no colour, and no sign. */
+  .faded .foot { color: var(--text-muted); }
   .tag { font-size: 0.75rem; font-weight: 600; color: var(--on-accent); background: var(--electric-cyan); border-radius: 0.25rem; padding: 0.0625rem 0.375rem; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .choice > button, .event > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; text-align: center; border-color: var(--electric-cyan); padding: 0.375rem 0.625rem; }
   .choice > button { border-radius: 1.5rem; }
@@ -245,6 +247,16 @@
   .value { font-variant-numeric: tabular-nums; }
   .more { grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; justify-items: start; font-size: 0.9375rem; }
   .checks > button { justify-self: start; }
+  /* The table of checks: each name has a line of its own, and the answers sit under it, side by side. Only this
+   * table is a grid, so the table of each range check stays as it is. */
+  .answers, .answers :is(thead, tbody) { display: grid; }
+  .answers tr { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 1rem; }
+  .answers.two tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .answers tbody tr { padding-block: 0.375rem; }
+  .answers th[scope="row"] { grid-column: 1 / -1; padding-block-end: 0; }
+  .answers th, .answers td { padding-inline-end: 0; overflow-wrap: anywhere; }
+  .answers td { padding-block-start: 0; }
+  .answers thead th { white-space: normal; }
   .trouble { border: 2px dashed var(--error-red); border-radius: var(--radius-sm); padding: 0.75rem; display: grid; gap: 0.5rem; }
   .screen.tree > .trouble { grid-column: 1 / -1; }
   .fixes { display: grid; gap: 0.5rem; }

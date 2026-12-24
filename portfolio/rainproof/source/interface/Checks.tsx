@@ -314,46 +314,51 @@ function OpenChecks(props: Props & { answer: Open }) {
   return (
     <>
       <div className="across">
-        <table>
-          <thead>
-            <tr>
-              <td />
-              <th scope="col">{text.checks.whatever}</th>
-              {right && <th scope="col">{text.checks.right}</th>}
+        <table className={right ? "answers two" : "answers"} role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">
+                {text.checks.whatever}
+              </th>
+              {right && (
+                <th scope="col" role="columnheader">
+                  {text.checks.right}
+                </th>
+              )}
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row">{text.checks.neverBroke}</th>
-              <td>{yes(whatever.neverBroke)}</td>
-              {right && <td>{yes(right.neverBroke)}</td>}
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">{text.checks.neverBroke}</th>
+              <td role="cell">{yes(whatever.neverBroke)}</td>
+              {right && <td role="cell">{yes(right.neverBroke)}</td>}
             </tr>
-            <tr>
-              <th scope="row">
+            <tr role="row">
+              <th scope="row" role="rowheader">
                 {isToday
                   ? text.checks.safe
                   : fill(text.checks.safeOn, { day: longDay(plan.start) })}
               </th>
-              <td>{spare(whatever.safe)}</td>
-              {right && <td>{spare(right.safe)}</td>}
+              <td role="cell">{spare(whatever.safe)}</td>
+              {right && <td role="cell">{spare(right.safe)}</td>}
             </tr>
             {overdraft && (
-              <tr>
-                <th scope="row">{text.checks.safeOwn}</th>
-                <td>{spare(whatever.safeOwn)}</td>
-                {right && <td>{spare(right.safeOwn)}</td>}
+              <tr role="row">
+                <th scope="row" role="rowheader">{text.checks.safeOwn}</th>
+                <td role="cell">{spare(whatever.safeOwn)}</td>
+                {right && <td role="cell">{spare(right.safeOwn)}</td>}
               </tr>
             )}
-            <tr>
-              <th scope="row">{text.checks.worst}</th>
-              <td>{money(whatever.worst, plan.home)}</td>
-              {right && <td>{money(right.worst, plan.home)}</td>}
+            <tr role="row">
+              <th scope="row" role="rowheader">{text.checks.worst}</th>
+              <td role="cell">{money(whatever.worst, plan.home)}</td>
+              {right && <td role="cell">{money(right.worst, plan.home)}</td>}
             </tr>
             {plan.rules.length > 0 && (
-              <tr>
-                <th scope="row">{text.checks.rules}</th>
-                <td>{yes(whatever.rules)}</td>
-                {right && <td>{yes(right.rules)}</td>}
+              <tr role="row">
+                <th scope="row" role="rowheader">{text.checks.rules}</th>
+                <td role="cell">{yes(whatever.rules)}</td>
+                {right && <td role="cell">{yes(right.rules)}</td>}
               </tr>
             )}
           </tbody>

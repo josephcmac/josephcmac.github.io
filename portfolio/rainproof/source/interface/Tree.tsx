@@ -43,6 +43,8 @@ type Look = {
   ends: Map<string, Answer["ends"][number]>;
   /** The plan is being checked, so the last answer may be out of date. */
   stale: boolean;
+  /** A field is empty or wrong, so the last answer is older than the plan: its ends are shown as old. */
+  wrong: boolean;
   /** The branch that "Show me" points at. */
   shown: Turns | null;
   onSelect: (selected: Selected) => void;
@@ -77,7 +79,7 @@ const isOn = (selected: Selected | null, spot: Spot): boolean =>
   key(selected.turns) === key(spot.turns);
 
 function Card({ spot, ...look }: Look & { spot: Spot }) {
-  const { work, selected, ends, stale, shown, folded, onSelect, onFold } = look;
+  const { work, selected, ends, stale, wrong, shown, folded, onSelect, onFold } = look;
   const { plan, picks } = work;
   const { turns, id } = spot;
   const stretch = stretchAt(plan.tree, turns);
@@ -99,6 +101,9 @@ function Card({ spot, ...look }: Look & { spot: Spot }) {
 
   const end = ends.get(key(turns));
   const isEnd = stretch.next.kind === "stop";
+  // An old answer is shown faded, with no sign and no colour, and it is not read out.
+  const old = wrong && isEnd && end !== undefined;
+  const sure = wrong ? undefined : end;
   const endText = !isEnd
     ? null
     : end
@@ -116,18 +121,18 @@ function Card({ spot, ...look }: Look & { spot: Spot }) {
   const lines = linesOn(items.length);
   const listed = items.length > lines ? items.slice(0, lines - 1) : items;
   const isFolded = folded.has(id);
-  const mark = isEnd && end ? (end.failure ? "risky" : "safe") : "";
+  const mark = isEnd && sure ? (sure.failure ? "risky" : "safe") : "";
   const aside = !isReached(work, turns) || (shown !== null && !startsWith(shown, turns));
   const spoken = fill(text.tree.openStretch, {
     name: listText([name, weight, picked && text.tree.picked].filter((w): w is string => Boolean(w))),
     items:
       listText(items.map((i) => `${i.what || itemKind(i.kind)} ${itemAmount(i, plan)}`)) ||
       text.tree.nothing,
-    end: isFolded ? fill(text.tree.hidden, { n: spot.hidden }) : (endText ?? ""),
+    end: isFolded ? fill(text.tree.hidden, { n: spot.hidden }) : wrong ? "" : (endText ?? ""),
   });
   return (
     <div
-      className={["card", mark, aside && "aside", isOn(selected, spot) && "on"]
+      className={["card", mark, old && "faded", aside && "aside", isOn(selected, spot) && "on"]
         .filter(Boolean)
         .join(" ")}
     >
@@ -172,7 +177,7 @@ function Card({ spot, ...look }: Look & { spot: Spot }) {
         )}
         {(isFolded || isEnd) && (
           <span className="foot">
-            {isEnd && end && <span aria-hidden="true">{end.failure ? "✕" : "✓"}</span>}
+            {isEnd && sure && <span aria-hidden="true">{sure.failure ? "✕" : "✓"}</span>}
             {isFolded ? fill(text.tree.hidden, { n: spot.hidden }) : endText}
           </span>
         )}
@@ -266,7 +271,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 export type Arranged = { folded: ReadonlySet<string>; offsets: Offsets };
 export const tidy: Arranged = { folded: new Set(), offsets: {} };
 
-type Props = Pick<Look, "work" | "selected" | "stale" | "shown" | "onSelect"> & {
+type Props = Pick<Look, "work" | "selected" | "stale" | "wrong" | "shown" | "onSelect"> & {
   answer: Answer | null;
   arranged: Arranged;
   onArrange: (change: (old: Arranged) => Arranged) => void;
@@ -293,6 +298,7 @@ function Canvas({
   selected,
   answer,
   stale,
+  wrong,
   shown,
   opened,
   arranged: { folded, offsets },
@@ -328,7 +334,7 @@ function Canvas({
   const lines = useMemo<Edge[]>(
     () =>
       picture.lines.map(({ id, from, to, turns }) => {
-        const lasts = id.endsWith("-") ? undefined : marks.get(key(turns));
+        const lasts = id.endsWith("-") || wrong ? undefined : marks.get(key(turns));
         const reached = isReached(work, turns);
         const on = shown ? startsWith(shown, turns) : reached;
         return {
@@ -341,7 +347,7 @@ function Canvas({
           zIndex: on ? 1 : 0,
         };
       }),
-    [picture, marks, work, shown],
+    [picture, marks, work, shown, wrong],
   );
 
   /** Shows some parts, no larger than life. With a `center`, they stay large enough to read, and
@@ -458,7 +464,7 @@ function Canvas({
     }
   };
 
-  const look: Look = { work, selected, ends, stale, shown, folded, onSelect, onFold: fold };
+  const look: Look = { work, selected, ends, stale, wrong, shown, folded, onSelect, onFold: fold };
   return (
     <LookContext.Provider value={look}>
       <div className="canvas" dir="ltr" ref={box} onKeyDown={walk}>

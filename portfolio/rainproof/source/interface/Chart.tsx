@@ -17,13 +17,19 @@ const parts = ["band", "runs", "middle", "average", "interval", "branch", "floor
 type Part = (typeof parts)[number];
 const memory = "rainproof-chart-hidden";
 
-/** What was hidden the last time. A browser may refuse to remember, and then all is shown. */
+/** The simple start: the worst and best branch, the average and the limit. The random runs are for later. */
+const simple: ReadonlySet<Part> = new Set(["runs", "middle", "interval"]);
+
+/** What was hidden the last time. A first visit gets the simple start, and so does a browser that refuses to
+ * remember. A choice that was stored is kept, even an empty one. */
 function remembered(): ReadonlySet<Part> {
   try {
-    const old = (localStorage.getItem(memory) ?? "").split(" ");
-    return new Set(parts.filter((p) => old.includes(p)));
+    const old = localStorage.getItem(memory);
+    if (old === null) return simple;
+    const kept = old.split(" ");
+    return new Set(parts.filter((p) => kept.includes(p)));
   } catch {
-    return new Set();
+    return simple;
   }
 }
 
@@ -254,54 +260,16 @@ export function Chart({
   return (
     <section className={`panel chart${stale ? " stale" : ""}${many ? " many" : ""}`} aria-labelledby="chart-title">
       <h2 id="chart-title">{text.chart.title}</h2>
-      {one || !many ? (
-        <ul className="legend">
-          {legend.map(({ part, name }) => (
-            <li key={part}>
-              <span className={`swatch ${part}`} aria-hidden="true" />
-              {name}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <fieldset className="legend">
-          <legend>{text.chart.showing}</legend>
-          {legend.map(({ part, name }) => (
-            <label key={part}>
-              <input
-                type="checkbox"
-                name={`show-${part}`}
-                checked={!hidden.has(part)}
-                onChange={() => toggle(part)}
-              />
-              <span className={`swatch ${part}`} aria-hidden="true" />
-              {name}
-            </label>
-          ))}
-          <div className="buttons">
-            <button type="button" className="small" onClick={() => setHidden(new Set())}>
-              {text.chart.showAll}
-            </button>
-            <button type="button" className="small" onClick={() => setHidden(new Set(parts))}>
-              {text.chart.showNone}
-            </button>
-          </div>
-        </fieldset>
-      )}
-      {likely && <p className="soft">{fill(text.chart.runsHint, { count: wholeNumber(total) })}</p>}
+      {/* Only the parts that are shown now. The boxes to choose them are under the plot. */}
+      <ul className="legend">
+        {legend.filter(({ part }) => sees(part)).map(({ part, name }) => (
+          <li key={part}>
+            <span className={`swatch ${part}`} aria-hidden="true" />
+            {name}
+          </li>
+        ))}
+      </ul>
       {overdraft && <p className="soft">{text.chart.overdraft}</p>}
-      {many && (sees("middle") || sees("average") || sees("interval")) && (
-        <details>
-          <summary>{text.chart.meaning}</summary>
-          {sees("middle") && (
-            <p className="soft">{fill(text.chart.middleHint, { count: wholeNumber(total) })}</p>
-          )}
-          {sees("average") && <p className="soft">{text.chart.averageHint}</p>}
-          {sees("interval") && (
-            <p className="soft">{fill(text.chart.intervalHint, { count: wholeNumber(total) })}</p>
-          )}
-        </details>
-      )}
       <div
         className="plot"
         // Time runs from left to right in every language.
@@ -435,6 +403,44 @@ export function Chart({
             )}
         </p>
       </div>
+      {many && (
+        <details>
+          <summary>{text.chart.more}</summary>
+          {!one && (
+            <fieldset className="legend">
+              <legend>{text.chart.showing}</legend>
+              {legend.map(({ part, name }) => (
+                <label key={part}>
+                  <input
+                    type="checkbox"
+                    name={`show-${part}`}
+                    checked={!hidden.has(part)}
+                    onChange={() => toggle(part)}
+                  />
+                  <span className={`swatch ${part}`} aria-hidden="true" />
+                  {name}
+                </label>
+              ))}
+              <div className="buttons">
+                <button type="button" className="small" onClick={() => setHidden(new Set())}>
+                  {text.chart.showAll}
+                </button>
+                <button type="button" className="small" onClick={() => setHidden(new Set(parts))}>
+                  {text.chart.showNone}
+                </button>
+              </div>
+            </fieldset>
+          )}
+          {likely && <p className="soft">{fill(text.chart.runsHint, { count: wholeNumber(total) })}</p>}
+          {sees("middle") && (
+            <p className="soft">{fill(text.chart.middleHint, { count: wholeNumber(total) })}</p>
+          )}
+          {sees("average") && <p className="soft">{text.chart.averageHint}</p>}
+          {sees("interval") && (
+            <p className="soft">{fill(text.chart.intervalHint, { count: wholeNumber(total) })}</p>
+          )}
+        </details>
+      )}
       <details>
         <summary>{text.chart.table}</summary>
         <p className="soft">{text.chart.tableHint}</p>
