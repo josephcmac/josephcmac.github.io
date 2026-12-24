@@ -1,6 +1,6 @@
 import { type KeyboardEvent, type PointerEvent, useEffect, useMemo, useState } from "react";
 import type { Along, Point, Run } from "./api";
-import { type Plan, hasOverdraft } from "./plan";
+import { type Plan, hasOverdraft, isLeast } from "./plan";
 import { amountOf, dayNumber, dayText, decimalsOf, monthStarts, roundSteps, solid, units } from "./scale";
 import { fill, locale, longDay, money, shortDay, text, today, wholeNumber } from "./text";
 
@@ -244,7 +244,10 @@ export function Chart({
     ...(along
       ? [{ part: "branch" as const, name: shown ? text.chart.lineShown : text.chart.line }]
       : []),
-    { part: "floor", name: fill(text.chart.floor, { amount: money(least, home) }) },
+    {
+      part: "floor",
+      name: isLeast(least) ? text.chart.nothingLeft : fill(text.chart.floor, { amount: money(least, home) }),
+    },
   ];
   const cross = at ? x(dayNumber(at) + 0.5) : 0;
 

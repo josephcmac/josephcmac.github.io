@@ -258,9 +258,17 @@
   },
   "next": {
     "title": "次の判断",
+    "now": "⟦en⟧ What now?",
     "open": "{day} まで：{name}",
     "after": "{day} まで、{trail} の後：{name}",
-    "none": "まだ未定の選択はありません。",
+    "add": "⟦en⟧ Add a bill or money coming in.",
+    "addGo": "⟦en⟧ Add one",
+    "compare": "⟦en⟧ See which is best",
+    "trouble": "⟦en⟧ Something has to change. “Show me” finds what goes wrong.",
+    "risk": "⟦en⟧ What might go wrong? Add it, and see whether your money still lasts.",
+    "riskGo": "⟦en⟧ Add what might happen",
+    "done": "⟦en⟧ Print your plan, or put its dates in your calendar.",
+    "doneGo": "⟦en⟧ Go to the summary",
     "unnamed": "ある選択"
   },
   "answer": {
@@ -268,6 +276,8 @@
     "yes": "すべての枝で、すべての請求を支払えます。",
     "yesDetail": "{start} から {stop} までのどの日も、残高は {floor} を下回りません。",
     "yesOverdraft": "当座貸越の残りを含めると、{start} から {stop} までのどの日も、残高は {floor} を下回りません。",
+    "yesPlain": "⟦en⟧ From {start} to {stop}, there is always money left.",
+    "yesPlainOverdraft": "⟦en⟧ With your overdraft, there is always money left from {start} to {stop}.",
     "no": "この計画では、お金が底をつく可能性があります。",
     "noDetail": "これが起きた場合：{trail}。{day} に {short} 不足します。",
     "noDetailPlain": "{day} に {short} 不足します。",
@@ -285,7 +295,8 @@
     "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
     "later": "⟦en⟧ Your answer will appear here.",
     "fillIn": "⟦en⟧ To update this, fill in: {where}.",
-    "fillFirst": "⟦en⟧ First, fill in: {where}."
+    "fillFirst": "⟦en⟧ First, fill in: {where}.",
+    "openRules": "⟦en⟧ But some choices break a must-have."
   },
   "checks": {
     "title": "チェック",
@@ -307,6 +318,9 @@
     "average": "平均の最終残高",
     "averageRounded": "平均の最終残高（切り捨て）",
     "chance": "資金が底をつく確率",
+    "share": "⟦en⟧ {percent} ({chance})",
+    "under": "⟦en⟧ under {percent}",
+    "over": "⟦en⟧ over {percent}",
     "never": "なし",
     "rules": "必須条件",
     "rulesHold": "すべてが、どの週でも成り立ちます。",
@@ -389,6 +403,7 @@
     "runsHint": "あなたが入力した確率を用いた、計画の {count} 回のランダムな試行です。まだ選んでいない選択は、各選択肢を同じ頻度で扱います。これは図であって証明ではありません。まれな枝は薄すぎて見えないことがあります。",
     "line": "選んだ枝",
     "lineShown": "底をつく枝",
+    "nothingLeft": "⟦en⟧ Nothing left",
     "floor": "手元に残したい最低額：{amount}",
     "today": "今日",
     "least": "最悪の枝",

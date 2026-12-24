@@ -258,9 +258,17 @@
   },
   "next": {
     "title": "Próxima decisão",
+    "now": "⟦en⟧ What now?",
     "open": "Até {day}: {name}",
     "after": "Até {day}, no caso «{trail}»: {name}",
-    "none": "Não tem escolhas em aberto.",
+    "add": "⟦en⟧ Add a bill or money coming in.",
+    "addGo": "⟦en⟧ Add one",
+    "compare": "⟦en⟧ See which is best",
+    "trouble": "⟦en⟧ Something has to change. “Show me” finds what goes wrong.",
+    "risk": "⟦en⟧ What might go wrong? Add it, and see whether your money still lasts.",
+    "riskGo": "⟦en⟧ Add what might happen",
+    "done": "⟦en⟧ Print your plan, or put its dates in your calendar.",
+    "doneGo": "⟦en⟧ Go to the summary",
     "unnamed": "Uma escolha"
   },
   "answer": {
@@ -268,6 +276,8 @@
     "yes": "Consegue pagar todas as despesas em todos os ramos.",
     "yesDetail": "De {start} a {stop}, o dinheiro nunca fica abaixo de {floor}.",
     "yesOverdraft": "Contando com o que resta do descoberto autorizado, de {start} a {stop} nunca fica com menos de {floor}.",
+    "yesPlain": "⟦en⟧ From {start} to {stop}, there is always money left.",
+    "yesPlainOverdraft": "⟦en⟧ With your overdraft, there is always money left from {start} to {stop}.",
     "no": "Com este plano, pode ficar sem dinheiro.",
     "noDetail": "Se acontecer isto: {trail}. No dia {day} há um défice de {short}.",
     "noDetailPlain": "No dia {day} há um défice de {short}.",
@@ -285,7 +295,8 @@
     "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
     "later": "⟦en⟧ Your answer will appear here.",
     "fillIn": "⟦en⟧ To update this, fill in: {where}.",
-    "fillFirst": "⟦en⟧ First, fill in: {where}."
+    "fillFirst": "⟦en⟧ First, fill in: {where}.",
+    "openRules": "⟦en⟧ But some choices break a must-have."
   },
   "checks": {
     "title": "Verificações",
@@ -307,6 +318,9 @@
     "average": "Dinheiro no fim, em média",
     "averageRounded": "Dinheiro no fim, em média, arredondado para baixo",
     "chance": "Probabilidade de ficar sem dinheiro",
+    "share": "⟦en⟧ {percent} ({chance})",
+    "under": "⟦en⟧ under {percent}",
+    "over": "⟦en⟧ over {percent}",
     "never": "Nenhuma",
     "rules": "Requisitos",
     "rulesHold": "Todos se cumprem em todas as semanas.",
@@ -389,6 +403,7 @@
     "runsHint": "São {count} simulações aleatórias do seu plano, com as probabilidades que indicou. Numa escolha que ainda não fez, cada opção sai com a mesma frequência. Isto é uma imagem e não uma prova: os ramos raros podem ficar demasiado claros para se verem.",
     "line": "O ramo selecionado",
     "lineShown": "O ramo em que o dinheiro acaba",
+    "nothingLeft": "⟦en⟧ Nothing left",
     "floor": "O mínimo que quer manter: {amount}",
     "today": "Hoje",
     "least": "Pior ramo",

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { type Chosen, type Compared, type Goal, compare } from "./api";
 import { type Work, choicesOf, nameOf, oncePerLook } from "./plan";
 import { TextField } from "./Field";
-import { chanceText, decimal, fill, money, text, wholeNumber, word } from "./text";
+import { decimal, fill, money, shareText, text, wholeNumber, word } from "./text";
 
 type Props = {
   work: Work;
@@ -193,7 +193,7 @@ function Way({
           way.average.exact ? text.compare.average : text.compare.averageRounded,
           cash(way.average.amount),
         )}
-        {row(text.compare.chance, chanceText(way.chanceBroke))}
+        {row(text.compare.chance, shareText(way.chanceBroke))}
         {row(text.compare.hours, decimal(way.hours.amount))}
         {work.wishes.length > 0 && row(text.compare.wished, cash(way.wished.amount))}
       </dl>

@@ -258,9 +258,17 @@
   },
   "next": {
     "title": "Prochaine décision",
+    "now": "⟦en⟧ What now?",
     "open": "D'ici le {day} : {name}",
     "after": "D'ici le {day}, après {trail} : {name}",
-    "none": "Il ne vous reste aucun choix à faire.",
+    "add": "⟦en⟧ Add a bill or money coming in.",
+    "addGo": "⟦en⟧ Add one",
+    "compare": "⟦en⟧ See which is best",
+    "trouble": "⟦en⟧ Something has to change. “Show me” finds what goes wrong.",
+    "risk": "⟦en⟧ What might go wrong? Add it, and see whether your money still lasts.",
+    "riskGo": "⟦en⟧ Add what might happen",
+    "done": "⟦en⟧ Print your plan, or put its dates in your calendar.",
+    "doneGo": "⟦en⟧ Go to the summary",
     "unnamed": "Un choix"
   },
   "answer": {
@@ -268,6 +276,8 @@
     "yes": "Vous pouvez payer toutes les factures sur toutes les branches.",
     "yesDetail": "Du {start} au {stop}, l'argent ne descend jamais sous {floor}.",
     "yesOverdraft": "Avec ce qui reste de votre découvert autorisé, vous avez toujours au moins {floor}, du {start} au {stop}.",
+    "yesPlain": "⟦en⟧ From {start} to {stop}, there is always money left.",
+    "yesPlainOverdraft": "⟦en⟧ With your overdraft, there is always money left from {start} to {stop}.",
     "no": "Avec ce plan, vous pouvez manquer d'argent.",
     "noDetail": "Si ceci arrive : {trail}. Il vous manque {short} le {day}.",
     "noDetailPlain": "Il vous manque {short} le {day}.",
@@ -285,7 +295,8 @@
     "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
     "later": "⟦en⟧ Your answer will appear here.",
     "fillIn": "⟦en⟧ To update this, fill in: {where}.",
-    "fillFirst": "⟦en⟧ First, fill in: {where}."
+    "fillFirst": "⟦en⟧ First, fill in: {where}.",
+    "openRules": "⟦en⟧ But some choices break a must-have."
   },
   "checks": {
     "title": "Vérifications",
@@ -307,6 +318,9 @@
     "average": "Argent à la fin, en moyenne",
     "averageRounded": "Argent à la fin, en moyenne (arrondi vers le bas)",
     "chance": "Probabilité de manquer d'argent",
+    "share": "⟦en⟧ {percent} ({chance})",
+    "under": "⟦en⟧ under {percent}",
+    "over": "⟦en⟧ over {percent}",
     "never": "Aucune",
     "rules": "Exigences",
     "rulesHold": "Toutes sont respectées chaque semaine.",
@@ -389,6 +403,7 @@
     "runsHint": "{count} simulations au hasard de votre plan, avec les probabilités que vous avez données. Un choix que vous n'avez pas fait prend chaque option aussi souvent. C'est une image et non une preuve : les branches rares peuvent être trop pâles pour se voir.",
     "line": "La branche sélectionnée",
     "lineShown": "La branche où l'argent manque",
+    "nothingLeft": "⟦en⟧ Nothing left",
     "floor": "Le minimum que vous voulez garder : {amount}",
     "today": "Aujourd'hui",
     "least": "Pire branche",

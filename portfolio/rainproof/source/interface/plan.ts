@@ -326,6 +326,38 @@ export function isEmpty(plan: Plan): boolean {
   return none;
 }
 
+/** Whether anything can happen or be chosen somewhere in the tree. */
+export function hasBranches(tree: Stretch): boolean {
+  let found = false;
+  everyStretch(tree, ({ next }) => {
+    if (next.kind !== "stop") found = true;
+  });
+  return found;
+}
+
+/** Whether the least to keep, as the engine writes it with all its decimals, is the smallest amount there is: a cent, or
+ * one yen. The plan then only has to stay above zero, and the page need not name the cent. */
+export const isLeast = (floor: string): boolean => /^[0.]*1$/.test(floor);
+
+/** What the box "What now?" suggests: the first of these that fits, in this order. */
+export type Suggestion = "add" | "wait" | "compare" | "trouble" | "risk" | "done";
+
+/** The facts about a plan and its answer that the box needs. `answered` is false while there is no answer at all. */
+export function suggestionFor(facts: {
+  empty: boolean;
+  answered: boolean;
+  choice: boolean;
+  fails: boolean;
+  branches: boolean;
+}): Suggestion {
+  if (facts.empty) return "add";
+  if (!facts.answered) return "wait";
+  if (facts.choice) return "compare";
+  if (facts.fails) return "trouble";
+  if (!facts.branches) return "risk";
+  return "done";
+}
+
 /** Whether some item brings money in: income, help, or a loan that is not a debt the user already has. */
 export function hasIncome(plan: Plan): boolean {
   let found = false;

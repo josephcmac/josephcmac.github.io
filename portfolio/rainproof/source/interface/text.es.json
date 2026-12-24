@@ -258,9 +258,17 @@
   },
   "next": {
     "title": "Próxima decisión",
+    "now": "⟦en⟧ What now?",
     "open": "El {day}: {name}",
     "after": "El {day}, después de {trail}: {name}",
-    "none": "No tiene decisiones abiertas.",
+    "add": "⟦en⟧ Add a bill or money coming in.",
+    "addGo": "⟦en⟧ Add one",
+    "compare": "⟦en⟧ See which is best",
+    "trouble": "⟦en⟧ Something has to change. “Show me” finds what goes wrong.",
+    "risk": "⟦en⟧ What might go wrong? Add it, and see whether your money still lasts.",
+    "riskGo": "⟦en⟧ Add what might happen",
+    "done": "⟦en⟧ Print your plan, or put its dates in your calendar.",
+    "doneGo": "⟦en⟧ Go to the summary",
     "unnamed": "Una decisión"
   },
   "answer": {
@@ -268,6 +276,8 @@
     "yes": "Puede pagar cada factura en cada rama.",
     "yesDetail": "El dinero nunca baja de {floor} ningún día entre {start} y {stop}.",
     "yesOverdraft": "Con lo que le queda de descubierto, nunca tiene menos de {floor} ningún día entre {start} y {stop}.",
+    "yesPlain": "⟦en⟧ From {start} to {stop}, there is always money left.",
+    "yesPlainOverdraft": "⟦en⟧ With your overdraft, there is always money left from {start} to {stop}.",
     "no": "Este plan puede quedarse sin fondos.",
     "noDetail": "Si ocurre esto: {trail}. Le faltan {short} el {day}.",
     "noDetailPlain": "Le faltan {short} el {day}.",
@@ -285,7 +295,8 @@
     "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
     "later": "⟦en⟧ Your answer will appear here.",
     "fillIn": "⟦en⟧ To update this, fill in: {where}.",
-    "fillFirst": "⟦en⟧ First, fill in: {where}."
+    "fillFirst": "⟦en⟧ First, fill in: {where}.",
+    "openRules": "⟦en⟧ But some choices break a must-have."
   },
   "checks": {
     "title": "Comprobaciones",
@@ -307,6 +318,9 @@
     "average": "Saldo final medio",
     "averageRounded": "Saldo final medio, redondeado a la baja",
     "chance": "Probabilidad de quedarse sin fondos",
+    "share": "⟦en⟧ {percent} ({chance})",
+    "under": "⟦en⟧ under {percent}",
+    "over": "⟦en⟧ over {percent}",
     "never": "Ninguna",
     "rules": "Obligaciones",
     "rulesHold": "Se cumple en todas las semanas.",
@@ -389,6 +403,7 @@
     "runsHint": "{count} simulaciones aleatorias de su plan, con las probabilidades que indicó. Una decisión que aún no ha tomado se toma cada opción con la misma frecuencia. Es una imagen y no una demostración: las ramas raras pueden verse demasiado pálidas.",
     "line": "La rama que ha seleccionado",
     "lineShown": "La rama que se queda sin fondos",
+    "nothingLeft": "⟦en⟧ Nothing left",
     "floor": "Lo mínimo que quiere conservar: {amount}",
     "today": "Hoy",
     "least": "Peor rama",

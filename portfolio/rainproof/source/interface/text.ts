@@ -9,6 +9,7 @@ import arabic from "./text.ar.json";
 import chinese from "./text.zh.json";
 import japanese from "./text.ja.json";
 import { decimalSign, grouped, moneyIn, moneyParts, percentSuffix, typedDecimalIn } from "./numbers.ts";
+import { shareOf } from "./scale.ts";
 
 type Words = typeof english;
 /** Each translation has to have every key of the English words, or this does not compile. */
@@ -42,6 +43,18 @@ export function fill(sentence: string, values: Record<string, string | number>):
 /** A chance such as `1/4`, or a word if it is no chance at all or a certainty. */
 export const chanceText = (chance: string): string =>
   chance === "0" ? text.checks.never : chance === "1" ? text.checks.certain : chance;
+
+/** A chance such as `1/4` with its share and the fraction itself: `25% (1/4)`, `under 0.1% (1/5000)`. */
+export function shareText(chance: string): string {
+  if (chance === "0") return text.checks.never;
+  if (chance === "1") return text.checks.certain;
+  const { percent, side } = shareOf(chance);
+  const shown = percentText(percent);
+  return fill(text.checks.share, {
+    percent: side ? fill(text.checks[side], { percent: shown }) : shown,
+    chance,
+  });
+}
 
 /** The words for a key that is only known when the program runs. */
 export const word = (words: Record<string, string>, name: string): string => words[name] ?? name;

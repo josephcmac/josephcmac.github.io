@@ -258,9 +258,17 @@
   },
   "next": {
     "title": "Prossima decisione",
+    "now": "⟦en⟧ What now?",
     "open": "Entro il {day}: {name}",
     "after": "Entro il {day}, dopo {trail}: {name}",
-    "none": "Non ha scelte aperte.",
+    "add": "⟦en⟧ Add a bill or money coming in.",
+    "addGo": "⟦en⟧ Add one",
+    "compare": "⟦en⟧ See which is best",
+    "trouble": "⟦en⟧ Something has to change. “Show me” finds what goes wrong.",
+    "risk": "⟦en⟧ What might go wrong? Add it, and see whether your money still lasts.",
+    "riskGo": "⟦en⟧ Add what might happen",
+    "done": "⟦en⟧ Print your plan, or put its dates in your calendar.",
+    "doneGo": "⟦en⟧ Go to the summary",
     "unnamed": "Una scelta"
   },
   "answer": {
@@ -268,6 +276,8 @@
     "yes": "Può pagare ogni fattura in ogni ramo.",
     "yesDetail": "Il denaro non scende mai sotto {floor} in nessun giorno dal {start} al {stop}.",
     "yesOverdraft": "Con ciò che resta del suo scoperto, non ha mai meno di {floor} in nessun giorno dal {start} al {stop}.",
+    "yesPlain": "⟦en⟧ From {start} to {stop}, there is always money left.",
+    "yesPlainOverdraft": "⟦en⟧ With your overdraft, there is always money left from {start} to {stop}.",
     "no": "Questo piano può far esaurire il denaro.",
     "noDetail": "Se accade questo: {trail}. Il {day} le mancano {short}.",
     "noDetailPlain": "Il {day} le mancano {short}.",
@@ -285,7 +295,8 @@
     "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
     "later": "⟦en⟧ Your answer will appear here.",
     "fillIn": "⟦en⟧ To update this, fill in: {where}.",
-    "fillFirst": "⟦en⟧ First, fill in: {where}."
+    "fillFirst": "⟦en⟧ First, fill in: {where}.",
+    "openRules": "⟦en⟧ But some choices break a must-have."
   },
   "checks": {
     "title": "Verifiche",
@@ -307,6 +318,9 @@
     "average": "Denaro finale medio",
     "averageRounded": "Denaro finale medio, arrotondato per difetto",
     "chance": "Probabilità di esaurire il denaro",
+    "share": "⟦en⟧ {percent} ({chance})",
+    "under": "⟦en⟧ under {percent}",
+    "over": "⟦en⟧ over {percent}",
     "never": "Nessuna",
     "rules": "Requisiti imprescindibili",
     "rulesHold": "Ciascuno vale in ogni settimana.",
@@ -389,6 +403,7 @@
     "runsHint": "{count} simulazioni casuali del suo piano, con le probabilità che ha indicato. Una scelta non ancora fatta prende ciascuna opzione con la stessa frequenza. Questa è un'immagine e non una dimostrazione: i rami rari possono essere troppo chiari per essere visti.",
     "line": "Il ramo che ha selezionato",
     "lineShown": "Il ramo che esaurisce il denaro",
+    "nothingLeft": "⟦en⟧ Nothing left",
     "floor": "Il minimo che vuole conservare: {amount}",
     "today": "Oggi",
     "least": "Ramo peggiore",

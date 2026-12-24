@@ -47,7 +47,8 @@ import { Start } from "./Start";
 import { Summary } from "./Summary";
 import { text, today, word } from "./text";
 import { type Arranged, Tree, cardSizes, tidy } from "./Tree";
-import { Mistake, NextDecision, Verdict, Waiting } from "./Verdict";
+import { Mistake, NextDecision, type ShowMe, Verdict, Waiting } from "./Verdict";
+import { Trouble } from "./Trouble";
 
 const start: Selected = { turns: [], part: "stretch" };
 const freshWork = (): Work => newWork(emptyPlan(today(), today(1), "EUR"));
@@ -272,7 +273,26 @@ export function App() {
   };
 
   const empty = isEmpty(work.plan);
-  const verdict = (
+  /** "Show me" is only offered for an answer that is up to date, and only on the tree: the summary is printed. */
+  const showButton: ShowMe | undefined = isAnswered
+    ? { shown: showing !== null, onShow: () => void showMe(), onHide: () => setShown(null) }
+    : undefined;
+  /** The first form is the one of the whole plan, and the one that a new plan opens with. */
+  const firstOpen = screen === "tree" && selected !== null && selected.part === "stretch" && selected.turns.length === 0;
+  const addFirst = () => {
+    setScreen("tree");
+    select(start);
+  };
+  /** Opens the form of the plan's last stretch, which is the only one when nothing can happen, and gives the keyboard
+   * to its button for something that can happen. */
+  const addRisk = () => {
+    setScreen("tree");
+    select(start);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-add="event"]')?.focus()),
+    );
+  };
+  const overview = (on: "tree" | "summary") => (
     <div className="overview">
       <section aria-live="polite" aria-atomic="true" className="verdict">
         {missing ? (
@@ -291,7 +311,11 @@ export function App() {
         ) : empty ? (
           <h2>{text.answer.nothing}</h2>
         ) : isAnswered ? (
-          <Verdict plan={work.plan} answer={answered.answer} />
+          <Verdict
+            plan={work.plan}
+            answer={answered.answer}
+            {...(on === "tree" && showButton ? { showMe: showButton } : {})}
+          />
         ) : answered ? (
           // Lean is still working: the last answer stays on the screen, faded, until there is something new.
           <div className="fading">
@@ -301,7 +325,16 @@ export function App() {
           <h2 className="soft">{text.answer.working}</h2>
         )}
       </section>
-      <NextDecision work={answered?.work ?? work} answer={answered?.answer ?? null} />
+      <NextDecision
+        work={answered?.work ?? work}
+        now={work}
+        answer={answered?.answer ?? null}
+        on={on}
+        firstOpen={firstOpen}
+        onGo={go}
+        onAdd={addFirst}
+        onRisk={addRisk}
+      />
     </div>
   );
   /** The plan as the last answer has it, while it is still the one on the screen. */
@@ -398,7 +431,10 @@ export function App() {
                 </button>
               </div>
             )}
-            {verdict}
+            {overview("tree")}
+            {showing && answered && (
+              <Trouble plan={answered.work.plan} answer={answered.answer} shown={showing} onFix={fix} />
+            )}
             <div className="wide">
               <Tree
                 work={work}
@@ -441,12 +477,8 @@ export function App() {
                   answer={answered.answer}
                   ranged={rates?.work === answered.work ? rates.ranged : null}
                   stale={wrongNow ? "old" : stale && "working"}
-                  shown={showing}
                   old={old}
                   onOld={(place) => goTo(place, '.form [name="sourceDay"]')}
-                  onShow={() => void showMe()}
-                  onHide={() => setShown(null)}
-                  onFix={fix}
                   onProof={() => go("proof")}
                 />
               )}
@@ -473,7 +505,7 @@ export function App() {
           />
         )}
         {screen === "summary" && (
-          <Summary answered={ready} file={saving.file} verdict={verdict} />
+          <Summary answered={ready} file={saving.file} verdict={overview("summary")} />
         )}
         {screen === "proof" && (
           <Proof

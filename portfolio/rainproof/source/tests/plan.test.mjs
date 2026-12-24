@@ -11,7 +11,7 @@ import { begin, change, pause, redo, undo } from "../interface/history.ts";
 import { layOut } from "../interface/layout.ts";
 import * as edit from "../interface/plan.ts";
 import { template, templateNames } from "../interface/templates.ts";
-import { amountOf, dayNumber, dayText, monthStarts, percent, roundSteps, solid, units } from "../interface/scale.ts";
+import { amountOf, dayNumber, dayText, monthStarts, percent, roundSteps, shareOf, solid, units } from "../interface/scale.ts";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const readOriginal = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
@@ -612,4 +612,30 @@ test("a rate such as 1.069 in German stays 1.069", () => {
   assert.equal(typedDecimalIn("1.069", "de-DE"), "1.069");
   assert.equal(typedDecimalIn("1,069", "de-DE"), "1.069");
   assert.equal(typedDecimalIn("1.069", "en-GB"), "1.069");
+});
+
+test("the least to keep is nothing only if it is the smallest amount of its currency", () => {
+  for (const floor of ["0.01", "1"]) assert.equal(edit.isLeast(floor), true, floor);
+  for (const floor of ["1.00", "0.10", "0.11", "100.01", "10", "50.00"]) assert.equal(edit.isLeast(floor), false, floor);
+});
+
+test("a chance is a share to a tenth, and at the edges it says under or over", () => {
+  for (const [chance, share] of [
+    ["1/4", "25%"],
+    ["1/3", "33.3%"],
+    ["1/8", "12.5%"],
+    ["1/16", "6.3%"],
+    ["1/5000", "under 0.1%"],
+    ["1/2000", "0.1%"],
+    ["4999/5000", "over 99.9%"],
+    ["1999/2000", "over 99.9%"],
+    ["999/1000", "99.9%"],
+    ["123456789012345678901234567891/400000000000000000000000000007", "30.9%"],
+  ]) {
+    const { percent: tenth, side } = shareOf(chance);
+    assert.equal(`${side ? `${side} ` : ""}${tenth}%`, share, chance);
+  }
+  assert.deepEqual(shareOf("1/2000"), { percent: "0.1", side: null });
+  assert.deepEqual(shareOf("1/5000"), { percent: "0.1", side: "under" });
+  assert.deepEqual(shareOf("1999/2000"), { percent: "99.9", side: "over" });
 });

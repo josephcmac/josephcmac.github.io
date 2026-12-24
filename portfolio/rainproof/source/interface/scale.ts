@@ -63,3 +63,17 @@ export function percent(part: number, total: number): string {
   const shown = `${tenths / 10n}${tenths % 10n ? `.${tenths % 10n}` : ""}%`;
   return tenths * b === a ? shown : `≈${shown}`;
 }
+
+/** A chance such as `1/4` as a percentage with at most one decimal, rounded half up, and no `.0`. At the edges, where a
+ * tenth cannot show it, `side` says so: below 0.05% it is `under` 0.1, and from 99.95% on, but not certain, `over` 99.9.
+ * Only BigInt, so both parts may have any number of digits. */
+export function shareOf(chance: string): { percent: string; side: "under" | "over" | null } {
+  const [top = "0", bottom = "1"] = chance.split("/");
+  const [num, den] = [BigInt(top), BigInt(bottom)];
+  if (num * 2000n < den) return { percent: "0.1", side: "under" };
+  if (num < den && num * 2000n >= den * 1999n) return { percent: "99.9", side: "over" };
+  // Tenths of a percent, rounded half up.
+  const tenths = (2n * num * 1000n + den) / (2n * den);
+  const [whole, part] = [tenths / 10n, tenths % 10n];
+  return { percent: part === 0n ? `${whole}` : `${whole}.${part}`, side: null };
+}

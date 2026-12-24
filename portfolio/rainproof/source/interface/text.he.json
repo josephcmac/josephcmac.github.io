@@ -258,9 +258,17 @@
   },
   "next": {
     "title": "ההחלטה הבאה",
+    "now": "⟦en⟧ What now?",
     "open": "עד {day}: {name}",
     "after": "עד {day}, אחרי {trail}: {name}",
-    "none": "אין לך בחירות פתוחות.",
+    "add": "⟦en⟧ Add a bill or money coming in.",
+    "addGo": "⟦en⟧ Add one",
+    "compare": "⟦en⟧ See which is best",
+    "trouble": "⟦en⟧ Something has to change. “Show me” finds what goes wrong.",
+    "risk": "⟦en⟧ What might go wrong? Add it, and see whether your money still lasts.",
+    "riskGo": "⟦en⟧ Add what might happen",
+    "done": "⟦en⟧ Print your plan, or put its dates in your calendar.",
+    "doneGo": "⟦en⟧ Go to the summary",
     "unnamed": "בחירה"
   },
   "answer": {
@@ -268,6 +276,8 @@
     "yes": "אפשר לשלם כל חשבון בכל ענף.",
     "yesDetail": "הכסף לעולם אינו יורד מתחת ל-{floor} באף יום מ-{start} עד {stop}.",
     "yesOverdraft": "עם מה שנותר מהחריגה, אין יום מ-{start} עד {stop} שבו יש פחות מ-{floor}.",
+    "yesPlain": "⟦en⟧ From {start} to {stop}, there is always money left.",
+    "yesPlainOverdraft": "⟦en⟧ With your overdraft, there is always money left from {start} to {stop}.",
     "no": "התוכנית הזו עלולה לאזול את הכסף.",
     "noDetail": "אם זה יקרה: {trail}. חסר לך {short} ב-{day}.",
     "noDetailPlain": "חסר לך {short} ב-{day}.",
@@ -285,7 +295,8 @@
     "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
     "later": "⟦en⟧ Your answer will appear here.",
     "fillIn": "⟦en⟧ To update this, fill in: {where}.",
-    "fillFirst": "⟦en⟧ First, fill in: {where}."
+    "fillFirst": "⟦en⟧ First, fill in: {where}.",
+    "openRules": "⟦en⟧ But some choices break a must-have."
   },
   "checks": {
     "title": "בדיקות",
@@ -307,6 +318,9 @@
     "average": "הכסף הסופי הממוצע",
     "averageRounded": "הכסף הסופי הממוצע, מעוגל כלפי מטה",
     "chance": "הסיכוי לאזילת הכסף",
+    "share": "⟦en⟧ {percent} ({chance})",
+    "under": "⟦en⟧ under {percent}",
+    "over": "⟦en⟧ over {percent}",
     "never": "אין",
     "rules": "הכרחיים",
     "rulesHold": "כולם מתקיימים בכל שבוע.",
@@ -389,6 +403,7 @@
     "runsHint": "{count} הרצות אקראיות של התוכנית, עם ההסתברויות שניתנו. בחירה שטרם נקבעה לגביה החלטה לוקחת כל אפשרות באותה תדירות. זוהי תמונה ולא הוכחה: ענפים נדירים עלולים להיות חיוורים מכדי לראותם.",
     "line": "הענף שנבחר",
     "lineShown": "הענף שבו הכסף אוזל",
+    "nothingLeft": "⟦en⟧ Nothing left",
     "floor": "המינימום שתרצה לשמור: {amount}",
     "today": "היום",
     "least": "הענף הגרוע ביותר",

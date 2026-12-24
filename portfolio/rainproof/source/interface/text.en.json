@@ -258,9 +258,17 @@
   },
   "next": {
     "title": "Next decision",
+    "now": "What now?",
     "open": "By {day}: {name}",
     "after": "By {day}, after {trail}: {name}",
-    "none": "You have no open choices.",
+    "add": "Add a bill or money coming in.",
+    "addGo": "Add one",
+    "compare": "See which is best",
+    "trouble": "Something has to change. “Show me” finds what goes wrong.",
+    "risk": "What might go wrong? Add it, and see whether your money still lasts.",
+    "riskGo": "Add what might happen",
+    "done": "Print your plan, or put its dates in your calendar.",
+    "doneGo": "Go to the summary",
     "unnamed": "A choice"
   },
   "answer": {
@@ -268,6 +276,8 @@
     "yes": "You can pay every bill on every branch.",
     "yesDetail": "Money never falls below {floor} on any day from {start} to {stop}.",
     "yesOverdraft": "With what is left of your overdraft, you never have less than {floor} on any day from {start} to {stop}.",
+    "yesPlain": "From {start} to {stop}, there is always money left.",
+    "yesPlainOverdraft": "With your overdraft, there is always money left from {start} to {stop}.",
     "no": "This plan can run out of money.",
     "noDetail": "If this happens: {trail}. You are {short} short on {day}.",
     "noDetailPlain": "You are {short} short on {day}.",
@@ -285,7 +295,8 @@
     "noIncomeOpen": "Without any, this plan can run out of money, whatever you choose.",
     "later": "Your answer will appear here.",
     "fillIn": "To update this, fill in: {where}.",
-    "fillFirst": "First, fill in: {where}."
+    "fillFirst": "First, fill in: {where}.",
+    "openRules": "But some choices break a must-have."
   },
   "checks": {
     "title": "Checks",
@@ -307,6 +318,9 @@
     "average": "Average final money",
     "averageRounded": "Average final money, rounded down",
     "chance": "Chance of running out",
+    "share": "{percent} ({chance})",
+    "under": "under {percent}",
+    "over": "over {percent}",
     "never": "None",
     "rules": "Must-haves",
     "rulesHold": "Every one holds in every week.",
@@ -389,6 +403,7 @@
     "runsHint": "{count} random runs of your plan, with the chances that you gave. A choice that you have not made takes each option equally often. This is a picture and not a proof: rare branches can be too pale to see.",
     "line": "The branch you selected",
     "lineShown": "The branch that runs out",
+    "nothingLeft": "Nothing left",
     "floor": "The least you want to keep: {amount}",
     "today": "Today",
     "least": "Worst branch",

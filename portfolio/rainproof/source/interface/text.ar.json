@@ -258,9 +258,17 @@
   },
   "next": {
     "title": "القرار التالي",
+    "now": "⟦en⟧ What now?",
     "open": "بحلول {day}: {name}",
     "after": "بحلول {day}، بعد {trail}: {name}",
-    "none": "ليس لديك خيارات مفتوحة.",
+    "add": "⟦en⟧ Add a bill or money coming in.",
+    "addGo": "⟦en⟧ Add one",
+    "compare": "⟦en⟧ See which is best",
+    "trouble": "⟦en⟧ Something has to change. “Show me” finds what goes wrong.",
+    "risk": "⟦en⟧ What might go wrong? Add it, and see whether your money still lasts.",
+    "riskGo": "⟦en⟧ Add what might happen",
+    "done": "⟦en⟧ Print your plan, or put its dates in your calendar.",
+    "doneGo": "⟦en⟧ Go to the summary",
     "unnamed": "خيار"
   },
   "answer": {
@@ -268,6 +276,8 @@
     "yes": "يمكنك دفع كل فاتورة في كل فرع.",
     "yesDetail": "لا ينخفض المال أبدًا عن {floor} في أي يوم من {start} إلى {stop}.",
     "yesOverdraft": "مع ما تبقّى من سحبك على المكشوف، لا يقل مالك أبدًا عن {floor} في أي يوم من {start} إلى {stop}.",
+    "yesPlain": "⟦en⟧ From {start} to {stop}, there is always money left.",
+    "yesPlainOverdraft": "⟦en⟧ With your overdraft, there is always money left from {start} to {stop}.",
     "no": "قد ينفد المال في هذه الخطة.",
     "noDetail": "إذا حدث هذا: {trail}. ستكون ناقصًا {short} في {day}.",
     "noDetailPlain": "ستكون ناقصًا {short} في {day}.",
@@ -285,7 +295,8 @@
     "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
     "later": "⟦en⟧ Your answer will appear here.",
     "fillIn": "⟦en⟧ To update this, fill in: {where}.",
-    "fillFirst": "⟦en⟧ First, fill in: {where}."
+    "fillFirst": "⟦en⟧ First, fill in: {where}.",
+    "openRules": "⟦en⟧ But some choices break a must-have."
   },
   "checks": {
     "title": "الفحوص",
@@ -307,6 +318,9 @@
     "average": "متوسط المال النهائي",
     "averageRounded": "متوسط المال النهائي، مقرَّبًا إلى الأسفل",
     "chance": "احتمال النفاد",
+    "share": "⟦en⟧ {percent} ({chance})",
+    "under": "⟦en⟧ under {percent}",
+    "over": "⟦en⟧ over {percent}",
     "never": "لا شيء",
     "rules": "الشروط الملزمة",
     "rulesHold": "كل منها صحيح في كل أسبوع.",
@@ -389,6 +403,7 @@
     "runsHint": "{count} تشغيلًا عشوائيًا لخطتك، بالاحتمالات التي أدخلتها. ويأخذ الخيار الذي لم تختره كل خيار بالتساوي. هذه صورة وليست برهانًا: فالفروع النادرة قد تكون شاحبة إلى حد لا يُرى معه.",
     "line": "الفرع الذي اخترته",
     "lineShown": "الفرع الذي ينفد فيه المال",
+    "nothingLeft": "⟦en⟧ Nothing left",
     "floor": "أقل مبلغ تريد الاحتفاظ به: {amount}",
     "today": "اليوم",
     "least": "أسوأ فرع",

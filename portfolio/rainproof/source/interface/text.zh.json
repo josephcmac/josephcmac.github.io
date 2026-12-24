@@ -258,9 +258,17 @@
   },
   "next": {
     "title": "下一项决定",
+    "now": "⟦en⟧ What now?",
     "open": "截至{day}：{name}",
     "after": "截至{day}，在{trail}之后：{name}",
-    "none": "您没有待定的选择。",
+    "add": "⟦en⟧ Add a bill or money coming in.",
+    "addGo": "⟦en⟧ Add one",
+    "compare": "⟦en⟧ See which is best",
+    "trouble": "⟦en⟧ Something has to change. “Show me” finds what goes wrong.",
+    "risk": "⟦en⟧ What might go wrong? Add it, and see whether your money still lasts.",
+    "riskGo": "⟦en⟧ Add what might happen",
+    "done": "⟦en⟧ Print your plan, or put its dates in your calendar.",
+    "doneGo": "⟦en⟧ Go to the summary",
     "unnamed": "一项选择"
   },
   "answer": {
@@ -268,6 +276,8 @@
     "yes": "在每个分支上您都能按时支付每笔账单。",
     "yesDetail": "从{start}至{stop}的任何一天，资金都不会低于{floor}。",
     "yesOverdraft": "动用剩余透支额度后，从{start}至{stop}的任何一天，您的资金都不会低于{floor}。",
+    "yesPlain": "⟦en⟧ From {start} to {stop}, there is always money left.",
+    "yesPlainOverdraft": "⟦en⟧ With your overdraft, there is always money left from {start} to {stop}.",
     "no": "此计划可能导致资金耗尽。",
     "noDetail": "若发生以下情况：{trail}。{day}时您将短缺{short}。",
     "noDetailPlain": "{day}时您将短缺{short}。",
@@ -285,7 +295,8 @@
     "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
     "later": "⟦en⟧ Your answer will appear here.",
     "fillIn": "⟦en⟧ To update this, fill in: {where}.",
-    "fillFirst": "⟦en⟧ First, fill in: {where}."
+    "fillFirst": "⟦en⟧ First, fill in: {where}.",
+    "openRules": "⟦en⟧ But some choices break a must-have."
   },
   "checks": {
     "title": "检查",
@@ -307,6 +318,9 @@
     "average": "期末资金平均值",
     "averageRounded": "期末资金平均值（向下取整）",
     "chance": "资金耗尽的概率",
+    "share": "⟦en⟧ {percent} ({chance})",
+    "under": "⟦en⟧ under {percent}",
+    "over": "⟦en⟧ over {percent}",
     "never": "无",
     "rules": "必须项",
     "rulesHold": "每一项在每周都成立。",
@@ -389,6 +403,7 @@
     "runsHint": "您计划的 {count} 次随机模拟，使用您给出的概率。您尚未做出选择的部分，每个备选项被选中的频率相同。此图仅为示意而非证明：罕见的分支可能颜色过浅而难以辨认。",
     "line": "您所选的分支",
     "lineShown": "资金耗尽的分支",
+    "nothingLeft": "⟦en⟧ Nothing left",
     "floor": "底线（最低余额）：{amount}",
     "today": "今日",
     "least": "最差分支",

@@ -12,7 +12,7 @@ import {
   oncePerLook,
   stretchAt,
 } from "./plan";
-import { chanceText, fill, longDay, money, signed, text, today, trailText } from "./text";
+import { fill, longDay, money, shareText, signed, text, today, trailText } from "./text";
 
 /** The dates as the user knows them. Choices that look alike are there once, without what the user does not know. */
 const known = (work: Work, dates: Dated[]): Dated[] =>
@@ -121,7 +121,7 @@ export function Summary({
             {fill(text.summary.short, {
               worst: money(answer.worst.final, home),
               average: money(answer.average.amount, home),
-              chance: chanceText(answer.chanceBroke),
+              chance: shareText(answer.chanceBroke),
             })}
           </p>
         )}

@@ -311,6 +311,132 @@ describe("Ana's tree, from an empty screen", () => {
     }
   });
 
+  /* ---------- The box “What now?” ---------- */
+
+  /** A new page on an empty plan, the day of the first test. */
+  async function fresh() {
+    const own = await newContext();
+    const on = await own.newPage();
+    on.setDefaultTimeout(5000);
+    await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
+    await on.goto(server.url);
+    return { own, on };
+  }
+  const field = (on, label) => on.locator(".form").getByLabel(label, { exact: true }).and(on.locator(":not([type=radio])"));
+
+  test("the box says what to add first, on an empty plan, and its button opens the first form", async () => {
+    const { own, on } = await fresh();
+    try {
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      const next = on.locator(".next");
+      await next.getByRole("heading", { name: "What now?", exact: true }).waitFor();
+      assert.equal(await next.locator("p").innerText(), "Add a bill or money coming in.");
+      // The first form is on the screen already, so there is no button for it.
+      assert.equal(await next.getByRole("button").count(), 0);
+      await on.locator(".form").getByRole("button", { name: "Close", exact: true }).click();
+      await next.getByRole("button", { name: "Add one", exact: true }).click();
+      await on.locator(".form").getByLabel("Money in the bank on that day", { exact: true }).waitFor();
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("with one bill and one income, the box points at what might happen, and its button gives the keyboard to that", async () => {
+    const { own, on } = await fresh();
+    try {
+      const form = on.locator(".form");
+      await on.getByRole("button", { name: "Make my plan", exact: true }).click();
+      await field(on, "Money in the bank on that day").fill("1100");
+      await form.getByRole("button", { name: "Bill", exact: true }).click();
+      await field(on, "What is it?").fill("Rent and food");
+      await field(on, "How much?").fill("500");
+      await form.getByRole("radio", { name: "Every month" }).check();
+      await field(on, "Until").fill("2027-05-01");
+      await form.getByRole("button", { name: "Done", exact: true }).click();
+      await form.getByRole("button", { name: "Money in", exact: true }).click();
+      await field(on, "What is it?").fill("Wages");
+      await field(on, "How much?").fill("700");
+      await form.getByRole("radio", { name: "Every month" }).check();
+      await field(on, "First time").fill("2027-03-31");
+      await form.getByRole("button", { name: "Done", exact: true }).click();
+
+      const next = on.locator(".next");
+      await next.getByRole("heading", { name: "What now?", exact: true }).waitFor();
+      assert.equal(
+        await next.locator("p").innerText(),
+        "What might go wrong? Add it, and see whether your money still lasts.",
+      );
+      await next.getByRole("button", { name: "Add what might happen", exact: true }).click();
+      // The button has a “+” in front of its words, which is not read out.
+      await on.waitForFunction(() => document.activeElement?.textContent.endsWith("Add something that can happen"));
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("on Ana's example, the box names the choice that is open and goes to Compare", async () => {
+    const own = await newContext();
+    try {
+      const on = await own.newPage();
+      on.setDefaultTimeout(8000);
+      await on.goto(server.url);
+      await openExample(on);
+      await safeToo(on, "The money can last, with the right choices.");
+      const next = on.locator(".next");
+      assert.match(await next.locator("p").innerText(), /^By 1 March 2027: How does Ana earn her living\?$/);
+      await next.getByRole("button", { name: "See which is best", exact: true }).click();
+      await on.getByRole("heading", { name: "Let Rainproof choose", exact: true }).waitFor();
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("a finished plan that lasts says to print it, and its button goes to the summary, where the box is not repeated", async () => {
+    const own = await newContext();
+    try {
+      const on = await own.newPage();
+      on.setDefaultTimeout(8000);
+      await on.goto(server.url);
+      await openExample(on);
+      await safeToo(on, "The money can last, with the right choices.");
+      await on.locator('[data-spot="n"]').click();
+      await on.locator(".form").getByRole("radio", { name: "A steady job", exact: true }).check();
+      await on.locator(".verdict").getByRole("heading", { name: "You can pay every bill on every branch.", exact: true }).waitFor();
+      const next = on.locator(".next");
+      assert.equal(await next.locator("p").innerText(), "Print your plan, or put its dates in your calendar.");
+      await next.getByRole("button", { name: "Go to the summary", exact: true }).click();
+      await on.locator(".screen.summary .dates tbody tr").first().waitFor();
+      assert.equal(await on.locator(".next").count(), 0);
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("“Show me” is in the verdict once on a plan that fails, and what it shows is under the verdict, not in the checks", async () => {
+    const own = await newContext();
+    try {
+      const on = await own.newPage();
+      on.setDefaultTimeout(8000);
+      await on.goto(server.url);
+      await openExample(on);
+      await safeToo(on, "The money can last, with the right choices.");
+      await on.locator('[data-spot="n"]').click();
+      await on.locator(".form").getByRole("radio", { name: "Freelance work", exact: true }).check();
+      await on.locator(".verdict").getByRole("heading", { name: "This plan can run out of money.", exact: true }).waitFor();
+      assert.equal(await on.getByRole("button", { name: "Show me", exact: true }).count(), 1);
+      assert.equal(await on.locator(".checks").getByRole("button", { name: "Show me" }).count(), 0);
+      assert.equal(await on.locator(".next p").innerText(), "Something has to change. “Show me” finds what goes wrong.");
+      assert.equal(await on.locator(".next button").count(), 0);
+      await on.getByRole("button", { name: "Show me", exact: true }).click();
+      await on.locator(".trouble").getByRole("heading", { name: "What goes wrong" }).waitFor();
+      assert.equal(await on.locator(".checks .trouble").count(), 0);
+      assert.equal(await on.locator(".verdict .trouble").count(), 0);
+      assert.equal(await on.locator(".verdict").getByRole("button", { name: "Stop showing", exact: true }).count(), 1);
+    } finally {
+      await own.close();
+    }
+  });
+
   /** The other tests need the tree, so there is no point in waiting for them without it. */
   const onceBuilt = (name, run) =>
     test(name, (t) => (built ? run(t) : t.skip("the tree was not built")));
@@ -336,7 +462,7 @@ describe("Ana's tree, from an empty screen", () => {
 
   const table = [
     ["A steady job", safe, "€599.99", "€1,700.00", "€1,700.00", "None"],
-    ["Freelance work", risky, "€400.01", "€2,031.005", "−€400.00", "1/4"],
+    ["Freelance work", risky, "€400.01", "€2,031.005", "−€400.00", "25% (1/4)"],
     ["Freelance work, with her aunt's help", safe, "€49.99", "€2,143.505", "€50.00", "None"],
     ["Freelance work, with a loan", safe, "€58.41", "€2,018.135", "−€412.87", "None"],
   ];
@@ -353,7 +479,13 @@ describe("Ana's tree, from an empty screen", () => {
       assert.equal(shown["Average final money"].value, average);
       assert.equal(shown["Worst final money"].value, worst);
       assert.equal(shown["Chance of running out"].value, chance);
-      assert.equal(await page.locator(".next p").innerText(), "You have no open choices.");
+      // With a plan that fails, the box points at “Show me”. Otherwise the plan is finished, and the summary is next.
+      assert.equal(
+        await page.locator(".next p").innerText(),
+        verdict === risky
+          ? "Something has to change. “Show me” finds what goes wrong."
+          : "Print your plan, or put its dates in your calendar.",
+      );
       await shot(`plan-${letter.toLowerCase()}`);
     });
   }
@@ -427,7 +559,8 @@ describe("Ana's tree, from an empty screen", () => {
     const before = await top();
     for (const [name, drawn] of [
       [/^Random runs/, ".runs path"], [/^Where your money/, "path.middle"], [/^95%/, "path.interval"], [/^Average/, "path.average"],
-      [/^The least you want/, "line.floor"], [/^From the worst/, ".edge"],
+      // This plan has no floor, so its line says “Nothing left”.
+      [/^Nothing left$/, "line.floor"], [/^From the worst/, ".edge"],
     ]) {
       assert.ok((await chart.locator(drawn).count()) > 0, drawn);
       await box(name).uncheck();
@@ -548,7 +681,8 @@ describe("Ana's tree, from an empty screen", () => {
     assert.equal(shown["Needed on the first day, to never use the overdraft"].value, "€400.01");
     assert.equal(shown["Worst final money"].value, "−€406.12");
     assert.match(await page.locator(".checks").innerText(), /An overdraft is not your money/);
-    assert.match(await page.locator(".verdict").innerText(), /With what is left of your overdraft/);
+    // The plan has no floor, so the engine uses the smallest amount above zero, and the sentence says only that money is left.
+    assert.match(await page.locator(".verdict").innerText(), /With your overdraft, there is always money left from 1 March 2027 to 31 May 2027/);
     await page.locator(".chart").getByText("What is left of the overdraft counts as money here.").waitFor();
     await shot("overdraft");
     await go("n");
@@ -1589,6 +1723,28 @@ describe("plans without a server", () => {
     await on.locator(".plans .row").first().click();
     await on.locator(".verdict h2").first().waitFor();
     assert.equal(await on.locator(".rainproof .sample").count(), 0);
+  });
+
+  test("a chance is a share and its exact fraction, also when it is tiny or almost certain", async () => {
+    const on = await fresh();
+    await openExample(on);
+    await on.locator('[data-spot="n"]').click();
+    const picks = on.locator(".form");
+    // The example keeps a cent, which the page does not name.
+    await picks.getByRole("radio", { name: "A steady job", exact: true }).check();
+    await on.locator(".verdict").getByText(/^From .* to .*, there is always money left\.$/).waitFor();
+    await picks.getByRole("radio", { name: "Freelance work", exact: true }).check();
+    const chance = on.locator(".checks .list > li", { hasText: "Chance of running out" }).locator(".value");
+    await chance.getByText("25% (1/4)", { exact: true }).waitFor();
+    await on.locator('[data-spot="n1"]').click();
+    const weights = on.locator('.form [name="weight"]');
+    for (const [pays, not, said] of [["4999", "1", "under 0.1% (1/5000)"], ["1", "4999", "over 99.9% (4999/5000)"]]) {
+      await weights.nth(0).fill(pays);
+      await weights.nth(1).fill(not);
+      await chance.getByText(said, { exact: true }).waitFor();
+    }
+    await on.locator(".rainproof nav").getByRole("button", { name: "Summary", exact: true }).click();
+    await on.getByText("Chance of running out: over 99.9% (4999/5000).").waitFor();
   });
 
   test("a damaged file is not opened, and nothing in it is run", async () => {

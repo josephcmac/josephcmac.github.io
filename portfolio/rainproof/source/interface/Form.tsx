@@ -295,7 +295,7 @@ function StretchForm(props: Props) {
             <span aria-hidden="true">+ </span>
             {text.forms.addChoice}
           </button>
-          <button type="button" className="small" onClick={() => branch("event")}>
+          <button type="button" className="small" data-add="event" onClick={() => branch("event")}>
             <span aria-hidden="true">+ </span>
             {text.forms.addEvent}
           </button>
