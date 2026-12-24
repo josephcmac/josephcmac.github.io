@@ -9,14 +9,16 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Homepage (profile, research, publications, blog list, contact) |
-| `style.css` | Shared styles for every page |
-| `sections.js` / `sections.ts` | Theme picker, section toggles, link handling |
-| `brownian.js` / `brownian.ts` | Animated background and its speed control |
-| `i18n.js` | Language switcher and the translations of the homepage |
+| `assets/css/` | `style.css`, shared by every page, and `project.css`, shared by the pages of projects and the terms |
+| `assets/js/i18n.js` | Language switcher and the translations of the homepage |
+| `assets/js/sections.js` / `sections.ts` | Section toggles, link handling |
+| `assets/js/brownian.js` / `brownian.ts` | Animated background and its speed control |
+| `assets/fonts/`, `assets/images/` | Fonts, icon, portrait and the picture for social sharing |
 | `blog/` | Scientific blog entries and their detail pages |
-| `games/sperners-curse/` | Browser game; the texts that its program shows are in `strings.js` |
-| `portfolio/` | Software development portfolio: one folder for each project, and `project.css`, shared by their pages |
+| `portfolio/` | Software development portfolio: one folder for each project |
 | `portfolio/rainproof/` | Rainproof, a planner for money and decisions, with its sources in `source/` (Apache-2.0) |
+| `portfolio/sperners-curse/` | Sperner's Curse, a browser game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/sperners-curse/verify.js` |
+| `games/sperners-curse/` | Only redirects from the game's former address, so that old links work |
 | `terms/` | Terms and conditions of the site and its programs, in every language. When you change them, change all versions and the date at the top |
 | `sitemap.xml`, `robots.txt` | Search engine files |
 
@@ -39,8 +41,8 @@ Visitors can choose from ten languages in the header. The choice is remembered i
 | 简体中文 | `zh-CN` | `page.zh.html` |
 | 日本語 | `ja-JP` | `page.ja.html` |
 
-- **Homepage.** There is one `index.html`, with the English text in it, so that it works without JavaScript. Translatable elements carry `data-i18n="key"` (or `data-i18n-html` for text with markup, and `data-i18n-attr="aria-label:key"` for attributes). The translations are in the `MESSAGES` object of `i18n.js`. To translate a new element, add `data-i18n` with a new key and add that key to every language.
-- **All other pages** (blog, game, portfolio, terms) are one file for each language. Each file lists its versions with `<link rel="alternate" hreflang="…">`, which the switcher follows. When you change a page, change all of its versions. When you add a page, add its versions to `sitemap.xml` too.
+- **Homepage.** There is one `index.html`, with the English text in it, so that it works without JavaScript. Translatable elements carry `data-i18n="key"` (or `data-i18n-html` for text with markup, and `data-i18n-attr="aria-label:key"` for attributes). The translations are in the `MESSAGES` object of `assets/js/i18n.js`. To translate a new element, add `data-i18n` with a new key and add that key to every language.
+- **All other pages** (blog, portfolio, terms) are one file for each language. Each file lists its versions with `<link rel="alternate" hreflang="…">`, which the switcher follows. When you change a page, change all of its versions. When you add a page, add its versions to `sitemap.xml` too.
 - **Rainproof's program** has its words in `portfolio/rainproof/source/interface/text.*.json` and `statements.*.json`. Build it after changing them.
 - **Styles** use `margin-inline-start`, `text-align: start` and the like instead of left and right, so that Hebrew and Arabic pages are mirrored.
 - Titles of cited papers, names of journals and names of programs stay in their original language.
@@ -50,9 +52,9 @@ Visitors can choose from ten languages in the header. The choice is remembered i
 To add a project:
 
 1. Make a folder in `portfolio/`.
-2. Give it a page that uses `style.css` and `portfolio/project.css`.
+2. Give it a page that uses `assets/css/style.css` and `assets/css/project.css`.
 3. Add a card to the section `id="portfolio"` of `index.html`.
-4. Add the translation keys to `i18n.js`, for every language.
+4. Add the translation keys to `assets/js/i18n.js`, for every language.
 5. Add the page to `sitemap.xml`.
 6. Add the folder to the list `themedPages` in the theme script of `index.html`, so that links take the theme along.
 7. Link to `terms/` from its footer, and check that the terms are still true for it (data that it keeps or sends, advice, licences).

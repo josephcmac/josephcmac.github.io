@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>スペルナーの呪い | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="ランダムに三角分割された三角形の上で遊べる、二人用の組合せゲーム「スペルナーの呪い」。頂点に色を塗り、虹色の三角形を完成させないようにしながら、スペルナーの補題を使って避けられない敗北について考えてみてください。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/sperners-curse/index.ja.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="スペルナーの呪い | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="三角分割、色、避けられない虹色の三角形をめぐる、二人用の組合せゲーム。">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/sperners-curse/index.ja.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero のサイトのプレビューカード：計算統計学 &amp; 形式検証">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="スペルナーの呪い | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="三角分割、色、避けられない虹色の三角形をめぐる、二人用の組合せゲーム。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero のサイトのプレビューカード：計算統計学 &amp; 形式検証">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="game.css">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/sperners-curse/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/sperners-curse/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/sperners-curse/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/sperners-curse/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/sperners-curse/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/sperners-curse/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/sperners-curse/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper game-page-wrapper" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="メインナビゲーション">
+                <div class="nav-settings">
+                    <a href="../../?lang=ja" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">テーマ</label>
+                        <select id="theme-select">
+                            <option value="light">ライト</option>
+                            <option value="dark">ダーク</option>
+                            <option value="system" selected>システム</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select">言語</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card game-page">
+                <nav class="article-breadcrumb" aria-label="パンくずリスト">
+                    <a href="../../?lang=ja">&larr; ホームページに戻る</a>
+                </nav>
+
+                <noscript>
+                    <p class="body-text">
+                        スペルナーの呪いは、盤面を描いてゲームを動かすために JavaScript が必要です。JavaScript を有効にするか、<a href="../../?lang=ja">ホームページ</a>に戻ってください。
+                    </p>
+                </noscript>
+
+                <header class="game-header">
+                    <p class="games-kicker">二人用の組合せゲーム</p>
+                    <h1>スペルナーの呪い</h1>
+                    <p class="lead-text">
+                        三角形を細分し、その頂点に色を塗ります。ただし虹色を完成させないようにしてください。完成したどの塗り分けにも赤・緑・青の三角形が必ず含まれるため、このゲームは一つの結末しかありえません。つまり、誰かが呪いを受けることになります。
+                    </p>
+                    <ul class="game-meta" role="list" aria-label="ゲームの特徴">
+                        <li>人間対コンピュータ</li>
+                        <li>ローカルの交互対戦</li>
+                        <li>引き分けなし</li>
+                    </ul>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="sr-only">ゲーム盤</h2>
+
+                        <div class="game-status-bar">
+                            <div class="turn-indicator" id="turn-indicator" role="status" aria-live="polite">
+                                <span class="turn-dot" aria-hidden="true"></span> <span id="turn-text">あなたの番</span>
+                            </div>
+                            <dl class="game-stats">
+                                <div>
+                                    <dt>手数</dt>
+                                    <dd id="move-counter">0</dd>
+                                </div>
+                                <div>
+                                    <dt>残り</dt>
+                                    <dd id="remaining-counter">0</dd>
+                                </div>
+                            </dl>
+                            <p class="thinking-indicator" id="thinking-indicator" hidden>
+                                <span class="thinking-dot" aria-hidden="true"></span> コンピュータが考えています…
+                            </p>
+                        </div>
+
+                        <div class="board-frame">
+                            <div class="board-wrap" id="board-wrap">
+                                <svg id="game-board" class="game-board" viewBox="0 0 1000 920" role="group"
+                                    aria-labelledby="board-heading" aria-describedby="board-help" focusable="false"></svg>
+                                <div class="colour-popover" id="colour-popover" hidden>
+                                    <p class="colour-popover-title" id="colour-popover-title">色を選ぶ</p>
+                                    <div class="colour-options" id="colour-options" role="group"
+                                        aria-label="選択した頂点で使用可能な色"></div>
+                                    <button type="button" class="colour-cancel" id="colour-cancel">キャンセル</button>
+                                </div>
+                            </div>
+                            <p class="board-help" id="board-help">
+                                色の付いていない頂点を選び、そのうち使用可能な色の一つを選んでください。タッチ画面では、頂点の近くをタップできます。キーボードでは、頂点でEnterを押し、続けてR、G、またはBを押してください。
+                            </p>
+                            <ul class="board-legend" role="list" aria-label="頂点の凡例">
+                                <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> 固定された角</li>
+                                <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> 外縁の頂点</li>
+                                <li><span class="legend-marker legend-interior" aria-hidden="true"></span> 内部の頂点</li>
+                            </ul>
+                        </div>
+
+                        <div class="game-announcer sr-only" id="game-announcer" role="status" aria-live="polite"></div>
+
+                        <div class="result-banner" id="result-banner" role="alert" hidden>
+                            <strong id="result-title">ゲーム終了</strong>
+                            <p id="result-text"></p>
+                        </div>
+                    </section>
+
+                    <aside class="game-controls-panel" aria-labelledby="controls-heading">
+                        <h2 id="controls-heading" class="subsection-title controls-heading">対戦の設定</h2>
+
+                        <form id="setup-form" class="setup-form">
+                            <label class="control-field">
+                                <span>モード</span>
+                                <select id="mode-select">
+                                    <option value="human-computer" selected>人間対コンピュータ</option>
+                                    <option value="human-human">人間対人間</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>コンピュータの対戦相手</span>
+                                <select id="difficulty-select">
+                                    <option value="random">初心者 — ランダム</option>
+                                    <option value="tactical" selected>戦術型 — 安全な貪欲法</option>
+                                    <option value="strategic">戦略型 — 先読み</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>盤面のサイズ</span>
+                                <select id="size-select">
+                                    <option value="small">小 — 約12頂点</option>
+                                    <option value="medium" selected>中 — 約22頂点</option>
+                                    <option value="large">大 — 約36頂点</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>手番の順序</span>
+                                <select id="order-select">
+                                    <option value="first" selected>先手</option>
+                                    <option value="second">後手</option>
+                                    <option value="random">ランダムに決める</option>
+                                </select>
+                            </label>
+
+                            <p class="control-note" id="setup-note">
+                                モードを変えると新しいゲームが始まります。その他の設定変更は、次に新しいゲームを始めたときに反映されます。
+                            </p>
+
+                            <div class="button-row">
+                                <button type="button" class="game-button game-button-primary" id="new-game">新しいゲーム</button>
+                                <button type="button" class="game-button" id="new-board">新しいランダム盤面</button>
+                                <button type="button" class="game-button" id="reset-board">同じ盤面をリセット</button>
+                                <button type="button" class="game-button" id="undo-button">手を取り消す</button>
+                            </div>
+                        </form>
+
+                        <div class="accessibility-panel">
+                            <h3 class="control-subheading">アクセシビリティ</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-letters" checked>
+                                <span>色を塗った頂点に R、G、B のラベルを表示</span>
+                            </label>
+                        </div>
+
+                        <div class="game-info">
+                            <p id="board-info">盤面の情報がここに表示されます。</p>
+                        </div>
+
+                        <div class="game-legend-panel">
+                            <h3 class="control-subheading">盤面の読み方</h3>
+                            <p>
+                                外側の三つの角は固定されています。外縁の頂点は、その辺に対応する二色のみを使えます。内部の頂点はどの色も使えます。外縁の各辺で許される二色は、色付きの太い帯で示しています。
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+
+                <details id="rules" class="content-section game-rules">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">規則 &amp; スペルナーの補題</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content">
+                        <h3 class="rules-subheading">盤面</h3>
+                        <p class="body-text">
+                            外側の三角形には、赤・緑・青に塗られた三つの固定された頂点があります。内部は、ランダムに選ばれた有効な三角分割で細分されます。基本となる三角形は外側の三角形をちょうど覆い、どの二つの三角形も、共有する頂点か、完全に共有する辺でのみ接します。
+                        </p>
+
+                        <h3 class="rules-subheading">塗り分けの規則</h3>
+                        <ul class="rules-list">
+                            <li>赤と緑の辺上の頂点は、赤か緑にしか塗れません。その位置では青の角の色は禁止です。残りの二つの外縁の辺も同様です。</li>
+                            <li>内部の頂点は、赤・緑・青のいずれにも塗れます。</li>
+                            <li>頂点に色が付くと、その色を塗り替えることはできません。</li>
+                        </ul>
+
+                        <h3 class="rules-subheading">手番と負け</h3>
+                        <p class="body-text">
+                            プレイヤーは交互に手番を行います。自分の番では、色の付いていない頂点を一つ選び、使用可能な色を付けてください。その手によって<strong>虹色の三角形</strong>（三つの頂点が三つの異なる色を持つ基本三角形）が完成すると、直ちに負けになります。完成した虹色の三角形は、ゲーム終了時に強調表示されます。
+                        </p>
+
+                        <h3 class="rules-subheading">引き分けが不可能な理由</h3>
+                        <p class="body-text">
+                            外縁の規則を満たす完全な塗り分けは、<strong>スペルナーの塗り分け</strong>と呼ばれます。スペルナーの補題によれば、そのような塗り分けはどれも、奇数個の全色三角形を含みます。したがって、少なくとも一つは含まれます。つまり、最終的な塗り分けが虹色を避けることはできず、引き分けは数学的にあり得ません。
+                        </p>
+                        <p class="body-text">
+                            補題を理解する一つの方法は、色の組（例えば赤と緑）を一つ選び、赤と緑の辺を数えることです。赤と緑の外縁には、奇数個の赤と緑の外縁の辺があり、他の二つの外縁にはありません。各外縁の辺は一つの基本三角形に属し、内部の赤と緑の辺はそれぞれ二つの三角形に共有されるため、赤と緑の辺を持つ三角形の接続の総数は奇数になります。三角形が赤と緑の辺を奇数本持つのは、まさに虹色の三角形のときです。したがって、虹色の三角形の個数は奇数です。
+                        </p>
+
+                        <h3 class="rules-subheading">戦略に関する注記</h3>
+                        <p class="body-text">
+                            戦術型の相手は、安全な手があるときは直ちに負ける手を打つことはなく、あなたが安全に返せる手の数を減らす手を好みます。戦略型の相手は、時間制限付きの先読みを使って、どの合法手を打っても虹色が完成する局面へとあなたを追い込もうとします。
+                        </p>
+
+                        <p class="rules-references">
+                            参考文献：<a href="https://en.wikipedia.org/wiki/Sperner%27s_lemma" rel="noreferrer">Wikipedia の「スペルナーの補題」</a>、<a href="https://mathworld.wolfram.com/SpernersLemma.html" rel="noreferrer">MathWorld の「スペルナーの補題」</a>。
+                        </p>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav game-footer-nav" aria-label="ゲームのナビゲーション">
+                    <a href="../../?lang=ja">ホームページに戻る &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>ホスト先:</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">ページの先頭へ &uarr;</a>
+        </footer>
+    </div>
+
+    <script src="strings.js"></script>
+    <script src="triangulation.js" defer></script>
+    <script src="engine.js" defer></script>
+    <script src="ai.js" defer></script>
+    <script src="ui.js" defer></script>
+    <script src="../../assets/js/sections.js" defer></script>
+    <script src="../../assets/js/brownian.js" defer></script>
+    <script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

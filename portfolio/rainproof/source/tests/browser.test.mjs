@@ -1754,7 +1754,7 @@ function onDisk() {
   const folder = mkdtempSync(join(tmpdir(), "rainproof-disk-"));
   const page = join(folder, "portfolio/rainproof");
   mkdirSync(join(page, "lean"), { recursive: true });
-  const shared = ["style.css", "fonts", "favicon.png", "sections.js", "brownian.js", "i18n.js", "portfolio/project.css"];
+  const shared = ["assets"];
   for (const file of shared) {
     if (existsSync(join(site, file))) cpSync(join(site, file), join(folder, file), { recursive: true });
   }

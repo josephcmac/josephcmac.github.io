@@ -45,10 +45,10 @@ export const barePage = (lang) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rainproof</title>
-<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="icon" href="../../assets/images/favicon.png" type="image/png">
 <script>document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";</script>
-<link rel="stylesheet" href="../../style.css">
-${existsSync(join(site, "portfolio/project.css")) ? '<link rel="stylesheet" href="../project.css">' : ""}
+<link rel="stylesheet" href="../../assets/css/style.css">
+${existsSync(join(site, "assets/css/project.css")) ? '<link rel="stylesheet" href="../../assets/css/project.css">' : ""}
 <link rel="stylesheet" href="app.css">
 </head>
 <body>

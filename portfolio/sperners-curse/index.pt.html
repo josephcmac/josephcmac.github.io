@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A Maldição de Sperner | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Jogue A Maldição de Sperner, um jogo combinatório para dois jogadores num triângulo aleatoriamente triangulado. Colorir um vértice, evitar completar um triângulo arco-íris e usar o Lema de Sperner para raciocinar sobre a derrota inevitável.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="A Maldição de Sperner | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Um jogo combinatório para dois jogadores de triangulações, cores e triângulos arco-íris inevitáveis.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cartão de pré-visualização do site de José Manuel Rodríguez Caballero: Estatística Computacional &amp; Verificação Formal">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A Maldição de Sperner | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Um jogo combinatório para dois jogadores de triangulações, cores e triângulos arco-íris inevitáveis.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="Cartão de pré-visualização do site de José Manuel Rodríguez Caballero: Estatística Computacional &amp; Verificação Formal">
+    <meta name="theme-color" content="#040d1a">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#040d1a' : '#f8faff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="game.css">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/sperners-curse/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/sperners-curse/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/sperners-curse/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/sperners-curse/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/sperners-curse/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/sperners-curse/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/sperners-curse/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+
+    <canvas id="brownian-canvas" class="brownian-background" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper game-page-wrapper" id="top">
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Navegação principal">
+                <div class="nav-settings">
+                    <a href="../../?lang=pt" class="nav-brand">José Caballero</a>
+                    <div class="theme-picker is-pending" id="theme-picker">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select">
+                            <option value="light">Claro</option>
+                            <option value="dark">Escuro</option>
+                            <option value="system" selected>Sistema</option>
+                        </select>
+                    </div>
+                    <div class="theme-picker is-pending" id="language-picker">
+                        <label for="language-select">Idioma</label>
+                        <select id="language-select">
+                            <option value="en-GB">English (UK)</option>
+                            <option value="pt-PT">Português</option>
+                            <option value="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article class="profile-card game-page">
+                <nav class="article-breadcrumb" aria-label="Percurso de navegação">
+                    <a href="../../?lang=pt">&larr; Voltar à página inicial</a>
+                </nav>
+
+                <noscript>
+                    <p class="body-text">
+                        A Maldição de Sperner precisa de JavaScript para desenhar o tabuleiro e executar o jogo. Ative o
+                        JavaScript ou regresse à <a href="../../?lang=pt">página inicial</a>.
+                    </p>
+                </noscript>
+
+                <header class="game-header">
+                    <p class="games-kicker">Jogo combinatório para dois jogadores</p>
+                    <h1>A Maldição de Sperner</h1>
+                    <p class="lead-text">
+                        Subdividir um triângulo, colorir os seus vértices e evitar completar um arco-íris.
+                        Toda a coloração completa tem de conter um triângulo vermelho–verde–azul, pelo que o jogo
+                        só pode terminar de uma forma: alguém fica com a maldição.
+                    </p>
+                    <ul class="game-meta" role="list" aria-label="Características do jogo">
+                        <li>Humano contra computador</li>
+                        <li>Local, à vez no mesmo dispositivo</li>
+                        <li>Sem empates</li>
+                    </ul>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="sr-only">Tabuleiro de jogo</h2>
+
+                        <div class="game-status-bar">
+                            <div class="turn-indicator" id="turn-indicator" role="status" aria-live="polite">
+                                <span class="turn-dot" aria-hidden="true"></span>
+                                <span id="turn-text">A sua vez</span>
+                            </div>
+                            <dl class="game-stats">
+                                <div>
+                                    <dt>Jogadas</dt>
+                                    <dd id="move-counter">0</dd>
+                                </div>
+                                <div>
+                                    <dt>Restantes</dt>
+                                    <dd id="remaining-counter">0</dd>
+                                </div>
+                            </dl>
+                            <p class="thinking-indicator" id="thinking-indicator" hidden>
+                                <span class="thinking-dot" aria-hidden="true"></span>
+                                O computador está a pensar…
+                            </p>
+                        </div>
+
+                        <div class="board-frame">
+                            <div class="board-wrap" id="board-wrap">
+                                <svg id="game-board" class="game-board" viewBox="0 0 1000 920" role="group"
+                                    aria-labelledby="board-heading" aria-describedby="board-help" focusable="false"></svg>
+                                <div class="colour-popover" id="colour-popover" hidden>
+                                    <p class="colour-popover-title" id="colour-popover-title">Escolha uma cor</p>
+                                    <div class="colour-options" id="colour-options" role="group"
+                                        aria-label="Cores permitidas para o vértice selecionado"></div>
+                                    <button type="button" class="colour-cancel" id="colour-cancel">Cancelar</button>
+                                </div>
+                            </div>
+                            <p class="board-help" id="board-help">
+                                Selecione um vértice sem cor e, em seguida, escolha uma das cores permitidas. Num ecrã
+                                tátil, pode tocar perto de um vértice. Os utilizadores de teclado podem premir Enter
+                                num vértice e depois R, G ou B.
+                            </p>
+                            <ul class="board-legend" role="list" aria-label="Legenda dos vértices">
+                                <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> Canto fixo</li>
+                                <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> Vértice da fronteira</li>
+                                <li><span class="legend-marker legend-interior" aria-hidden="true"></span> Vértice interior</li>
+                            </ul>
+                        </div>
+
+                        <div class="game-announcer sr-only" id="game-announcer" role="status" aria-live="polite"></div>
+
+                        <div class="result-banner" id="result-banner" role="alert" hidden>
+                            <strong id="result-title">Jogo terminado</strong>
+                            <p id="result-text"></p>
+                        </div>
+                    </section>
+
+                    <aside class="game-controls-panel" aria-labelledby="controls-heading">
+                        <h2 id="controls-heading" class="subsection-title controls-heading">Configuração da partida</h2>
+
+                        <form id="setup-form" class="setup-form">
+                            <label class="control-field">
+                                <span>Modo</span>
+                                <select id="mode-select">
+                                    <option value="human-computer" selected>Humano contra computador</option>
+                                    <option value="human-human">Humano contra humano</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Adversário do computador</span>
+                                <select id="difficulty-select">
+                                    <option value="random">Novato — aleatório</option>
+                                    <option value="tactical" selected>Tático — guloso seguro</option>
+                                    <option value="strategic">Estratégico — antecipação</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Tamanho do tabuleiro</span>
+                                <select id="size-select">
+                                    <option value="small">Pequeno — cerca de 12 vértices</option>
+                                    <option value="medium" selected>Médio — cerca de 22 vértices</option>
+                                    <option value="large">Grande — cerca de 36 vértices</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Ordem de jogo</span>
+                                <select id="order-select">
+                                    <option value="first" selected>Jogar primeiro</option>
+                                    <option value="second">Jogar em segundo</option>
+                                    <option value="random">Aleatória</option>
+                                </select>
+                            </label>
+
+                            <p class="control-note" id="setup-note">
+                                Mudar o modo inicia uma nova partida; as restantes alterações à configuração entram em vigor
+                                quando iniciar um novo jogo.
+                            </p>
+
+                            <div class="button-row">
+                                <button type="button" class="game-button game-button-primary" id="new-game">Novo jogo</button>
+                                <button type="button" class="game-button" id="new-board">Novo tabuleiro aleatório</button>
+                                <button type="button" class="game-button" id="reset-board">Repor o mesmo tabuleiro</button>
+                                <button type="button" class="game-button" id="undo-button">Anular jogada</button>
+                            </div>
+                        </form>
+
+                        <div class="accessibility-panel">
+                            <h3 class="control-subheading">Acessibilidade</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-letters" checked>
+                                <span>Mostrar as etiquetas R, G e B nos vértices coloridos</span>
+                            </label>
+                        </div>
+
+                        <div class="game-info">
+                            <p id="board-info">As informações sobre o tabuleiro aparecerão aqui.</p>
+                        </div>
+
+                        <div class="game-legend-panel">
+                            <h3 class="control-subheading">Como ler o tabuleiro</h3>
+                            <p>
+                                Os três cantos exteriores são fixos. Os vértices de uma aresta exterior só podem usar as
+                                duas cores dessa aresta. Os vértices interiores podem usar qualquer cor. As faixas grossas
+                                com tonalidade indicam as duas cores permitidas para cada aresta exterior.
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+
+                <details id="rules" class="content-section game-rules">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Regras e Lema de Sperner</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content">
+                        <h3 class="rules-subheading">O tabuleiro</h3>
+                        <p class="body-text">
+                            O triângulo exterior tem três vértices de canto fixos, coloridos de vermelho, verde e azul.
+                            O interior está subdividido numa triangulação válida e aleatória: os triângulos elementares
+                            cobrem exatamente o triângulo exterior, e quaisquer dois triângulos se encontram apenas num
+                            vértice partilhado ou numa aresta completa partilhada.
+                        </p>
+
+                        <h3 class="rules-subheading">Regras de coloração</h3>
+                        <ul class="rules-list">
+                            <li>Um vértice na aresta vermelho–verde só pode ser colorido de vermelho ou de verde; a cor
+                                do canto azul é proibida nesse ponto. As outras duas arestas da fronteira funcionam da
+                                mesma forma.</li>
+                            <li>Um vértice interior pode ser colorido de vermelho, verde ou azul.</li>
+                            <li>Depois de um vértice ter uma cor, não pode ser recolorido.</li>
+                        </ul>
+
+                        <h3 class="rules-subheading">Turnos e derrota</h3>
+                        <p class="body-text">
+                            Os jogadores alternam turnos. Na sua vez, selecione um vértice sem cor e atribua-lhe uma cor
+                            permitida. Se a sua jogada completar um <strong>triângulo arco-íris</strong> — um triângulo
+                            elementar cujos três vértices têm três cores diferentes —, perde imediatamente. Os triângulos
+                            arco-íris completados são destacados no fim do jogo.
+                        </p>
+
+                        <h3 class="rules-subheading">Porque é impossível haver empate</h3>
+                        <p class="body-text">
+                            Uma coloração completa que satisfaz as regras da fronteira é uma <strong>coloração de
+                            Sperner</strong>. O Lema de Sperner afirma que toda a coloração deste tipo contém um número
+                            ímpar de triângulos panchromáticos e, portanto, pelo menos um. Assim, a coloração final não
+                            pode evitar um arco-íris: um empate é matematicamente impossível.
+                        </p>
+                        <p class="body-text">
+                            Uma forma útil de ver o lema é escolher um par de cores, por exemplo vermelho–verde, e contar
+                            as arestas vermelho–verde. O lado exterior vermelho–verde contém um número ímpar de arestas
+                            vermelho–verde da fronteira, enquanto os outros dois lados exteriores não contêm nenhuma. Cada
+                            aresta da fronteira pertence a um triângulo elementar, e cada aresta vermelho–verde interior é
+                            partilhada por dois, pelo que o total de incidências entre triângulos e arestas vermelho–verde
+                            é ímpar. Um triângulo tem um número ímpar de arestas vermelho–verde precisamente quando é um
+                            triângulo arco-íris. Portanto, o número de triângulos arco-íris é ímpar.
+                        </p>
+
+                        <h3 class="rules-subheading">Notas sobre estratégia</h3>
+                        <p class="body-text">
+                            O adversário tático nunca faz uma jogada que o leve imediatamente à derrota quando existe uma
+                            jogada segura, e prefere jogadas que o deixem com menos respostas seguras. O adversário
+                            estratégico usa uma antecipação com limite de tempo para tentar forçá-lo a uma posição em que
+                            todas as jogadas legais completam um arco-íris.
+                        </p>
+
+                        <p class="rules-references">
+                            Leitura complementar:
+                            <a href="https://en.wikipedia.org/wiki/Sperner%27s_lemma" rel="noreferrer">Lema de Sperner na Wikipédia</a>
+                            e
+                            <a href="https://mathworld.wolfram.com/SpernersLemma.html" rel="noreferrer">Lema de Sperner no MathWorld</a>.
+                        </p>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav game-footer-nav" aria-label="Navegação do jogo">
+                    <a href="../../?lang=pt">Voltar à página inicial &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 José Manuel Rodríguez Caballero · <span>Alojado em</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></p>
+            <a href="#top" class="back-to-top">Voltar ao topo &uarr;</a>
+        </footer>
+    </div>
+
+    <script src="strings.js"></script>
+    <script src="triangulation.js" defer></script>
+    <script src="engine.js" defer></script>
+    <script src="ai.js" defer></script>
+    <script src="ui.js" defer></script>
+    <script src="../../assets/js/sections.js" defer></script>
+    <script src="../../assets/js/brownian.js" defer></script>
+    <script src="../../assets/js/i18n.js"></script>
+</body>
+</html>

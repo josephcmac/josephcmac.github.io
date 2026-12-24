@@ -9,8 +9,8 @@ plan, the whole core of Rainproof and a theorem for each answer.
 ## The parts
 
 ```
+assets/css/project.css      the look that all project pages share
 portfolio/
-  project.css               the look that all project pages share
   rainproof/
     index.html              the page, in English; index.pt.html, index.fr.html and so on are its translations
     app.js  app.css         the interface, built from source/interface
