@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>الخدمات: التجارب والدراسات الرصدية | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="تصميم التجارب والدراسات الرصدية وتحليلها ومراجعتها بنظام العمل الحر: لمن هي، وكيف يسير العمل، وما الذي تحصل عليه في النهاية. وكذلك التحقق الصوري والتدريب.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/services/index.ar.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="الخدمات: التجارب والدراسات الرصدية | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="تصميم التجارب والدراسات الرصدية وتحليلها ومراجعتها بنظام العمل الحر: لمن هي، وكيف يسير العمل، وما الذي تحصل عليه في النهاية. وكذلك التحقق الصوري والتدريب.">
+    <meta property="og:url" content="https://josephcmac.github.io/services/index.ar.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. استشارات إحصائية بنظام العمل الحر: تصميم التجارب والدراسات الرصدية وتحليلها.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="الخدمات: التجارب والدراسات الرصدية | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="تصميم التجارب والدراسات الرصدية وتحليلها ومراجعتها بنظام العمل الحر: لمن هي، وكيف يسير العمل، وما الذي تحصل عليه في النهاية. وكذلك التحقق الصوري والتدريب.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. استشارات إحصائية بنظام العمل الحر: تصميم التجارب والدراسات الرصدية وتحليلها.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/services/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/services/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/services/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/services/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/services/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/services/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/services/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/services/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=ar" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="التنقل الرئيسي">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=ar#services" aria-current="true">الخدمات</a></li>
+                        <li><a href="../?lang=ar#experience">الخبرة</a></li>
+                        <li><a href="../?lang=ar#portfolio">البرمجيات</a></li>
+                        <li><a href="../?lang=ar#blog">المدونة</a></li>
+                        <li><a href="../?lang=ar#publications">المنشورات</a></li>
+                        <li><a href="../?lang=ar#contact">التواصل</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="إعدادات الموقع">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">السمة</label>
+                        <select id="theme-select">
+                            <option value="light">فاتح</option>
+                            <option value="dark">داكن</option>
+                            <option value="system" selected>النظام</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">اللغة</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="مسار التنقل">
+                    <a href="../?lang=ar">&rarr; العودة إلى الصفحة الرئيسية</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>الخدمات</h1>
+                    <p class="article-meta">
+                        <strong>José Manuel Rodríguez Caballero</strong>
+                        <span>إحصائي مشارك (A.Stat.‎)، الجمعية الإحصائية الكندية</span>
+                    </p>
+                    <p class="lead">أصمّم وأحلّل وأراجع دراسات تسأل عن الأثر الذي تُحدثه معالجة أو تدخّل أو تغيير. وهي نوعان، وما يفرّق بينهما هو مَن قرّر أيّ الأشخاص أو الحقول أو الآلات يتلقى أيّ معالجة. في التجربة تقرّر أنت ذلك، والأفضل أن يكون القرار عشوائيًا. وفي الدراسة الرصدية قرّر ذلك شخص آخر أو الظروف، وعلى الدراسة أن تأخذه في الحسبان. ويمكنك أن تلجأ إليّ في أي مرحلة، من الخطة الأولى إلى ملاحظات المحكّمين.</p>
+                </header>
+
+                <section class="section" id="experiments" aria-labelledby="experiments-heading">
+                    <h2 id="experiments-heading" class="section-title">تصميم التجارب وتحليلها</h2>
+                    <div class="section-body prose">
+                        <h3>لمن هذه الخدمة</h3>
+                        <p>للدراسات التي تقرّر أنت فيها مَن أو ما الذي يتلقى كل معالجة: تجارب في المختبر أو الحقل أو المصنع؛ واختبارات A/B على الإنترنت؛ واختبارات الأداء المعيارية (benchmarks) وتقييمات البرمجيات أو أنظمة الذكاء الاصطناعي؛ والتجارب التي تُجرى على محاكٍ. وهذه الخدمة موجّهة إلى المجموعات البحثية، وإلى فرق البحث والتطوير وهندسة العمليات وتطوير المنتجات.</p>
+                        <h3>أسئلة قد تدور في ذهنك</h3>
+                        <ul>
+                            <li>«هناك ثمانية أشياء يمكننا تغييرها في العملية، ولدينا مال لجولة واحدة من التجارب.»</li>
+                            <li>«كم عيّنة نحتاج؟ وهل يستحق الأمر إجراء تجربة صغيرة أولًا؟»</li>
+                            <li>«أُجريت المعالجة A يوم الاثنين والمعالجة B يوم الثلاثاء. فهل ما زال بإمكاننا المقارنة بينهما؟»</li>
+                            <li>«يقول اختبار A/B إن النسخة الجديدة هي الفائزة، لكن المستخدمين في المجموعتين يتحدث بعضهم إلى بعض.»</li>
+                            <li>«يتفوّق نموذجنا على النموذج المرجعي في هذا الاختبار المعياري. فهل سيتفوّق مجددًا ببذور عشوائية أخرى ومهام أخرى؟»</li>
+                            <li>«يقول أحد المحكّمين إن مكرراتنا ليست مكررات حقيقية.»</li>
+                        </ul>
+                        <h3>التخطيط، قبل جمع أي بيانات</h3>
+                        <p>نبدأ بالأهداف وبكل ما قد يجعل النتائج تتباين: المعالجات ومستوياتها، والوحدات التجريبية، والكتل التي تكوّنها، والمتغيرات المصاحبة التي يجدر تسجيلها. ثم نحدّد القاعدة التي توزّع الوحدات على المعالجات والتوزيع العشوائي (التعشية) الذي ينفّذها، وما الذي يُقاس وكيف، والنموذج وتحليله، وعدد المشاهدات. ويُحسم كل ذلك قبل أن تبدأ التجربة. وإذا كانت تجربة استطلاعية صغيرة تستحق تكلفتها، فإنها تُجرى قبل ذلك.</p>
+                        <h3>اختيار التصميم</h3>
+                        <p>يجب أن يناسب التصميم السؤال والوحدات والميزانية. فقد يكون عشوائيًا بالكامل، أو يستخدم كتلًا كاملة أو غير كاملة، أو عاملَين للكتل في آن واحد كما في المربع اللاتيني. وقد يكون تصميمًا عامليًا، مع إرباك (confounding) في الكتل حين لا تتسع الكتلة الواحدة لجميع التوليفات. وكثرة العوامل مع قلة التشغيلات تستدعي تصميمًا عامليًا كسريًا أو تصميم فحص صغيرًا، والبحث عن إعدادات جيدة يستدعي تصميم سطح استجابة. وأصمّم أيضًا تجارب بتأثيرات عشوائية أو بعوامل متداخلة (nested) أو بتصميم شقّ القطعة، وكذلك تجارب حاسوبية يحلّ فيها المحاكي محلّ المختبر.</p>
+                        <h3>التحليل</h3>
+                        <p>أحلّل التجربة كما أُجريت فعلًا، وهو ما لا يطابق دائمًا ما خُطّط له. وبحسب التصميم، يعني ذلك تحليل التباين، أو النماذج الخطية أو المختلطة، أو المقارنات المخطّطة (contrasts) والمقارنات المتعددة، أو تحليل التباين المصاحب (ANCOVA)، أو مكونات التباين، أو سطح استجابة ملائمًا للبيانات، مع فحص افتراضات النموذج دائمًا. وأعمل بلغتي R وPython.</p>
+                        <h3>المراجعة</h3>
+                        <p>ترسل إليّ بروتوكولًا أو تجربة منتهية أو مسودة ورقة بحثية، فأبحث عمّا قد يُسقط استنتاجاتها: قياسات عُدّت مكررات مستقلة وهي ليست كذلك (التكرار الزائف)، أو معالجات اختلط أثرها بأثر الدفعة أو الوقت أو المشغّل، أو وحدات يؤثر بعضها في بعض، أو تحليل يتجاهل التصميم. وأقول ما يمكن إنقاذه وما لا يمكن.</p>
+                        <h3>ما الذي تحصل عليه في النهاية</h3>
+                        <ul>
+                            <li><strong>بعد التخطيط:</strong> وثيقة تصميم تضم المخطط، والتوزيع العشوائي والبرنامج النصي الذي ولّده، وخطة التحليل، وحساب حجم العينة.</li>
+                            <li><strong>بعد التحليل:</strong> تقرير مكتوب، مع شيفرة تعيد إنتاجه.</li>
+                            <li><strong>بعد المراجعة:</strong> تقييم مكتوب يرتّب المشكلات بحسب أهميتها ويبيّن ما يمكن فعله حيال كل منها.</li>
+                        </ul>
+                        <h3>الشواهد</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">إحصائي مشارك (A.Stat.‎)</a>، الجمعية الإحصائية الكندية، ومدرج في دليل الجمعية.</li>
+                            <li><a href="../?lang=ar#experience">مستشار إحصائي في <bdi>Université Laval</bdi></a>، 2023–25. قدّمت المشورة لفرق بحثية في تصميم التجارب، من بين موضوعات أخرى.</li>
+                            <li><a href="../?lang=ar#education">ماجستير في الإحصاء</a>، <bdi>Université Laval</bdi>، ومن تخصصاته تصميم التجارب.</li>
+                            <li><a href="../?lang=ar#experience">بحثي للدكتوراه</a>، وهو جارٍ ويشمل التجريب الإحصائي.</li>
+                            <li>ثلاثة أدلة أجمعها في المدونة: <a href="../blog/software-for-design-of-experiments.ar.html">برمجيات تصميم التجارب</a>، و<a href="../blog/erroneous-designs-of-experiments.ar.html">دراسات منشورة في تصميمها خلل</a>، مع نقد أو تصحيح أو إشعار سحب منشور لكل منها، و<a href="../blog/erroneous-designs-of-experiments-field-audits.ar.html">تدقيقات لمجالات بأكملها</a>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="observational-studies" aria-labelledby="observational-studies-heading">
+                    <h2 id="observational-studies-heading" class="section-title">تصميم الدراسات الرصدية وتحليلها</h2>
+                    <div class="section-body prose">
+                        <h3>لمن هذه الخدمة</h3>
+                        <p>للأسئلة عن أثر معالجة أو تعرّض أو برنامج أو سياسة أو تغيير في منتج، حين يكون التوزيع العشوائي مستحيلًا أو غير أخلاقي أو فات أوانه، وتكون البيانات في ملفات أو سجلات أو مسوح أو دراسات أتراب (cohorts) أو سجلات أنظمة (logs). وهذه الخدمة موجّهة إلى المجموعات البحثية في الصحة والعلوم الاجتماعية والتعليم والاقتصاد والبيئة؛ وإلى المؤسسات التي تقيّم برنامجًا أو تغييرًا بعد حدوثه؛ وإلى المؤلفين والمحكّمين الذين يحتاجون إلى قراءة مستقلة لادعاء سببي.</p>
+                        <h3>أسئلة قد تدور في ذهنك</h3>
+                        <ul>
+                            <li>«انتهى البرنامج بالفعل. فهل نجح، أم كان هؤلاء الأشخاص سيحققون نتائج جيدة على أي حال؟»</li>
+                            <li>«المدارس التي اعتمدت الطريقة كانت هي الأفضل أصلًا.»</li>
+                            <li>«لدينا سجلات حُفظت لغرض آخر. فهل يمكنها أن تجيب عن سؤالنا؟»</li>
+                            <li>«غيّرنا المنتج للجميع في اليوم نفسه، فلا يوجد مَن نقارن به.»</li>
+                            <li>«هل يمكن لشيء لم نقسه قط أن يفسّر كل هذا؟»</li>
+                            <li>«يقول أحد المحكّمين إننا ندّعي سببًا ولا نُظهر إلا ارتباطًا.»</li>
+                        </ul>
+                        <h3>التخطيط، قبل فحص النتائج</h3>
+                        <p>نبدأ بالسؤال السببي وبالتفسيرات الأخرى التي تنافسه. ثم نحدّد مَن يُعدّ متلقيًا للمعالجة ومَن يُعدّ من المجموعة الضابطة، ومنذ أي لحظة؛ وأيّ مجموعة ضابطة نستخدم، أو ما إذا كنا سنستخدم أكثر من واحدة؛ وأيّ المتغيرات المصاحبة قيست قبل المعالجة. ويُدوَّن البروتوكول وخطة التحليل. وهما يحدّدان أيضًا، مسبقًا، فحوصًا قد تكشف تحيّزًا: مجموعة ضابطة ثانية، أو نتيجة يُعرف أن المعالجة لا تؤثر فيها، أو نمطًا مفصّلًا ينبغي أن تُظهره النتائج إن كان التفسير السببي صحيحًا.</p>
+                        <h3>جعل المجموعات قابلة للمقارنة</h3>
+                        <p>عادةً ما تختلف المجموعة المعالَجة عن المجموعة الضابطة قبل أن تبدأ المعالجة. وللفروق التي قيست أستخدم المطابقة (matching) والتقسيم الطبقي، ودرجات الميل (propensity scores) والمطابقة المثلى، ثم أتحقق من توازن المتغيرات المصاحبة. وحين يكون الحدث المدروس نادرًا، قد يكون من الأفضل الانطلاق منه، بدراسة الحالات والشواهد (case–control)، وتسمى أيضًا <bdi>case-referent</bdi>. وإذا حدّدت الصدفة أو قاعدة خارجية جزءًا من التوزيع، فقد يصلح ذلك تجربةً طبيعية، أحيانًا مع متغير أداتي.</p>
+                        <h3>التحليل</h3>
+                        <p>لا يمكن الاعتماد على أي تعديل لإزالة فرق لم يقسه أحد. ولذلك يتضمن التحليل تحليل حساسية يبيّن مدى القوة التي يجب أن يبلغها تحيّز غير مقيس حتى يتغيّر الاستنتاج. ويمكن للآثار المعروفة، ولأكثر من مجموعة ضابطة أو مرجعية واحدة، أن تساعد على كشف مثل هذا التحيّز. وحيثما تسمح البيانات، أقدّر أيضًا آثارًا تختلف من فرد إلى آخر، وآثارًا تُعزى إلى المعالجة (attributable effects)، مثل عدد الأحداث التي تسببت فيها المعالجة. وأعمل بلغتي R وPython.</p>
+                        <h3>المراجعة</h3>
+                        <p>ترسل إليّ بروتوكولًا أو تحليلًا أو مسودة ورقة بحثية، فأبيّن الادعاءات السببية التي يمكن أن تدعمها البيانات وتلك التي لا يمكن. وأبيّن أيضًا كيف يُصاغ الادعاء وكيف تردّ على المحكّمين.</p>
+                        <h3>ما الذي تحصل عليه في النهاية</h3>
+                        <ul>
+                            <li><strong>بعد التخطيط:</strong> بروتوكول للدراسة، مع خطة التحليل والفحوص المختارة مسبقًا.</li>
+                            <li><strong>بعد التحليل:</strong> المقارنة القائمة على المطابقة أو على التقسيم الطبقي مع جداول التوازن الخاصة بها، وتحليل الحساسية، وتقرير مكتوب، مع شيفرة تعيد إنتاجها.</li>
+                            <li><strong>بعد المراجعة:</strong> تقييم مكتوب لما تدعمه البيانات، مع صياغة للادعاء.</li>
+                        </ul>
+                        <h3>الشواهد</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">إحصائي مشارك (A.Stat.‎)</a>، الجمعية الإحصائية الكندية، ومدرج في دليل الجمعية.</li>
+                            <li><a href="../?lang=ar#experience">مستشار إحصائي في <bdi>Université Laval</bdi></a>، 2023–25. قدّمت المشورة لفرق بحثية في النمذجة الإحصائية، من بين موضوعات أخرى.</li>
+                            <li><a href="../?lang=ar#education">ماجستير في الإحصاء</a>، <bdi>Université Laval</bdi>، ومن تخصصاته الاستدلال الإحصائي.</li>
+                            <li><a href="../?lang=ar#research">ملفي البحثي</a> و<a href="../?lang=ar#skills">مهاراتي</a>، وكلاهما يشمل الاستدلال السببي، المجال الذي تنتمي إليه هذه الخدمة.</li>
+                            <li><a href="../?lang=ar#skills">منحة Charles-Brindamour</a>، مُنحت لبحث قائم على البيانات حول الآثار الإحصائية لتغير المناخ على الصحة العامة.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="between" aria-labelledby="between-heading">
+                    <h2 id="between-heading" class="section-title">بين الاثنين</h2>
+                    <div class="section-body prose">
+                        <p>كثير من الدراسات الواقعية ليس هذا ولا ذاك: تجربة انسحب منها بعض الأشخاص أو لم يتلقوا المعالجة، أو تجربة طبيعية، أو تطبيق تدريجي لم يكن عشوائيًا إلا جزئيًا. فإن لم تكن متأكدًا من نوع دراستك، فصفها بكلماتك واترك لي تسميتها.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="also" aria-labelledby="also-heading">
+                    <h2 id="also-heading" class="section-title">خدمات أخرى</h2>
+                    <div class="section-body prose">
+                        <h3 id="formal-verification">التحقق الصوري وهندسة البراهين</h3>
+                        <p>أصوغ التعريفات والقضايا والبراهين صوريًا في Isabelle/HOL أو Lean 4، وأكتب المواصفات الصورية، وأراجع أعمالًا صورية قائمة أو أصلحها. وأقدّم أيضًا أعمال الصياغة الصورية للفرق التي تبني أنظمة ذكاء اصطناعي تبرهن على المبرهنات أو تقيّمها.</p>
+                        <ul>
+                            <li><a href="../?lang=ar#afp">ثلاث صياغات صورية محكّمة</a> في أرشيف البراهين الرسمية، بواسطة Isabelle/HOL.</li>
+                            <li><a href="../?lang=ar#itp-2026-complex-bounded-operators">Complex bounded operators in Isabelle/HOL</a>، ورقة في مؤتمر ITP 2026.</li>
+                            <li><a href="../?lang=ar#experience">زميل بحث مبتدئ في جامعة تارتو</a>، 2019–21، في مشروع <em>Verification of Quantum Cryptography</em>، بواسطة Isabelle/HOL.</li>
+                            <li><a href="../portfolio/rainproof/index.ar.html">Rainproof</a>، مخطِّط يمكنك أن تبرهن على أجوبته بواسطة Lean 4.</li>
+                        </ul>
+                        <h3 id="training">التدريب</h3>
+                        <p>أقدّم ورش عمل ودروسًا فردية في تصميم التجارب والدراسات الرصدية والإحصاء والرياضيات ومساعدات البرهنة (proof assistants).</p>
+                        <ul>
+                            <li><a href="../?lang=ar#experience">محاضر ومساعد تدريس</a> في UQAM و<bdi>Université de Montréal</bdi>، 2013–18 و2022، في الرياضيات وعلوم الحاسوب.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="engagement" aria-labelledby="engagement-heading">
+                    <h2 id="engagement-heading" class="section-title">كيف يسير العمل</h2>
+                    <div class="section-body prose">
+                        <ol>
+                            <li>تكتب إليّ. ويبيّن <a href="../?lang=ar#contact">قسم التواصل</a> ما يفيد في الرسالة الأولى.</li>
+                            <li>نتبادل بضع رسائل لتحديد نطاق العمل: السؤال، وما هو موجود بالفعل، وما تحتاج إليه في النهاية.</li>
+                            <li>تتلقى نطاق العمل مكتوبًا وعرض سعر. فإن قبلتهما، نبرم اتفاقًا مكتوبًا ويبدأ العمل.</li>
+                            <li>أسلّم ما اتفقنا عليه.</li>
+                            <li>ويمكنك بعد ذلك أن تطرح أسئلة عمّا سلّمته.</li>
+                        </ol>
+                        <p>أفضل وقت للكتابة إليّ هو قبل جمع البيانات، أو قبل فحص النتائج إن كانت الدراسة رصدية، لأن كل شيء يمكن تغييره حينها. والكتابة في وقت لاحق تبقى مفيدة: فالبيانات الموجودة يمكن تحليلها، والدراسة المنتهية يمكن مراجعتها.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="limits" aria-labelledby="limits-heading">
+                    <h2 id="limits-heading" class="section-title">ما لا أفعله</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>أن أعد بنتيجة معيّنة، مثل الدلالة الإحصائية أو قبول ورقة بحثية.</li>
+                            <li>أن أقدّم ارتباطًا في بيانات لم تُوزَّع عشوائيًا على أنه إثبات لعلاقة سبب ونتيجة، أو أن أصف دراسة بأنها عشوائية وهي ليست كذلك.</li>
+                            <li>أن أنجز عن الطلاب الأعمال التي يُقيَّمون عليها. أما إرشادهم وتعليمهم فأرحّب به.</li>
+                            <li>أن أقدّم نصيحة قانونية أو مالية أو طبية.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="practical" aria-labelledby="practical-heading">
+                    <h2 id="practical-heading" class="section-title">معلومات عملية</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>أعمل بالإنجليزية والفرنسية والإسبانية.</li>
+                            <li>أمارس العمل الحر بصفتي الشخصية، وبصورة مستقلة عن جامعة بورتو وعن مختبر موثوقية البرمجيات.</li>
+                            <li>ما يقوله هذا الموقع عن خدماتي ليس نصيحة ولا عقدًا. وفي <a href="../terms/index.ar.html">الشروط والأحكام</a> مزيد من التفصيل.</li>
+                            <li>يتبع نطاق الخدمتين الرئيسيتين ومصطلحاتهما كتابين مرجعيين: <bdi>Angela Dean</bdi> و<bdi>Daniel Voss</bdi> و<bdi>Danel Draguljić</bdi>، <em><bdi>Design and Analysis of Experiments</bdi></em>، الطبعة الثانية (<bdi>Springer</bdi>، 2017)، و<bdi>Paul R. Rosenbaum</bdi>، <em><bdi>Observational Studies</bdi></em>، الطبعة الثانية (<bdi>Springer</bdi>، 2002).</li>
+                        </ul>
+                        <p class="invitation"><a class="button" href="../?lang=ar#contact">مناقشة مشروع</a></p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>مستضاف على</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">استشارات إحصائية بنظام العمل الحر: تصميم التجارب والدراسات الرصدية وتحليلها.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=ar#contact">التواصل</a></li>
+                <li><a href="../terms/index.ar.html">الشروط والأحكام</a></li>
+                <li><a href="#top">العودة إلى الأعلى &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../assets/js/i18n.js?v=7fdb2a3596"></script>
+</body>
+</html>

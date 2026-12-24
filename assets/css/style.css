@@ -1014,6 +1014,10 @@ option {
     list-style: none;
 }
 
+.service-tasks .links {
+    margin-block-start: 0.625rem;
+}
+
 .service-evidence {
     font-size: var(--size-note);
 }
@@ -1462,6 +1466,11 @@ option {
     font-weight: 600;
 }
 
+/* The button after the last text of a page */
+.prose > .invitation {
+    margin-block-start: 2.25rem;
+}
+
 .article-footer-nav {
     display: flex;
     flex-wrap: wrap;
@@ -1470,6 +1479,19 @@ option {
     padding-block-start: 0.5rem;
     border-block-start: 1px solid var(--ink);
     font-size: var(--size-note);
+}
+
+/* One sentence between the end of a page and the links to other pages */
+.article-note {
+    max-width: none;
+}
+
+.project-about + .article-note {
+    margin-block-start: var(--section-space);
+}
+
+.article-note + .article-footer-nav {
+    margin-block-start: 1.5rem;
 }
 
 @media (min-width: 64rem) {
@@ -1629,6 +1651,12 @@ option {
         min-height: var(--touch-target);
     }
 
+    .contact-help li > a:only-child {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--touch-target);
+    }
+
     .fact dt a {
         padding-block: 0.625rem;
     }
@@ -1729,6 +1757,7 @@ option {
     .skip-link,
     .site-footer,
     .hero-actions,
+    .invitation,
     .walks,
     .project-drawing,
     .section-indicator,

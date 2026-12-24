@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Services: experiments and observational studies | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Freelance design, analysis and review of experiments and observational studies: for whom, how it runs and what you have at the end. Also formal verification and training.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/services/">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Services: experiments and observational studies | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Freelance design, analysis and review of experiments and observational studies: for whom, how it runs and what you have at the end. Also formal verification and training.">
+    <meta property="og:url" content="https://josephcmac.github.io/services/">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Freelance statistical consulting: design and analysis of experiments and observational studies.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Services: experiments and observational studies | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Freelance design, analysis and review of experiments and observational studies: for whom, how it runs and what you have at the end. Also formal verification and training.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Freelance statistical consulting: design and analysis of experiments and observational studies.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/services/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/services/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/services/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/services/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/services/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/services/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/services/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/services/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Primary navigation">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../#services" aria-current="true">Services</a></li>
+                        <li><a href="../#experience">Experience</a></li>
+                        <li><a href="../#portfolio">Software</a></li>
+                        <li><a href="../#blog">Blog</a></li>
+                        <li><a href="../#publications">Publications</a></li>
+                        <li><a href="../#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Site settings">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Theme</label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system" selected>System</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Language</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../">&larr; Back to the homepage</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>Services</h1>
+                    <p class="article-meta">
+                        <strong>José Manuel Rodríguez Caballero</strong>
+                        <span>Associate Statistician (A.Stat.), Statistical Society of Canada</span>
+                    </p>
+                    <p class="lead">I design, analyse and review studies that ask what a treatment, an intervention or a change causes. There are two kinds. What separates them is who decided which people, fields or machines received which treatment. In an experiment you decide, ideally at random. In an observational study somebody else or circumstance decided, and the study must account for that. You can come to me at any stage, from the first plan to the reviewers’ comments.</p>
+                </header>
+
+                <section class="section" id="experiments" aria-labelledby="experiments-heading">
+                    <h2 id="experiments-heading" class="section-title">Design and analysis of experiments</h2>
+                    <div class="section-body prose">
+                        <h3>Who it is for</h3>
+                        <p>For studies in which you control who or what receives each treatment: experiments in the laboratory, in the field or in a factory; online A/B tests; benchmarks and evaluations of software or AI systems; and experiments run on a simulator. This service is for research groups, and for teams in research and development, process engineering and product development.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“There are eight things we could change in the process, and money for one round of trials.”</li>
+                            <li>“How many samples do we need, and is it worth doing a small trial first?”</li>
+                            <li>“Treatment A ran on Monday and treatment B on Tuesday. Can we still compare them?”</li>
+                            <li>“The A/B test says that the new version wins, but the users in the two groups talk to each other.”</li>
+                            <li>“Our model beats the baseline on this benchmark. Would it win again with other seeds and other tasks?”</li>
+                            <li>“A reviewer says that our replicates are not real replicates.”</li>
+                        </ul>
+                        <h3>Planning, before any data are collected</h3>
+                        <p>We begin with the objectives and with everything that can make the results vary: the treatments and their levels, the experimental units, the blocks that they form, and the covariates worth recording. Then we settle the rule that assigns units to treatments and the randomisation that carries it out, what is measured and how, the model and its analysis, and the number of observations. All of this is fixed before the experiment begins. If a small pilot run is worth its cost, it comes before that.</p>
+                        <h3>Choosing the design</h3>
+                        <p>The design has to fit the question, the units and the budget. It can be completely randomised, or use complete or incomplete blocks, or two blocking factors at once, as a Latin square does. It can be a factorial experiment, confounded in blocks where one block has no room for every combination. Many factors and few runs call for a fractional factorial or a small screening design, and the search for good settings calls for a response surface design. I also plan designs with random effects, nested factors or split plots, and computer experiments, in which a simulator takes the place of the laboratory.</p>
+                        <h3>Analysis</h3>
+                        <p>I analyse the experiment as it was actually run, which is not always how it was planned. Depending on the design, this means analysis of variance, linear or mixed models, contrasts and multiple comparisons, analysis of covariance, variance components or a fitted response surface, always with checks of the model’s assumptions. I work in R and Python.</p>
+                        <h3>Review</h3>
+                        <p>You send a protocol, a finished experiment or a manuscript, and I look for what could undo its conclusions: measurements counted as independent replicates when they are not (pseudoreplication), treatments confounded with the batch, the time or the operator, units that interfere with one another, or an analysis that ignores the design. I say what can be rescued and what cannot.</p>
+                        <h3>What you have at the end</h3>
+                        <ul>
+                            <li><strong>After planning:</strong> a design document with the layout, the randomisation and the script that generated it, the analysis plan, and the calculation of the sample size.</li>
+                            <li><strong>After an analysis:</strong> a written report, with code that reproduces it.</li>
+                            <li><strong>After a review:</strong> a written assessment that ranks the problems and says what can be done about each.</li>
+                        </ul>
+                        <h3>Evidence</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">Associate Statistician (A.Stat.)</a>, Statistical Society of Canada, listed in the Society’s directory.</li>
+                            <li><a href="../#experience">Statistical consultant at Université Laval</a>, 2023–25. I advised research teams on experimental design, among other subjects.</li>
+                            <li><a href="../#education">MSc in Statistics</a>, Université Laval, with experimental design among its specialisations.</li>
+                            <li>My <a href="../#experience">doctoral research</a>, which is in progress and includes statistical experimentation.</li>
+                            <li>Three directories that I compile in the blog: <a href="../blog/software-for-design-of-experiments.html">software for the design of experiments</a>, <a href="../blog/erroneous-designs-of-experiments.html">published studies with flaws in their design</a>, each with a published critique, correction or retraction, and <a href="../blog/erroneous-designs-of-experiments-field-audits.html">audits of whole fields</a>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="observational-studies" aria-labelledby="observational-studies-heading">
+                    <h2 id="observational-studies-heading" class="section-title">Design and analysis of observational studies</h2>
+                    <div class="section-body prose">
+                        <h3>Who it is for</h3>
+                        <p>For questions about the effect of a treatment, an exposure, a programme, a policy or a change to a product when random assignment is impossible, unethical or too late, and the evidence is in records, registries, surveys, cohorts or logs. This service is for research groups in health, social science, education, economics and the environment; for organisations that evaluate a programme or a change after the fact; and for authors and reviewers who need an independent reading of a causal claim.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“The programme has already run. Did it work, or would these people have done well anyway?”</li>
+                            <li>“The schools that adopted the method were already the better ones.”</li>
+                            <li>“We have records that were kept for another purpose. Can they answer our question?”</li>
+                            <li>“We changed the product for everybody on the same day, so there is nobody to compare with.”</li>
+                            <li>“Could something that we never measured explain all of this?”</li>
+                            <li>“A reviewer says that we claim a cause and only show an association.”</li>
+                        </ul>
+                        <h3>Planning, before the outcomes are examined</h3>
+                        <p>We begin with the causal question and with the explanations that compete with it. Then we settle who counts as treated and who as a control, and from what moment; which control group to use, or whether to use more than one; and which covariates were measured before the treatment. The protocol and the analysis plan are written down. They also name, in advance, checks that could expose a bias: a second control group, an outcome that the treatment is known not to affect, or a detailed pattern that the results should show if the causal explanation is right.</p>
+                        <h3>Making the groups comparable</h3>
+                        <p>The treated group and the control group usually differ before the treatment begins. For the differences that were measured, I use matching and stratification, propensity scores and optimal matching, and I check whether the covariates are balanced afterwards. Where the outcome is rare, it can be better to start from the outcome, with a case–control study, also called a case-referent study. A setting in which chance or an outside rule has done part of the assignment can serve as a natural experiment, sometimes with an instrumental variable.</p>
+                        <h3>Analysis</h3>
+                        <p>No adjustment can be relied on to remove a difference that nobody measured. So the analysis includes a sensitivity analysis, which says how strong an unmeasured bias would have to be to change the conclusion. Known effects, and more than one control or reference group, can help to detect such a bias. Where the data allow it, I also estimate effects that vary between individuals, and attributable effects, such as the number of events that the treatment caused. I work in R and Python.</p>
+                        <h3>Review</h3>
+                        <p>You send a protocol, an analysis or a manuscript, and I say what the data can support as a causal claim and what they cannot. I also say how to word the claim, and how to answer the reviewers.</p>
+                        <h3>What you have at the end</h3>
+                        <ul>
+                            <li><strong>After planning:</strong> a study protocol, with the analysis plan and the checks chosen in advance.</li>
+                            <li><strong>After an analysis:</strong> the matched or stratified comparison with its balance tables, the sensitivity analysis, and a written report, with code that reproduces them.</li>
+                            <li><strong>After a review:</strong> a written assessment of what the data support, with wording for the claim.</li>
+                        </ul>
+                        <h3>Evidence</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">Associate Statistician (A.Stat.)</a>, Statistical Society of Canada, listed in the Society’s directory.</li>
+                            <li><a href="../#experience">Statistical consultant at Université Laval</a>, 2023–25. I advised research teams on statistical modelling, among other subjects.</li>
+                            <li><a href="../#education">MSc in Statistics</a>, Université Laval, with statistical inference among its specialisations.</li>
+                            <li>My <a href="../#research">research profile</a> and my <a href="../#skills">skills</a>, which both include causal inference, the field to which this service belongs.</li>
+                            <li><a href="../#skills">Charles-Brindamour Scholarship</a>, awarded for data-driven research on the statistical effects of climate change on public health.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="between" aria-labelledby="between-heading">
+                    <h2 id="between-heading" class="section-title">Between the two</h2>
+                    <div class="section-body prose">
+                        <p>Many real studies are neither one nor the other: an experiment in which some people dropped out or did not take the treatment, a natural experiment, or a roll-out that was only partly randomised. If you are not sure which kind you have, describe it in your own words and leave the label to me.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="also" aria-labelledby="also-heading">
+                    <h2 id="also-heading" class="section-title">Also available</h2>
+                    <div class="section-body prose">
+                        <h3 id="formal-verification">Formal verification and proof engineering</h3>
+                        <p>I formalise definitions, statements and proofs in Isabelle/HOL or Lean 4, write formal specifications, and review or repair formal developments. I also offer formalisation work to teams that build or evaluate AI theorem provers.</p>
+                        <ul>
+                            <li><a href="../#afp">Three peer-reviewed formalisations</a> in the Archive of Formal Proofs, in Isabelle/HOL.</li>
+                            <li><a href="../#itp-2026-complex-bounded-operators">Complex bounded operators in Isabelle/HOL</a>, a paper at the ITP 2026 conference.</li>
+                            <li><a href="../#experience">Junior research fellow at the University of Tartu</a>, 2019–21, in the project <em>Verification of Quantum Cryptography</em>, with Isabelle/HOL.</li>
+                            <li><a href="../portfolio/rainproof/">Rainproof</a>, a planner whose answers you can prove with Lean 4.</li>
+                        </ul>
+                        <h3 id="training">Training</h3>
+                        <p>I give workshops and one-to-one lessons in experimental design, observational studies, statistics, mathematics and proof assistants.</p>
+                        <ul>
+                            <li><a href="../#experience">Lecturer and teaching assistant</a> at UQAM and Université de Montréal, 2013–18 and 2022, in mathematics and computer science.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="engagement" aria-labelledby="engagement-heading">
+                    <h2 id="engagement-heading" class="section-title">How an engagement runs</h2>
+                    <div class="section-body prose">
+                        <ol>
+                            <li>You write to me. The <a href="../#contact">contact section</a> says what helps in a first message.</li>
+                            <li>We exchange a few messages to settle the scope: the question, what already exists, and what you need at the end.</li>
+                            <li>You receive a written scope and a quote. If you accept them, we make a written agreement, and the work begins.</li>
+                            <li>I deliver what we agreed.</li>
+                            <li>Afterwards you can still ask questions about what I delivered.</li>
+                        </ol>
+                        <p>The best moment to write is before the data are collected or, in an observational study, before the outcomes are examined, because everything can still be changed then. Writing later is still worthwhile: existing data can be analysed, and a finished study can be reviewed.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="limits" aria-labelledby="limits-heading">
+                    <h2 id="limits-heading" class="section-title">What I will not do</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>Promise a particular result, such as statistical significance or the acceptance of a paper.</li>
+                            <li>Present an association in data that were not randomised as proof of cause and effect, or describe as randomised a study that was not.</li>
+                            <li>Do students’ assessed work for them. Advising and teaching them is welcome.</li>
+                            <li>Give legal, financial or medical advice.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="practical" aria-labelledby="practical-heading">
+                    <h2 id="practical-heading" class="section-title">Practical facts</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>I work in English, French and Spanish.</li>
+                            <li>I do freelance work in a personal capacity, independently of the University of Porto and of the Software Reliability Lab.</li>
+                            <li>What this website says about my services is neither advice nor a contract. The <a href="../terms/">terms</a> say more.</li>
+                            <li>The scope and the vocabulary of the two main services follow two standard texts: Angela Dean, Daniel Voss and Danel Draguljić, <em>Design and Analysis of Experiments</em>, 2nd edition (Springer, 2017), and Paul R. Rosenbaum, <em>Observational Studies</em>, 2nd edition (Springer, 2002).</li>
+                        </ul>
+                        <p class="invitation"><a class="button" href="../#contact">Discuss a project</a></p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Freelance statistical consulting: design and analysis of experiments and observational studies.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../#contact">Contact</a></li>
+                <li><a href="../terms/">Terms and conditions</a></li>
+                <li><a href="#top">Back to top &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../assets/js/i18n.js?v=7fdb2a3596"></script>
+</body>
+</html>

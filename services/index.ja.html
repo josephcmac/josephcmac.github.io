@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>サービス：実験と観察研究 | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="フリーランスとして、実験と観察研究の計画、分析、レビューを行います。対象となる方、進め方、最後にお渡しするものをご説明します。形式検証と研修も提供しています。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/services/index.ja.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="サービス：実験と観察研究 | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="フリーランスとして、実験と観察研究の計画、分析、レビューを行います。対象となる方、進め方、最後にお渡しするものをご説明します。形式検証と研修も提供しています。">
+    <meta property="og:url" content="https://josephcmac.github.io/services/index.ja.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="サービス：実験と観察研究 | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="フリーランスとして、実験と観察研究の計画、分析、レビューを行います。対象となる方、進め方、最後にお渡しするものをご説明します。形式検証と研修も提供しています。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/services/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/services/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/services/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/services/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/services/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/services/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/services/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/services/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=ja" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="メインナビゲーション">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=ja#services" aria-current="true">サービス</a></li>
+                        <li><a href="../?lang=ja#experience">経歴</a></li>
+                        <li><a href="../?lang=ja#portfolio">ソフトウェア</a></li>
+                        <li><a href="../?lang=ja#blog">ブログ</a></li>
+                        <li><a href="../?lang=ja#publications">論文</a></li>
+                        <li><a href="../?lang=ja#contact">連絡先</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="サイトの設定">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">テーマ</label>
+                        <select id="theme-select">
+                            <option value="light">ライト</option>
+                            <option value="dark">ダーク</option>
+                            <option value="system" selected>システム</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">言語</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="パンくずリスト">
+                    <a href="../?lang=ja">&larr; ホームページに戻る</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>サービス</h1>
+                    <p class="article-meta">
+                        <strong>José Manuel Rodríguez Caballero</strong>
+                        <span>準統計家（A.Stat.）、カナダ統計学会</span>
+                    </p>
+                    <p class="lead">処置、介入、あるいは変更が何をもたらすかを問う研究を計画し、分析し、レビューします。こうした研究には二種類あります。両者を分けるのは、どの人、畑、機械がどの処置を受けるかを、誰が決めたかです。実験では、それをご自身で、できれば無作為に決めます。観察研究では、他の人や状況がそれを決めており、研究はそのことを考慮に入れなければなりません。最初の計画から査読コメントへの対応まで、どの段階でもご相談いただけます。</p>
+                </header>
+
+                <section class="section" id="experiments" aria-labelledby="experiments-heading">
+                    <h2 id="experiments-heading" class="section-title">実験の計画と分析</h2>
+                    <div class="section-body prose">
+                        <h3>対象となる方</h3>
+                        <p>誰が、または何が各処置を受けるかを、ご自身で決められる研究が対象です。実験室、圃場、工場での実験、オンラインの A/B テスト、ソフトウェアや AI システムのベンチマークと評価、シミュレーター上で行う実験などです。研究グループのほか、研究開発、プロセス工学、製品開発のチームに向けたサービスです。</p>
+                        <h3>このような疑問はありませんか</h3>
+                        <ul>
+                            <li>「工程で変えられる点は八つありますが、予算は試験一巡分しかありません。」</li>
+                            <li>「標本はいくつ必要でしょうか。先に小さな試験をする価値はありますか。」</li>
+                            <li>「処置 A は月曜日に、処置 B は火曜日に行いました。それでも比較できますか。」</li>
+                            <li>「A/B テストでは新しい版が勝っていますが、二つの群の利用者は互いに話をしています。」</li>
+                            <li>「私たちのモデルはこのベンチマークでベースラインを上回りました。別の乱数シードや別の課題でも、また勝てるでしょうか。」</li>
+                            <li>「査読者に、私たちの反復は本当の反復ではないと言われました。」</li>
+                        </ul>
+                        <h3>計画（データを集める前に）</h3>
+                        <p>まず、目的と、結果をばらつかせうるすべてのものを明らかにします。処置とその水準、実験単位、実験単位がつくるブロック、記録しておく価値のある共変量です。次に、実験単位を処置に割り付ける規則とそれを実行する無作為化、何をどのように測定するか、モデルとその分析、観測数を決めます。これらはすべて、実験が始まる前に決めておきます。小規模な予備実験が費用に見合う場合は、それより前に行います。</p>
+                        <h3>計画の選択</h3>
+                        <p>計画は、問い、実験単位、予算に合っていなければなりません。完全無作為化にすることも、完備ブロックや不完備ブロックを用いることも、ラテン方格のように二つのブロック因子を同時に用いることもできます。要因実験にすることもでき、一つのブロックにすべての組み合わせが収まらない場合は、ブロックに交絡させます。因子が多く実験回数が少ない場合は、一部実施要因計画や小規模なスクリーニング計画が、良い設定を探す場合は応答曲面計画が必要です。ランダム効果、入れ子の因子、分割区画を含む実験や、シミュレーターが実験室の代わりとなる計算機実験も計画します。</p>
+                        <h3>分析</h3>
+                        <p>実験は、実際に行われたとおりに分析します。それは必ずしも計画どおりとは限りません。計画に応じて、分散分析、線形モデルや混合モデル、対比と多重比較、共分散分析、分散成分、応答曲面の当てはめを用い、モデルの仮定を必ず確認します。作業には R と Python を使います。</p>
+                        <h3>レビュー</h3>
+                        <p>プロトコル、終了した実験、または論文原稿をお送りいただくと、結論を覆しかねない問題を探します。独立でない測定値を独立な反復として数えていること（擬似反復）、処置がバッチ、時間、作業者と交絡していること、実験単位が互いに影響し合うこと（干渉）、分析が計画を無視していることなどです。何が活かせて、何が活かせないかをお伝えします。</p>
+                        <h3>最後にお渡しするもの</h3>
+                        <ul>
+                            <li><strong>計画の後：</strong>配置、無作為化とそれを生成したスクリプト、分析計画、標本サイズの計算を含む計画書。</li>
+                            <li><strong>分析の後：</strong>書面による報告書と、それを再現するコード。</li>
+                            <li><strong>レビューの後：</strong>問題を重要な順に並べ、それぞれについて何ができるかを述べた、書面による評価。</li>
+                        </ul>
+                        <h3>裏付け</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">準統計家（A.Stat.）</a>、カナダ統計学会（同学会の名簿に掲載）。</li>
+                            <li><a href="../?lang=ja#experience">Université Laval の統計コンサルタント</a>、2023–25年。実験計画などについて研究チームに助言しました。</li>
+                            <li><a href="../?lang=ja#education">統計学修士（MSc）</a>、Université Laval。専門分野の一つが実験計画です。</li>
+                            <li><a href="../?lang=ja#experience">博士課程での研究</a>。現在進行中で、統計的実験を含みます。</li>
+                            <li>ブログで編纂している三つのディレクトリ：<a href="../blog/software-for-design-of-experiments.ja.html">実験計画のためのソフトウェア</a>、<a href="../blog/erroneous-designs-of-experiments.ja.html">計画に欠陥のある公表済みの研究</a>（それぞれに、公表された批判、訂正、または撤回通知を付記）、<a href="../blog/erroneous-designs-of-experiments-field-audits.ja.html">分野全体の監査</a>。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="observational-studies" aria-labelledby="observational-studies-heading">
+                    <h2 id="observational-studies-heading" class="section-title">観察研究の計画と分析</h2>
+                    <div class="section-body prose">
+                        <h3>対象となる方</h3>
+                        <p>処置、曝露、プログラム、政策、製品の変更などの効果に関する問いのうち、無作為割付けが不可能か、倫理的に許されないか、すでに間に合わず、データが記録、レジストリ、調査、コホート、ログの中にあるものが対象です。保健、社会科学、教育、経済、環境の分野の研究グループ、プログラムや変更を事後に評価する組織、因果的主張について独立した見解を必要とする著者や査読者に向けたサービスです。</p>
+                        <h3>このような疑問はありませんか</h3>
+                        <ul>
+                            <li>「プログラムはもう終わりました。効果はあったのでしょうか。それとも、この人たちはどのみちうまくいっていたのでしょうか。」</li>
+                            <li>「その方法を採り入れた学校は、もともと優れた学校でした。」</li>
+                            <li>「別の目的で残された記録があります。それで私たちの問いに答えられますか。」</li>
+                            <li>「製品を全員に対して同じ日に変更したので、比べる相手がいません。」</li>
+                            <li>「一度も測定しなかった何かが、このすべてを説明してしまうことはありますか。」</li>
+                            <li>「査読者に、原因だと主張しながら関連しか示していないと言われました。」</li>
+                        </ul>
+                        <h3>計画（結果を見る前に）</h3>
+                        <p>まず、因果に関する問いと、それと競合する説明を明らかにします。次に、誰を処置群とし、誰を対照群とするか、どの時点から数えるか、どの対照群を使うか、あるいは複数の対照群を使うか、どの共変量が処置の前に測定されているかを決めます。プロトコルと分析計画は文書にします。そこには、バイアスを明らかにしうる確認もあらかじめ記します。第二の対照群、処置の影響を受けないことがわかっているアウトカム、因果的な説明が正しければ結果に現れるはずの詳細なパターンです。</p>
+                        <h3>群を比較可能にする</h3>
+                        <p>処置群と対照群は、たいてい処置が始まる前から異なっています。測定された違いに対しては、マッチングと層別化、傾向スコア、最適マッチングを用い、その後で共変量の釣り合い（バランス）を確認します。アウトカムがまれな場合は、アウトカムから出発する症例対照研究（ケース・リファレント研究とも呼ばれます）のほうがよいことがあります。偶然や外部の規則が割付けの一部を決めた状況は、自然実験として利用できることがあり、操作変数を用いる場合もあります。</p>
+                        <h3>分析</h3>
+                        <p>誰も測定しなかった違いを、調整によって確実に取り除くことはできません。そのため分析には感度分析を含め、測定されていないバイアスがどれほど強ければ結論が変わるかを示します。すでに知られている効果や、複数の対照群または参照群は、そのようなバイアスを見つける助けになります。データが許す場合は、個体によって異なる効果や、処置が引き起こした事象の数のような寄与効果（attributable effects）も推定します。作業には R と Python を使います。</p>
+                        <h3>レビュー</h3>
+                        <p>プロトコル、分析、または論文原稿をお送りいただくと、データがどのような因果的主張を支えられ、どのような主張を支えられないかをお伝えします。主張の書き表し方や、査読者への回答の仕方もお伝えします。</p>
+                        <h3>最後にお渡しするもの</h3>
+                        <ul>
+                            <li><strong>計画の後：</strong>分析計画と、あらかじめ選んだ確認を含む研究プロトコル。</li>
+                            <li><strong>分析の後：</strong>マッチングまたは層別化による比較とその共変量バランス表、感度分析、書面による報告書と、それらを再現するコード。</li>
+                            <li><strong>レビューの後：</strong>データが何を支えるかについての書面による評価と、主張の文言。</li>
+                        </ul>
+                        <h3>裏付け</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">準統計家（A.Stat.）</a>、カナダ統計学会（同学会の名簿に掲載）。</li>
+                            <li><a href="../?lang=ja#experience">Université Laval の統計コンサルタント</a>、2023–25年。統計モデリングなどについて研究チームに助言しました。</li>
+                            <li><a href="../?lang=ja#education">統計学修士（MSc）</a>、Université Laval。専門分野の一つが統計的推測です。</li>
+                            <li><a href="../?lang=ja#research">研究プロフィール</a>と<a href="../?lang=ja#skills">スキル</a>。どちらにも、このサービスが属する分野である因果推論が含まれています。</li>
+                            <li><a href="../?lang=ja#skills">Charles-Brindamour 奨学金</a>。気候変動が公衆衛生に与える統計的影響に関する、データ駆動型の研究に授与されました。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="between" aria-labelledby="between-heading">
+                    <h2 id="between-heading" class="section-title">二つの中間</h2>
+                    <div class="section-body prose">
+                        <p>実際の研究の多くは、どちらか一方にはっきりとは当てはまりません。一部の人が脱落したり処置を受けなかったりした実験、自然実験、部分的にしか無作為化されていない段階的な導入などです。ご自身の研究がどちらかはっきりしない場合は、ご自分の言葉で説明してください。分類は私が行います。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="also" aria-labelledby="also-heading">
+                    <h2 id="also-heading" class="section-title">その他のサービス</h2>
+                    <div class="section-body prose">
+                        <h3 id="formal-verification">形式検証と証明エンジニアリング</h3>
+                        <p>定義、命題、証明を Isabelle/HOL または Lean 4 で形式化し、形式仕様を書き、既存の形式化をレビューまたは修復します。AI による定理証明システムを構築または評価するチームにも、形式化の作業を提供しています。</p>
+                        <ul>
+                            <li>Archive of Formal Proofs に収録された、Isabelle/HOL による<a href="../?lang=ja#afp">査読付きの形式化 3 件</a>。</li>
+                            <li><a href="../?lang=ja#itp-2026-complex-bounded-operators">Complex bounded operators in Isabelle/HOL</a>（国際会議 ITP 2026 の論文）。</li>
+                            <li><a href="../?lang=ja#experience">タルトゥ大学の若手研究員</a>、2019–21年。プロジェクト <em>Verification of Quantum Cryptography</em> で Isabelle/HOL を使用しました。</li>
+                            <li><a href="../portfolio/rainproof/index.ja.html">Rainproof</a>（答えを Lean 4 で証明できるプランナー）。</li>
+                        </ul>
+                        <h3 id="training">研修</h3>
+                        <p>実験計画、観察研究、統計学、数学、証明支援系について、ワークショップと個人レッスンを行います。</p>
+                        <ul>
+                            <li>UQAM および Université de Montréal の<a href="../?lang=ja#experience">講師兼ティーチング・アシスタント</a>、2013–18年、2022年。数学と計算機科学を担当しました。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="engagement" aria-labelledby="engagement-heading">
+                    <h2 id="engagement-heading" class="section-title">仕事の進め方</h2>
+                    <div class="section-body prose">
+                        <ol>
+                            <li>メールをお送りください。最初のメールにあると助かることは、<a href="../?lang=ja#contact">「連絡先」</a>に書いてあります。</li>
+                            <li>何度かやり取りをして、仕事の範囲を決めます（問い、すでにあるもの、最後に必要なもの）。</li>
+                            <li>仕事の範囲と見積もりを書面でお送りします。承諾いただければ、書面で契約を結び、仕事を始めます。</li>
+                            <li>合意したものをお渡しします。</li>
+                            <li>その後も、お渡しした内容について質問していただけます。</li>
+                        </ol>
+                        <p>ご連絡に最もよい時期は、データを集める前、観察研究の場合は結果を見る前です。その時点なら、まだすべてを変えられるからです。それより後のご連絡にも意味があります。既存のデータは分析でき、終了した研究はレビューできます。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="limits" aria-labelledby="limits-heading">
+                    <h2 id="limits-heading" class="section-title">お引き受けしないこと</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>統計的有意性や論文の採択など、特定の結果を約束すること。</li>
+                            <li>無作為化されていないデータに見られる関連を因果関係の証明として示すこと、または無作為化されていない研究を無作為化されたものとして記述すること。</li>
+                            <li>学生に代わって、成績評価の対象となる課題を行うこと。学生への助言や指導は歓迎します。</li>
+                            <li>法律、金融、医療に関する助言をすること。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="practical" aria-labelledby="practical-heading">
+                    <h2 id="practical-heading" class="section-title">実務上の情報</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>英語、フランス語、スペイン語で対応します。</li>
+                            <li>フリーランスの仕事は、ポルト大学およびソフトウェア信頼性研究室とは独立に、個人として行っています。</li>
+                            <li>本ウェブサイトにある私のサービスの説明は、助言でも契約でもありません。詳しくは<a href="../terms/index.ja.html">利用規約</a>をご覧ください。</li>
+                            <li>二つの主要なサービスの範囲と用語は、次の二冊の標準的な教科書に従っています。Angela Dean、Daniel Voss、Danel Draguljić 著 <em>Design and Analysis of Experiments</em> 第2版（Springer、2017年）と、Paul R. Rosenbaum 著 <em>Observational Studies</em> 第2版（Springer、2002年）です。</li>
+                        </ul>
+                        <p class="invitation"><a class="button" href="../?lang=ja#contact">プロジェクトを相談する</a></p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>ホスティング先：</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">フリーランスの統計コンサルティング：実験と観察研究の計画および分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=ja#contact">連絡先</a></li>
+                <li><a href="../terms/index.ja.html">利用規約</a></li>
+                <li><a href="#top">ページの先頭へ &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../assets/js/i18n.js?v=7fdb2a3596"></script>
+</body>
+</html>

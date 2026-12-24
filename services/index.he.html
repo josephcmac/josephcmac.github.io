@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="he-IL" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>שירותים: ניסויים ומחקרים תצפיתיים | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="תכנון, ניתוח וסקירה של ניסויים ושל מחקרים תצפיתיים, בפרילנס: למי זה מיועד, איך זה מתנהל ומה מתקבל בסוף. וגם אימות פורמלי והדרכה.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/services/index.he.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:title" content="שירותים: ניסויים ומחקרים תצפיתיים | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="תכנון, ניתוח וסקירה של ניסויים ושל מחקרים תצפיתיים, בפרילנס: למי זה מיועד, איך זה מתנהל ומה מתקבל בסוף. וגם אימות פורמלי והדרכה.">
+    <meta property="og:url" content="https://josephcmac.github.io/services/index.he.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ סטטיסטי בפרילנס: תכנון וניתוח של ניסויים ושל מחקרים תצפיתיים.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="שירותים: ניסויים ומחקרים תצפיתיים | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="תכנון, ניתוח וסקירה של ניסויים ושל מחקרים תצפיתיים, בפרילנס: למי זה מיועד, איך זה מתנהל ומה מתקבל בסוף. וגם אימות פורמלי והדרכה.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ סטטיסטי בפרילנס: תכנון וניתוח של ניסויים ושל מחקרים תצפיתיים.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/services/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/services/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/services/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/services/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/services/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/services/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/services/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/services/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=he" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="ניווט ראשי">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=he#services" aria-current="true">שירותים</a></li>
+                        <li><a href="../?lang=he#experience">ניסיון</a></li>
+                        <li><a href="../?lang=he#portfolio">תוכנה</a></li>
+                        <li><a href="../?lang=he#blog">בלוג</a></li>
+                        <li><a href="../?lang=he#publications">פרסומים</a></li>
+                        <li><a href="../?lang=he#contact">יצירת קשר</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="הגדרות האתר">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">ערכת נושא</label>
+                        <select id="theme-select">
+                            <option value="light">בהיר</option>
+                            <option value="dark">כהה</option>
+                            <option value="system" selected>מערכת</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">שפה</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="נתיב ניווט">
+                    <a href="../?lang=he">&rarr; חזרה לעמוד הבית</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>שירותים</h1>
+                    <p class="article-meta">
+                        <strong>José Manuel Rodríguez Caballero</strong>
+                        <span>סטטיסטיקאי חבר (A.Stat.‎), האגודה הסטטיסטית של קנדה</span>
+                    </p>
+                    <p class="lead">אני מתכנן, מנתח וסוקר מחקרים השואלים מהי ההשפעה של טיפול, של התערבות או של שינוי. יש שני סוגים, ומה שמבדיל ביניהם הוא מי החליט אילו אנשים, שדות או מכונות יקבלו איזה טיפול. בניסוי ההחלטה היא שלך, ורצוי שתהיה אקראית. במחקר תצפיתי קבעו זאת אחרים או הנסיבות, והמחקר חייב להביא זאת בחשבון. אפשר לפנות אליי בכל שלב, מהתוכנית הראשונה ועד להערות הסוקרים.</p>
+                </header>
+
+                <section class="section" id="experiments" aria-labelledby="experiments-heading">
+                    <h2 id="experiments-heading" class="section-title">תכנון וניתוח של ניסויים</h2>
+                    <div class="section-body prose">
+                        <h3>למי זה מיועד</h3>
+                        <p>למחקרים שבהם ההחלטה מי או מה יקבל כל טיפול היא בידיך: ניסויים במעבדה, בשדה או במפעל; מבחני A/B מקוונים; מבחני ביצועים (benchmarks) והערכות של תוכנה או של מערכות בינה מלאכותית; וניסויים הנערכים בסימולטור. השירות מיועד לקבוצות מחקר ולצוותים במחקר ופיתוח, בהנדסת תהליכים ובפיתוח מוצרים.</p>
+                        <h3>שאלות שאולי עולות אצלך</h3>
+                        <ul>
+                            <li>“יש שמונה דברים שנוכל לשנות בתהליך, וכסף לסבב ניסויים אחד בלבד.”</li>
+                            <li>“כמה דגימות אנחנו צריכים, והאם כדאי לערוך קודם ניסוי קטן?”</li>
+                            <li>“טיפול A נעשה ביום שני וטיפול B ביום שלישי. האם עדיין אפשר להשוות ביניהם?”</li>
+                            <li>“מבחן ה-A/B אומר שהגרסה החדשה מנצחת, אבל המשתמשים בשתי הקבוצות מדברים זה עם זה.”</li>
+                            <li>“המודל שלנו גובר על מודל הבסיס במבחן הביצועים הזה. האם הוא ינצח שוב עם זרעים אקראיים אחרים ועם משימות אחרות?”</li>
+                            <li>“סוקר אומר שהשכפולים שלנו אינם שכפולים אמיתיים.”</li>
+                        </ul>
+                        <h3>תכנון, לפני איסוף נתונים כלשהם</h3>
+                        <p>אנו מתחילים במטרות ובכל מה שיכול לגרום לשונות בתוצאות: הטיפולים והרמות שלהם, יחידות הניסוי, הבלוקים שהן יוצרות והמשתנים הנלווים (covariates) שכדאי לרשום. אחר כך אנו קובעים את הכלל שמקצה יחידות לטיפולים ואת ההקצאה האקראית שמבצעת אותו, מה מודדים וכיצד, את המודל ואת הניתוח שלו, ואת מספר התצפיות. כל זה נקבע לפני שהניסוי מתחיל. אם ניסוי מקדים קטן שווה את עלותו, הוא נערך עוד קודם לכן.</p>
+                        <h3>בחירת מערך הניסוי</h3>
+                        <p>המערך צריך להתאים לשאלה, ליחידות ולתקציב. הוא יכול להיות אקראי לחלוטין, להשתמש בבלוקים שלמים או לא שלמים, או בשני גורמי בלוק בבת אחת, כמו בריבוע לטיני. הוא יכול להיות פקטוריאלי, עם עירוב (confounding) בבלוקים כאשר אין בבלוק אחד מקום לכל הצירופים. גורמים רבים ומעט הרצות מצריכים מערך פקטוריאלי חלקי או מערך סינון קטן, וחיפוש אחר הגדרות טובות מצריך מערך של משטח תגובה. אני מתכנן גם ניסויים עם אפקטים אקראיים, עם גורמים מקוננים או עם חלקות מפוצלות, וכן ניסויים ממוחשבים, שבהם סימולטור תופס את מקום המעבדה.</p>
+                        <h3>ניתוח</h3>
+                        <p>אני מנתח את הניסוי כפי שנערך בפועל, ולא תמיד זה כפי שתוכנן. בהתאם למערך, פירוש הדבר ניתוח שונות, מודלים ליניאריים או מעורבים, קונטרסטים והשוואות מרובות, ניתוח שונות משותפת, רכיבי שונות או משטח תגובה המותאם לנתונים, ותמיד עם בדיקה של הנחות המודל. אני עובד ב-R וב-Python.</p>
+                        <h3>סקירה ביקורתית</h3>
+                        <p>אפשר לשלוח לי פרוטוקול, ניסוי שהסתיים או כתב יד של מאמר, ואני מחפש מה עלול להפיל את המסקנות: מדידות שנספרו כשכפולים בלתי תלויים אף שאינן כאלה (פסאודו-רפליקציה), טיפולים שהשפעתם מעורבת בהשפעת האצווה, הזמן או המפעיל, יחידות שמשפיעות זו על זו, או ניתוח שמתעלם מהמערך. אני אומר מה אפשר להציל ומה לא.</p>
+                        <h3>מה מתקבל בסוף</h3>
+                        <ul>
+                            <li><strong>לאחר תכנון:</strong> מסמך תכנון עם הפריסה, ההקצאה האקראית והסקריפט שיצר אותה, תוכנית הניתוח וחישוב גודל המדגם.</li>
+                            <li><strong>לאחר ניתוח:</strong> דוח כתוב, עם קוד שמשחזר אותו.</li>
+                            <li><strong>לאחר סקירה:</strong> חוות דעת כתובה שמדרגת את הבעיות ואומרת מה אפשר לעשות לגבי כל אחת מהן.</li>
+                        </ul>
+                        <h3>אסמכתאות</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">סטטיסטיקאי חבר (A.Stat.‎)</a>, האגודה הסטטיסטית של קנדה, ורשום במדריך של האגודה.</li>
+                            <li><a href="../?lang=he#experience">יועץ סטטיסטי ב-<bdi>Université Laval</bdi></a>, 2023–25. ייעצתי לצוותי מחקר בתכנון ניסויים, בין יתר הנושאים.</li>
+                            <li><a href="../?lang=he#education">MSc בסטטיסטיקה</a>, <bdi>Université Laval</bdi>, עם תכנון ניסויים בין תחומי ההתמחות.</li>
+                            <li><a href="../?lang=he#experience">מחקר הדוקטורט</a> שלי, שנמצא בעיצומו וכולל ניסויים סטטיסטיים.</li>
+                            <li>שלוש ספריות שאני עורך בבלוג: <a href="../blog/software-for-design-of-experiments.he.html">תוכנה לתכנון ניסויים</a>, <a href="../blog/erroneous-designs-of-experiments.he.html">מחקרים שפורסמו עם כשלים בתכנון שלהם</a>, כל אחד עם ביקורת, תיקון או הודעת ריטרקציה שפורסמו, ו<a href="../blog/erroneous-designs-of-experiments-field-audits.he.html">ביקורות של תחומים שלמים</a>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="observational-studies" aria-labelledby="observational-studies-heading">
+                    <h2 id="observational-studies-heading" class="section-title">תכנון וניתוח של מחקרים תצפיתיים</h2>
+                    <div class="section-body prose">
+                        <h3>למי זה מיועד</h3>
+                        <p>לשאלות על ההשפעה של טיפול, חשיפה, תוכנית, מדיניות או שינוי במוצר, כאשר הקצאה אקראית אינה אפשרית, אינה אתית או מאוחרת מדי, והנתונים נמצאים ברשומות, במרשמים, בסקרים, במחקרי עוקבה (cohorts) או ביומני מערכת (logs). השירות מיועד לקבוצות מחקר בבריאות, במדעי החברה, בחינוך, בכלכלה ובסביבה; לארגונים שמעריכים תוכנית או שינוי בדיעבד; ולכותבים ולסוקרים שזקוקים לקריאה בלתי תלויה של טענה סיבתית.</p>
+                        <h3>שאלות שאולי עולות אצלך</h3>
+                        <ul>
+                            <li>“התוכנית כבר התקיימה. האם היא הועילה, או שהאנשים האלה היו מצליחים בכל מקרה?”</li>
+                            <li>“בתי הספר שאימצו את השיטה היו הטובים יותר עוד קודם לכן.”</li>
+                            <li>“יש לנו רשומות שנשמרו למטרה אחרת. האם הן יכולות לענות על השאלה שלנו?”</li>
+                            <li>“שינינו את המוצר לכולם באותו יום, ולכן אין למי להשוות.”</li>
+                            <li>“האם משהו שמעולם לא מדדנו יכול להסביר את כל זה?”</li>
+                            <li>“סוקר אומר שאנחנו טוענים לסיבה ומראים רק קשר.”</li>
+                        </ul>
+                        <h3>תכנון, לפני שבוחנים את התוצאות</h3>
+                        <p>אנו מתחילים בשאלה הסיבתית ובהסברים החלופיים שמתחרים בה. אחר כך אנו קובעים מי נחשב מטופל ומי נחשב ביקורת, ומאיזה רגע; באיזו קבוצת ביקורת להשתמש, או אם להשתמש ביותר מאחת; ואילו משתנים נלווים נמדדו לפני הטיפול. הפרוטוקול ותוכנית הניתוח מועלים על הכתב. הם גם מציינים, מראש, בדיקות שיכולות לחשוף הטיה: קבוצת ביקורת שנייה, תוצאה שידוע שהטיפול אינו משפיע עליה, או דפוס מפורט שהתוצאות אמורות להראות אם ההסבר הסיבתי נכון.</p>
+                        <h3>הפיכת הקבוצות לברות השוואה</h3>
+                        <p>קבוצת הטיפול וקבוצת הביקורת נבדלות בדרך כלל עוד לפני שהטיפול מתחיל. עבור ההבדלים שנמדדו אני משתמש בהתאמה (matching) ובריבוד, בציוני נטייה (propensity scores) ובהתאמה אופטימלית, ובודק לאחר מכן אם המשתנים הנלווים מאוזנים. כאשר האירוע הנחקר נדיר, לעיתים עדיף לצאת ממנו, במחקר מקרה-ביקורת (case–control), הנקרא גם <bdi>case-referent</bdi>. מצב שבו האקראיות או כלל חיצוני קבעו חלק מההקצאה יכול לשמש ניסוי טבעי, לפעמים עם משתנה עזר.</p>
+                        <h3>ניתוח</h3>
+                        <p>אי אפשר לסמוך על שום תקנון (adjustment) שיסיר הבדל שאיש לא מדד. לכן הניתוח כולל ניתוח רגישות, שאומר כמה חזקה צריכה להיות הטיה שלא נמדדה כדי לשנות את המסקנה. השפעות ידועות, ויותר מקבוצת ביקורת או קבוצת ייחוס אחת, יכולות לעזור לגלות הטיה כזו. כאשר הנתונים מאפשרים זאת, אני אומד גם השפעות שמשתנות מפרט לפרט, והשפעות מיוחסות (attributable effects), כגון מספר האירועים שהטיפול גרם להם. אני עובד ב-R וב-Python.</p>
+                        <h3>סקירה ביקורתית</h3>
+                        <p>אפשר לשלוח לי פרוטוקול, ניתוח או כתב יד של מאמר, ואני אומר אילו טענות סיבתיות הנתונים יכולים לבסס ואילו לא. אני אומר גם כיצד לנסח את הטענה וכיצד להשיב לסוקרים.</p>
+                        <h3>מה מתקבל בסוף</h3>
+                        <ul>
+                            <li><strong>לאחר תכנון:</strong> פרוטוקול מחקר, עם תוכנית הניתוח והבדיקות שנבחרו מראש.</li>
+                            <li><strong>לאחר ניתוח:</strong> ההשוואה המותאמת או המרובדת עם טבלאות האיזון שלה, ניתוח הרגישות ודוח כתוב, עם קוד שמשחזר אותם.</li>
+                            <li><strong>לאחר סקירה:</strong> חוות דעת כתובה על מה שהנתונים מבססים, עם ניסוח לטענה.</li>
+                        </ul>
+                        <h3>אסמכתאות</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">סטטיסטיקאי חבר (A.Stat.‎)</a>, האגודה הסטטיסטית של קנדה, ורשום במדריך של האגודה.</li>
+                            <li><a href="../?lang=he#experience">יועץ סטטיסטי ב-<bdi>Université Laval</bdi></a>, 2023–25. ייעצתי לצוותי מחקר במידול סטטיסטי, בין יתר הנושאים.</li>
+                            <li><a href="../?lang=he#education">MSc בסטטיסטיקה</a>, <bdi>Université Laval</bdi>, עם היסק סטטיסטי בין תחומי ההתמחות.</li>
+                            <li><a href="../?lang=he#research">הפרופיל המחקרי</a> שלי ו<a href="../?lang=he#skills">הכישורים</a> שלי, ששניהם כוללים היסק סיבתי, התחום שאליו שייך השירות הזה.</li>
+                            <li><a href="../?lang=he#skills">מלגת Charles-Brindamour</a>, שניתנה למחקר מונחה נתונים על ההשלכות הסטטיסטיות של שינוי האקלים על בריאות הציבור.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="between" aria-labelledby="between-heading">
+                    <h2 id="between-heading" class="section-title">בין השניים</h2>
+                    <div class="section-body prose">
+                        <p>מחקרים רבים במציאות אינם לא זה ולא זה: ניסוי שחלק מהאנשים נשרו ממנו או לא קיבלו בו את הטיפול, ניסוי טבעי, או הטמעה הדרגתית שהייתה אקראית רק בחלקה. אם לא ברור מאיזה סוג המחקר, אפשר לתאר אותו במילים פשוטות ולהשאיר לי את ההגדרה.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="also" aria-labelledby="also-heading">
+                    <h2 id="also-heading" class="section-title">שירותים נוספים</h2>
+                    <div class="section-body prose">
+                        <h3 id="formal-verification">אימות פורמלי והנדסת הוכחות</h3>
+                        <p>אני מנסח באופן פורמלי הגדרות, טענות והוכחות ב-Isabelle/HOL או ב-Lean 4, כותב מפרטים פורמליים, ובוחן או מתקן פיתוחים פורמליים. אני מציע עבודת פורמליזציה גם לצוותים שבונים או מעריכים מערכות בינה מלאכותית שמוכיחות משפטים.</p>
+                        <ul>
+                            <li><a href="../?lang=he#afp">שלוש פורמליזציות שנבדקו על ידי עמיתים</a> ב-Archive of Formal Proofs, ב-Isabelle/HOL.</li>
+                            <li><a href="../?lang=he#itp-2026-complex-bounded-operators">Complex bounded operators in Isabelle/HOL</a>, מאמר בכנס ITP 2026.</li>
+                            <li><a href="../?lang=he#experience">עמית מחקר זוטר באוניברסיטת טרטו</a>, 2019–21, בפרויקט <em>Verification of Quantum Cryptography</em>, עם Isabelle/HOL.</li>
+                            <li><a href="../portfolio/rainproof/index.he.html">Rainproof</a>, מתכנן שאת תשובותיו אפשר להוכיח בעזרת Lean 4.</li>
+                        </ul>
+                        <h3 id="training">הדרכה</h3>
+                        <p>אני מעביר סדנאות ושיעורים פרטניים בתכנון ניסויים, במחקרים תצפיתיים, בסטטיסטיקה, במתמטיקה ובעוזרי הוכחה (proof assistants).</p>
+                        <ul>
+                            <li><a href="../?lang=he#experience">מרצה ועוזר הוראה</a> ב-UQAM וב-<bdi>Université de Montréal</bdi>, 2013–18 ו-2022, במתמטיקה ובמדעי המחשב.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="engagement" aria-labelledby="engagement-heading">
+                    <h2 id="engagement-heading" class="section-title">איך מתנהל פרויקט</h2>
+                    <div class="section-body prose">
+                        <ol>
+                            <li>כותבים לי. <a href="../?lang=he#contact">המדור “יצירת קשר”</a> אומר מה מועיל בהודעה ראשונה.</li>
+                            <li>אנו מחליפים כמה הודעות כדי לקבוע את היקף העבודה: השאלה, מה כבר קיים ומה דרוש בסוף.</li>
+                            <li>אני שולח בכתב את היקף העבודה והצעת מחיר. אם הם מתקבלים, אנו עורכים הסכם בכתב והעבודה מתחילה.</li>
+                            <li>אני מוסר את מה שסוכם.</li>
+                            <li>גם לאחר מכן אפשר לשאול שאלות על מה שמסרתי.</li>
+                        </ol>
+                        <p>הזמן הטוב ביותר לכתוב לי הוא לפני איסוף הנתונים, ובמחקר תצפיתי – לפני שבוחנים את התוצאות, כי אז עדיין אפשר לשנות הכול. גם פנייה מאוחרת יותר מועילה: אפשר לנתח נתונים קיימים, ואפשר לסקור מחקר שהסתיים.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="limits" aria-labelledby="limits-heading">
+                    <h2 id="limits-heading" class="section-title">מה אינני עושה</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>להבטיח תוצאה מסוימת, כגון מובהקות סטטיסטית או קבלה של מאמר.</li>
+                            <li>להציג קשר בנתונים שלא הוקצו באקראי כהוכחה לסיבה ותוצאה, או לתאר כאקראי מחקר שלא היה כזה.</li>
+                            <li>להכין במקום סטודנטים עבודות שהם מקבלים עליהן ציון. לייעץ להם וללמד אותם – בשמחה.</li>
+                            <li>לתת ייעוץ משפטי, פיננסי או רפואי.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="practical" aria-labelledby="practical-heading">
+                    <h2 id="practical-heading" class="section-title">מידע מעשי</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>אני עובד באנגלית, בצרפתית ובספרדית.</li>
+                            <li>את עבודת הפרילנס אני עושה באופן פרטי, בנפרד מאוניברסיטת פורטו ומ-Software Reliability Lab.</li>
+                            <li>מה שהאתר הזה אומר על השירותים שלי אינו ייעוץ ואינו חוזה. ב<a href="../terms/index.he.html">תנאי השימוש</a> יש פירוט נוסף.</li>
+                            <li>ההיקף והמינוח של שני השירותים העיקריים הולכים בעקבות שני ספרי יסוד: <bdi>Angela Dean</bdi>, <bdi>Daniel Voss</bdi> ו-<bdi>Danel Draguljić</bdi>, <em><bdi>Design and Analysis of Experiments</bdi></em>, מהדורה שנייה (<bdi>Springer</bdi>, 2017), ו-<bdi>Paul R. Rosenbaum</bdi>, <em><bdi>Observational Studies</bdi></em>, מהדורה שנייה (<bdi>Springer</bdi>, 2002).</li>
+                        </ul>
+                        <p class="invitation"><a class="button" href="../?lang=he#contact">לדיון על פרויקט</a></p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">ייעוץ סטטיסטי בפרילנס: תכנון וניתוח של ניסויים ושל מחקרים תצפיתיים.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=he#contact">יצירת קשר</a></li>
+                <li><a href="../terms/index.he.html">תנאי שימוש</a></li>
+                <li><a href="#top">חזרה לראש העמוד &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../assets/js/i18n.js?v=7fdb2a3596"></script>
+</body>
+</html>

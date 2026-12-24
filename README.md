@@ -9,7 +9,7 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Homepage (services, evidence, experience, software, blog list, publications, contact) |
-| `assets/css/` | `style.css`, the look of the whole site; `blog.css`, for the directories of the blog; and `project.css`, for the pages of projects and the terms (see [Design](#design)) |
+| `assets/css/` | `style.css`, the look of the whole site; `blog.css`, for the directories of the blog; and `project.css`, for the pages of projects, the services and the terms (see [Design](#design)) |
 | `assets/js/i18n.js` | Language switcher and the translations of the homepage |
 | `assets/js/sections.js` / `sections.ts` | Section toggles, link handling |
 | `assets/js/walks.js` / `walks.ts` | The figure "First exit" on the homepage: a simulation of Brownian motion, and exact Bayesian inference from it. Test its mathematics with `node assets/js/walks.verify.js` |
@@ -20,6 +20,7 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `portfolio/rainproof/` | Rainproof, a planner for money and decisions, with its sources in `source/` (Apache-2.0) |
 | `portfolio/sperners-curse/` | Sperner's Curse, a browser game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/sperners-curse/verify.js` |
 | `games/sperners-curse/` | Only redirects from the game's former address, so that old links work |
+| `services/` | The full text of the freelance services, in every language. The homepage has the short version: when you change one, check the other, and the structured data in `index.html` |
 | `terms/` | Terms and conditions of the site and its programs, in every language. When you change them, change all versions and the date at the top |
 | `sitemap.xml`, `robots.txt` | Search engine files |
 | `tools/version-marks.mjs` | Updates the version marks in the pages (see [Version marks](#version-marks)) |
@@ -65,7 +66,7 @@ Visitors can choose from ten languages in the header. The choice is remembered i
 | 日本語 | `ja-JP` | `page.ja.html` |
 
 - **Homepage.** There is one `index.html`, with the English text in it, so that it works without JavaScript. Translatable elements carry `data-i18n="key"` (or `data-i18n-html` for text with markup, and `data-i18n-attr="aria-label:key"` for attributes). The translations are in the `MESSAGES` object of `assets/js/i18n.js`. To translate a new element, add `data-i18n` with a new key and add that key to every language.
-- **All other pages** (blog, portfolio, terms) are one file for each language. Each file lists its versions with `<link rel="alternate" hreflang="…">`, which the switcher follows. When you change a page, change all of its versions. When you add a page, add its versions to `sitemap.xml` too.
+- **All other pages** (blog, portfolio, services, terms) are one file for each language. Each file lists its versions with `<link rel="alternate" hreflang="…">`, which the switcher follows. When you change a page, change all of its versions. When you add a page, add its versions to `sitemap.xml` too.
 - **Rainproof's program** has its words in `portfolio/rainproof/source/interface/text.*.json` and `statements.*.json`. Build it after changing them.
 - **Styles** use `margin-inline-start`, `text-align: start` and the like instead of left and right, so that Hebrew and Arabic pages are mirrored.
 - Titles of cited papers, names of journals and names of programs stay in their original language.

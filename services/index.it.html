@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Servizi: esperimenti e studi osservazionali | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Disegno, analisi e valutazione di esperimenti e di studi osservazionali, come freelance: per chi, come si svolge e che cosa si riceve alla fine. Anche verifica formale e formazione.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/services/index.it.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Servizi: esperimenti e studi osservazionali | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Disegno, analisi e valutazione di esperimenti e di studi osservazionali, come freelance: per chi, come si svolge e che cosa si riceve alla fine. Anche verifica formale e formazione.">
+    <meta property="og:url" content="https://josephcmac.github.io/services/index.it.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Servizi: esperimenti e studi osservazionali | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Disegno, analisi e valutazione di esperimenti e di studi osservazionali, come freelance: per chi, come si svolge e che cosa si riceve alla fine. Anche verifica formale e formazione.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/services/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/services/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/services/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/services/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/services/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/services/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/services/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/services/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=it" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navigazione principale">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=it#services" aria-current="true">Servizi</a></li>
+                        <li><a href="../?lang=it#experience">Esperienza</a></li>
+                        <li><a href="../?lang=it#portfolio">Software</a></li>
+                        <li><a href="../?lang=it#blog">Blog</a></li>
+                        <li><a href="../?lang=it#publications">Pubblicazioni</a></li>
+                        <li><a href="../?lang=it#contact">Contatti</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Impostazioni del sito">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select">
+                            <option value="light">Chiaro</option>
+                            <option value="dark">Scuro</option>
+                            <option value="system" selected>Sistema</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Lingua</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Percorso di navigazione">
+                    <a href="../?lang=it">&larr; Torna alla pagina iniziale</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>Servizi</h1>
+                    <p class="article-meta">
+                        <strong>José Manuel Rodríguez Caballero</strong>
+                        <span>Statistico associato (A.Stat.), Statistical Society of Canada</span>
+                    </p>
+                    <p class="lead">Pianifico, analizzo e valuto studi che cercano di stabilire quale effetto abbia un trattamento, un intervento o un cambiamento. Ne esistono due tipi. A distinguerli è chi ha deciso quali persone, campi o macchine ricevessero quale trattamento. In un esperimento lo decide lei, idealmente in modo casuale. In uno studio osservazionale l'hanno deciso altri o le circostanze, e lo studio deve tenerne conto. Può rivolgersi a me in qualsiasi fase, dal primo piano ai commenti dei revisori.</p>
+                </header>
+
+                <section class="section" id="experiments" aria-labelledby="experiments-heading">
+                    <h2 id="experiments-heading" class="section-title">Disegno e analisi di esperimenti</h2>
+                    <div class="section-body prose">
+                        <h3>Per chi</h3>
+                        <p>Per gli studi in cui è lei a controllare chi o che cosa riceve ciascun trattamento: esperimenti in laboratorio, in campo o in fabbrica; test A/B online; benchmark e valutazioni di software o di sistemi di IA; ed esperimenti eseguiti su un simulatore. Questo servizio si rivolge a gruppi di ricerca e a team di ricerca e sviluppo, di ingegneria di processo e di sviluppo dei prodotti.</p>
+                        <h3>Le domande che forse si pone</h3>
+                        <ul>
+                            <li>«Ci sono otto cose che potremmo cambiare nel processo, e soldi per una sola serie di prove.»</li>
+                            <li>«Di quanti campioni abbiamo bisogno, e vale la pena fare prima una piccola prova?»</li>
+                            <li>«Il trattamento A è stato fatto lunedì e il trattamento B martedì. Possiamo ancora confrontarli?»</li>
+                            <li>«Il test A/B dice che la nuova versione vince, ma gli utenti dei due gruppi si parlano.»</li>
+                            <li>«Il nostro modello batte quello di riferimento su questo benchmark. Vincerebbe ancora con altri semi casuali e altri compiti?»</li>
+                            <li>«Un revisore dice che le nostre repliche non sono vere repliche.»</li>
+                        </ul>
+                        <h3>Pianificazione, prima di raccogliere qualsiasi dato</h3>
+                        <p>Partiamo dagli obiettivi e da tutto ciò che può far variare i risultati: i trattamenti e i loro livelli, le unità sperimentali, i blocchi che formano e le covariate che vale la pena registrare. Poi fissiamo la regola che assegna le unità ai trattamenti e la randomizzazione che la mette in pratica, che cosa si misura e come, il modello e la sua analisi, e il numero di osservazioni. Tutto questo è deciso prima che l'esperimento cominci. Se una piccola prova pilota vale il suo costo, si fa prima.</p>
+                        <h3>Scelta del disegno</h3>
+                        <p>Il disegno deve adattarsi alla domanda, alle unità e al budget. Può essere completamente randomizzato, oppure usare blocchi completi o incompleti, o due fattori di blocco insieme, come fa un quadrato latino. Può essere un esperimento fattoriale, con confondimento nei blocchi quando in un blocco non c'è posto per tutte le combinazioni. Molti fattori e poche prove richiedono un disegno fattoriale frazionario o un piccolo disegno di screening, e la ricerca di buone condizioni operative richiede un disegno per superficie di risposta. Pianifico anche disegni con effetti casuali, con fattori annidati o split-plot, ed esperimenti al computer, in cui un simulatore prende il posto del laboratorio.</p>
+                        <h3>Analisi</h3>
+                        <p>Analizzo l'esperimento così com'è stato realmente condotto, che non sempre è come era stato pianificato. A seconda del disegno, questo significa analisi della varianza, modelli lineari o misti, contrasti e confronti multipli, analisi della covarianza, componenti della varianza o una superficie di risposta adattata ai dati, sempre con una verifica delle assunzioni del modello. Lavoro in R e Python.</p>
+                        <h3>Valutazione</h3>
+                        <p>Lei mi invia un protocollo, un esperimento concluso o un manoscritto, e io cerco ciò che potrebbe invalidarne le conclusioni: misurazioni contate come repliche indipendenti quando non lo sono (pseudoreplicazione), trattamenti confusi con il lotto, il momento o l'operatore, unità che interferiscono tra loro, o un'analisi che ignora il disegno. Dico che cosa si può recuperare e che cosa no.</p>
+                        <h3>Che cosa riceve alla fine</h3>
+                        <ul>
+                            <li><strong>Dopo la pianificazione:</strong> un documento sul disegno, con la disposizione, la randomizzazione e lo script che l'ha generata, il piano di analisi e il calcolo della dimensione del campione.</li>
+                            <li><strong>Dopo un'analisi:</strong> una relazione scritta, con codice che la riproduce.</li>
+                            <li><strong>Dopo una valutazione:</strong> un parere scritto che ordina i problemi per importanza e dice che cosa si può fare per ciascuno.</li>
+                        </ul>
+                        <h3>Riscontri</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">Statistico associato (A.Stat.)</a>, Statistical Society of Canada, presente nell'elenco della Società.</li>
+                            <li><a href="../?lang=it#experience">Consulente statistico presso l'Université Laval</a>, 2023–25. Ho assistito gruppi di ricerca nel disegno sperimentale e in altri temi.</li>
+                            <li><a href="../?lang=it#education">MSc in Statistica</a>, Université Laval, con il disegno sperimentale tra le sue specializzazioni.</li>
+                            <li>La mia <a href="../?lang=it#experience">ricerca di dottorato</a>, che è in corso e comprende la sperimentazione statistica.</li>
+                            <li>Tre elenchi che curo nel blog: <a href="../blog/software-for-design-of-experiments.it.html">software per il disegno degli esperimenti</a>, <a href="../blog/erroneous-designs-of-experiments.it.html">studi pubblicati con difetti nel disegno</a>, ciascuno con una critica, una correzione o una ritrattazione pubblicata, e <a href="../blog/erroneous-designs-of-experiments-field-audits.it.html">audit di interi settori</a>.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="observational-studies" aria-labelledby="observational-studies-heading">
+                    <h2 id="observational-studies-heading" class="section-title">Disegno e analisi di studi osservazionali</h2>
+                    <div class="section-body prose">
+                        <h3>Per chi</h3>
+                        <p>Per domande sull'effetto di un trattamento, di un'esposizione, di un programma, di una politica o di una modifica a un prodotto, quando l'assegnazione casuale è impossibile, contraria all'etica o ormai tardiva, e i dati si trovano in archivi, registri, indagini, coorti o log. Questo servizio si rivolge a gruppi di ricerca in sanità, scienze sociali, istruzione, economia e ambiente; a organizzazioni che valutano un programma o un cambiamento a posteriori; e ad autori e revisori che hanno bisogno di una lettura indipendente di un'affermazione causale.</p>
+                        <h3>Le domande che forse si pone</h3>
+                        <ul>
+                            <li>«Il programma si è già svolto. Ha funzionato, o a queste persone sarebbe andata bene comunque?»</li>
+                            <li>«Le scuole che hanno adottato il metodo erano già le migliori.»</li>
+                            <li>«Abbiamo registrazioni conservate per un altro scopo. Possono rispondere alla nostra domanda?»</li>
+                            <li>«Abbiamo cambiato il prodotto per tutti nello stesso giorno, quindi non c'è nessuno con cui fare il confronto.»</li>
+                            <li>«Qualcosa che non abbiamo mai misurato potrebbe spiegare tutto questo?»</li>
+                            <li>«Un revisore dice che affermiamo una causa e mostriamo soltanto un'associazione.»</li>
+                        </ul>
+                        <h3>Pianificazione, prima di esaminare i risultati</h3>
+                        <p>Partiamo dalla domanda causale e dalle spiegazioni che competono con essa. Poi fissiamo chi conta come trattato e chi come controllo, e da quale momento; quale gruppo di controllo usare, o se usarne più di uno; e quali covariate sono state misurate prima del trattamento. Il protocollo e il piano di analisi vengono messi per iscritto. Indicano anche, in anticipo, verifiche che potrebbero rivelare una distorsione: un secondo gruppo di controllo, un esito su cui si sa che il trattamento non ha effetto, o un andamento dettagliato che i risultati dovrebbero mostrare se la spiegazione causale è giusta.</p>
+                        <h3>Rendere confrontabili i gruppi</h3>
+                        <p>Il gruppo trattato e il gruppo di controllo di solito sono diversi già prima che il trattamento cominci. Per le differenze che sono state misurate uso l'appaiamento (<em>matching</em>) e la stratificazione, i <em>propensity score</em> e l'appaiamento ottimale, e verifico poi se le covariate sono bilanciate. Quando l'esito è raro, può essere meglio partire dall'esito, con uno studio caso-controllo, detto anche studio caso-referente. Una situazione in cui il caso o una regola esterna ha deciso una parte dell'assegnazione può servire da esperimento naturale, talvolta con una variabile strumentale.</p>
+                        <h3>Analisi</h3>
+                        <p>Non si può contare su nessun aggiustamento per eliminare una differenza che nessuno ha misurato. Per questo l'analisi comprende un'analisi di sensibilità, che dice quanto forte dovrebbe essere una distorsione non misurata per cambiare la conclusione. Gli effetti già noti, e più di un gruppo di controllo o di riferimento, possono aiutare a scoprire una distorsione di questo tipo. Quando i dati lo permettono, stimo anche effetti che variano da individuo a individuo ed effetti attribuibili, come il numero di eventi che il trattamento ha causato. Lavoro in R e Python.</p>
+                        <h3>Valutazione</h3>
+                        <p>Lei mi invia un protocollo, un'analisi o un manoscritto, e io dico quali affermazioni causali i dati possono sostenere e quali no. Dico anche come formulare l'affermazione e come rispondere ai revisori.</p>
+                        <h3>Che cosa riceve alla fine</h3>
+                        <ul>
+                            <li><strong>Dopo la pianificazione:</strong> un protocollo di studio, con il piano di analisi e le verifiche scelte in anticipo.</li>
+                            <li><strong>Dopo un'analisi:</strong> il confronto appaiato o stratificato con le sue tabelle di bilanciamento, l'analisi di sensibilità e una relazione scritta, con codice che li riproduce.</li>
+                            <li><strong>Dopo una valutazione:</strong> un parere scritto su ciò che i dati sostengono, con una formulazione per l'affermazione.</li>
+                        </ul>
+                        <h3>Riscontri</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">Statistico associato (A.Stat.)</a>, Statistical Society of Canada, presente nell'elenco della Società.</li>
+                            <li><a href="../?lang=it#experience">Consulente statistico presso l'Université Laval</a>, 2023–25. Ho assistito gruppi di ricerca nella modellazione statistica e in altri temi.</li>
+                            <li><a href="../?lang=it#education">MSc in Statistica</a>, Université Laval, con l'inferenza statistica tra le sue specializzazioni.</li>
+                            <li>Il mio <a href="../?lang=it#research">profilo di ricerca</a> e le mie <a href="../?lang=it#skills">competenze</a>, che comprendono entrambi l'inferenza causale, il campo a cui appartiene questo servizio.</li>
+                            <li><a href="../?lang=it#skills">Borsa di studio Charles-Brindamour</a>, assegnata per una ricerca basata sui dati e dedicata agli effetti statistici del cambiamento climatico sulla sanità pubblica.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="between" aria-labelledby="between-heading">
+                    <h2 id="between-heading" class="section-title">Tra i due</h2>
+                    <div class="section-body prose">
+                        <p>Molti studi reali non sono né l'una né l'altra cosa: un esperimento in cui alcune persone si sono ritirate o non hanno seguito il trattamento, un esperimento naturale, o un'introduzione graduale randomizzata solo in parte. Se non sa di quale tipo sia il suo, lo descriva con parole sue e lasci a me l'etichetta.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="also" aria-labelledby="also-heading">
+                    <h2 id="also-heading" class="section-title">Altri servizi</h2>
+                    <div class="section-body prose">
+                        <h3 id="formal-verification">Verifica formale e ingegneria delle dimostrazioni</h3>
+                        <p>Formalizzo definizioni, enunciati e dimostrazioni in Isabelle/HOL o Lean 4, scrivo specifiche formali, e rivedo o riparo sviluppi formali. Offro anche lavoro di formalizzazione a team che costruiscono o valutano sistemi di IA che dimostrano teoremi.</p>
+                        <ul>
+                            <li><a href="../?lang=it#afp">Tre formalizzazioni sottoposte a revisione paritaria</a> nell'Archive of Formal Proofs, in Isabelle/HOL.</li>
+                            <li><a href="../?lang=it#itp-2026-complex-bounded-operators">Complex bounded operators in Isabelle/HOL</a>, un articolo alla conferenza ITP 2026.</li>
+                            <li><a href="../?lang=it#experience">Ricercatore junior presso l'Università di Tartu</a>, 2019–21, nel progetto <em>Verification of Quantum Cryptography</em>, con Isabelle/HOL.</li>
+                            <li><a href="../portfolio/rainproof/index.it.html">Rainproof</a>, un pianificatore le cui risposte si possono dimostrare con Lean 4.</li>
+                        </ul>
+                        <h3 id="training">Formazione</h3>
+                        <p>Tengo workshop e lezioni individuali su disegno sperimentale, studi osservazionali, statistica, matematica e assistenti alla dimostrazione.</p>
+                        <ul>
+                            <li><a href="../?lang=it#experience">Docente e assistente alla didattica</a> presso l'UQAM e l'Université de Montréal, 2013–18 e 2022, in matematica e informatica.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="engagement" aria-labelledby="engagement-heading">
+                    <h2 id="engagement-heading" class="section-title">Come si svolge un incarico</h2>
+                    <div class="section-body prose">
+                        <ol>
+                            <li>Lei mi scrive. La <a href="../?lang=it#contact">sezione Contatti</a> dice che cosa aiuta in un primo messaggio.</li>
+                            <li>Ci scambiamo alcuni messaggi per definire l'ambito: la domanda, ciò che esiste già e ciò di cui ha bisogno alla fine.</li>
+                            <li>Riceve per iscritto l'ambito del lavoro e un preventivo. Se li accetta, concludiamo un accordo scritto e il lavoro comincia.</li>
+                            <li>Consegno ciò che abbiamo concordato.</li>
+                            <li>In seguito può ancora fare domande su ciò che ho consegnato.</li>
+                        </ol>
+                        <p>Il momento migliore per scrivere è prima di raccogliere i dati o, in uno studio osservazionale, prima di esaminare i risultati, perché allora si può ancora cambiare tutto. Scrivere più tardi resta utile: i dati esistenti si possono analizzare e uno studio concluso si può valutare.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="limits" aria-labelledby="limits-heading">
+                    <h2 id="limits-heading" class="section-title">Che cosa non faccio</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>Promettere un risultato particolare, come la significatività statistica o l'accettazione di un articolo.</li>
+                            <li>Presentare un'associazione in dati non randomizzati come prova di causa ed effetto, o descrivere come randomizzato uno studio che non lo è stato.</li>
+                            <li>Fare al posto degli studenti i lavori su cui vengono valutati. Consigliarli e insegnare loro, volentieri.</li>
+                            <li>Dare consulenza legale, finanziaria o medica.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="practical" aria-labelledby="practical-heading">
+                    <h2 id="practical-heading" class="section-title">Informazioni pratiche</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>Lavoro in inglese, francese e spagnolo.</li>
+                            <li>Svolgo il lavoro freelance a titolo personale, indipendentemente dall'Università di Porto e dal Software Reliability Lab.</li>
+                            <li>Ciò che questo sito web dice dei miei servizi non è né una consulenza né un contratto. I <a href="../terms/index.it.html">termini e condizioni</a> dicono di più.</li>
+                            <li>L'ambito e il vocabolario dei due servizi principali seguono due testi di riferimento: Angela Dean, Daniel Voss e Danel Draguljić, <em>Design and Analysis of Experiments</em>, 2ª edizione (Springer, 2017), e Paul R. Rosenbaum, <em>Observational Studies</em>, 2ª edizione (Springer, 2002).</li>
+                        </ul>
+                        <p class="invitation"><a class="button" href="../?lang=it#contact">Discutere un progetto</a></p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Ospitato su</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=it#contact">Contatti</a></li>
+                <li><a href="../terms/index.it.html">Termini e condizioni</a></li>
+                <li><a href="#top">Torna su &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../assets/js/i18n.js?v=7fdb2a3596"></script>
+</body>
+</html>

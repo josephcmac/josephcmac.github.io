@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>服务：试验与观察性研究 | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="以自由职业方式提供试验与观察性研究的设计、分析和审查：适合谁、如何进行、最终您会得到什么。另提供形式化验证与培训。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/services/index.zh.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="服务：试验与观察性研究 | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="以自由职业方式提供试验与观察性研究的设计、分析和审查：适合谁、如何进行、最终您会得到什么。另提供形式化验证与培训。">
+    <meta property="og:url" content="https://josephcmac.github.io/services/index.zh.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. 自由职业统计咨询：试验与观察性研究的设计和分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="服务：试验与观察性研究 | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="以自由职业方式提供试验与观察性研究的设计、分析和审查：适合谁、如何进行、最终您会得到什么。另提供形式化验证与培训。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. 自由职业统计咨询：试验与观察性研究的设计和分析。">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/services/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/services/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/services/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/services/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/services/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/services/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/services/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/services/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳至主要内容</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=zh" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="主导航">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=zh#services" aria-current="true">服务</a></li>
+                        <li><a href="../?lang=zh#experience">经历</a></li>
+                        <li><a href="../?lang=zh#portfolio">软件</a></li>
+                        <li><a href="../?lang=zh#blog">博客</a></li>
+                        <li><a href="../?lang=zh#publications">出版物</a></li>
+                        <li><a href="../?lang=zh#contact">联系</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="网站设置">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">主题</label>
+                        <select id="theme-select">
+                            <option value="light">浅色</option>
+                            <option value="dark">深色</option>
+                            <option value="system" selected>跟随系统</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">语言</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="面包屑导航">
+                    <a href="../?lang=zh">&larr; 返回首页</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>服务</h1>
+                    <p class="article-meta">
+                        <strong>José Manuel Rodríguez Caballero</strong>
+                        <span>认证副统计师（A.Stat.），加拿大统计学会</span>
+                    </p>
+                    <p class="lead">我设计、分析并审查旨在回答“某种处理、干预或改变会带来什么影响”的研究。这类研究分为两种，区别在于由谁决定哪些人、田块或机器接受哪种处理。在试验中，由您决定，最好是随机决定。在观察性研究中，则由他人或客观情况决定，研究必须将这一点考虑在内。从最初的计划到审稿人的意见，您可以在任何阶段找我。</p>
+                </header>
+
+                <section class="section" id="experiments" aria-labelledby="experiments-heading">
+                    <h2 id="experiments-heading" class="section-title">试验的设计与分析</h2>
+                    <div class="section-body prose">
+                        <h3>适合谁</h3>
+                        <p>适合由您控制谁或什么接受每种处理的研究：实验室、田间或工厂中的试验；在线 A/B 测试；软件或人工智能系统的基准测试与评估；以及在模拟器上进行的试验。本项服务面向研究团队，以及研发、工艺工程和产品开发团队。</p>
+                        <h3>您可能会问</h3>
+                        <ul>
+                            <li>“工艺中有八个地方可以调整，但经费只够做一轮试验。”</li>
+                            <li>“我们需要多少样本？先做一个小试验值得吗？”</li>
+                            <li>“处理 A 在周一进行，处理 B 在周二进行。还能比较它们吗？”</li>
+                            <li>“A/B 测试显示新版本胜出，但两组用户之间会互相交流。”</li>
+                            <li>“我们的模型在这个基准测试上胜过基线模型。换用其他随机种子和其他任务，它还会胜出吗？”</li>
+                            <li>“一位审稿人说，我们的重复不是真正的重复。”</li>
+                        </ul>
+                        <h3>规划：在收集任何数据之前</h3>
+                        <p>我们首先明确目标，以及一切可能使结果产生变异的因素：处理及其水平、试验单元、由它们构成的区组，以及值得记录的协变量。然后确定将单元分配到各处理的规则以及执行该规则的随机化、测量什么和如何测量、模型及其分析，以及观测次数。所有这些都在试验开始之前确定。如果小规模的预试验值得其成本，则在此之前进行。</p>
+                        <h3>选择设计</h3>
+                        <p>设计必须与问题、试验单元和预算相匹配。它可以是完全随机设计，可以采用完全区组或不完全区组，也可以像拉丁方那样同时使用两个区组因子。它可以是析因试验；当一个区组容纳不下所有组合时，则采用与区组混杂的设计。因子多而试验次数少时，需要部分析因设计或小型筛选设计；寻找良好的参数设置时，需要响应面设计。我也规划含随机效应、嵌套因子或裂区结构的试验，以及以模拟器代替实验室的计算机试验。</p>
+                        <h3>分析</h3>
+                        <p>我按照试验实际执行的情况进行分析，而实际执行并不总是与计划一致。视设计而定，这意味着方差分析、线性模型或混合模型、对比与多重比较、协方差分析、方差分量或拟合的响应面，并且始终检验模型的假设。我使用 R 和 Python 工作。</p>
+                        <h3>审查</h3>
+                        <p>您将研究方案、已完成的试验或稿件发给我，我来查找可能推翻其结论的问题：把并非独立的测量值当作独立重复（伪重复）、处理与批次、时间或操作者相混杂、单元之间相互干扰，或分析忽略了设计。我会说明哪些可以补救，哪些不能。</p>
+                        <h3>最终您会得到什么</h3>
+                        <ul>
+                            <li><strong>规划之后：</strong>一份设计文档，包括试验布局、随机化及生成它的脚本、分析计划和样本量计算。</li>
+                            <li><strong>分析之后：</strong>一份书面报告，并附可重现该报告的代码。</li>
+                            <li><strong>审查之后：</strong>一份书面评估，将问题按重要性排序，并说明每个问题可以如何处理。</li>
+                        </ul>
+                        <h3>依据</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">认证副统计师（A.Stat.）</a>，加拿大统计学会，列于该学会名录。</li>
+                            <li><a href="../?lang=zh#experience">Université Laval 统计顾问</a>，2023–25。我为研究团队提供过试验设计及其他主题的建议。</li>
+                            <li><a href="../?lang=zh#education">统计学硕士</a>，Université Laval，专攻方向包括试验设计。</li>
+                            <li>我的<a href="../?lang=zh#experience">博士研究</a>，正在进行中，内容包括统计实验。</li>
+                            <li>我在博客中编纂的三份目录：<a href="../blog/software-for-design-of-experiments.zh.html">试验设计软件</a>、<a href="../blog/erroneous-designs-of-experiments.zh.html">设计存在缺陷的已发表研究</a>（每项均附已发表的批评、更正或撤稿声明），以及<a href="../blog/erroneous-designs-of-experiments-field-audits.zh.html">对整个领域的审查</a>。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="observational-studies" aria-labelledby="observational-studies-heading">
+                    <h2 id="observational-studies-heading" class="section-title">观察性研究的设计与分析</h2>
+                    <div class="section-body prose">
+                        <h3>适合谁</h3>
+                        <p>适合关于某种处理、暴露、项目、政策或产品改动之影响的问题，此时随机分配不可行、不合伦理或为时已晚，而数据存在于档案记录、登记系统、调查、队列或日志中。本项服务面向健康、社会科学、教育、经济和环境领域的研究团队；面向事后评估某个项目或改变的机构；也面向需要对因果论断进行独立解读的作者和审稿人。</p>
+                        <h3>您可能会问</h3>
+                        <ul>
+                            <li>“项目已经实施完了。它有效吗？还是说这些人本来就会有好结果？”</li>
+                            <li>“采用这种方法的学校本来就比较好。”</li>
+                            <li>“我们有一些为其他目的保存的记录。它们能回答我们的问题吗？”</li>
+                            <li>“我们在同一天为所有人更改了产品，所以没有可供比较的对象。”</li>
+                            <li>“会不会是某个我们从未测量过的因素解释了这一切？”</li>
+                            <li>“一位审稿人说，我们声称存在因果关系，却只显示了关联。”</li>
+                        </ul>
+                        <h3>规划：在查看结局之前</h3>
+                        <p>我们首先明确因果问题，以及与之竞争的其他解释。然后确定谁算作处理组、谁算作对照组，以及从什么时刻算起；使用哪个对照组，或者是否使用不止一个对照组；以及哪些协变量是在处理之前测量的。研究方案和分析计划都写成书面文件，并预先列出可能揭示偏倚的检查：第二个对照组、已知不受处理影响的结局，或在因果解释成立时结果应当呈现的详细模式。</p>
+                        <h3>使各组具有可比性</h3>
+                        <p>处理组与对照组通常在处理开始之前就已存在差异。对于已测量的差异，我使用匹配与分层、倾向得分和最优匹配，之后检查协变量是否平衡。当结局罕见时，从结局出发可能更好，即采用病例对照研究（也称 case-referent 研究）。如果部分分配由偶然因素或外部规则决定，这种情形可以作为自然实验，有时还可借助工具变量。</p>
+                        <h3>分析</h3>
+                        <p>不能指望任何调整来消除无人测量过的差异。因此，分析中包括敏感性分析，说明未测量的偏倚需要多强才会改变结论。已知的效应，以及不止一个对照组或参照组，有助于发现这类偏倚。在数据允许的情况下，我还会估计因个体而异的效应，以及归因效应（attributable effects），例如由处理引起的事件数量。我使用 R 和 Python 工作。</p>
+                        <h3>审查</h3>
+                        <p>您将研究方案、分析或稿件发给我，我来说明数据能够支持哪些因果论断，不能支持哪些。我也会说明如何表述论断，以及如何答复审稿人。</p>
+                        <h3>最终您会得到什么</h3>
+                        <ul>
+                            <li><strong>规划之后：</strong>一份研究方案，包括分析计划和预先选定的检查。</li>
+                            <li><strong>分析之后：</strong>经匹配或分层的比较及其协变量平衡表、敏感性分析和一份书面报告，并附可重现这些内容的代码。</li>
+                            <li><strong>审查之后：</strong>一份书面评估，说明数据支持什么，并给出论断的措辞。</li>
+                        </ul>
+                        <h3>依据</h3>
+                        <ul>
+                            <li><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">认证副统计师（A.Stat.）</a>，加拿大统计学会，列于该学会名录。</li>
+                            <li><a href="../?lang=zh#experience">Université Laval 统计顾问</a>，2023–25。我为研究团队提供过统计建模及其他主题的建议。</li>
+                            <li><a href="../?lang=zh#education">统计学硕士</a>，Université Laval，专攻方向包括统计推断。</li>
+                            <li>我的<a href="../?lang=zh#research">研究概况</a>与<a href="../?lang=zh#skills">技能</a>，两者都包括因果推断，即本项服务所属的领域。</li>
+                            <li><a href="../?lang=zh#skills">Charles-Brindamour 奖学金</a>，授予以数据为基础、关于气候变化对公共健康统计影响的研究。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="between" aria-labelledby="between-heading">
+                    <h2 id="between-heading" class="section-title">介于两者之间</h2>
+                    <div class="section-body prose">
+                        <p>许多实际研究并不完全属于其中一类：有人中途退出或未接受处理的试验、自然实验，或仅部分随机化的分阶段推广。如果您不确定自己的研究属于哪一类，请用自己的话描述它，归类的事交给我。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="also" aria-labelledby="also-heading">
+                    <h2 id="also-heading" class="section-title">其他服务</h2>
+                    <div class="section-body prose">
+                        <h3 id="formal-verification">形式化验证与证明工程</h3>
+                        <p>我在 Isabelle/HOL 或 Lean 4 中将定义、命题与证明形式化，编写形式化规约，并审查或修复形式化开发成果。我也为构建或评估人工智能定理证明系统的团队提供形式化工作。</p>
+                        <ul>
+                            <li><a href="../?lang=zh#afp">三篇经同行评审的形式化成果</a>，收录于形式化证明档案（AFP），使用 Isabelle/HOL。</li>
+                            <li><a href="../?lang=zh#itp-2026-complex-bounded-operators">Complex bounded operators in Isabelle/HOL</a>，ITP 2026 会议论文。</li>
+                            <li><a href="../?lang=zh#experience">塔尔图大学初级研究员</a>，2019–21，参与 <em>Verification of Quantum Cryptography</em> 项目，使用 Isabelle/HOL。</li>
+                            <li><a href="../portfolio/rainproof/index.zh.html">Rainproof</a>，一款规划工具，您可以用 Lean 4 证明它给出的答案。</li>
+                        </ul>
+                        <h3 id="training">培训</h3>
+                        <p>我提供试验设计、观察性研究、统计学、数学与证明助手方面的工作坊和一对一课程。</p>
+                        <ul>
+                            <li><a href="../?lang=zh#experience">讲师与助教</a>，任职于 UQAM 和 Université de Montréal，2013–18 及 2022，讲授数学与计算机科学。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="engagement" aria-labelledby="engagement-heading">
+                    <h2 id="engagement-heading" class="section-title">合作流程</h2>
+                    <div class="section-body prose">
+                        <ol>
+                            <li>您写信给我。<a href="../?lang=zh#contact">“联系”部分</a>说明了第一封邮件中有用的内容。</li>
+                            <li>我们通过几封邮件商定工作范围：要回答的问题、已有的材料，以及您最终需要什么。</li>
+                            <li>您会收到书面的工作范围和报价。如果您接受，我们订立书面协议，然后开始工作。</li>
+                            <li>我交付商定的内容。</li>
+                            <li>此后，您仍可就我交付的内容提问。</li>
+                        </ol>
+                        <p>最好在收集数据之前写信给我；对于观察性研究，则最好在查看结局之前，因为那时一切仍可更改。晚一些写信同样值得：已有的数据可以分析，已完成的研究可以审查。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="limits" aria-labelledby="limits-heading">
+                    <h2 id="limits-heading" class="section-title">我不做的事</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>承诺特定的结果，例如统计显著性或论文被接收。</li>
+                            <li>把未经随机化的数据中的关联当作因果关系的证明，或把未经随机化的研究描述为随机化研究。</li>
+                            <li>代替学生完成计入成绩的作业。我乐意为他们提供建议和教学。</li>
+                            <li>提供法律、财务或医疗建议。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="practical" aria-labelledby="practical-heading">
+                    <h2 id="practical-heading" class="section-title">实用信息</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li>我使用英语、法语和西班牙语工作。</li>
+                            <li>我以个人身份从事自由职业工作，独立于波尔图大学和软件可靠性实验室。</li>
+                            <li>本网站关于我的服务的内容既不是建议，也不是合同。更多说明见<a href="../terms/index.zh.html">条款与条件</a>。</li>
+                            <li>两项主要服务的范围和术语遵循两部标准著作：Angela Dean、Daniel Voss 与 Danel Draguljić，<em>Design and Analysis of Experiments</em>，第 2 版（Springer，2017）；Paul R. Rosenbaum，<em>Observational Studies</em>，第 2 版（Springer，2002）。</li>
+                        </ul>
+                        <p class="invitation"><a class="button" href="../?lang=zh#contact">洽谈项目</a></p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">自由职业统计咨询：试验与观察性研究的设计和分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=zh#contact">联系</a></li>
+                <li><a href="../terms/index.zh.html">条款与条件</a></li>
+                <li><a href="#top">返回顶部 &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../assets/js/i18n.js?v=7fdb2a3596"></script>
+</body>
+</html>
