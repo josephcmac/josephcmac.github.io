@@ -176,6 +176,7 @@ function OneItem({
   return (
     <>
       <ItemForm
+        key={tag}
         work={work}
         turns={turns}
         item={item}

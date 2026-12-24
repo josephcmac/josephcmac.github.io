@@ -127,6 +127,7 @@ describe("Ana's tree, from an empty screen", () => {
 
   const safe = "You can pay every bill on every branch.";
   const risky = "This plan can run out of money.";
+  const nothing = "Add what comes in and what goes out, and see whether your money lasts.";
   /** Goes to another screen. */
   const visit = (name, on = page) =>
     on.locator(".rainproof nav").getByRole("button", { name, exact: true }).click();
@@ -177,10 +178,11 @@ describe("Ana's tree, from an empty screen", () => {
   test("Ana's tree can be built from an empty screen", async () => {
     await page.getByText("You have no plans yet.").waitFor();
     await page.getByRole("button", { name: "Start with where you stand today" }).click();
-    await heading("Something is still missing.");
+    await heading(nothing);
     await fill("The plan ends on", "2027-05-31");
     await fill("Money in the bank on that day", "1100");
-    await heading(safe);
+    // Only the bank balance is in the plan, so there is still no answer to give.
+    await heading(nothing);
 
     await press("Bill");
     await fill("What is it?", "Rent and food");
@@ -253,6 +255,60 @@ describe("Ana's tree, from an empty screen", () => {
     assert.deepEqual(meaning((await kept())[0].saved.plan), meaning(example));
     await shot("built");
     built = true;
+  });
+
+  test("on an empty plan, a new bill is not reported until its amount is left, and a word is explained at once", async () => {
+    const own = await newContext();
+    try {
+      const on = await own.newPage();
+      on.setDefaultTimeout(5000);
+      await on.clock.setFixedTime(new Date("2027-03-01T10:00:00"));
+      await on.goto(server.url);
+      await on.getByRole("button", { name: "Start with where you stand today" }).click();
+      // The bank balance is the first thing that the engine asks for, so it comes first.
+      await on.locator(".form").getByLabel("Money in the bank on that day", { exact: true }).fill("1600");
+      await on.locator(".form").getByRole("button", { name: "Bill", exact: true }).click();
+      // Typing has begun: nothing scolds, and the headline does not report a fault.
+      assert.equal(await on.getByText("Fill this in.").count(), 0);
+      await on.locator(".verdict h2.risky").waitFor({ state: "detached" });
+      await on.locator(".verdict").getByRole("heading", { name: "Your answer will appear here.", exact: true }).waitFor();
+      // Leaving the amount empty is when it is reported.
+      await on.locator(".form").getByLabel("How much?", { exact: true }).focus();
+      await on.keyboard.press("Tab");
+      await on.getByText("Fill this in.").waitFor();
+      // A word is explained within a second and a half.
+      await on.locator(".form").getByLabel("How much?", { exact: true }).fill("a lot");
+      await on.locator(".form small.error", { hasText: "“a lot” is not an amount." }).waitFor({ timeout: 1500 });
+    } finally {
+      await own.close();
+    }
+  });
+
+  test("a plan that is opened never shows the answer of the plan before it", async () => {
+    const own = await newContext();
+    try {
+      const on = await own.newPage();
+      on.setDefaultTimeout(5000);
+      await on.goto(server.url);
+      const begin = on.getByRole("button", { name: "Start with where you stand today" });
+      const inForm = on.locator(".form");
+      await begin.click();
+      await inForm.getByLabel("Money in the bank on that day", { exact: true }).fill("1600");
+      await inForm.getByRole("button", { name: "Bill", exact: true }).click();
+      await inForm.getByLabel("How much?", { exact: true }).fill("650");
+      await heading(safe, on);
+      await visit("Your plans", on);
+      await begin.click();
+      await on.locator(".verdict").getByRole("heading", { name: "Your answer will appear here." }).or(
+        on.locator(".verdict").getByRole("heading", { name: nothing }),
+      ).waitFor();
+      // Long enough for an answer that was still on its way.
+      await on.waitForTimeout(1000);
+      assert.doesNotMatch(await on.locator(".verdict").innerText(), /pay every bill|never falls/);
+      assert.equal(await on.locator(".checks").count(), 0);
+    } finally {
+      await own.close();
+    }
   });
 
   /** The other tests need the tree, so there is no point in waiting for them without it. */
@@ -528,7 +584,7 @@ describe("Ana's tree, from an empty screen", () => {
     await go("s");
     await form().getByText("Tax bands", { exact: true }).click();
     await press("Add a band");
-    await heading("Something is still missing.");
+    await heading(safe);
     await fill("Tax, in %", "10");
     await press("Add a band");
     await fill("On yearly income above", "1000", 1);
@@ -847,7 +903,10 @@ describe("choices that look alike", () => {
     await opened.locator(".plans").getByText(plan, { exact: true }).click();
     return opened;
   }
-  const heading = (name) => page.locator(".verdict").getByRole("heading", { name, exact: true }).waitFor();
+  /** Waits for a headline, and for the sentence under it if two answers have the same headline. */
+  const heading = async (name, sentence = "") => {
+    await page.locator(".verdict").filter({ hasText: sentence }).getByRole("heading", { name, exact: true }).waitFor();
+  };
   const visit = (name) => page.locator(".rainproof nav").getByRole("button", { name, exact: true }).click();
   const form = () => page.locator(".form");
   const go = (part) => page.locator(`[data-spot="${part}"]`).click();
@@ -865,8 +924,9 @@ describe("choices that look alike", () => {
 
   const [north, south] = ["She will live in the north", "She will live in the south"];
   const possible = "The money can last, with the right choices.";
-  const risky = "This plan can run out of money.";
-  const never = "No choice makes the money last.";
+  // Nothing comes in here, so the headline is the same whether or not a choice is still open. The sentence is not.
+  const risky = ["No money is coming in yet.", /You are €[\d,.]+ short on/];
+  const never = ["No money is coming in yet.", "Without any, this plan can run out of money, whatever you choose."];
 
   test("two choices are marked as alike with one tick, and no course is right any more", async () => {
     await heading(possible);
@@ -880,7 +940,7 @@ describe("choices that look alike", () => {
     await form().getByText("Choices that look alike", { exact: true }).waitFor();
     assert.equal(await box(south).isChecked(), false);
     await box(south).check();
-    await heading(never);
+    await heading(...never);
     assert.deepEqual(await table(), [
       ["The money never runs out", "✕ No", "✕ No"],
       ["Safe to spend today", "€900.01 short", "€900.01 short"],
@@ -904,7 +964,7 @@ describe("choices that look alike", () => {
     assert.deepEqual([rainproof, alike], [3, [[2, 3]]]);
     await page.reload();
     await page.locator(".plans").getByText("Ana's course", { exact: true }).click();
-    await heading(never);
+    await heading(...never);
     assert.deepEqual(await page.locator(".look").allInnerTexts(), ["Alike", "Alike"]);
     await go("n1");
     assert.equal(await box(north).isChecked(), true);
@@ -912,7 +972,7 @@ describe("choices that look alike", () => {
 
   test("one pick counts at both, and so does a new name for an option", async () => {
     await pick("A course in the north").check();
-    await heading(risky);
+    await heading(...risky);
     await go("n0");
     assert.equal(await pick("A course in the north").isChecked(), true);
     // The branch that fails is found, but no change is offered.
@@ -926,7 +986,7 @@ describe("choices that look alike", () => {
     await go("n1");
     assert.equal(await pick("A course by the sea").isChecked(), true);
     await pick("Decide later").check();
-    await heading(never);
+    await heading(...never);
     await go("n0");
     assert.equal(await pick("Decide later").isChecked(), true);
   });
@@ -951,7 +1011,7 @@ describe("choices that look alike", () => {
     await go("n0");
     // Undo goes back to where the two looked alike.
     for (let n = 0; n < 2; n++) await page.getByRole("button", { name: "Undo" }).click();
-    await heading(never);
+    await heading(...never);
     assert.equal(await box(south).isChecked(), true);
   });
 
@@ -1046,7 +1106,7 @@ describe("choices that look alike", () => {
       await go(spot);
       await pick("North").check();
     }
-    await heading(never);
+    await heading(...never);
     assert.deepEqual((await table())[1], ["Safe to spend today", "€900.01 short", "€900.01 short"]);
   });
 
@@ -1061,7 +1121,7 @@ describe("choices that look alike", () => {
     assert.equal(await box(south).isChecked(), true);
     // One pick for both of them is all that it takes.
     await pick("A course in the south").check();
-    await heading(risky);
+    await heading(...risky);
     assert.equal(await form().getByText(what).count(), 0);
   });
 

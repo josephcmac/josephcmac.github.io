@@ -1,5 +1,15 @@
 import type { Answer, Problem } from "./api";
-import { type Plan, type Work, hasOverdraft, knownTurns, labelsTo, nameOf, stretchAt } from "./plan";
+import type { Answered } from "./App";
+import {
+  type Plan,
+  type Work,
+  hasIncome,
+  hasOverdraft,
+  knownTurns,
+  labelsTo,
+  nameOf,
+  stretchAt,
+} from "./plan";
 import { fill, longDay, money, text, trailText } from "./text";
 
 /** The answer in one sentence. */
@@ -15,11 +25,20 @@ export function Verdict({ plan, answer }: { plan: Plan; answer: Answer }) {
         </>
       );
     }
+    // Without any money coming in, the headline says so, and the sentence below says what follows.
+    const noIncome = !right.neverBroke && !hasIncome(plan);
     return (
       <>
-        <h2 className={right.neverBroke ? "safe" : "risky"}>
-          {right.neverBroke ? text.answer.openYes : text.answer.openNo}
-        </h2>
+        {right.neverBroke ? (
+          <h2 className="safe">{text.answer.openYes}</h2>
+        ) : noIncome ? (
+          <>
+            <h2>{text.answer.noIncome}</h2>
+            <p>{text.answer.noIncomeOpen}</p>
+          </>
+        ) : (
+          <h2 className="risky">{text.answer.openNo}</h2>
+        )}
         {right.neverBroke && <p>{text.answer.openYesDetail}</p>}
         {alike && <p>{text.answer.openAlike}</p>}
       </>
@@ -42,7 +61,7 @@ export function Verdict({ plan, answer }: { plan: Plan; answer: Answer }) {
   const { trail, day, short } = answer.failure;
   return (
     <>
-      <h2 className="risky">{text.answer.no}</h2>
+      {hasIncome(plan) ? <h2 className="risky">{text.answer.no}</h2> : <h2>{text.answer.noIncome}</h2>}
       <p>
         {fill(trail.length > 0 ? text.answer.noDetail : text.answer.noDetailPlain, {
           trail: trailText(trail),
@@ -87,16 +106,44 @@ export function Mistake({
   where: string | null;
   onGo: (() => void) | null;
 }) {
-  const missing = message === text.errors.missing;
   return (
     <>
-      <h2 className={missing ? "" : "risky"}>
-        {missing ? text.answer.missing : text.answer.trouble}
-      </h2>
+      <h2 className="risky">{text.answer.trouble}</h2>
       <p>
         {where && problem.code !== "offline"
           ? fill(text.answer.missingDetail, { where, message })
           : message}{" "}
+        {onGo && (
+          <button type="button" className="small" onClick={onGo}>
+            {text.actions.goThere}
+          </button>
+        )}
+      </p>
+    </>
+  );
+}
+
+/** A field is still empty. The last answer stays on the screen, faded, and says what to fill in. */
+export function Waiting({
+  before,
+  where,
+  onGo,
+}: {
+  before: Answered | null;
+  where: string;
+  onGo: (() => void) | null;
+}) {
+  return (
+    <>
+      {before ? (
+        <div className="fading">
+          <Verdict plan={before.work.plan} answer={before.answer} />
+        </div>
+      ) : (
+        <h2 className="soft">{text.answer.later}</h2>
+      )}
+      <p className="soft">
+        {fill(before ? text.answer.fillIn : text.answer.fillFirst, { where })}{" "}
         {onGo && (
           <button type="button" className="small" onClick={onGo}>
             {text.actions.goThere}

@@ -278,9 +278,14 @@
     "openTooMany": "יש בחירות שבהן הכסף יאזל.",
     "openTooManyDetail": "Rainproof לא חיפש את הבחירות הנכונות, כי יותר מדי מהבחירות שלך נראות דומות.",
     "openAlike": "זה עם בחירה אחת לכל הבחירות הנראות דומות.",
-    "missing": "עדיין חסר משהו.",
     "missingDetail": "{where}: {message}",
-    "trouble": "Rainproof אינו יכול להשתמש בחלק מהתוכנית הזו."
+    "trouble": "Rainproof אינו יכול להשתמש בחלק מהתוכנית הזו.",
+    "nothing": "⟦en⟧ Add what comes in and what goes out, and see whether your money lasts.",
+    "noIncome": "⟦en⟧ No money is coming in yet.",
+    "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
+    "later": "⟦en⟧ Your answer will appear here.",
+    "fillIn": "⟦en⟧ To update this, fill in: {where}.",
+    "fillFirst": "⟦en⟧ First, fill in: {where}."
   },
   "checks": {
     "title": "בדיקות",

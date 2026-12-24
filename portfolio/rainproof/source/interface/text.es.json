@@ -278,9 +278,14 @@
     "openTooMany": "Algunas decisiones dejarían el dinero sin fondos.",
     "openTooManyDetail": "Rainproof no ha buscado las adecuadas, porque demasiadas de sus decisiones son parecidas.",
     "openAlike": "Esto es con una sola elección para todas las decisiones parecidas.",
-    "missing": "Todavía falta algo.",
     "missingDetail": "{where}: {message}",
-    "trouble": "Rainproof no puede usar parte de este plan."
+    "trouble": "Rainproof no puede usar parte de este plan.",
+    "nothing": "⟦en⟧ Add what comes in and what goes out, and see whether your money lasts.",
+    "noIncome": "⟦en⟧ No money is coming in yet.",
+    "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
+    "later": "⟦en⟧ Your answer will appear here.",
+    "fillIn": "⟦en⟧ To update this, fill in: {where}.",
+    "fillFirst": "⟦en⟧ First, fill in: {where}."
   },
   "checks": {
     "title": "Comprobaciones",

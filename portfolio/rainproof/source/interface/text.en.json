@@ -278,9 +278,14 @@
     "openTooMany": "Some choices would run out of money.",
     "openTooManyDetail": "Rainproof has not looked for the right ones, because too many of your choices look alike.",
     "openAlike": "This is with one pick for all choices that look alike.",
-    "missing": "Something is still missing.",
     "missingDetail": "{where}: {message}",
-    "trouble": "Rainproof cannot use part of this plan."
+    "trouble": "Rainproof cannot use part of this plan.",
+    "nothing": "Add what comes in and what goes out, and see whether your money lasts.",
+    "noIncome": "No money is coming in yet.",
+    "noIncomeOpen": "Without any, this plan can run out of money, whatever you choose.",
+    "later": "Your answer will appear here.",
+    "fillIn": "To update this, fill in: {where}.",
+    "fillFirst": "First, fill in: {where}."
   },
   "checks": {
     "title": "Checks",

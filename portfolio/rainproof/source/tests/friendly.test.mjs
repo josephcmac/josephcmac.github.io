@@ -232,7 +232,7 @@ describe("Mira's plan, built by the shortest route", () => {
   test("Mira's plan takes 20 clicks or fewer", { todo: "Task 5" }, () => {
     assert.ok(Math.max(desktop.clicks, phone.clicks) <= 20, both("clicks", "clicks"));
   });
-  test("no headline reports a fault while the plan is being typed", { todo: "Task 1" }, () => {
+  test("no headline reports a fault while the plan is being typed", () => {
     const detail = `while building: desktop ${desktop.alarmsWhileBuilding}, phone ${phone.alarmsWhileBuilding}; to the end: desktop ${desktop.alarmsToEnd}, phone ${phone.alarmsToEnd}`;
     assert.ok(desktop.alarmsWhileBuilding === 0 && phone.alarmsWhileBuilding === 0, `fault headlines ${detail}`);
   });

@@ -1,6 +1,6 @@
 import type { Problem } from "./api";
 import type { Selected } from "./Form";
-import { type Place, type Plan, type Work, everyStretch, sinceDay, stretchAt } from "./plan";
+import { type Place, type Plan, type Work, everyStretch, readPlace, sinceDay, stretchAt } from "./plan";
 import { decimal, fill, longDay, text, word } from "./text";
 
 /** What is wrong, in words. An empty field is not a mistake but something still to do. */
@@ -19,6 +19,11 @@ export function explain({ code, place, found }: Problem, where: Place | null, pl
     since: longDay(where && "turns" in where ? sinceDay(plan, where.turns) : plan.start),
     stop: longDay(plan.stop),
   });
+}
+
+/** Whether a problem is only a field that is still empty, which is not a mistake yet. */
+export function isMissing(problem: Problem, plan: Plan): boolean {
+  return explain(problem, readPlace(problem.place), plan) === text.errors.missing;
 }
 
 /** The form that has the field at a place. */

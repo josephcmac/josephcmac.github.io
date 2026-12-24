@@ -317,6 +317,24 @@ export function loansAt(plan: Plan, turns: Turns): Item[] {
 export const isOwed = (item: Item): boolean =>
   item.kind === "loan" && item.setUpFee !== undefined && item.setUpFee === item.amount;
 
+/** A plan with no item in any of its stretches. Choices and events may be there, with nothing in them. */
+export function isEmpty(plan: Plan): boolean {
+  let none = true;
+  everyStretch(plan.tree, ({ items }) => {
+    if (items.length > 0) none = false;
+  });
+  return none;
+}
+
+/** Whether some item brings money in: income, help, or a loan that is not a debt the user already has. */
+export function hasIncome(plan: Plan): boolean {
+  let found = false;
+  everyStretch(plan.tree, ({ items }) => {
+    if (items.some((i) => i.kind === "income" || i.kind === "help" || (i.kind === "loan" && !isOwed(i)))) found = true;
+  });
+  return found;
+}
+
 /* ---------- The bank and the tax year ---------- */
 
 const bankFields = ["overdraft", "overdraftPercent", "savingsAbove", "savingsPercent"] as const;

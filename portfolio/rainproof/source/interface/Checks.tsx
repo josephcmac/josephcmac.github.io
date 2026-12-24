@@ -176,9 +176,14 @@ function Check({
   const now = stale || status;
   return (
     <li className={now}>
-      <span className="status">
-        <span aria-hidden="true">{signs[now]}</span> {text.checks[now]}
-      </span>
+      {/* An old answer is faded, with no sign: the sentence at the top says what it is. */}
+      {now === "old" ? (
+        <span className="status hidden">{text.checks.old}</span>
+      ) : (
+        <span className="status">
+          <span aria-hidden="true">{signs[now]}</span> {text.checks[now]}
+        </span>
+      )}
       <span className="name">{name}</span>
       {value && <strong className="value">{value}</strong>}
       {children && <div className="more">{children}</div>}
@@ -318,7 +323,7 @@ function OpenChecks(props: Props & { answer: Open }) {
     const status = stale || (holds ? "proved" : "fails");
     return (
       <span className={status}>
-        <span aria-hidden="true">{signs[status]} </span>
+        {status !== "old" && <span aria-hidden="true">{signs[status]} </span>}
         {holds ? text.checks.yes : text.checks.no}
       </span>
     );

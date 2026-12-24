@@ -507,3 +507,25 @@ test("a calendar file is one that calendar programs can read", () => {
   assert.ok(whole.includes("DTSTAMP:20270301T100000Z"));
   assert.equal(new Set(whole.filter((l) => l.startsWith("UID:"))).size, 2);
 });
+
+test("a plan is empty until something comes in or goes out, and a choice alone does not make it less empty", () => {
+  let work = edit.newWork(edit.emptyPlan("2027-01-01", "2027-12-31", "EUR"));
+  assert.equal(edit.isEmpty(work.plan), true);
+  work = edit.branchOut(work, [], "choice", ["Stall", "Shop"]);
+  assert.equal(edit.isEmpty(work.plan), true);
+  work = edit.addItem(work, [0], edit.newItem(work.plan, [0], "bill", today));
+  assert.equal(edit.isEmpty(work.plan), false);
+});
+
+test("a plan has income when income, help or a loan that is not owed comes in, and an owed loan brings nothing", () => {
+  let work = edit.newWork(edit.emptyPlan("2027-01-01", "2027-12-31", "EUR"));
+  work = edit.addItem(work, [], edit.newItem(work.plan, [], "bill", today));
+  assert.equal(edit.hasIncome(work.plan), false);
+  work = edit.addItem(work, [], edit.newItem(work.plan, [], "loan", today));
+  work = edit.changeItem(work, [], 1, { amount: "700", setUpFee: "700" });
+  assert.equal(edit.hasIncome(work.plan), false, "a debt already owed brings nothing in");
+  work = edit.changeItem(work, [], 1, { setUpFee: "0" });
+  assert.equal(edit.hasIncome(work.plan), true, "a loan that brings money in counts");
+  const helped = edit.addItem(work, [], edit.newItem(work.plan, [], "help", today));
+  assert.equal(edit.hasIncome(helped.plan), true);
+});

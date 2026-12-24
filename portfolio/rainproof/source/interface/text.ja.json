@@ -278,9 +278,14 @@
     "openTooMany": "一部の選択ではお金が底をつきます。",
     "openTooManyDetail": "Rainproof は、適切な選択肢を探していません。あなたの選択の多くが区別できないように見えるためです。",
     "openAlike": "区別できないすべての選択に対して一つの選択を行った場合の結果です。",
-    "missing": "まだ入力されていない項目があります。",
     "missingDetail": "{where}：{message}",
-    "trouble": "Rainproof は、この計画の一部を使用できません。"
+    "trouble": "Rainproof は、この計画の一部を使用できません。",
+    "nothing": "⟦en⟧ Add what comes in and what goes out, and see whether your money lasts.",
+    "noIncome": "⟦en⟧ No money is coming in yet.",
+    "noIncomeOpen": "⟦en⟧ Without any, this plan can run out of money, whatever you choose.",
+    "later": "⟦en⟧ Your answer will appear here.",
+    "fillIn": "⟦en⟧ To update this, fill in: {where}.",
+    "fillFirst": "⟦en⟧ First, fill in: {where}."
   },
   "checks": {
     "title": "チェック",

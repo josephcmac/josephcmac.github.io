@@ -113,6 +113,7 @@ export function Month({ work, ready, onContinue }: Props) {
                         field: "opening",
                         message: explain(wrong, null, plan),
                         missing: opening === "",
+                        asked: true,
                       }
                     }
                   />

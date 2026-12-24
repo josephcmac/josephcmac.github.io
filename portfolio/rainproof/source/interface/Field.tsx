@@ -1,9 +1,9 @@
-import { type ReactNode, useId, useLayoutEffect, useRef } from "react";
+import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 import { type Bank, type Range, type Work, isOld, rangeOf } from "./plan";
 import { currencies, currencyName, fill, shownDecimal, signOf, text, today, typedDecimal, word } from "./text";
 
-/** What is wrong with one field, if anything. */
-export type Complaint = { field: string; message: string; missing: boolean } | null;
+/** What is wrong with one field, if anything. `asked` is for a person who pressed a button that needs the field. */
+export type Complaint = { field: string; message: string; missing: boolean; asked?: boolean } | null;
 
 type Common = {
   /** The name of the field in the plan. "Go there" finds the field by it. */
@@ -25,23 +25,29 @@ function Frame({
     name: string;
     "aria-describedby"?: string;
     "aria-invalid"?: true;
+    "data-missing"?: true;
   }) => ReactNode;
 }) {
   const id = useId();
-  const message = complaint?.field === name ? complaint.message : null;
+  const [left, setLeft] = useState(false);
+  const here = complaint?.field === name ? complaint : null;
+  // A field that is still empty is not reported until the person has left it, or has asked to go on.
+  const waiting = here?.missing === true && !here.asked && !left;
+  const message = here && !waiting ? here.message : null;
   const about = [hint && `${id}-hint`, message && `${id}-error`].filter(Boolean).join(" ");
   return (
-    <div className={message && complaint?.missing ? "field missing" : "field"}>
+    <div className={message && here?.missing ? "field missing" : "field"} onBlur={() => setLeft(true)}>
       <label htmlFor={id}>{label}</label>
       {children({
         id,
         name,
         ...(about && { "aria-describedby": about }),
         ...(message && { "aria-invalid": true as const }),
+        ...(waiting && { "data-missing": true as const }),
       })}
       {hint && <small id={`${id}-hint`}>{hint}</small>}
       {message && (
-        <small id={`${id}-error`} className={complaint?.missing ? "todo" : "error"}>
+        <small id={`${id}-error`} className={here?.missing ? "todo" : "error"}>
           {message}
         </small>
       )}

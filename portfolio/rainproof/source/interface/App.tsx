@@ -21,7 +21,7 @@ import { Compare } from "./Compare";
 import { applyFix } from "./fixes";
 import { Form, type Selected, type Wrong } from "./Form";
 import { type History, begin, change, pause, redo, undo } from "./history";
-import { explain, partOf, whereText } from "./mistakes";
+import { explain, isMissing, partOf, whereText } from "./mistakes";
 import { Mathematics } from "./Mathematics";
 import { Month } from "./Month";
 import {
@@ -30,6 +30,7 @@ import {
   type Work,
   documentOf,
   emptyPlan,
+  isEmpty,
   key,
   newWork,
   oldNumbers,
@@ -46,7 +47,7 @@ import { Start } from "./Start";
 import { Summary } from "./Summary";
 import { text, today, word } from "./text";
 import { type Arranged, Tree, cardSizes, tidy } from "./Tree";
-import { Mistake, NextDecision, Verdict } from "./Verdict";
+import { Mistake, NextDecision, Verdict, Waiting } from "./Verdict";
 
 const start: Selected = { turns: [], part: "stretch" };
 const freshWork = (): Work => newWork(emptyPlan(today(), today(1), "EUR"));
@@ -56,6 +57,16 @@ export type Screen = (typeof screens)[number];
 
 /** An answer, with the plan and the picks that it is about. */
 export type Answered = { work: Work; answer: Answer };
+
+/** A field with a complaint, or one that is still empty and marked as waiting. */
+const unfilled = "[aria-invalid], [data-missing]";
+
+/** Waits for a while, unless the question is given up first. */
+const waitFor = (ms: number, signal: AbortSignal) =>
+  new Promise<void>((done) => {
+    const timer = setTimeout(done, ms);
+    signal.addEventListener("abort", () => (clearTimeout(timer), done()), { once: true });
+  });
 
 /** No random runs yet. It is always the same list, so that the chart is not drawn again. */
 const none: Run[] = [];
@@ -80,10 +91,15 @@ export function App() {
   /* ---------- Asking Lean ---------- */
 
   // Asks again a moment after the last change. An answer to an old question is thrown away.
+  const asking = useRef<AbortController | null>(null);
   useEffect(() => {
     const stop = new AbortController();
+    asking.current = stop;
     const wait = setTimeout(async () => {
       const result = await check(work, stop.signal);
+      if (stop.signal.aborted) return;
+      // A real mistake waits a moment, because a word typed in passing is not one. An empty field does not wait.
+      if (!result.ok && !isMissing(result.problem, work.plan)) await waitFor(700, stop.signal);
       if (stop.signal.aborted) return;
       setProblem(result.ok ? null : { work, problem: result.problem });
       if (!result.ok) return;
@@ -166,11 +182,17 @@ export function App() {
     setOpened((n) => n + 1);
     setScreen("tree");
   };
+  /** Puts another plan on the screen. An answer about the last one must never be shown for it. */
+  const begins = (now: Work) => {
+    asking.current?.abort();
+    setAnswered(null);
+    setHistory(begin(now));
+  };
   /** Opens another plan. The one on the screen is saved first. */
   const open = async (now: Work, kept: Kept | null, first: Selected | null) => {
     if (!(await saving.save()) && saving.state !== "changed-elsewhere") return;
     saving.follow(kept, now);
-    setHistory(begin(now));
+    begins(now);
     present(first);
   };
   /** Opens a plan from a file, and keeps it in this browser if it can. */
@@ -206,7 +228,7 @@ export function App() {
 
   const place = wrongNow && readPlace(wrongNow.place);
   const message = wrongNow && explain(wrongNow, place, work.plan);
-  const missing = message === text.errors.missing;
+  const missing = wrongNow ? isMissing(wrongNow, work.plan) : false;
   const wrong: Wrong = place && message ? { place, message, missing } : null;
   /** Opens the form that has a field, and then gives the keyboard to the field. */
   const goTo = (place: Place, field: string) => {
@@ -214,6 +236,17 @@ export function App() {
     select(partOf(place, work));
     requestAnimationFrame(() =>
       requestAnimationFrame(() => document.querySelector<HTMLElement>(field)?.focus()),
+    );
+  };
+  /** Whether the form that holds a place is the one on the screen already. */
+  const isOpen = (at: Place) => {
+    const there = partOf(at, work);
+    return (
+      screen === "tree" &&
+      selected !== null &&
+      key(selected.turns) === key(there.turns) &&
+      selected.part === there.part &&
+      selected.item === there.item
     );
   };
 
@@ -230,18 +263,32 @@ export function App() {
     });
   };
 
+  const empty = isEmpty(work.plan);
   const verdict = (
     <div className="overview">
       <section aria-live="polite" aria-atomic="true" className="verdict">
-        {wrongNow && message ? (
+        {missing ? (
+          <Waiting
+            before={answered && !isEmpty(answered.work.plan) ? answered : null}
+            where={place ? whereText(place, work.plan) : text.plan}
+            onGo={place && !isOpen(place) ? () => goTo(place, unfilled) : null}
+          />
+        ) : wrongNow && message ? (
           <Mistake
             problem={wrongNow}
             message={message}
             where={place && whereText(place, work.plan)}
-            onGo={place ? () => goTo(place, "[aria-invalid]") : null}
+            onGo={place ? () => goTo(place, unfilled) : null}
           />
+        ) : empty ? (
+          <h2>{text.answer.nothing}</h2>
         ) : isAnswered ? (
           <Verdict plan={work.plan} answer={answered.answer} />
+        ) : answered ? (
+          // Lean is still working: the last answer stays on the screen, faded, until there is something new.
+          <div className="fading">
+            <Verdict plan={answered.work.plan} answer={answered.answer} />
+          </div>
         ) : (
           <h2 className="soft">{text.answer.working}</h2>
         )}
@@ -325,7 +372,7 @@ export function App() {
               if (file !== saving.file) return;
               const now = freshWork();
               saving.follow(null, now);
-              setHistory(begin(now));
+              begins(now);
               setSelected(start);
             }}
           />
@@ -369,7 +416,7 @@ export function App() {
                   onSelect={select}
                 />
               )}
-              {answered && (
+              {answered && !isEmpty(answered.work.plan) && (
                 <Checks
                   work={answered.work}
                   answer={answered.answer}
