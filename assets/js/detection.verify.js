@@ -13,6 +13,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {
     N, SIGMA, KAPPA, D, HORIZON, ALPHA, MODES, CELLS, bessel, Wave, Profile, Sample, beta, settled, expected,
+    STILL, clockIn,
 } = require('./detection.js');
 
 const SAMPLES = 200;
@@ -683,6 +684,7 @@ test('The numbers that the explanation takes from the model are calculated again
     const turns = moments.slice(1, -1).filter((t) => (tone(t) - tone(t - 1e-4)) * (tone(t + 1e-4) - tone(t)) < 0);
     const [faintest, strongest] = turns;
     assert.ok(tone(faintest) < tone(faintest - 0.01) && tone(strongest) > tone(strongest - 0.01));
+    assert.deepEqual(said(/the clock under the curves shows ([\d.]+), and each repetition/), [clockIn('en-GB')(STILL)]);
     assert.deepEqual(said(/until the clock under the curves shows ([\d.]+)\. Then it becomes stronger again, until ([\d.]+)\./),
         [faintest.toFixed(2), strongest.toFixed(2)]);
     // The reflected wave first takes from the centre and then adds to it. Without it, the grey at the centre only fades.
@@ -776,6 +778,13 @@ test('The pages of all languages have the same parts, formulas, links and number
     /** The formulas of each paragraph, sorted: inside a paragraph a language may put them in another order. */
     const formulasIn = (html) => [...articleOf(html).matchAll(/<(p|h1|h2|figcaption)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(([, , inner]) =>
         (formulasOf(inner) ?? []).slice().sort());
+    // The clock of the figure writes its time as the text does. The first two are found in the test of the numbers.
+    for (const { language, file, html } of pages()) {
+        const words = wordsOf(articleOf(html));
+        for (const time of [0.53, 0.72, STILL]) {
+            assert.ok(words.includes(clockIn(language)(time)), `${file}: ${clockIn(language)(time)}`);
+        }
+    }
     // The first link leads back to the figure of the homepage, in the language of the page.
     assert.equal(linksOf(english.html)[0], '../#detection');
     for (const { language, file, html } of others) {
@@ -805,7 +814,8 @@ test('Every page names its language and all the others, and is in the sitemap', 
             assert.ok(html.includes(`<link rel="alternate" hreflang="${other.language}" href="${other.address}">`), `${file}: ${other.language}`);
         }
         assert.ok(html.includes('<link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/detection/">'), file);
-        assert.ok(html.includes('<script src="../assets/js/detection.js'), file);
+        // Where the script does not arrive, its tag hides the figure.
+        assert.match(html, /<script src="\.\.\/assets\/js\/detection\.js\?v=\w+" defer onerror="document\.documentElement\.dataset\.noFigure = ''"><\/script>/, file);
     }
     return `${all.length} pages`;
 });
@@ -825,7 +835,8 @@ test('The homepage shows the same figure, with the same words, in every language
     // The script shows the two buttons: without it they would do nothing. The link works without it.
     const waits = (html) => [...block(html).matchAll(/<button\b[^>]*>/g)].map(([tag]) => / hidden>$/.test(tag));
     assert.deepEqual(waits(home), [true, true]);
-    assert.ok(home.includes('<script src="assets/js/detection.js'));
+    assert.match(home, /<script src="assets\/js\/detection\.js\?v=\w+" defer onerror="document\.documentElement\.dataset\.noFigure = ''"><\/script>/);
+    assert.ok(/\[data-no-figure\] \.detection,\s*\.detection\[hidden\] \{\s*display: none;/.test(read('assets', 'css', 'style.css')));
     for (const { language, file, html, isRightToLeft } of pages()) {
         const here = language === 'en-GB' ? wordsIn(home) : keys.map((key) => messages[language][`detection.${key}`]);
         assert.ok(here.every((words) => typeof words === 'string' && words.length > 0), file);

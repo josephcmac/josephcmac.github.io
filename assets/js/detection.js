@@ -543,10 +543,20 @@
         }
     }
 
+    // --- What the figure shows ---
+
+    /** The moment that the figure shows where motion is reduced: the mean detection time. */
+    const STILL = 1;
+
+    /** Writes the time of the clock with the decimal sign of a language, as the explanation does, and with the digits 0–9. */
+    const clockIn = (language) => new Intl.NumberFormat(language, {
+        numberingSystem: 'latn', minimumFractionDigits: 2, maximumFractionDigits: 2,
+    }).format;
+
     if (typeof module === 'object' && module.exports) {
         module.exports = {
             N, SIGMA, KAPPA, D, HORIZON, ALPHA, MODES, CELLS, uniform, bessel, roots, Wave, Profile, Sample, beta, settled,
-            expected,
+            expected, STILL, clockIn,
         };
         return;
     }
@@ -557,8 +567,6 @@
     const RUN = 20;
     const REST = 3;
     const FADE = 0.8;
-    /** The moment that the figure shows where motion is reduced: the mean detection time. */
-    const STILL = 1;
 
     /** Points of the curves that lie ahead of the present. */
     const AHEAD = 48;
@@ -678,8 +686,15 @@
                     || intersectionRect.height >= (rootBounds?.height ?? window.innerHeight) / 2);
                 this.sync();
             }, { threshold: Array.from({ length: 11 }, (_, i) => i / 20) }).observe(canvas);
-            new MutationObserver(() => this.redraw())
-                .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+            // The homepage changes its language in place.
+            const readLanguage = () => {
+                this.clock = clockIn(document.documentElement.lang);
+            };
+            readLanguage();
+            new MutationObserver(() => {
+                readLanguage();
+                this.redraw();
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
             document.fonts.addEventListener('loadingdone', () => this.draw());
             document.addEventListener('visibilitychange', () => this.sync());
             pause.addEventListener('click', () => {
@@ -779,7 +794,7 @@
             this.sync();
         }
 
-        /** Draws after a change of the size or of the colours, when the previous picture does not fit any more. */
+        /** Draws after a change after which the previous picture does not fit any more: of the size, colours, language or motion. */
         redraw() {
             this.previous = null;
             this.draw();
@@ -1001,7 +1016,7 @@
             write('T');
             left += 0.07 * em;
             bracket(wide, 0);
-            write(` = ${time.toFixed(2)}`);
+            write(` = ${this.clock(time)}`);
         }
     }
 

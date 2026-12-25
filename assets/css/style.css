@@ -943,7 +943,8 @@ math {
     padding-block-end: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
 }
 
-/* The script hides the figure where it cannot draw it. */
+/* The script hides the figure where it cannot draw it. The tag of the script does so where the script does not arrive. */
+[data-no-figure] .detection,
 .detection[hidden] {
     display: none;
 }

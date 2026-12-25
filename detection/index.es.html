@@ -31,9 +31,9 @@
     <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/headline-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/style.css?v=5278a9c9e4">
+    <link rel="stylesheet" href="../assets/css/style.css?v=d984c1818b">
     <noscript><style>.detection { display: none; }</style></noscript>
-    <script src="../assets/js/detection.js?v=7db25e43f2" defer></script>
+    <script src="../assets/js/detection.js?v=cbcb6d5386" defer onerror="document.documentElement.dataset.noFigure = ''"></script>
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/detection/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/detection/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/detection/index.fr.html">
@@ -125,6 +125,7 @@
                     <h2 id="experiment-heading" class="section-title">El experimento</h2>
                     <div class="section-body prose">
                         <p>Un <a href="https://ncatlab.org/nlab/show/quantum+system" rel="noreferrer">sistema cuántico</a> se <a href="https://ncatlab.org/nlab/show/quantum+state+preparation" rel="noreferrer">prepara</a> y se <a href="https://ncatlab.org/nlab/show/quantum+measurement" rel="noreferrer">mide</a>, 500 veces. El sistema es una partícula no relativista de masa <math><mi>m</mi></math> en el disco unidad abierto <span class="keep"><math><mrow><mi mathvariant="normal">Ω</mi><mo>≔</mo><mo stretchy="false">{</mo><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo lspace="0.28em" rspace="0.28em">:</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>&lt;</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math>.</span> El borde del disco, la circunferencia <span class="keep"><math><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow></math>,</span> es un detector. En cada realización del experimento, el detector hace clic una vez. El instante <math><mi>T</mi></math> del clic y su punto <math><mi>X</mi></math> en la circunferencia son <a href="https://ncatlab.org/nlab/show/random+variable" rel="noreferrer">variables aleatorias</a>. Cada realización da un par de ellas, y los 500 pares son <a href="https://ncatlab.org/nlab/show/iid+random+variables" rel="noreferrer">independientes e idénticamente distribuidos</a>. El disco de la figura muestra la función de onda y los clics. Las curvas muestran lo que los clics dicen sobre la <a href="https://ncatlab.org/nlab/show/probability+distribution" rel="noreferrer">distribución de probabilidad</a> de <span class="keep"><math><mi>T</mi></math>.</span></p>
+                        <p>En un dispositivo configurado para reducir el movimiento, la figura permanece quieta: muestra el momento en que el reloj situado bajo las curvas indica 1,00, y cada repetición presenta una nueva muestra en ese momento.</p>
                     </div>
                 </section>
 
