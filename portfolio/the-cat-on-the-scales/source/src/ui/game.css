@@ -1118,7 +1118,7 @@
 /* The system's own colours. What is painted has to be drawn again as lines. */
 @media (forced-colors: active) {
   .stage,
-  .controls {
+  .wide .controls {
     background-color: Canvas;
   }
 

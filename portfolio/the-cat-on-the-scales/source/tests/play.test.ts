@@ -142,6 +142,11 @@ const outOfPlace = (page: Page) => page.evaluate(() => {
     ...all('.meaning').filter((e) => box(e).bottom > picture.top + 102.5 * parseFloat(getComputedStyle(e).getPropertyValue('--u')) || box(e).right > picture.right + 1),
     // The note about an offer hides nothing of what she says and how she looks.
     ...all('.offering .note').filter((e) => all('.box p').flatMap(words).some((r) => r.bottom > box(e).top + 1 && r.top < box(e).bottom && r.right > box(e).left)),
+    // Nothing with a ground of its own lies on her price or on the tea.
+    ...all('.plaque').filter((e) => {
+      const { x, y, width, height } = box(e), above = document.elementsFromPoint(x + width / 2, y + height / 2), own = above.findIndex((part) => e.contains(part));
+      return own > 0 && above.slice(0, own).some((part) => !getComputedStyle(part).backgroundColor.endsWith(', 0)'));
+    }),
     // The table of faces is not wider than the ledger.
     ...all('.ledger-matrix').filter((e) => e.clientWidth > e.closest('.ledger')!.clientWidth),
     // The bar has one line, or a second one for its button.
@@ -416,7 +421,7 @@ describe.concurrent('small things', { timeout: 110_000 }, () => {
     }
   });
 
-  it('every button is at least 44 pixels high, and with colours of the system nothing else lies on the picture', async ({ visit }) => {
+  it('every button is at least 44 pixels high, and with colours of the system nothing else lies on the picture or on her price', async ({ visit }) => {
     // In the first three windows a game pixel is less than two CSS pixels.
     for (const [width, height, dpr] of [[1745, 855, 1.1], [1000, 695, 1.25], [1205, 640, 2.125], [1360, 768, 1], [360, 664, 2], [844, 390, 3]] as const) {
       const page = await visit({ width, height, dpr, forced: true }), small = () => page.locator('.game :is(button, input)').evaluateAll((all) =>
@@ -425,6 +430,7 @@ describe.concurrent('small things', { timeout: 110_000 }, () => {
       expect(await small()).toEqual([]);
       await page.locator('.controls button').click(); await settled(page); expect(await small()).toEqual([]);
       await page.keyboard.press('Digit1'); await page.locator('.offering').waitFor(); expect(await small()).toEqual([]);
+      await awake(page); expect(await outOfPlace(page)).toEqual([]);
       await page.close();
     }
   });
