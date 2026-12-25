@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>لعبة موقف الحافلة | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="العب لعبة موقف الحافلة: سياج يحجب الطريق، والحشد دليلك الوحيد إلى الحافلة. مع مصفوفة إرباك لتخميناتك، واحتمالات دقيقة، وحشود من صنعك، والنظرية في فئات ماركوف.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="لعبة موقف الحافلة | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="سياج يحجب الطريق. خمّن من الجالسين والواقفين في الموقف هل الحافلة هناك.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. استشارات إحصائية بنظام العمل الحر: تصميم التجارب والدراسات الرصدية وتحليلها.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="لعبة موقف الحافلة | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="سياج يحجب الطريق. خمّن من الجالسين والواقفين في الموقف هل الحافلة هناك.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. استشارات إحصائية بنظام العمل الحر: تصميم التجارب والدراسات الرصدية وتحليلها.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=ad82acf9c9">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=ar" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="التنقل الرئيسي">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=ar#services">الخدمات</a></li>
+                        <li><a href="../../?lang=ar#experience">الخبرة</a></li>
+                        <li><a href="../../?lang=ar#portfolio" aria-current="true">البرمجيات</a></li>
+                        <li><a href="../../?lang=ar#blog">المدونة</a></li>
+                        <li><a href="../../?lang=ar#publications">المنشورات</a></li>
+                        <li><a href="../../?lang=ar#contact">التواصل</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="إعدادات الموقع">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">السمة</label>
+                        <select id="theme-select">
+                            <option value="light">فاتح</option>
+                            <option value="dark">داكن</option>
+                            <option value="system" selected>النظام</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">اللغة</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="مسار التنقل">
+                    <a href="../../?lang=ar">&rarr; الرجوع إلى الصفحة الرئيسية</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        تحتاج لعبة موقف الحافلة إلى JavaScript لرسم الموقف وتشغيل اللعبة. يرجى تفعيل JavaScript، أو العودة إلى <a href="../../?lang=ar">الصفحة الرئيسية</a>.
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>لعبة موقف الحافلة</h1>
+                    <p class="article-meta">لعبة تخمين عن الحشود والمصادفة</p>
+                    <p class="lead">
+                        سياج يحجب الطريق. لا ترى إلا من يجلس ومن يقف في الموقف. هل الحافلة هناك؟
+                    </p>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" id="board" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">موقف الحافلة</h2>
+
+                        <div class="game-status-bar">
+                            <p class="level-name" id="level-name"></p>
+                            <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                        </div>
+
+                        <ul class="crowd-key" role="list" aria-label="من في الحشد">
+                            <li><span data-person="is-watcher"></span> <span id="watchers-text"></span></li>
+                            <li><span data-person="is-follower"></span> <span id="followers-text"></span></li>
+                        </ul>
+
+                        <div class="scene-frame" id="scene-frame">
+                            <svg id="scene" class="scene" aria-hidden="true" focusable="false"></svg>
+                        </div>
+
+                        <div class="replay" id="replay" hidden>
+                            <button type="button" class="button-plain replay-play" id="replay-play"></button>
+                            <svg id="replay-chart" class="replay-chart" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                            <input type="range" id="replay-slider" min="0" max="1" step="1" value="0" aria-label="خطوة الإعادة">
+                            <p class="replay-words"><strong id="replay-text"></strong> الخط السميك: كل الواقفين. الخط الرفيع: المراقبون منهم. الخط المتقطّع: من هنا فصاعدًا يقف عدد كافٍ لمقلّد.</p>
+                        </div>
+
+                        <div class="answer">
+                            <div class="answer-words">
+                                <p class="question" id="question" tabindex="-1"></p>
+                                <p class="remark" id="remark"></p>
+                                <dl class="round-facts" id="facts"></dl>
+                                <p class="lesson" id="lesson" hidden></p>
+                            </div>
+                            <div class="answer-buttons" id="guess-buttons">
+                                <button type="button" class="guess-button" id="guess-bus"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z"/></svg> حافلة</button>
+                                <button type="button" class="guess-button" id="guess-none"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z" opacity="0.35"/><path class="strike" d="M3 29L29 3"/></svg> لا حافلة</button>
+                            </div>
+                            <div class="answer-buttons" id="next-buttons" hidden>
+                                <button type="button" class="button-plain button-strong" id="next-round"></button>
+                                <button type="button" class="button-plain" id="play-again" hidden>إعادة هذا المستوى</button>
+                                <button type="button" class="button-plain" id="show-replay">شاهد كيف حدث ذلك</button>
+                            </div>
+                        </div>
+
+                        <p class="board-help">في لوحة المفاتيح يختار السهم الأيسر الزر الأيسر، ويختار السهم الأيمن الزر الأيمن، ويتابع مفتاح Enter اللعب.</p>
+                        <div class="visually-hidden" id="announcer" role="status"></div>
+                    </section>
+
+                    <section class="guess-panel" aria-labelledby="tally-heading">
+                        <h2 id="tally-heading" class="panel-heading">تخميناتك</h2>
+                        <table class="tally-table confusion">
+                            <caption id="tally-name"></caption>
+                            <thead>
+                                <tr><td rowspan="2"></td><th colspan="2" scope="colgroup">تخمينك</th></tr>
+                                <tr><th scope="col">حافلة</th><th scope="col">لا حافلة</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">كانت الحافلة هناك</th><td><span class="count" id="count-busBus">0</span> <span class="cell-name">إيجابيات صحيحة</span></td><td class="is-wrong"><span class="count" id="count-busNone">0</span> <span class="cell-name">سلبيات خاطئة</span></td></tr>
+                                <tr><th scope="row">لم تكن هناك حافلة</th><td class="is-wrong"><span class="count" id="count-noneBus">0</span> <span class="cell-name">إيجابيات خاطئة</span></td><td><span class="count" id="count-noneNone">0</span> <span class="cell-name">سلبيات صحيحة</span></td></tr>
+                            </tbody>
+                        </table>
+                        <table class="tally-table rates">
+                            <thead>
+                                <tr><th scope="col">نسبة الصواب</th><th scope="col">أنت</th><th scope="col">أفضل تخمين</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">الدقة <span class="rate-meaning">في كل الجولات</span></th><td id="rate-right">–</td><td class="best" id="best-right"></td></tr>
+                                <tr><th scope="row">الحساسية <span class="rate-meaning">حين كانت الحافلة هناك</span></th><td id="rate-withBus">–</td><td class="best" id="best-withBus"></td></tr>
+                                <tr><th scope="row">النوعية <span class="rate-meaning">حين لم تكن هناك حافلة</span></th><td id="rate-without">–</td><td class="best" id="best-without"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="tally-actions"><button type="button" class="button-plain" id="reset-tally">إفراغ الجدول</button></p>
+                    </section>
+
+                    <section class="crowd-panel" aria-labelledby="crowd-heading">
+                        <h2 id="crowd-heading" class="panel-heading">الحشد</h2>
+                        <div class="crowd-settings">
+                            <fieldset class="level-picker">
+                                <legend>المستوى</legend>
+                                <div class="level-options" id="level-options">
+                                    <label class="level-option"><input type="radio" name="level" value="1" checked aria-label="1. كل العيون على الطريق"><span aria-hidden="true">1</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="2" aria-label="2. نصفهم على الهاتف"><span aria-hidden="true">2</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="3" aria-label="3. من السهل جرّهم"><span aria-hidden="true">3</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="4" aria-label="4. من الصعب تحريكهم"><span aria-hidden="true">4</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="5" aria-label="5. لا أحد ينظر"><span aria-hidden="true">5</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="6" aria-label="6. الآن ترى من ينظر"><span aria-hidden="true">6</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="7" aria-label="7. حشد من صنعك"><span aria-hidden="true">7</span></label>
+                                </div>
+                            </fieldset>
+                            <p class="crowd-note">حرّك أحد أشرطة التمرير، وسيكون لك حشد من صنعك: المستوى 7. ولكل نوع من الحشود جدول تخمينات خاص به.</p>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="people">الأشخاص في الموقف <span class="symbol"><var>n</var></span></label>
+                                    <span class="slider-value" id="people-value"></span>
+                                </div>
+                                <input type="range" id="people" min="10" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="watchers">المراقبون <span class="symbol"><var>m</var></span></label>
+                                    <span class="slider-value" id="watchers-value"></span>
+                                </div>
+                                <input type="range" id="watchers" min="0" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="enough">العدد الكافي لمقلّد <span class="symbol"><var>k</var></span></label>
+                                    <span class="slider-value" id="enough-value"></span>
+                                </div>
+                                <input type="range" id="enough" min="1" max="39" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="looks">النظرات لكل شخص قبل وصولك</label>
+                                    <span class="slider-value" id="looks-value"></span>
+                                </div>
+                                <input type="range" id="looks" min="1" max="100" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="high">يقف ولديه سبب <span class="symbol"><var>p</var><sub>1</sub></span></label>
+                                    <span class="slider-value" id="high-value"></span>
+                                </div>
+                                <input type="range" id="high" min="0.5" max="1" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="low">يقف بلا سبب <span class="symbol"><var>p</var><sub>0</sub></span></label>
+                                    <span class="slider-value" id="low-value"></span>
+                                </div>
+                                <input type="range" id="low" min="0" max="0.5" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="prior">تكرار وجود الحافلة <span class="symbol"><var>θ</var></span></label>
+                                    <span class="slider-value" id="prior-value"></span>
+                                </div>
+                                <input type="range" id="prior" min="0.1" max="0.9" step="0.05">
+                            </div>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="marked">
+                                <span>إظهار المراقبين قبل تخميني</span>
+                            </label>
+                        </div>
+                        <div class="chances">
+                            <h3 class="chances-heading" id="chances-heading"></h3>
+                            <div class="chances-figure">
+                                <p class="chances-side">مع الحافلة</p>
+                                <svg id="chances-chart" class="chances-chart" preserveAspectRatio="none" role="img" aria-labelledby="chances-heading" aria-describedby="chances-text" focusable="false"></svg>
+                                <p class="chances-side">من دون الحافلة</p>
+                                <div class="chances-ticks" id="chances-ticks" aria-hidden="true"></div>
+                            </div>
+                            <p class="chances-text" id="chances-text"></p>
+                        </div>
+                    </section>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">القواعد</h2>
+                        <span class="section-summary">ماذا يفعل الناس، وماذا ترى، وكيف تُحسب تخميناتك</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>جولة واحدة</h3>
+                        <p>أولًا تقرّر المصادفة هل الحافلة هناك. واحتمال ذلك في المستويات الستة 50%. ثم يجلس الناس، ويقف بعضهم. وبعد ذلك فقط تصل أنت. ترى من يجلس تحت المظلة ومن يقف على الرصيف، لكن سياجًا يحجب عنك الطريق. خمّن هل الحافلة هناك.</p>
+                        <h3>الناس</h3>
+                        <ul>
+                        <li><strong>المراقبون</strong> يرون الطريق. والحافلة هي سببهم للوقوف.</li>
+                        <li><strong>المقلّدون</strong> ينظرون إلى هواتفهم. ولديهم سبب للوقوف إذا وقف عدد كافٍ من الآخرين. ويتوقف العدد الكافي على المستوى.</li>
+                        <li>لا أحد كامل. فمن لديه سبب يقف 9 مرات من كل 10. ومن ليس لديه سبب يقف مع ذلك مرة واحدة من كل 10.</li>
+                        </ul>
+                        <p>في البداية يجلس الجميع. ثم يرفع شخص يُختار عشوائيًا نظره، مرة بعد مرة، ويقرّر من جديد هل يقف أم يجلس. وحين تصل يكون كل شخص قد فعل ذلك 20 مرة في المتوسط.</p>
+                        <h3>بعد تخمينك</h3>
+                        <p>يسقط السياج، وترى من هو من. الشكل الممتلئ مراقب. والشكل الفارغ الذي يحمل هاتفًا مقلّد. ويعرض لك الزر «شاهد كيف حدث ذلك» الحشد من الخطوة الأولى إلى الأخيرة.</p>
+                        <p>وتحصل أيضًا على الاحتمال الدقيق للحافلة بحسب ما رأيت. <strong>أفضل تخمين</strong> هو «حافلة» إذا كان هذا الاحتمال أكبر من 50%، و«لا حافلة» إذا كان أصغر. ومع ذلك قد يكون أفضل تخمين خاطئًا، وقد يكون التخمين الآخر صحيحًا. هذه مسألة حظ. ولذلك ينتهي كل مستوى بنتيجتين: كم مرة أصبت، وكم مرة اخترت أفضل تخمين.</p>
+                        <h3>جدول تخميناتك</h3>
+                        <p>هذا الجدول <strong>مصفوفة إرباك</strong>. تبيّن الصفوف ما كان صحيحًا، وتبيّن الأعمدة ما خمّنته. وتنتج عنه ثلاثة أعداد.</p>
+                        <ul>
+                        <li><strong>الدقة</strong> هي نسبة الجولات التي أصبت فيها من كل الجولات.</li>
+                        <li><strong>الحساسية</strong> هي نسبة الجولات التي خمّنت فيها «حافلة» من الجولات التي فيها حافلة.</li>
+                        <li><strong>النوعية</strong> هي نسبة الجولات التي خمّنت فيها «لا حافلة» من الجولات التي ليست فيها حافلة.</li>
+                        </ul>
+                        <p>وبجانب أعدادك أعداد من يختار دائمًا أفضل تخمين. وهي متوسطات دقيقة، فلا يغيّرها الحظ. وتبقى جداولك في هذه الصفحة فقط، إلى أن تغلقها أو تعيد تحميلها.</p>
+                        <h3>حشد من صنعك</h3>
+                        <p>حرّك أحد أشرطة التمرير تحت «الحشد»، وستلعب مع حشد من صنعك. ويعرض الرسم البياني المجاور للأشرطة الاحتمال الدقيق لكل عدد من الواقفين، مع الحافلة ومن دونها. وعدد الواقفين الآن معلَّم تحت الأعمدة.</p>
+                    </div>
+                </details>
+
+                <details id="crowds" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">لماذا تخطئ الحشود</h2>
+                        <span class="section-summary">النُّسخ والإنذارات الكاذبة والصمت، بأعداد دقيقة لكل مستوى</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <p>يقنعنا الحشد لأنه كبير. لكن المقلّد لا يعرف عن الطريق شيئًا لا يعرفه الآخرون. وما يهم هو كم شخصًا نظر بنفسه.</p>
+                        <h3>النُّسخ تبدو كالمشاهدات</h3>
+                        <p>في المستوى 2 يرى عشرة أشخاص الطريق، ويقلّدهم عشرة. ويبدو هذا الحشد تمامًا كحشد المستوى 1، حيث يرى العشرون كلهم الطريق: فلكل عدد من الواقفين يقل الفرق بين الاحتمالين في المستويين عن 0.001 نقطة مئوية. ولا يمكن لأي عدّ أن يخبرك كم شخصًا نظر حقًا. بل يجب أن تعرف كيف تكوّن الحشد.</p>
+                        <h3>إنذار كاذب</h3>
+                        <p>في المستوى 3 لا يرى الطريق إلا ثلاثة أشخاص، ويكفي المقلّدَ خمسة آخرون. وحتى من دون حافلة يقف خمسة أشخاص خطأً في الوقت نفسه عاجلًا أم آجلًا. وعندئذ يكون لدى المقلّدين سبب للوقوف، فيُبقي بعضهم بعضًا واقفين. وحين تصل يكون أكثر من نصف الحشد واقفًا في 73.4% من الجولات التي ليست فيها حافلة.</p>
+                        <h3>الصمت</h3>
+                        <p>في المستوى 4 يحتاج المقلّد إلى اثني عشر آخرين. وثلاثة مراقبين لا يكفون لذلك، فيبقى المقلّدون في مقاعدهم حتى حين تكون الحافلة هناك. ويقف أكثر من نصف الحشد في أقل من جولة واحدة من كل 1,000 جولة، سواء أكانت الحافلة هناك أم لا.</p>
+                        <h3>لا شيء يمكن معرفته</h3>
+                        <p>في المستوى 5 لا يرى أحد الطريق. ويقف أكثر من نصف الحشد في 35.7% من الجولات، مع الحافلة ومن دونها. ولا يبدو هذا الحشد أقل ثقة من غيره، لكنه لا يقول شيئًا عن الحافلة.</p>
+                        <h3>كم مرة يصيب التخمين</h3>
+                        <p>من يثق بكل حشد يقول «حافلة» كلما وقف أكثر من نصف الأشخاص. ويقارن الجدول هذه القاعدة بأفضل تخمين. وكل الأعداد محسوبة بدقة، كما هو موضّح في قسم <a href="#theory">النظرية</a>.</p>
+                        <div class="table-wrap">
+                        <table class="data-table level-table">
+                        <thead><tr><th scope="col">المستوى</th><th scope="col">المراقبون</th><th scope="col">العدد الكافي لمقلّد</th><th scope="col">الثقة بكل حشد</th><th scope="col">أفضل تخمين</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">1</th><td>20</td><td>لا مقلّدين</td><td>أكثر من 99.9‎%‎</td><td><strong>أكثر من 99.9‎%‎</strong></td></tr>
+                        <tr><th scope="row">2</th><td>10</td><td>10</td><td>أكثر من 99.9‎%‎</td><td><strong>أكثر من 99.9‎%‎</strong></td></tr>
+                        <tr><th scope="row">3</th><td>3</td><td>5</td><td>63.3‎%‎</td><td><strong>84.4‎%‎</strong></td></tr>
+                        <tr><th scope="row">4</th><td>3</td><td>12</td><td>50.0‎%‎</td><td><strong>81.1‎%‎</strong></td></tr>
+                        <tr><th scope="row">5</th><td>0</td><td>6</td><td>50.0‎%‎</td><td><strong>50.0‎%‎</strong></td></tr>
+                        <tr><th scope="row">6، مع إظهار المراقبين</th><td>3</td><td>5</td><td>63.3‎%‎</td><td><strong>97.5‎%‎</strong></td></tr>
+                        </tbody>
+                        </table>
+                        </div>
+                        <h3>ما الذي يساعد</h3>
+                        <p>في المستوى 6 الحشد نفسه كما في المستوى 3، لكنك ترى من هم المراقبون. فإذا اتبعت أغلبية المراقبين الثلاثة وتجاهلت كل الباقين، أصبت في 97.2% من الجولات. ولا يكاد المقلّدون يضيفون شيئًا: فمعهم يصيب أفضل تخمين في 97.5%.</p>
+                        <p>لا يتعلق هذا بالحافلات وحدها. فقد تكون المراجعات والتوقعات والإجابات عن استبيان نسخًا بعضها من بعض. وإذا سمع الناس إجابات الآخرين قبل أن يجيبوا، فمئة إجابة ليست مئة مشاهدة. والدراسة الجيدة تفصل بينها، أو تسجّل من كان يستطيع أن يسمع من.</p>
+                        <h3>ثلاث تجارب</h3>
+                        <p>اختر المستوى 3 في كل مرة، ثم حرّك شريط تمرير واحدًا.</p>
+                        <ul>
+                        <li><strong>«الأشخاص في الموقف» من 20 إلى 40.</strong> يتضاعف الحشد، لكن أفضل تخمين يصبح أسوأ. فهو يصيب في 73.7% من الجولات بدلًا من 84.4%.</li>
+                        <li><strong>«العدد الكافي لمقلّد» من 5 إلى 8.</strong> تصبح الإنذارات الكاذبة نادرة: يقف أكثر من نصف الحشد في 1.9% من الجولات التي ليست فيها حافلة بدلًا من 73.4%. لكن الحافلة تفوت الحشد الآن في أحيان كثيرة. فحين تكون الحافلة هناك يقف أكثر من نصفه في 45.2% من الجولات بدلًا من كلها تقريبًا.</li>
+                        <li><strong>«يقف بلا سبب» من 10% إلى 0%.</strong> من دون أخطاء لا توجد إنذارات كاذبة. فكل من يقف قد رأى الحافلة، ويصيب أفضل تخمين في أكثر من 999 من كل 1,000 جولة.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="theory" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">النظرية</h2>
+                        <span class="section-summary">الاحتمال الدقيق وفئات ماركوف والعلاقات الجيدة التأسيس</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>الاحتمال الدقيق</h3>
+                        <p>ليكن <math><mi>Y</mi></math> مساويًا 1 إذا كانت الحافلة هناك و0 إذا لم تكن، مع <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span> عدد الأشخاص <span class="keep"><math><mi>n</mi></math>،</span> منهم <math><mi>m</mi></math> من المراقبين. وليكن <math><msub><mi>X</mi><mi>i</mi></msub></math> مساويًا 1 إذا كان الشخص <math><mi>i</mi></math> واقفًا و0 إذا لم يكن. وما تراه هو العدد <span class="keep"><math><mrow><mi>Z</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo lspace="0" rspace="0">⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></math>.</span> في البداية كل <math><msub><mi>X</mi><mi>i</mi></msub></math> يساوي 0. وفي كل خطوة يأخذ شخص واحد <span class="keep"><math><mi>i</mi></math>،</span> يُختار عشوائيًا، قيمة جديدة <span class="keep"><math><msub><mi>X</mi><mi>i</mi></msub></math>.</span> وهي 1 بالاحتمال <math><msub><mi>p</mi><mn>1</mn></msub></math> إذا كان لدى الشخص سبب للوقوف، وبالاحتمال <math><msub><mi>p</mi><mn>0</mn></msub></math> إذا لم يكن لديه سبب. والسبب لدى المراقب هو أن <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> والسبب لدى المقلّد هو</p>
+                        <p class="formula"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>X</mi><mi>j</mi></msub><mo>≥</mo><mi>k</mi><mtext>.</mtext></mrow></math></p>
+                        <p>في المستويات الستة <math><mrow><mi>θ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math> <span class="keep">و<math><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>0.9</mn></mrow></math></span> <span class="keep">و<math><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0.1</mn></mrow></math>،</span> وهناك 400 خطوة.</p>
+                        <p>تعامل هذه القواعد كل المراقبين بالطريقة نفسها، وكذلك كل المقلّدين. ولذلك، لكل قيمة من قيم <span class="keep"><math><mi>Y</mi></math>،</span> يكون الزوج <math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> وحده سلسلة ماركوف، حيث <math><mi>W</mi></math> عدد المراقبين الواقفين <span class="keep">و<math><mi>F</mi></math></span> عدد المقلّدين الواقفين. وعدد حالاتها <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> فقط. وهو في المستوى 3 يساوي 72، بدلًا من <math><mrow><msup><mn>2</mn><mn>20</mn></msup><mo>=</mo><mn>1,048,576</mn></mrow></math> حالة للحشد كله. وتجمع الصفحة انتقالات هذه السلسلة خطوة بعد خطوة. وهكذا نحصل، من دون أي محاكاة، على الاحتمال <math><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math> لأن يقف <math><mi>z</mi></math> من الأشخاص حين <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow></math>.</span> ثم تعطي قاعدة بايز احتمال الحافلة:</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <h3>اللعبة في فئة ماركوف</h3>
+                        <p>تكوّن المجموعات المنتهية والمصفوفات التصادفية <a href="https://ncatlab.org/nlab/show/FinStoch" rel="noreferrer">FinStoch</a>، وهي مثال على <a href="https://ncatlab.org/nlab/show/Markov+category" rel="noreferrer">فئة ماركوف</a> (Markov category). وبترميز nLab، لتكن <math><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> مجموعة الحافلة <span class="keep">و<math><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><mi>n</mi><mo stretchy="false">}</mo></mrow></math></span> مجموعة عدد الواقفين.</p>
+                        <ul>
+                        <li>تكرار وجود الحافلة حالة (state) <span class="keep"><math><mrow><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi></mrow></math>،</span> مع <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span></li>
+                        <li>الحشد مشاكلة (morphism) <span class="keep"><math><mrow><mi>f</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow></math>.</span></li>
+                        <li>طريقتك في التخمين مشاكلة <span class="keep"><math><mrow><mi>g</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math>.</span> وإذا كنت تعطي دائمًا الجواب نفسه للعدد نفسه، فهي حتمية (deterministic): <span class="keep"><math><mrow><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>g</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>⊗</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>C</mi></msub></mrow></math>.</span></li>
+                        </ul>
+                        <p>على المدى الطويل تقترب مصفوفة الإرباك الخاصة بك، مقسومةً على عدد الجولات، من الحالة المشتركة (joint state)</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><msub><mi>id</mi><mi>B</mi></msub><mo>⊗</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi><mo>⊗</mo><mi>B</mi><mtext>.</mtext></mrow></math></p>
+                        <svg class="diagram" viewBox="0 0 300 330" width="225" role="img" aria-label="مخطط أوتار: تدخل الحالة p في نسخ. يصعد السلك الأيسر إلى B. ويمر السلك الأيمن عبر f إلى C وعبر g إلى B." focusable="false">
+                                                    <path class="diagram-wire" d="M150 282V246M150 246C90 246 80 214 80 190V22M150 246C210 246 220 214 220 190V22"/>
+                                                    <circle class="diagram-dot" cx="150" cy="246" r="7"/>
+                                                    <path class="diagram-box" d="M112 282H188L150 322z"/>
+                                                    <rect class="diagram-box" x="190" y="142" width="60" height="40"/>
+                                                    <rect class="diagram-box" x="190" y="62" width="60" height="40"/>
+                                                    <g class="diagram-text"><text x="150" y="301">p</text><text x="220" y="168">f</text><text x="220" y="88">g</text></g>
+                                                    <g class="diagram-text is-small"><text x="168" y="270">B</text><text x="62" y="120">B</text><text x="238" y="128">C</text><text x="238" y="40">B</text></g>
+                                                </svg>
+                        <p>اقرأ المخطط من الأسفل إلى الأعلى. تُنسخ الحافلة. تصعد نسخة مباشرةً إلى الأعلى، وهي الحقيقة. وتمر الأخرى عبر الحشد ثم عبرك، وتخرج بوصفها تخمينك. والعنصر المقابل للحقيقة <math><mi>y</mi></math> والتخمين <math><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover></math> هو <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><msub><mo>∑</mo><mi>z</mi></msub><mi>g</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math>.</span></p>
+                        <p>احتمال الحافلة الذي تراه بعد كل تخمين هو <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</span> وهنا <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math> هو <a href="https://ncatlab.org/nlab/show/Bayesian+inversion" rel="noreferrer">المعكوس البايزي</a> (Bayesian inverse) للحشد بالنسبة إلى <span class="keep"><math><mi>p</mi></math>.</span> وتعطيه المعادلة</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>q</mi><mo>=</mo><mi>f</mi><mo>∘</mo><mi>p</mi><mtext>.</mtext></mrow></math></p>
+                        <p>أفضل تخمين عند <math><mi>z</mi></math> هو القيمة <math><mi>y</mi></math> التي يكون لها <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math> أكبر.</p>
+                        <p>في المستوى 6 ترى أكثر من ذلك، أي الزوج <span class="keep"><math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math>.</span> لتكن <math><mi>D</mi></math> مجموعة هذه الأزواج، <span class="keep">و<math><mrow><mi>h</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>D</mi></mrow></math></span> الحشد كما تراه هناك. وجمع العددين مشاكلة حتمية <span class="keep"><math><mrow><mi>s</mi><mo>:</mo><mi>D</mi><mo>→</mo><mi>C</mi></mrow></math>،</span> ولدينا <span class="keep"><math><mrow><mi>f</mi><mo>=</mo><mi>s</mi><mo>∘</mo><mi>h</mi></mrow></math>.</span> فكل طريقة <math><mi>g</mi></math> للتخمين من العدد هي أيضًا طريقة للتخمين من الزوج، لأن <span class="keep"><math><mrow><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∘</mo><mi>h</mi></mrow></math>.</span> ولذلك فإن معرفة المراقبين لا يمكن إلا أن تساعد. ويصيب أفضل تخمين الآن في 97.5% من الجولات بدلًا من 84.4%.</p>
+                        <h3>من يعتمد على من</h3>
+                        <p>نكتب <math><mrow><mi>u</mi><mo>≺</mo><mi>v</mi></mrow></math> إذا كان <math><mi>v</mi></math> يتقرّر بالنظر إلى <span class="keep"><math><mi>u</mi></math>.</span> وهذه علاقة على المجموعة <span class="keep"><math><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><mi>Y</mi><mo>,</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false">}</mo></mrow></math>:</span> لدينا <math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> لكل مراقب <span class="keep"><math><mi>i</mi></math>،</span> <span class="keep">و<math><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math></span> لكل مقلّد <math><mi>i</mi></math> ولكل شخص آخر <span class="keep"><math><mi>j</mi></math>،</span> <span class="keep">و<math><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≺</mo><mi>Z</mi></mrow></math></span> لكل شخص <span class="keep"><math><mi>i</mi></math>.</span></p>
+                        <p>تكون المجموعة الجزئية <math><mi>A</mi></math> من <math><mi>S</mi></math> استقرائية بالنسبة إلى <math><mo lspace="0" rspace="0">≺</mo></math> إذا احتوت كل <math><mi>x</mi></math> تحتوي من أجله على كل <span class="keep"><math><mrow><mi>t</mi><mo>≺</mo><mi>x</mi></mrow></math>.</span> وتكون العلاقة <a href="https://ncatlab.org/nlab/show/well-founded+relation" rel="noreferrer">جيدة التأسيس</a> (well-founded) إذا كانت المجموعة الجزئية الوحيدة من <math><mi>S</mi></math> الاستقرائية بالنسبة إلى <math><mo lspace="0" rspace="0">≺</mo></math> هي <math><mi>S</mi></math> نفسها. وفي الرياضيات الكلاسيكية يعني هذا أنه لا يوجد نزول لا نهائي <span class="keep"><math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>.</span></p>
+                        <svg class="diagram" viewBox="0 0 520 262" width="416" role="img" aria-label="رسمان بيانيان. إلى اليسار، تنطلق أسهم من Y إلى مراقبَين ومنهما إلى Z. وإلى اليمين، يشير مقلّدان أحدهما إلى الآخر في دائرة وكذلك إلى Z، ولا ينطلق أي سهم من Y." focusable="false">
+                                                    <path class="diagram-wire" d="M105.4 204.5Q87.5 178.0 75.7 160.6"/><path class="diagram-head" d="M70.1 152.4L71.2 163.7L80.3 157.6z"/><path class="diagram-wire" d="M134.6 204.5Q152.5 178.0 164.3 160.6"/><path class="diagram-head" d="M169.9 152.4L159.7 157.6L168.8 163.7z"/><path class="diagram-wire" d="M69.6 108.5Q87.5 82.0 99.3 64.6"/><path class="diagram-head" d="M104.9 56.4L94.7 61.6L103.8 67.7z"/><path class="diagram-wire" d="M170.4 108.5Q152.5 82.0 140.7 64.6"/><path class="diagram-head" d="M135.1 56.4L136.2 67.7L145.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="120" cy="226" r="25"/><g class="diagram-text"><text x="120" y="232">Y</text></g><circle class="diagram-node " cx="55" cy="130" r="25"/><g class="diagram-text"><text x="55" y="136">X<tspan class="diagram-index" dy="5">1</tspan></text></g><circle class="diagram-node " cx="185" cy="130" r="25"/><g class="diagram-text"><text x="185" y="136">X<tspan class="diagram-index" dy="5">2</tspan></text></g><circle class="diagram-node " cx="120" cy="34" r="25"/><g class="diagram-text"><text x="120" y="40">Z</text></g>
+                                                    <g class="is-circle"><path class="diagram-wire" d="M358.0 142.1Q400.0 164.0 432.2 147.1"/><path class="diagram-head" d="M441.1 142.5L429.7 142.3L434.8 152.0z"/><path class="diagram-wire" d="M442.0 117.9Q400.0 96.0 367.8 112.9"/><path class="diagram-head" d="M358.9 117.5L370.3 117.7L365.2 108.0z"/></g><path class="diagram-wire" d="M349.6 108.5Q367.5 82.0 379.3 64.6"/><path class="diagram-head" d="M384.9 56.4L374.7 61.6L383.8 67.7z"/><path class="diagram-wire" d="M450.4 108.5Q432.5 82.0 420.7 64.6"/><path class="diagram-head" d="M415.1 56.4L416.2 67.7L425.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="400" cy="226" r="25"/><g class="diagram-text"><text x="400" y="232">Y</text></g><circle class="diagram-node " cx="335" cy="130" r="25"/><g class="diagram-text"><text x="335" y="136">X<tspan class="diagram-index" dy="5">a</tspan></text></g><circle class="diagram-node " cx="465" cy="130" r="25"/><g class="diagram-text"><text x="465" y="136">X<tspan class="diagram-index" dy="5">b</tspan></text></g><circle class="diagram-node " cx="400" cy="34" r="25"/><g class="diagram-text"><text x="400" y="40">Z</text></g>
+                                                </svg>
+                        <ul>
+                        <li>إلى اليسار الجميع مراقبون. والعلاقة جيدة التأسيس: فكل نزول ينتهي عند الحافلة، كما في <span class="keep"><math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mn>1</mn></msub><mo>≺</mo><mi>Z</mi></mrow></math>.</span></li>
+                        <li>إلى اليمين مقلّدان <math><mi>a</mi></math> <span class="keep">و<math><mi>b</mi></math>.</span> والعلاقة ليست جيدة التأسيس: فالنزول <math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></math> يدور ويدور ولا يصل إلى الحافلة أبدًا.</li>
+                        </ul>
+                        <p>إذن تكون <math><mo lspace="0" rspace="0">≺</mo></math> جيدة التأسيس إذا وفقط إذا كان هناك مقلّد واحد على الأكثر. وعندئذ يمكن لكل شخص أن يقرّر مرة واحدة فقط، بالترتيب: المراقبون أولًا، ثم المقلّد. ويبيّن مخطط الأوتار (string diagram)، حين يُقرأ من الأسفل إلى الأعلى، هذا الترتيب. أما المقلّدان فلا يوجد لهما ترتيب كهذا، لأن كلًّا منهما ينتظر الآخر، وسيحتاج المخطط إلى حلقة. والحلقات بنية إضافية، تملكها <a href="https://ncatlab.org/nlab/show/traced+monoidal+category" rel="noreferrer">الفئة المونويدية ذات الأثر</a> (traced monoidal category) ولا يلزم أن تملكها فئة ماركوف.</p>
+                        <p>لا تحتاج اللعبة إلى حلقة، لأنها تبسط الدائرة على امتداد الزمن. فما يفعله الحشد في خطوة ما يعتمد فقط على الحافلة وعلى الحشد في الخطوة السابقة. إذن <math><mi>f</mi></math> تركيب من مصفوفات تصادفية: واحدة لكل خطوة، وأخيرة تعدّ الواقفين.</p>
+                        <p>ملاحظتان. الأولى أن «جيدة التأسيس» تصف كيف يتكوّن الحشد، لا مدى جودة تنبّئه. ففي المستوى 2 العلاقة ليست جيدة التأسيس، ومع ذلك لا يكاد أفضل تخمين يخطئ أبدًا. والثانية أن الإنذار الكاذب يعيش في الدائرة: فبعد أن يبدأ لا يحتاج المقلّدون إلى أحد غيرهم لإبقائه. ولهذا يساعد المستوى 6. فعلى الحافلة والمراقبين وحدهم تكون <math><mo lspace="0" rspace="0">≺</mo></math> جيدة التأسيس.</p>
+                        <h3>لمزيد من القراءة</h3>
+                        <ul class="reading">
+                        <li><span lang="en" dir="ltr">Tobias Fritz, <a href="https://arxiv.org/abs/1908.07021" rel="noreferrer">“A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics”</a>, <i>Advances in Mathematics</i> 370 (2020), 107239.</span></li>
+                        <li><span lang="en" dir="ltr">Kenta Cho and Bart Jacobs, <a href="https://arxiv.org/abs/1709.00322" rel="noreferrer">“Disintegration and Bayesian inversion via string diagrams”</a>, <i>Mathematical Structures in Computer Science</i> 29 (2019), 938–971.</span></li>
+                        <li><span lang="en" dir="ltr">Abhijit V. Banerjee, <a href="https://doi.org/10.2307/2118364" rel="noreferrer">“A Simple Model of Herd Behavior”</a>, <i>The Quarterly Journal of Economics</i> 107 (1992), 797–817.</span></li>
+                        <li><span lang="en" dir="ltr">Sushil Bikhchandani, David Hirshleifer and Ivo Welch, <a href="https://doi.org/10.1086/261849" rel="noreferrer">“A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades”</a>, <i>Journal of Political Economy</i> 100 (1992), 992–1026.</span></li>
+                        <li><span lang="en" dir="ltr">Mark Granovetter, <a href="https://doi.org/10.1086/226707" rel="noreferrer">“Threshold Models of Collective Behavior”</a>, <i>American Journal of Sociology</i> 83 (1978), 1420–1443.</span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="التنقل في اللعبة">
+                    <a href="../../?lang=ar">العودة إلى الصفحة الرئيسية &larr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>مستضاف على</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">استشارات إحصائية بنظام العمل الحر: تصميم التجارب والدراسات الرصدية وتحليلها.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=ar#contact">التواصل</a></li>
+                <li><a href="../../terms/index.ar.html">الشروط والأحكام</a></li>
+                <li><a href="#top">العودة إلى الأعلى &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=012f830470" defer></script>
+    <script src="engine.js?v=012181996e" defer></script>
+    <script src="scene.js?v=786d62f0d1" defer></script>
+    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=962b70d78e"></script>
+</body>
+</html>

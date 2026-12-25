@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Le Jeu de l’arrêt de bus | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Jouez au Jeu de l’arrêt de bus&nbsp;: une palissade cache la route, et la foule est votre seul indice. Avec une matrice de confusion de vos réponses, des probabilités exactes, des foules à votre façon et la théorie dans les catégories de Markov.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Le Jeu de l’arrêt de bus | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Une palissade cache la route. Devinez, d’après les personnes assises et debout à l’arrêt, si le bus est là.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Conseil statistique en freelance : planification et analyse d'expériences et d'études observationnelles.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Le Jeu de l’arrêt de bus | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Une palissade cache la route. Devinez, d’après les personnes assises et debout à l’arrêt, si le bus est là.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Conseil statistique en freelance : planification et analyse d'expériences et d'études observationnelles.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=ad82acf9c9">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=fr" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navigation principale">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=fr#services">Services</a></li>
+                        <li><a href="../../?lang=fr#experience">Expérience</a></li>
+                        <li><a href="../../?lang=fr#portfolio" aria-current="true">Logiciels</a></li>
+                        <li><a href="../../?lang=fr#blog">Blog</a></li>
+                        <li><a href="../../?lang=fr#publications">Publications</a></li>
+                        <li><a href="../../?lang=fr#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Paramètres du site">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Thème</label>
+                        <select id="theme-select">
+                            <option value="light">Clair</option>
+                            <option value="dark">Sombre</option>
+                            <option value="system" selected>Système</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Langue</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Fil d'Ariane">
+                    <a href="../../?lang=fr">&larr; Retour à l'accueil</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        Le Jeu de l’arrêt de bus a besoin de JavaScript pour dessiner l’arrêt et lancer la partie. Veuillez activer JavaScript ou revenir à la <a href="../../?lang=fr">page d’accueil</a>.
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>Le Jeu de l’arrêt de bus</h1>
+                    <p class="article-meta">Jeu de devinettes sur les foules et le hasard</p>
+                    <p class="lead">
+                        Une palissade cache la route. Vous voyez seulement qui est assis et qui est debout à l’arrêt. Le bus est-il là&nbsp;?
+                    </p>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" id="board" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">Arrêt de bus</h2>
+
+                        <div class="game-status-bar">
+                            <p class="level-name" id="level-name"></p>
+                            <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                        </div>
+
+                        <ul class="crowd-key" role="list" aria-label="Qui est dans la foule">
+                            <li><span data-person="is-watcher"></span> <span id="watchers-text"></span></li>
+                            <li><span data-person="is-follower"></span> <span id="followers-text"></span></li>
+                        </ul>
+
+                        <div class="scene-frame" id="scene-frame">
+                            <svg id="scene" class="scene" aria-hidden="true" focusable="false"></svg>
+                        </div>
+
+                        <div class="replay" id="replay" hidden>
+                            <button type="button" class="button-plain replay-play" id="replay-play"></button>
+                            <svg id="replay-chart" class="replay-chart" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                            <input type="range" id="replay-slider" min="0" max="1" step="1" value="0" aria-label="Étape de la relecture">
+                            <p class="replay-words"><strong id="replay-text"></strong> Trait épais&nbsp;: toutes les personnes debout. Trait fin&nbsp;: les guetteurs parmi elles. Tirets&nbsp;: à partir d’ici, assez de personnes sont debout pour un suiveur.</p>
+                        </div>
+
+                        <div class="answer">
+                            <div class="answer-words">
+                                <p class="question" id="question" tabindex="-1"></p>
+                                <p class="remark" id="remark"></p>
+                                <dl class="round-facts" id="facts"></dl>
+                                <p class="lesson" id="lesson" hidden></p>
+                            </div>
+                            <div class="answer-buttons" id="guess-buttons">
+                                <button type="button" class="guess-button" id="guess-bus"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z"/></svg> Bus</button>
+                                <button type="button" class="guess-button" id="guess-none"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z" opacity="0.35"/><path class="strike" d="M3 29L29 3"/></svg> Pas de bus</button>
+                            </div>
+                            <div class="answer-buttons" id="next-buttons" hidden>
+                                <button type="button" class="button-plain button-strong" id="next-round"></button>
+                                <button type="button" class="button-plain" id="play-again" hidden>Rejouer ce niveau</button>
+                                <button type="button" class="button-plain" id="show-replay">Voir ce qui s’est passé</button>
+                            </div>
+                        </div>
+
+                        <p class="board-help">Au clavier, les flèches gauche et droite choisissent le bouton de gauche et celui de droite, et la touche Entrée fait avancer le jeu.</p>
+                        <div class="visually-hidden" id="announcer" role="status"></div>
+                    </section>
+
+                    <section class="guess-panel" aria-labelledby="tally-heading">
+                        <h2 id="tally-heading" class="panel-heading">Vos réponses</h2>
+                        <table class="tally-table confusion">
+                            <caption id="tally-name"></caption>
+                            <thead>
+                                <tr><td rowspan="2"></td><th colspan="2" scope="colgroup">Votre réponse</th></tr>
+                                <tr><th scope="col">Bus</th><th scope="col">Pas de bus</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Le bus était là</th><td><span class="count" id="count-busBus">0</span> <span class="cell-name">Vrais positifs</span></td><td class="is-wrong"><span class="count" id="count-busNone">0</span> <span class="cell-name">Faux négatifs</span></td></tr>
+                                <tr><th scope="row">Il n’y avait pas de bus</th><td class="is-wrong"><span class="count" id="count-noneBus">0</span> <span class="cell-name">Faux positifs</span></td><td><span class="count" id="count-noneNone">0</span> <span class="cell-name">Vrais négatifs</span></td></tr>
+                            </tbody>
+                        </table>
+                        <table class="tally-table rates">
+                            <thead>
+                                <tr><th scope="col">Taux de réussite</th><th scope="col">Vous</th><th scope="col">Meilleure réponse</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Exactitude <span class="rate-meaning">sur toutes les manches</span></th><td id="rate-right">–</td><td class="best" id="best-right"></td></tr>
+                                <tr><th scope="row">Sensibilité <span class="rate-meaning">quand le bus était là</span></th><td id="rate-withBus">–</td><td class="best" id="best-withBus"></td></tr>
+                                <tr><th scope="row">Spécificité <span class="rate-meaning">quand il n’y avait pas de bus</span></th><td id="rate-without">–</td><td class="best" id="best-without"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="tally-actions"><button type="button" class="button-plain" id="reset-tally">Vider le tableau</button></p>
+                    </section>
+
+                    <section class="crowd-panel" aria-labelledby="crowd-heading">
+                        <h2 id="crowd-heading" class="panel-heading">La foule</h2>
+                        <div class="crowd-settings">
+                            <fieldset class="level-picker">
+                                <legend>Niveau</legend>
+                                <div class="level-options" id="level-options">
+                                    <label class="level-option"><input type="radio" name="level" value="1" checked aria-label="1. Tous les yeux sur la route"><span aria-hidden="true">1</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="2" aria-label="2. La moitié au téléphone"><span aria-hidden="true">2</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="3" aria-label="3. Faciles à entraîner"><span aria-hidden="true">3</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="4" aria-label="4. Difficiles à faire bouger"><span aria-hidden="true">4</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="5" aria-label="5. Personne ne regarde"><span aria-hidden="true">5</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="6" aria-label="6. Vous voyez enfin qui regarde"><span aria-hidden="true">6</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="7" aria-label="7. Votre propre foule"><span aria-hidden="true">7</span></label>
+                                </div>
+                            </fieldset>
+                            <p class="crowd-note">Déplacez un curseur, et vous avez votre propre foule&nbsp;: c’est le niveau 7. Chaque type de foule a son propre tableau de réponses.</p>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="people">Personnes à l’arrêt <span class="symbol"><var>n</var></span></label>
+                                    <span class="slider-value" id="people-value"></span>
+                                </div>
+                                <input type="range" id="people" min="10" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="watchers">Guetteurs <span class="symbol"><var>m</var></span></label>
+                                    <span class="slider-value" id="watchers-value"></span>
+                                </div>
+                                <input type="range" id="watchers" min="0" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="enough">Assez pour un suiveur <span class="symbol"><var>k</var></span></label>
+                                    <span class="slider-value" id="enough-value"></span>
+                                </div>
+                                <input type="range" id="enough" min="1" max="39" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="looks">Décisions par personne avant votre arrivée</label>
+                                    <span class="slider-value" id="looks-value"></span>
+                                </div>
+                                <input type="range" id="looks" min="1" max="100" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="high">Debout avec une raison <span class="symbol"><var>p</var><sub>1</sub></span></label>
+                                    <span class="slider-value" id="high-value"></span>
+                                </div>
+                                <input type="range" id="high" min="0.5" max="1" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="low">Debout sans raison <span class="symbol"><var>p</var><sub>0</sub></span></label>
+                                    <span class="slider-value" id="low-value"></span>
+                                </div>
+                                <input type="range" id="low" min="0" max="0.5" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="prior">Présence du bus <span class="symbol"><var>θ</var></span></label>
+                                    <span class="slider-value" id="prior-value"></span>
+                                </div>
+                                <input type="range" id="prior" min="0.1" max="0.9" step="0.05">
+                            </div>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="marked">
+                                <span>Montrer qui est guetteur avant ma réponse</span>
+                            </label>
+                        </div>
+                        <div class="chances">
+                            <h3 class="chances-heading" id="chances-heading"></h3>
+                            <div class="chances-figure">
+                                <p class="chances-side">Avec le bus</p>
+                                <svg id="chances-chart" class="chances-chart" preserveAspectRatio="none" role="img" aria-labelledby="chances-heading" aria-describedby="chances-text" focusable="false"></svg>
+                                <p class="chances-side">Sans le bus</p>
+                                <div class="chances-ticks" id="chances-ticks" aria-hidden="true"></div>
+                            </div>
+                            <p class="chances-text" id="chances-text"></p>
+                        </div>
+                    </section>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Règles</h2>
+                        <span class="section-summary">Ce que font les gens, ce que vous voyez et comment vos réponses sont comptées</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>Une manche</h3>
+                        <p>D’abord, le hasard décide si le bus est là. Dans les six niveaux, la probabilité est de 50&nbsp;%. Ensuite, les gens s’assoient, et certains se lèvent. C’est seulement alors que vous arrivez. Vous voyez qui est assis dans l’abri et qui est debout sur le trottoir, mais une palissade vous cache la route. Devinez si le bus est là.</p>
+                        <h3>Les gens</h3>
+                        <ul>
+                        <li>Les <strong>guetteurs</strong> voient la route. Leur raison d’être debout est le bus.</li>
+                        <li>Les <strong>suiveurs</strong> regardent leur téléphone. Ils ont une raison d’être debout si assez d’autres personnes le sont. Combien il en faut dépend du niveau.</li>
+                        <li>Personne n’est parfait. Une personne qui a une raison est debout 9 fois sur 10. Une personne qui n’en a pas est tout de même debout 1 fois sur 10.</li>
+                        </ul>
+                        <p>Au début, tout le monde est assis. Puis, encore et encore, une personne choisie au hasard lève les yeux et décide à nouveau de se tenir debout ou assise. Quand vous arrivez, chaque personne l’a fait 20 fois en moyenne.</p>
+                        <h3>Après votre réponse</h3>
+                        <p>La palissade tombe, et vous voyez qui est qui. Une silhouette pleine est un guetteur. Une silhouette vide avec un téléphone est un suiveur. Le bouton «&nbsp;Voir ce qui s’est passé&nbsp;» vous montre la foule de la première à la dernière étape.</p>
+                        <p>Vous obtenez aussi la probabilité exacte du bus pour ce que vous avez vu. La <strong>meilleure réponse</strong> est «&nbsp;Bus&nbsp;» si cette probabilité dépasse 50&nbsp;%, et «&nbsp;Pas de bus&nbsp;» si elle est inférieure. La meilleure réponse peut pourtant être fausse, et l’autre peut être juste. C’est une question de chance. Chaque niveau se termine donc par deux résultats&nbsp;: combien de fois vous aviez raison, et combien de fois vous avez choisi la meilleure réponse.</p>
+                        <h3>Le tableau de vos réponses</h3>
+                        <p>Ce tableau est une <strong>matrice de confusion</strong>. Les lignes disent ce qui était vrai, et les colonnes disent ce que vous avez répondu. Trois nombres en découlent.</p>
+                        <ul>
+                        <li>L’<strong>exactitude</strong> est la part de toutes les manches où vous aviez raison.</li>
+                        <li>La <strong>sensibilité</strong> est la part des manches avec un bus où vous avez répondu «&nbsp;Bus&nbsp;».</li>
+                        <li>La <strong>spécificité</strong> est la part des manches sans bus où vous avez répondu «&nbsp;Pas de bus&nbsp;».</li>
+                        </ul>
+                        <p>À côté de vos nombres figurent ceux de quelqu’un qui choisit toujours la meilleure réponse. Ce sont des moyennes exactes, et la chance n’y change rien. Vos tableaux restent uniquement sur cette page, jusqu’à ce que vous la fermiez ou la rechargiez.</p>
+                        <h3>Votre propre foule</h3>
+                        <p>Déplacez un curseur sous «&nbsp;La foule&nbsp;», et vous jouez avec votre propre foule. Le graphique à côté des curseurs montre la probabilité exacte de chaque nombre de personnes debout, avec le bus et sans lui. Le nombre de personnes debout en ce moment est marqué sous les barres.</p>
+                    </div>
+                </details>
+
+                <details id="crowds" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Pourquoi les foules se trompent</h2>
+                        <span class="section-summary">Copies, fausses alertes et silence, avec des nombres exacts pour chaque niveau</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <p>Une foule nous convainc parce qu’elle est grande. Mais un suiveur ne sait rien de la route que les autres ne sachent déjà. Ce qui compte, c’est le nombre de personnes qui ont regardé par elles-mêmes.</p>
+                        <h3>Les copies ressemblent à des observations</h3>
+                        <p>Au niveau 2, dix personnes voient la route et dix les copient. Cette foule ressemble tout à fait à celle du niveau 1, où toutes les vingt voient la route&nbsp;: pour chaque nombre de personnes debout, les probabilités des deux niveaux diffèrent de moins de 0,001 point de pourcentage. Aucun comptage ne peut vous dire combien de personnes ont vraiment regardé. Il faut savoir comment la foule s’est formée.</p>
+                        <h3>Fausse alerte</h3>
+                        <p>Au niveau 3, trois personnes seulement voient la route, et cinq autres suffisent à un suiveur. Même sans bus, il arrive tôt ou tard que cinq personnes soient debout par erreur au même moment. Les suiveurs ont alors une raison d’être debout, et ils s’y maintiennent les uns les autres. Quand vous arrivez, plus de la moitié de la foule est debout dans 73,4&nbsp;% des manches sans bus.</p>
+                        <h3>Silence</h3>
+                        <p>Au niveau 4, un suiveur a besoin de douze autres personnes debout. Trois guetteurs n’y suffisent pas, et les suiveurs restent assis même quand le bus est là. Plus de la moitié de la foule est debout dans moins de 1 manche sur 1&nbsp;000, avec ou sans bus.</p>
+                        <h3>Rien à savoir</h3>
+                        <p>Au niveau 5, personne ne voit la route. Plus de la moitié de la foule est debout dans 35,7&nbsp;% des manches, avec le bus et sans lui. La foule n’a pas l’air moins sûre que les autres, mais elle ne dit rien du bus.</p>
+                        <h3>À quelle fréquence une réponse est juste</h3>
+                        <p>Quelqu’un qui fait confiance à toutes les foules répond «&nbsp;Bus&nbsp;» dès que plus de la moitié des personnes sont debout. Le tableau compare cette règle à la meilleure réponse. Tous les nombres sont calculés exactement, comme l’explique la section <a href="#theory">Théorie</a>.</p>
+                        <div class="table-wrap">
+                        <table class="data-table level-table">
+                        <thead><tr><th scope="col">Niveau</th><th scope="col">Guetteurs</th><th scope="col">Assez pour un suiveur</th><th scope="col">Confiance en toute foule</th><th scope="col">Meilleure réponse</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">1</th><td>20</td><td>aucun suiveur</td><td>plus de 99,9 %</td><td><strong>plus de 99,9 %</strong></td></tr>
+                        <tr><th scope="row">2</th><td>10</td><td>10</td><td>plus de 99,9 %</td><td><strong>plus de 99,9 %</strong></td></tr>
+                        <tr><th scope="row">3</th><td>3</td><td>5</td><td>63,3 %</td><td><strong>84,4 %</strong></td></tr>
+                        <tr><th scope="row">4</th><td>3</td><td>12</td><td>50,0 %</td><td><strong>81,1 %</strong></td></tr>
+                        <tr><th scope="row">5</th><td>0</td><td>6</td><td>50,0 %</td><td><strong>50,0 %</strong></td></tr>
+                        <tr><th scope="row">6, avec les guetteurs signalés</th><td>3</td><td>5</td><td>63,3 %</td><td><strong>97,5 %</strong></td></tr>
+                        </tbody>
+                        </table>
+                        </div>
+                        <h3>Ce qui aide</h3>
+                        <p>Le niveau 6 a la même foule que le niveau 3, mais vous voyez qui sont les guetteurs. Si vous suivez la majorité des trois guetteurs et ignorez tous les autres, vous avez raison dans 97,2&nbsp;% des manches. Les suiveurs n’ajoutent presque rien&nbsp;: avec eux, la meilleure réponse est juste dans 97,5&nbsp;% des manches.</p>
+                        <p>Il ne s’agit pas seulement de bus. Des avis, des prévisions et des réponses à une enquête peuvent être des copies les uns des autres. Si les gens entendent les réponses des autres avant de donner la leur, cent réponses ne sont pas cent observations. Une bonne étude les sépare, ou note qui a pu entendre qui.</p>
+                        <h3>Trois expériences</h3>
+                        <p>Choisissez chaque fois le niveau 3, puis déplacez un seul curseur.</p>
+                        <ul>
+                        <li><strong>«&nbsp;Personnes à l’arrêt&nbsp;» de 20 à 40.</strong> La foule est deux fois plus grande, mais la meilleure réponse devient moins bonne. Elle est juste dans 73,7&nbsp;% des manches au lieu de 84,4&nbsp;%.</li>
+                        <li><strong>«&nbsp;Assez pour un suiveur&nbsp;» de 5 à 8.</strong> Les fausses alertes deviennent rares&nbsp;: plus de la moitié de la foule est debout dans 1,9&nbsp;% des manches sans bus au lieu de 73,4&nbsp;%. Mais maintenant, la foule manque souvent le bus. Avec un bus, plus de la moitié d’entre elle est debout dans 45,2&nbsp;% des manches au lieu de presque toutes.</li>
+                        <li><strong>«&nbsp;Debout sans raison&nbsp;» de 10&nbsp;% à 0&nbsp;%.</strong> Sans erreurs, il n’y a pas de fausses alertes. Quiconque est debout a vu le bus, et la meilleure réponse est juste dans plus de 999 manches sur 1&nbsp;000.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="theory" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Théorie</h2>
+                        <span class="section-summary">La probabilité exacte, les catégories de Markov et les relations bien fondées</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>La probabilité exacte</h3>
+                        <p>Soit <math><mi>Y</mi></math> égal à 1 si le bus est là et à 0 sinon, avec <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span> Il y a <math><mi>n</mi></math> personnes, et <math><mi>m</mi></math> d’entre elles sont des guetteurs. Soit <math><msub><mi>X</mi><mi>i</mi></msub></math> égal à 1 si la personne <math><mi>i</mi></math> est debout et à 0 sinon. Vous voyez le nombre <span class="keep"><math><mrow><mi>Z</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo lspace="0" rspace="0">⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></math>.</span> Au début, chaque <math><msub><mi>X</mi><mi>i</mi></msub></math> vaut 0. À chaque étape, une personne <span class="keep"><math><mi>i</mi></math>,</span> choisie au hasard, reçoit une nouvelle valeur <span class="keep"><math><msub><mi>X</mi><mi>i</mi></msub></math>.</span> Celle-ci vaut 1 avec la probabilité <math><msub><mi>p</mi><mn>1</mn></msub></math> si la personne a une raison d’être debout, et avec la probabilité <math><msub><mi>p</mi><mn>0</mn></msub></math> sinon. Pour un guetteur, la raison est que <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> Pour un suiveur, la raison est</p>
+                        <p class="formula"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>X</mi><mi>j</mi></msub><mo>≥</mo><mi>k</mi><mtext>.</mtext></mrow></math></p>
+                        <p>Dans les six niveaux, <span class="keep"><math><mrow><mi>θ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> <math><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>0,9</mn></mrow></math> et <span class="keep"><math><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0,1</mn></mrow></math>,</span> et il y a 400 étapes.</p>
+                        <p>Ces règles traitent tous les guetteurs de la même façon, et tous les suiveurs aussi. Pour chaque valeur de <span class="keep"><math><mi>Y</mi></math>,</span> le couple <math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> est donc à lui seul une chaîne de Markov, où <math><mi>W</mi></math> est le nombre de guetteurs debout et <math><mi>F</mi></math> le nombre de suiveurs debout. Elle n’a que <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> états. Au niveau 3, il y en a 72, au lieu des <math><mrow><msup><mn>2</mn><mn>20</mn></msup><mo>=</mo><mtext>1 048 576</mtext></mrow></math> états de la foule entière. La page additionne les transitions de cette chaîne étape par étape. On obtient ainsi, sans aucune simulation, la probabilité <math><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math> que <math><mi>z</mi></math> personnes soient debout quand <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow></math>.</span> La règle de Bayes donne alors la probabilité du bus&nbsp;:</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <h3>Le jeu dans une catégorie de Markov</h3>
+                        <p>Les ensembles finis et les matrices stochastiques forment <a href="https://ncatlab.org/nlab/show/FinStoch" rel="noreferrer">FinStoch</a>, un exemple de <a href="https://ncatlab.org/nlab/show/Markov+category" rel="noreferrer">catégorie de Markov</a>. Dans la notation du nLab, soit <math><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> l’ensemble pour le bus et <math><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><mi>n</mi><mo stretchy="false">}</mo></mrow></math> celui pour le nombre de personnes debout.</p>
+                        <ul>
+                        <li>La fréquence à laquelle le bus est là est un état <span class="keep"><math><mrow><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi></mrow></math>,</span> avec <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span></li>
+                        <li>La foule est un morphisme <span class="keep"><math><mrow><mi>f</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow></math>.</span></li>
+                        <li>Votre façon de répondre est un morphisme <span class="keep"><math><mrow><mi>g</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math>.</span> Si vous donnez toujours la même réponse au même nombre, il est déterministe&nbsp;: <span class="keep"><math><mrow><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>g</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>⊗</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>C</mi></msub></mrow></math>.</span></li>
+                        </ul>
+                        <p>À long terme, votre matrice de confusion, divisée par le nombre de manches, se rapproche de l’état joint</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><msub><mi>id</mi><mi>B</mi></msub><mo>⊗</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi><mo>⊗</mo><mi>B</mi><mtext>.</mtext></mrow></math></p>
+                        <svg class="diagram" viewBox="0 0 300 330" width="225" role="img" aria-label="Diagramme de cordes&nbsp;: l’état p entre dans une copie. Le fil de gauche monte jusqu’à B. Le fil de droite passe par f jusqu’à C et par g jusqu’à B." focusable="false">
+                                                    <path class="diagram-wire" d="M150 282V246M150 246C90 246 80 214 80 190V22M150 246C210 246 220 214 220 190V22"/>
+                                                    <circle class="diagram-dot" cx="150" cy="246" r="7"/>
+                                                    <path class="diagram-box" d="M112 282H188L150 322z"/>
+                                                    <rect class="diagram-box" x="190" y="142" width="60" height="40"/>
+                                                    <rect class="diagram-box" x="190" y="62" width="60" height="40"/>
+                                                    <g class="diagram-text"><text x="150" y="301">p</text><text x="220" y="168">f</text><text x="220" y="88">g</text></g>
+                                                    <g class="diagram-text is-small"><text x="168" y="270">B</text><text x="62" y="120">B</text><text x="238" y="128">C</text><text x="238" y="40">B</text></g>
+                                                </svg>
+                        <p>Le diagramme se lit de bas en haut. Le bus est copié. Une copie monte tout droit et constitue la vérité. L’autre passe par la foule, puis par vous, et ressort comme votre réponse. L’entrée pour la vérité <math><mi>y</mi></math> et la réponse <math><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover></math> est <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><msub><mo>∑</mo><mi>z</mi></msub><mi>g</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math>.</span></p>
+                        <p>La probabilité du bus que vous voyez après chaque réponse est <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</span> Ici, <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math> est l’<a href="https://ncatlab.org/nlab/show/Bayesian+inversion" rel="noreferrer">inverse bayésien</a> de la foule par rapport à <span class="keep"><math><mi>p</mi></math>.</span> Il est donné par</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>q</mi><mo>=</mo><mi>f</mi><mo>∘</mo><mi>p</mi><mtext>.</mtext></mrow></math></p>
+                        <p>La meilleure réponse pour <math><mi>z</mi></math> est le <math><mi>y</mi></math> dont <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math> est le plus grand.</p>
+                        <p>Au niveau 6, vous voyez davantage, à savoir le couple <span class="keep"><math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math>.</span> Soit <math><mi>D</mi></math> l’ensemble de ces couples, et <math><mrow><mi>h</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>D</mi></mrow></math> la foule telle que vous l’y voyez. Additionner les deux nombres est un morphisme déterministe <span class="keep"><math><mrow><mi>s</mi><mo>:</mo><mi>D</mi><mo>→</mo><mi>C</mi></mrow></math>,</span> et <span class="keep"><math><mrow><mi>f</mi><mo>=</mo><mi>s</mi><mo>∘</mo><mi>h</mi></mrow></math>.</span> Toute façon <math><mi>g</mi></math> de répondre d’après le nombre est donc aussi une façon de répondre d’après le couple, car <span class="keep"><math><mrow><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∘</mo><mi>h</mi></mrow></math>.</span> Savoir qui sont les guetteurs ne peut ainsi qu’aider. La meilleure réponse est désormais juste dans 97,5&nbsp;% des manches au lieu de 84,4&nbsp;%.</p>
+                        <h3>Qui dépend de qui</h3>
+                        <p>Écrivons <math><mrow><mi>u</mi><mo>≺</mo><mi>v</mi></mrow></math> si <math><mi>v</mi></math> se décide en regardant <span class="keep"><math><mi>u</mi></math>.</span> C’est une relation sur l’ensemble <math><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><mi>Y</mi><mo>,</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false">}</mo></mrow></math>&nbsp;: on a <math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> pour chaque guetteur <span class="keep"><math><mi>i</mi></math>,</span> <math><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> pour chaque suiveur <math><mi>i</mi></math> et chaque autre personne <span class="keep"><math><mi>j</mi></math>,</span> et <math><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≺</mo><mi>Z</mi></mrow></math> pour chaque personne <span class="keep"><math><mi>i</mi></math>.</span></p>
+                        <p>Un sous-ensemble <math><mi>A</mi></math> de <math><mi>S</mi></math> est <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-inductif</span> s’il contient chaque <math><mi>x</mi></math> pour lequel il contient tous les <span class="keep"><math><mrow><mi>t</mi><mo>≺</mo><mi>x</mi></mrow></math>.</span> La relation est <a href="https://ncatlab.org/nlab/show/well-founded+relation" rel="noreferrer">bien fondée</a> si le seul sous-ensemble <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-inductif</span> de <math><mi>S</mi></math> est <math><mi>S</mi></math> lui-même. En mathématiques classiques, cela signifie qu’il n’y a pas de descente infinie <span class="keep"><math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>.</span></p>
+                        <svg class="diagram" viewBox="0 0 520 262" width="416" role="img" aria-label="Deux graphes. À gauche, des flèches vont de Y à deux guetteurs et de ceux-ci à Z. À droite, deux suiveurs se désignent l’un l’autre en cercle et pointent aussi vers Z, et aucune flèche ne part de Y." focusable="false">
+                                                    <path class="diagram-wire" d="M105.4 204.5Q87.5 178.0 75.7 160.6"/><path class="diagram-head" d="M70.1 152.4L71.2 163.7L80.3 157.6z"/><path class="diagram-wire" d="M134.6 204.5Q152.5 178.0 164.3 160.6"/><path class="diagram-head" d="M169.9 152.4L159.7 157.6L168.8 163.7z"/><path class="diagram-wire" d="M69.6 108.5Q87.5 82.0 99.3 64.6"/><path class="diagram-head" d="M104.9 56.4L94.7 61.6L103.8 67.7z"/><path class="diagram-wire" d="M170.4 108.5Q152.5 82.0 140.7 64.6"/><path class="diagram-head" d="M135.1 56.4L136.2 67.7L145.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="120" cy="226" r="25"/><g class="diagram-text"><text x="120" y="232">Y</text></g><circle class="diagram-node " cx="55" cy="130" r="25"/><g class="diagram-text"><text x="55" y="136">X<tspan class="diagram-index" dy="5">1</tspan></text></g><circle class="diagram-node " cx="185" cy="130" r="25"/><g class="diagram-text"><text x="185" y="136">X<tspan class="diagram-index" dy="5">2</tspan></text></g><circle class="diagram-node " cx="120" cy="34" r="25"/><g class="diagram-text"><text x="120" y="40">Z</text></g>
+                                                    <g class="is-circle"><path class="diagram-wire" d="M358.0 142.1Q400.0 164.0 432.2 147.1"/><path class="diagram-head" d="M441.1 142.5L429.7 142.3L434.8 152.0z"/><path class="diagram-wire" d="M442.0 117.9Q400.0 96.0 367.8 112.9"/><path class="diagram-head" d="M358.9 117.5L370.3 117.7L365.2 108.0z"/></g><path class="diagram-wire" d="M349.6 108.5Q367.5 82.0 379.3 64.6"/><path class="diagram-head" d="M384.9 56.4L374.7 61.6L383.8 67.7z"/><path class="diagram-wire" d="M450.4 108.5Q432.5 82.0 420.7 64.6"/><path class="diagram-head" d="M415.1 56.4L416.2 67.7L425.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="400" cy="226" r="25"/><g class="diagram-text"><text x="400" y="232">Y</text></g><circle class="diagram-node " cx="335" cy="130" r="25"/><g class="diagram-text"><text x="335" y="136">X<tspan class="diagram-index" dy="5">a</tspan></text></g><circle class="diagram-node " cx="465" cy="130" r="25"/><g class="diagram-text"><text x="465" y="136">X<tspan class="diagram-index" dy="5">b</tspan></text></g><circle class="diagram-node " cx="400" cy="34" r="25"/><g class="diagram-text"><text x="400" y="40">Z</text></g>
+                                                </svg>
+                        <ul>
+                        <li>À gauche, tout le monde est guetteur. La relation est bien fondée&nbsp;: chaque descente se termine au bus, comme dans <span class="keep"><math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mn>1</mn></msub><mo>≺</mo><mi>Z</mi></mrow></math>.</span></li>
+                        <li>À droite, il y a deux suiveurs <math><mi>a</mi></math> et <span class="keep"><math><mi>b</mi></math>.</span> La relation n’est pas bien fondée&nbsp;: la descente <math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></math> tourne en rond et n’atteint jamais le bus.</li>
+                        </ul>
+                        <p>Ainsi, <math><mo lspace="0" rspace="0">≺</mo></math> est bien fondée exactement quand il y a au plus un suiveur. Chacun pourrait alors décider une seule fois, dans l’ordre&nbsp;: d’abord les guetteurs, puis le suiveur. Un diagramme de cordes, lu de bas en haut, montre cet ordre. Pour deux suiveurs, un tel ordre n’existe pas, car chacun attend l’autre, et le diagramme aurait besoin d’une boucle. Les boucles sont une structure supplémentaire, qu’une <a href="https://ncatlab.org/nlab/show/traced+monoidal+category" rel="noreferrer">catégorie monoïdale tracée</a> possède et qu’une catégorie de Markov n’a pas forcément.</p>
+                        <p>Le jeu n’a pas besoin de boucle, car il déroule le cercle dans le temps. Ce que fait la foule à une étape dépend seulement du bus et de la foule à l’étape précédente. Ainsi, <math><mi>f</mi></math> est une composition de matrices stochastiques&nbsp;: une pour chaque étape, et une dernière qui compte les personnes debout.</p>
+                        <p>Deux remarques. Premièrement, «&nbsp;bien fondée&nbsp;» dit comment une foule se forme, et non si elle prédit bien. Au niveau 2, la relation n’est pas bien fondée, et pourtant la meilleure réponse n’est presque jamais fausse. Deuxièmement, une fausse alerte vit dans le cercle&nbsp;: une fois qu’elle a commencé, les suiveurs n’ont besoin de personne d’autre pour l’entretenir. C’est pourquoi le niveau 6 aide. Sur le bus et les guetteurs seuls, <math><mo lspace="0" rspace="0">≺</mo></math> est bien fondée.</p>
+                        <h3>Pour aller plus loin</h3>
+                        <ul class="reading">
+                        <li><span lang="en" dir="ltr">Tobias Fritz, <a href="https://arxiv.org/abs/1908.07021" rel="noreferrer">“A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics”</a>, <i>Advances in Mathematics</i> 370 (2020), 107239.</span></li>
+                        <li><span lang="en" dir="ltr">Kenta Cho and Bart Jacobs, <a href="https://arxiv.org/abs/1709.00322" rel="noreferrer">“Disintegration and Bayesian inversion via string diagrams”</a>, <i>Mathematical Structures in Computer Science</i> 29 (2019), 938–971.</span></li>
+                        <li><span lang="en" dir="ltr">Abhijit V. Banerjee, <a href="https://doi.org/10.2307/2118364" rel="noreferrer">“A Simple Model of Herd Behavior”</a>, <i>The Quarterly Journal of Economics</i> 107 (1992), 797–817.</span></li>
+                        <li><span lang="en" dir="ltr">Sushil Bikhchandani, David Hirshleifer and Ivo Welch, <a href="https://doi.org/10.1086/261849" rel="noreferrer">“A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades”</a>, <i>Journal of Political Economy</i> 100 (1992), 992–1026.</span></li>
+                        <li><span lang="en" dir="ltr">Mark Granovetter, <a href="https://doi.org/10.1086/226707" rel="noreferrer">“Threshold Models of Collective Behavior”</a>, <i>American Journal of Sociology</i> 83 (1978), 1420–1443.</span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="Navigation du jeu">
+                    <a href="../../?lang=fr">Retour à l'accueil &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Hébergé sur</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Conseil statistique en freelance : planification et analyse d'expériences et d'études observationnelles.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=fr#contact">Contact</a></li>
+                <li><a href="../../terms/index.fr.html">Conditions d'utilisation</a></li>
+                <li><a href="#top">Retour en haut &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=012f830470" defer></script>
+    <script src="engine.js?v=012181996e" defer></script>
+    <script src="scene.js?v=786d62f0d1" defer></script>
+    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=962b70d78e"></script>
+</body>
+</html>

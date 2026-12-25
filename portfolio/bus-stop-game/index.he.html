@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="he-IL" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>משחק תחנת האוטובוס | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="שחקו במשחק תחנת האוטובוס: גדר מסתירה את הכביש, והקהל הוא הרמז היחיד לאוטובוס. עם מטריצת בלבול של הניחושים שלך, הסתברויות מדויקות, קהלים משלך והתאוריה בקטגוריות מרקוב.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:title" content="משחק תחנת האוטובוס | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="גדר מסתירה את הכביש. נחשו לפי היושבים והעומדים בתחנה אם האוטובוס שם.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ סטטיסטי בפרילנס: תכנון וניתוח של ניסויים ושל מחקרים תצפיתיים.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="משחק תחנת האוטובוס | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="גדר מסתירה את הכביש. נחשו לפי היושבים והעומדים בתחנה אם האוטובוס שם.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. ייעוץ סטטיסטי בפרילנס: תכנון וניתוח של ניסויים ושל מחקרים תצפיתיים.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=ad82acf9c9">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דילוג לתוכן הראשי</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=he" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="ניווט ראשי">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=he#services">שירותים</a></li>
+                        <li><a href="../../?lang=he#experience">ניסיון</a></li>
+                        <li><a href="../../?lang=he#portfolio" aria-current="true">תוכנה</a></li>
+                        <li><a href="../../?lang=he#blog">בלוג</a></li>
+                        <li><a href="../../?lang=he#publications">פרסומים</a></li>
+                        <li><a href="../../?lang=he#contact">יצירת קשר</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="הגדרות האתר">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">ערכת נושא</label>
+                        <select id="theme-select">
+                            <option value="light">בהיר</option>
+                            <option value="dark">כהה</option>
+                            <option value="system" selected>מערכת</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">שפה</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="נתיב ניווט">
+                    <a href="../../?lang=he">&rarr; חזרה לעמוד הבית</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        משחק תחנת האוטובוס זקוק ל-JavaScript כדי לצייר את התחנה ולהפעיל את המשחק. נא להפעיל JavaScript, או לחזור אל <a href="../../?lang=he">עמוד הבית</a>.
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>משחק תחנת האוטובוס</h1>
+                    <p class="article-meta">משחק ניחושים על קהלים ומקריות</p>
+                    <p class="lead">
+                        גדר מסתירה את הכביש. רואים רק מי יושב ומי עומד בתחנה. האם האוטובוס שם?
+                    </p>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" id="board" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">תחנת אוטובוס</h2>
+
+                        <div class="game-status-bar">
+                            <p class="level-name" id="level-name"></p>
+                            <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                        </div>
+
+                        <ul class="crowd-key" role="list" aria-label="מי נמצא בקהל">
+                            <li><span data-person="is-watcher"></span> <span id="watchers-text"></span></li>
+                            <li><span data-person="is-follower"></span> <span id="followers-text"></span></li>
+                        </ul>
+
+                        <div class="scene-frame" id="scene-frame">
+                            <svg id="scene" class="scene" aria-hidden="true" focusable="false"></svg>
+                        </div>
+
+                        <div class="replay" id="replay" hidden>
+                            <button type="button" class="button-plain replay-play" id="replay-play"></button>
+                            <svg id="replay-chart" class="replay-chart" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                            <input type="range" id="replay-slider" min="0" max="1" step="1" value="0" aria-label="הצעד בשידור החוזר">
+                            <p class="replay-words"><strong id="replay-text"></strong> קו עבה: כל העומדים. קו דק: הצופים שביניהם. קו מקווקו: מכאן ומעלה עומדים מספיק אנשים בשביל עוקב.</p>
+                        </div>
+
+                        <div class="answer">
+                            <div class="answer-words">
+                                <p class="question" id="question" tabindex="-1"></p>
+                                <p class="remark" id="remark"></p>
+                                <dl class="round-facts" id="facts"></dl>
+                                <p class="lesson" id="lesson" hidden></p>
+                            </div>
+                            <div class="answer-buttons" id="guess-buttons">
+                                <button type="button" class="guess-button" id="guess-bus"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z"/></svg> אוטובוס</button>
+                                <button type="button" class="guess-button" id="guess-none"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z" opacity="0.35"/><path class="strike" d="M3 29L29 3"/></svg> אין אוטובוס</button>
+                            </div>
+                            <div class="answer-buttons" id="next-buttons" hidden>
+                                <button type="button" class="button-plain button-strong" id="next-round"></button>
+                                <button type="button" class="button-plain" id="play-again" hidden>שוב אותו שלב</button>
+                                <button type="button" class="button-plain" id="show-replay">לראות איך זה קרה</button>
+                            </div>
+                        </div>
+
+                        <p class="board-help">במקלדת, החץ שמאלה והחץ ימינה בוחרים בלחצן השמאלי ובלחצן הימני, ומקש Enter ממשיך.</p>
+                        <div class="visually-hidden" id="announcer" role="status"></div>
+                    </section>
+
+                    <section class="guess-panel" aria-labelledby="tally-heading">
+                        <h2 id="tally-heading" class="panel-heading">הניחושים שלך</h2>
+                        <table class="tally-table confusion">
+                            <caption id="tally-name"></caption>
+                            <thead>
+                                <tr><td rowspan="2"></td><th colspan="2" scope="colgroup">הניחוש שלך</th></tr>
+                                <tr><th scope="col">אוטובוס</th><th scope="col">אין אוטובוס</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">האוטובוס היה שם</th><td><span class="count" id="count-busBus">0</span> <span class="cell-name">חיוביים אמיתיים</span></td><td class="is-wrong"><span class="count" id="count-busNone">0</span> <span class="cell-name">שליליים כוזבים</span></td></tr>
+                                <tr><th scope="row">לא היה אוטובוס</th><td class="is-wrong"><span class="count" id="count-noneBus">0</span> <span class="cell-name">חיוביים כוזבים</span></td><td><span class="count" id="count-noneNone">0</span> <span class="cell-name">שליליים אמיתיים</span></td></tr>
+                            </tbody>
+                        </table>
+                        <table class="tally-table rates">
+                            <thead>
+                                <tr><th scope="col">שיעור ההצלחה</th><th scope="col">שלך</th><th scope="col">הניחוש הטוב ביותר</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">דיוק <span class="rate-meaning">בכל הסיבובים</span></th><td id="rate-right">–</td><td class="best" id="best-right"></td></tr>
+                                <tr><th scope="row">רגישות <span class="rate-meaning">כשהאוטובוס היה שם</span></th><td id="rate-withBus">–</td><td class="best" id="best-withBus"></td></tr>
+                                <tr><th scope="row">סגוליות <span class="rate-meaning">כשלא היה אוטובוס</span></th><td id="rate-without">–</td><td class="best" id="best-without"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="tally-actions"><button type="button" class="button-plain" id="reset-tally">ניקוי הטבלה</button></p>
+                    </section>
+
+                    <section class="crowd-panel" aria-labelledby="crowd-heading">
+                        <h2 id="crowd-heading" class="panel-heading">הקהל</h2>
+                        <div class="crowd-settings">
+                            <fieldset class="level-picker">
+                                <legend>שלב</legend>
+                                <div class="level-options" id="level-options">
+                                    <label class="level-option"><input type="radio" name="level" value="1" checked aria-label="1. כל העיניים על הכביש"><span aria-hidden="true">1</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="2" aria-label="2. חצי מהם בטלפון"><span aria-hidden="true">2</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="3" aria-label="3. נסחפים בקלות"><span aria-hidden="true">3</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="4" aria-label="4. קשה להזיז אותם"><span aria-hidden="true">4</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="5" aria-label="5. איש אינו מסתכל"><span aria-hidden="true">5</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="6" aria-label="6. עכשיו רואים מי מסתכל"><span aria-hidden="true">6</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="7" aria-label="7. קהל משלך"><span aria-hidden="true">7</span></label>
+                                </div>
+                            </fieldset>
+                            <p class="crowd-note">הזיזו מחוון, ויהיה לך קהל משלך: שלב 7. לכל סוג של קהל יש טבלת ניחושים משלו.</p>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="people">אנשים בתחנה <span class="symbol"><var>n</var></span></label>
+                                    <span class="slider-value" id="people-value"></span>
+                                </div>
+                                <input type="range" id="people" min="10" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="watchers">צופים <span class="symbol"><var>m</var></span></label>
+                                    <span class="slider-value" id="watchers-value"></span>
+                                </div>
+                                <input type="range" id="watchers" min="0" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="enough">מספיק בשביל עוקב <span class="symbol"><var>k</var></span></label>
+                                    <span class="slider-value" id="enough-value"></span>
+                                </div>
+                                <input type="range" id="enough" min="1" max="39" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="looks">מבטים לכל אדם לפני הגעתך</label>
+                                    <span class="slider-value" id="looks-value"></span>
+                                </div>
+                                <input type="range" id="looks" min="1" max="100" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="high">עומד עם סיבה <span class="symbol"><var>p</var><sub>1</sub></span></label>
+                                    <span class="slider-value" id="high-value"></span>
+                                </div>
+                                <input type="range" id="high" min="0.5" max="1" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="low">עומד בלי סיבה <span class="symbol"><var>p</var><sub>0</sub></span></label>
+                                    <span class="slider-value" id="low-value"></span>
+                                </div>
+                                <input type="range" id="low" min="0" max="0.5" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="prior">שכיחות האוטובוס בתחנה <span class="symbol"><var>θ</var></span></label>
+                                    <span class="slider-value" id="prior-value"></span>
+                                </div>
+                                <input type="range" id="prior" min="0.1" max="0.9" step="0.05">
+                            </div>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="marked">
+                                <span>להראות מי צופה לפני הניחוש שלי</span>
+                            </label>
+                        </div>
+                        <div class="chances">
+                            <h3 class="chances-heading" id="chances-heading"></h3>
+                            <div class="chances-figure">
+                                <p class="chances-side">עם האוטובוס</p>
+                                <svg id="chances-chart" class="chances-chart" preserveAspectRatio="none" role="img" aria-labelledby="chances-heading" aria-describedby="chances-text" focusable="false"></svg>
+                                <p class="chances-side">בלי האוטובוס</p>
+                                <div class="chances-ticks" id="chances-ticks" aria-hidden="true"></div>
+                            </div>
+                            <p class="chances-text" id="chances-text"></p>
+                        </div>
+                    </section>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">חוקים</h2>
+                        <span class="section-summary">מה האנשים עושים, מה רואים, ואיך נספרים הניחושים שלך</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>סיבוב</h3>
+                        <p>תחילה המקרה קובע אם האוטובוס שם. בששת השלבים ההסתברות לכך היא 50%. אחר כך האנשים מתיישבים, וכמה מהם קמים. רק אחרי כל זה הגעת לתחנה. רואים מי יושב בסככה ומי עומד על המדרכה, אבל גדר מסתירה ממך את הכביש. נחשו אם האוטובוס שם.</p>
+                        <h3>האנשים</h3>
+                        <ul>
+                        <li>ה<strong>צופים</strong> רואים את הכביש. האוטובוס הוא הסיבה שלהם לעמוד.</li>
+                        <li>ה<strong>עוקבים</strong> מסתכלים בטלפון. יש להם סיבה לעמוד אם מספיק אנשים אחרים עומדים. המספר הדרוש תלוי בשלב.</li>
+                        <li>איש אינו מושלם. אדם שיש לו סיבה עומד 9 פעמים מתוך 10. אדם שאין לו סיבה עומד בכל זאת פעם אחת מתוך 10.</li>
+                        </ul>
+                        <p>בהתחלה כולם יושבים. אחר כך, שוב ושוב, אדם אחד שנבחר באקראי מרים את מבטו ומחליט מחדש אם לעמוד או לשבת. עד הגעתך, כל אדם עשה זאת 20 פעם בממוצע.</p>
+                        <h3>אחרי הניחוש שלך</h3>
+                        <p>הגדר נופלת, ורואים מי הוא מי. דמות מלאה היא צופה. דמות ריקה עם טלפון היא עוקב. הלחצן “לראות איך זה קרה” מציג את הקהל מהצעד הראשון ועד האחרון.</p>
+                        <p>רואים גם את ההסתברות המדויקת לאוטובוס לפי מה שראית. <strong>הניחוש הטוב ביותר</strong> הוא “אוטובוס” אם ההסתברות הזאת גדולה מ-50%, ו-“אין אוטובוס” אם היא קטנה מכך. גם הניחוש הטוב ביותר עלול להיות שגוי, והניחוש האחר עשוי להיות נכון. זה עניין של מזל. לכן כל שלב מסתיים בשתי תוצאות: כמה פעמים צדקת, וכמה פעמים בחרת בניחוש הטוב ביותר.</p>
+                        <h3>טבלת הניחושים שלך</h3>
+                        <p>הטבלה הזאת היא <strong>מטריצת בלבול</strong>. השורות אומרות מה היה נכון, והעמודות אומרות מה ניחשת. שלושה מספרים נובעים ממנה.</p>
+                        <ul>
+                        <li><strong>דיוק</strong> הוא החלק מכלל הסיבובים שבו צדקת.</li>
+                        <li><strong>רגישות</strong> היא החלק מהסיבובים עם אוטובוס שבו ניחשת “אוטובוס”.</li>
+                        <li><strong>סגוליות</strong> היא החלק מהסיבובים בלי אוטובוס שבו ניחשת “אין אוטובוס”.</li>
+                        </ul>
+                        <p>לצד המספרים שלך מופיעים המספרים של מי שבוחר תמיד בניחוש הטוב ביותר. אלה ממוצעים מדויקים, ולכן המזל אינו משנה אותם. הטבלאות שלך נשארות רק בדף הזה, עד שסוגרים אותו או טוענים אותו מחדש.</p>
+                        <h3>קהל משלך</h3>
+                        <p>הזיזו מחוון תחת “הקהל”, והמשחק ימשיך עם קהל משלך. התרשים שליד המחוונים מראה את ההסתברות המדויקת של כל מספר עומדים, עם האוטובוס ובלעדיו. מספר העומדים כרגע מסומן מתחת לעמודות.</p>
+                    </div>
+                </details>
+
+                <details id="crowds" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">למה קהלים טועים</h2>
+                        <span class="section-summary">העתקים, אזעקות שווא ושתיקה, עם מספרים מדויקים לכל שלב</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <p>קהל משכנע אותנו מפני שהוא גדול. אבל עוקב אינו יודע על הכביש שום דבר שהאחרים אינם יודעים. מה שקובע הוא כמה אנשים הסתכלו בעצמם.</p>
+                        <h3>העתקים נראים כמו תצפיות</h3>
+                        <p>בשלב 2 עשרה אנשים רואים את הכביש, ועשרה מחקים אותם. הקהל הזה נראה בדיוק כמו הקהל של שלב 1, שבו כל העשרים רואים את הכביש: לכל מספר של עומדים, ההסתברויות בשני השלבים נבדלות זו מזו בפחות מ-0.001 נקודות האחוז. שום ספירה אינה יכולה לומר לך כמה אנשים הסתכלו באמת. צריך לדעת איך נוצר הקהל.</p>
+                        <h3>אזעקת שווא</h3>
+                        <p>בשלב 3 רק שלושה אנשים רואים את הכביש, וחמישה אחרים מספיקים לעוקב. גם בלי אוטובוס, במוקדם או במאוחר עומדים חמישה אנשים בטעות באותו זמן. אז יש לעוקבים סיבה לעמוד, והם משאירים זה את זה עומדים. ברגע הגעתך עומדים יותר ממחצית האנשים ב-73.4% מהסיבובים בלי אוטובוס.</p>
+                        <h3>שתיקה</h3>
+                        <p>בשלב 4 עוקב זקוק לשנים עשר אחרים. שלושה צופים אינם מספיקים לכך, ולכן העוקבים נשארים יושבים גם כשהאוטובוס שם. יותר ממחצית האנשים עומדים בפחות מסיבוב אחד מתוך 1,000, עם אוטובוס או בלעדיו.</p>
+                        <h3>אין מה לדעת</h3>
+                        <p>בשלב 5 איש אינו רואה את הכביש. יותר ממחצית האנשים עומדים ב-35.7% מהסיבובים, עם האוטובוס ובלעדיו. הקהל נראה בטוח לא פחות מהאחרים, אבל הוא אינו אומר דבר על האוטובוס.</p>
+                        <h3>באיזו תדירות ניחוש נכון</h3>
+                        <p>מי שסומך על כל קהל אומר “אוטובוס” בכל פעם שיותר ממחצית האנשים עומדים. הטבלה משווה את הכלל הזה עם הניחוש הטוב ביותר. כל המספרים מחושבים במדויק, כמתואר בחלק <a href="#theory">תאוריה</a>.</p>
+                        <div class="table-wrap">
+                        <table class="data-table level-table">
+                        <thead><tr><th scope="col">שלב</th><th scope="col">צופים</th><th scope="col">מספיק בשביל עוקב</th><th scope="col">אמון בכל קהל</th><th scope="col">הניחוש הטוב ביותר</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">1</th><td>20</td><td>אין עוקבים</td><td>יותר מ-99.9%</td><td><strong>יותר מ-99.9%</strong></td></tr>
+                        <tr><th scope="row">2</th><td>10</td><td>10</td><td>יותר מ-99.9%</td><td><strong>יותר מ-99.9%</strong></td></tr>
+                        <tr><th scope="row">3</th><td>3</td><td>5</td><td>63.3%</td><td><strong>84.4%</strong></td></tr>
+                        <tr><th scope="row">4</th><td>3</td><td>12</td><td>50.0%</td><td><strong>81.1%</strong></td></tr>
+                        <tr><th scope="row">5</th><td>0</td><td>6</td><td>50.0%</td><td><strong>50.0%</strong></td></tr>
+                        <tr><th scope="row">6, כשהצופים מסומנים</th><td>3</td><td>5</td><td>63.3%</td><td><strong>97.5%</strong></td></tr>
+                        </tbody>
+                        </table>
+                        </div>
+                        <h3>מה עוזר</h3>
+                        <p>בשלב 6 הקהל זהה לקהל של שלב 3, אבל רואים מיהם הצופים. אם הולכים לפי הרוב מבין שלושת הצופים ומתעלמים מכל השאר, צודקים ב-97.2% מהסיבובים. העוקבים כמעט אינם מוסיפים דבר: יחד איתם הניחוש הטוב ביותר נכון ב-97.5%.</p>
+                        <p>הדבר אינו נוגע רק לאוטובוסים. ביקורות, תחזיות ותשובות לסקר יכולות להיות העתקים זו של זו. אם אנשים שומעים את תשובותיהם של אחרים לפני שהם עונים בעצמם, מאה תשובות אינן מאה תצפיות. מחקר טוב שומר על הפרדה ביניהן, או רושם מי יכול היה לשמוע את מי.</p>
+                        <h3>שלושה ניסויים</h3>
+                        <p>בחרו בכל פעם בשלב 3, ואז הזיזו מחוון אחד.</p>
+                        <ul>
+                        <li><strong>“אנשים בתחנה” מ-20 ל-40.</strong> הקהל גדול פי שניים, אבל הניחוש הטוב ביותר נעשה גרוע יותר. הוא נכון ב-73.7% מהסיבובים במקום ב-84.4%.</li>
+                        <li><strong>“מספיק בשביל עוקב” מ-5 ל-8.</strong> אזעקות השווא נעשות נדירות: יותר ממחצית האנשים עומדים ב-1.9% מהסיבובים בלי אוטובוס במקום ב-73.4%. אבל עכשיו הקהל מחמיץ לעיתים קרובות את האוטובוס. עם אוטובוס, יותר ממחצית האנשים עומדים ב-45.2% מהסיבובים במקום כמעט בכולם.</li>
+                        <li><strong>“עומד בלי סיבה” מ-10% ל-0%.</strong> בלי טעויות אין אזעקות שווא. כל מי שעומד ראה את האוטובוס, והניחוש הטוב ביותר נכון ביותר מ-999 מתוך 1,000 סיבובים.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="theory" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">תאוריה</h2>
+                        <span class="section-summary">ההסתברות המדויקת, קטגוריות מרקוב ויחסים מבוססים היטב</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>ההסתברות המדויקת</h3>
+                        <p>יהי <math><mi>Y</mi></math> שווה 1 אם האוטובוס שם ו-0 אם הוא אינו שם, כאשר <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span> יש <math><mi>n</mi></math> אנשים, <span class="keep">ו-<math><mi>m</mi></math></span> מהם צופים. יהי <math><msub><mi>X</mi><mi>i</mi></msub></math> שווה 1 אם האדם <math><mi>i</mi></math> עומד ו-0 אם לא. רואים את המספר <span class="keep"><math><mrow><mi>Z</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo lspace="0" rspace="0">⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></math>.</span> בהתחלה כל <math><msub><mi>X</mi><mi>i</mi></msub></math> הוא 0. בכל צעד אדם אחד <span class="keep"><math><mi>i</mi></math>,</span> שנבחר באקראי, מקבל ערך חדש <span class="keep"><math><msub><mi>X</mi><mi>i</mi></msub></math>.</span> הערך הוא 1 בהסתברות <math><msub><mi>p</mi><mn>1</mn></msub></math> אם יש לאדם סיבה לעמוד, ובהסתברות <math><msub><mi>p</mi><mn>0</mn></msub></math> אם אין לו. אצל צופה, הסיבה היא <span class="keep">ש-<math><mrow><mi>Y</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> אצל עוקב, הסיבה היא</p>
+                        <p class="formula"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>X</mi><mi>j</mi></msub><mo>≥</mo><mi>k</mi><mtext>.</mtext></mrow></math></p>
+                        <p>בששת השלבים <span class="keep"><math><mrow><mi>θ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> <math><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>0.9</mn></mrow></math> <span class="keep">ו-<math><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0.1</mn></mrow></math>,</span> ויש 400 צעדים.</p>
+                        <p>הכללים האלה מתייחסים לכל הצופים באותו אופן, וכך גם לכל העוקבים. לכן, לכל ערך של <span class="keep"><math><mi>Y</mi></math>,</span> הזוג <math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> הוא שרשרת מרקוב בפני עצמו, כאשר <math><mi>W</mi></math> הוא מספר הצופים העומדים <span class="keep">ו-<math><mi>F</mi></math></span> הוא מספר העוקבים העומדים. יש לה רק <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> מצבים. בשלב 3 אלה 72 מצבים, במקום <math><mrow><msup><mn>2</mn><mn>20</mn></msup><mo>=</mo><mn>1,048,576</mn></mrow></math> המצבים של הקהל כולו. הדף מסכם את המעברים של השרשרת הזאת צעד אחר צעד. כך מתקבלת ההסתברות <math><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math> <span class="keep">ש-<math><mi>z</mi></math></span> אנשים עומדים כאשר <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow></math>,</span> בלי שום סימולציה. כלל בייס נותן אז את ההסתברות לאוטובוס:</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <h3>המשחק בקטגוריית מרקוב</h3>
+                        <p>הקבוצות הסופיות והמטריצות הסטוכסטיות יוצרות את <a href="https://ncatlab.org/nlab/show/FinStoch" rel="noreferrer">FinStoch</a>, דוגמה ל<a href="https://ncatlab.org/nlab/show/Markov+category" rel="noreferrer">קטגוריית מרקוב</a> (Markov category). בסימון של nLab, תהי <math><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> הקבוצה של האוטובוס <span class="keep">ו-<math><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><mi>n</mi><mo stretchy="false">}</mo></mrow></math></span> הקבוצה של מספר העומדים.</p>
+                        <ul>
+                        <li>שכיחות האוטובוס בתחנה היא מצב (state) <span class="keep"><math><mrow><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi></mrow></math>,</span> כאשר <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span></li>
+                        <li>הקהל הוא מורפיזם <span class="keep"><math><mrow><mi>f</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow></math>.</span></li>
+                        <li>דרך הניחוש שלך היא מורפיזם <span class="keep"><math><mrow><mi>g</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math>.</span> אם התשובה לאותו מספר היא תמיד אותה תשובה, המורפיזם דטרמיניסטי: <span class="keep"><math><mrow><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>g</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>⊗</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>C</mi></msub></mrow></math>.</span></li>
+                        </ul>
+                        <p>בטווח הארוך, מטריצת הבלבול שלך, מחולקת במספר הסיבובים, מתקרבת למצב המשותף (joint state)</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><msub><mi>id</mi><mi>B</mi></msub><mo>⊗</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi><mo>⊗</mo><mi>B</mi><mtext>.</mtext></mrow></math></p>
+                        <svg class="diagram" viewBox="0 0 300 330" width="225" role="img" aria-label="דיאגרמת מיתרים: המצב p נכנס להעתקה. החוט השמאלי עולה אל B. החוט הימני עובר דרך f אל C ודרך g אל B." focusable="false">
+                                                    <path class="diagram-wire" d="M150 282V246M150 246C90 246 80 214 80 190V22M150 246C210 246 220 214 220 190V22"/>
+                                                    <circle class="diagram-dot" cx="150" cy="246" r="7"/>
+                                                    <path class="diagram-box" d="M112 282H188L150 322z"/>
+                                                    <rect class="diagram-box" x="190" y="142" width="60" height="40"/>
+                                                    <rect class="diagram-box" x="190" y="62" width="60" height="40"/>
+                                                    <g class="diagram-text"><text x="150" y="301">p</text><text x="220" y="168">f</text><text x="220" y="88">g</text></g>
+                                                    <g class="diagram-text is-small"><text x="168" y="270">B</text><text x="62" y="120">B</text><text x="238" y="128">C</text><text x="238" y="40">B</text></g>
+                                                </svg>
+                        <p>קוראים את הדיאגרמה מלמטה למעלה. האוטובוס מועתק. עותק אחד עולה ישר למעלה, והוא האמת. העותק השני עובר דרך הקהל ואחר כך דרכך, ויוצא כניחוש שלך. הערך עבור האמת <math><mi>y</mi></math> והניחוש <math><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover></math> הוא <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><msub><mo>∑</mo><mi>z</mi></msub><mi>g</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math>.</span></p>
+                        <p>ההסתברות לאוטובוס שרואים אחרי כל ניחוש היא <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</span> כאן <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math> הוא <a href="https://ncatlab.org/nlab/show/Bayesian+inversion" rel="noreferrer">ההופכי הבייסיאני</a> (Bayesian inverse) של הקהל ביחס <span class="keep">ל-<math><mi>p</mi></math>.</span> הוא נתון על ידי</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>q</mi><mo>=</mo><mi>f</mi><mo>∘</mo><mi>p</mi><mtext>.</mtext></mrow></math></p>
+                        <p>הניחוש הטוב ביותר עבור <math><mi>z</mi></math> הוא <span class="keep">ה-<math><mi>y</mi></math></span> שעבורו <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math> גדול יותר.</p>
+                        <p>בשלב 6 רואים יותר, כלומר את הזוג <span class="keep"><math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math>.</span> תהי <math><mi>D</mi></math> קבוצת הזוגות האלה, ויהי <math><mrow><mi>h</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>D</mi></mrow></math> הקהל כפי שרואים אותו שם. חיבור שני המספרים הוא מורפיזם דטרמיניסטי <span class="keep"><math><mrow><mi>s</mi><mo>:</mo><mi>D</mi><mo>→</mo><mi>C</mi></mrow></math>,</span> ומתקיים <span class="keep"><math><mrow><mi>f</mi><mo>=</mo><mi>s</mi><mo>∘</mo><mi>h</mi></mrow></math>.</span> לכן כל דרך <math><mi>g</mi></math> לנחש לפי המספר היא גם דרך לנחש לפי הזוג, כי <span class="keep"><math><mrow><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∘</mo><mi>h</mi></mrow></math>.</span> הידיעה מיהם הצופים יכולה אפוא רק לעזור. הניחוש הטוב ביותר נכון עכשיו ב-97.5% מהסיבובים במקום ב-84.4%.</p>
+                        <h3>מי תלוי במי</h3>
+                        <p>נכתוב <math><mrow><mi>u</mi><mo>≺</mo><mi>v</mi></mrow></math> אם <math><mi>v</mi></math> נקבע במבט אל <span class="keep"><math><mi>u</mi></math>.</span> זהו יחס על הקבוצה <span class="keep"><math><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><mi>Y</mi><mo>,</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false">}</mo></mrow></math>:</span> מתקיים <math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> לכל צופה <span class="keep"><math><mi>i</mi></math>,</span> <math><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> לכל עוקב <math><mi>i</mi></math> ולכל אדם אחר <span class="keep"><math><mi>j</mi></math>,</span> <span class="keep">ו-<math><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≺</mo><mi>Z</mi></mrow></math></span> לכל אדם <span class="keep"><math><mi>i</mi></math>.</span></p>
+                        <p>תת-קבוצה <math><mi>A</mi></math> של <math><mi>S</mi></math> היא <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-אינדוקטיבית</span> אם היא מכילה כל <math><mi>x</mi></math> שעבורו היא מכילה את כל <span class="keep">ה-<math><mrow><mi>t</mi><mo>≺</mo><mi>x</mi></mrow></math>.</span> היחס <a href="https://ncatlab.org/nlab/show/well-founded+relation" rel="noreferrer">מבוסס היטב</a> (well-founded) אם תת-הקבוצה היחידה של <math><mi>S</mi></math> שהיא <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-אינדוקטיבית</span> היא <math><mi>S</mi></math> עצמה. במתמטיקה הקלאסית פירוש הדבר שאין ירידה אינסופית <span class="keep"><math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>.</span></p>
+                        <svg class="diagram" viewBox="0 0 520 262" width="416" role="img" aria-label="שני גרפים. משמאל, חצים יוצאים מ-Y אל שני צופים ומהם אל Z. מימין, שני עוקבים מצביעים זה על זה במעגל וגם על Z, ואף חץ אינו יוצא מ-Y." focusable="false">
+                                                    <path class="diagram-wire" d="M105.4 204.5Q87.5 178.0 75.7 160.6"/><path class="diagram-head" d="M70.1 152.4L71.2 163.7L80.3 157.6z"/><path class="diagram-wire" d="M134.6 204.5Q152.5 178.0 164.3 160.6"/><path class="diagram-head" d="M169.9 152.4L159.7 157.6L168.8 163.7z"/><path class="diagram-wire" d="M69.6 108.5Q87.5 82.0 99.3 64.6"/><path class="diagram-head" d="M104.9 56.4L94.7 61.6L103.8 67.7z"/><path class="diagram-wire" d="M170.4 108.5Q152.5 82.0 140.7 64.6"/><path class="diagram-head" d="M135.1 56.4L136.2 67.7L145.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="120" cy="226" r="25"/><g class="diagram-text"><text x="120" y="232">Y</text></g><circle class="diagram-node " cx="55" cy="130" r="25"/><g class="diagram-text"><text x="55" y="136">X<tspan class="diagram-index" dy="5">1</tspan></text></g><circle class="diagram-node " cx="185" cy="130" r="25"/><g class="diagram-text"><text x="185" y="136">X<tspan class="diagram-index" dy="5">2</tspan></text></g><circle class="diagram-node " cx="120" cy="34" r="25"/><g class="diagram-text"><text x="120" y="40">Z</text></g>
+                                                    <g class="is-circle"><path class="diagram-wire" d="M358.0 142.1Q400.0 164.0 432.2 147.1"/><path class="diagram-head" d="M441.1 142.5L429.7 142.3L434.8 152.0z"/><path class="diagram-wire" d="M442.0 117.9Q400.0 96.0 367.8 112.9"/><path class="diagram-head" d="M358.9 117.5L370.3 117.7L365.2 108.0z"/></g><path class="diagram-wire" d="M349.6 108.5Q367.5 82.0 379.3 64.6"/><path class="diagram-head" d="M384.9 56.4L374.7 61.6L383.8 67.7z"/><path class="diagram-wire" d="M450.4 108.5Q432.5 82.0 420.7 64.6"/><path class="diagram-head" d="M415.1 56.4L416.2 67.7L425.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="400" cy="226" r="25"/><g class="diagram-text"><text x="400" y="232">Y</text></g><circle class="diagram-node " cx="335" cy="130" r="25"/><g class="diagram-text"><text x="335" y="136">X<tspan class="diagram-index" dy="5">a</tspan></text></g><circle class="diagram-node " cx="465" cy="130" r="25"/><g class="diagram-text"><text x="465" y="136">X<tspan class="diagram-index" dy="5">b</tspan></text></g><circle class="diagram-node " cx="400" cy="34" r="25"/><g class="diagram-text"><text x="400" y="40">Z</text></g>
+                                                </svg>
+                        <ul>
+                        <li>משמאל כולם צופים. היחס מבוסס היטב: כל ירידה מסתיימת באוטובוס, כמו <span class="keep"><math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mn>1</mn></msub><mo>≺</mo><mi>Z</mi></mrow></math>.</span></li>
+                        <li>מימין יש שני עוקבים <math><mi>a</mi></math> <span class="keep">ו-<math><mi>b</mi></math>.</span> היחס אינו מבוסס היטב: הירידה <math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></math> הולכת סחור סחור ולעולם אינה מגיעה לאוטובוס.</li>
+                        </ul>
+                        <p>לכן <math><mo lspace="0" rspace="0">≺</mo></math> מבוסס היטב בדיוק כאשר יש לכל היותר עוקב אחד. אז כל אחד היה יכול להחליט פעם אחת בלבד, לפי הסדר: תחילה הצופים ואחריהם העוקב. דיאגרמת מיתרים (string diagram), הנקראת מלמטה למעלה, מראה את הסדר הזה. לשני עוקבים אין סדר כזה, כי כל אחד מהם מחכה לאחר, והדיאגרמה הייתה זקוקה ללולאה. לולאות הן מבנה נוסף, שיש ל<a href="https://ncatlab.org/nlab/show/traced+monoidal+category" rel="noreferrer">קטגוריה מונואידלית עם עקבה</a> (traced monoidal category) ושלא חייב להיות לקטגוריית מרקוב.</p>
+                        <p>המשחק אינו זקוק ללולאה, כי הוא פורש את המעגל לאורך הזמן. מה שהקהל עושה בצעד אחד תלוי רק באוטובוס ובקהל של הצעד הקודם. לכן <math><mi>f</mi></math> הוא הרכבה של מטריצות סטוכסטיות: אחת לכל צעד, ואחת אחרונה שסופרת את העומדים.</p>
+                        <p>שתי הערות. ראשית, “מבוסס היטב” אומר איך נוצר הקהל, ולא עד כמה הוא מנבא היטב. בשלב 2 היחס אינו מבוסס היטב, ובכל זאת הניחוש הטוב ביותר כמעט לעולם אינו שגוי. שנית, אזעקת שווא חיה בתוך המעגל: אחרי שהתחילה, העוקבים אינם זקוקים לאיש אחר כדי לקיים אותה. לכן שלב 6 עוזר. על האוטובוס והצופים לבדם, <math><mo lspace="0" rspace="0">≺</mo></math> מבוסס היטב.</p>
+                        <h3>לקריאה נוספת</h3>
+                        <ul class="reading">
+                        <li><span lang="en" dir="ltr">Tobias Fritz, <a href="https://arxiv.org/abs/1908.07021" rel="noreferrer">“A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics”</a>, <i>Advances in Mathematics</i> 370 (2020), 107239.</span></li>
+                        <li><span lang="en" dir="ltr">Kenta Cho and Bart Jacobs, <a href="https://arxiv.org/abs/1709.00322" rel="noreferrer">“Disintegration and Bayesian inversion via string diagrams”</a>, <i>Mathematical Structures in Computer Science</i> 29 (2019), 938–971.</span></li>
+                        <li><span lang="en" dir="ltr">Abhijit V. Banerjee, <a href="https://doi.org/10.2307/2118364" rel="noreferrer">“A Simple Model of Herd Behavior”</a>, <i>The Quarterly Journal of Economics</i> 107 (1992), 797–817.</span></li>
+                        <li><span lang="en" dir="ltr">Sushil Bikhchandani, David Hirshleifer and Ivo Welch, <a href="https://doi.org/10.1086/261849" rel="noreferrer">“A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades”</a>, <i>Journal of Political Economy</i> 100 (1992), 992–1026.</span></li>
+                        <li><span lang="en" dir="ltr">Mark Granovetter, <a href="https://doi.org/10.1086/226707" rel="noreferrer">“Threshold Models of Collective Behavior”</a>, <i>American Journal of Sociology</i> 83 (1978), 1420–1443.</span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="ניווט במשחק">
+                    <a href="../../?lang=he">חזרה לעמוד הבית &larr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>מאוחסן ב-</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">ייעוץ סטטיסטי בפרילנס: תכנון וניתוח של ניסויים ושל מחקרים תצפיתיים.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=he#contact">יצירת קשר</a></li>
+                <li><a href="../../terms/index.he.html">תנאי שימוש</a></li>
+                <li><a href="#top">חזרה לראש העמוד &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=012f830470" defer></script>
+    <script src="engine.js?v=012181996e" defer></script>
+    <script src="scene.js?v=786d62f0d1" defer></script>
+    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=962b70d78e"></script>
+</body>
+</html>

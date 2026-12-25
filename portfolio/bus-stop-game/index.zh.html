@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>公交站游戏 | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="来玩公交站游戏：围挡遮住了马路，人群是您判断公交车在不在的唯一线索。附有您猜测的混淆矩阵、精确概率、由您设定的人群，以及马尔可夫范畴中的理论。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="公交站游戏 | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="围挡遮住了马路。请根据车站里坐着和站着的人，猜猜公交车在不在。">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. 自由职业统计咨询：试验与观察性研究的设计和分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="公交站游戏 | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="围挡遮住了马路。请根据车站里坐着和站着的人，猜猜公交车在不在。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. 自由职业统计咨询：试验与观察性研究的设计和分析。">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=ad82acf9c9">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳至主要内容</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=zh" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="主导航">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=zh#services">服务</a></li>
+                        <li><a href="../../?lang=zh#experience">经历</a></li>
+                        <li><a href="../../?lang=zh#portfolio" aria-current="true">软件</a></li>
+                        <li><a href="../../?lang=zh#blog">博客</a></li>
+                        <li><a href="../../?lang=zh#publications">出版物</a></li>
+                        <li><a href="../../?lang=zh#contact">联系</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="网站设置">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">主题</label>
+                        <select id="theme-select">
+                            <option value="light">浅色</option>
+                            <option value="dark">深色</option>
+                            <option value="system" selected>跟随系统</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">语言</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="面包屑导航">
+                    <a href="../../?lang=zh">&larr; 返回首页</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        公交站游戏需要 JavaScript 来绘制车站并运行游戏。请启用 JavaScript，或返回<a href="../../?lang=zh">首页</a>。
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>公交站游戏</h1>
+                    <p class="article-meta">关于人群与偶然的猜测游戏</p>
+                    <p class="lead">
+                        围挡遮住了马路。您只能看到车站里谁坐着、谁站着。公交车在那里吗？
+                    </p>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" id="board" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">公交站</h2>
+
+                        <div class="game-status-bar">
+                            <p class="level-name" id="level-name"></p>
+                            <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                        </div>
+
+                        <ul class="crowd-key" role="list" aria-label="人群中有谁">
+                            <li><span data-person="is-watcher"></span> <span id="watchers-text"></span></li>
+                            <li><span data-person="is-follower"></span> <span id="followers-text"></span></li>
+                        </ul>
+
+                        <div class="scene-frame" id="scene-frame">
+                            <svg id="scene" class="scene" aria-hidden="true" focusable="false"></svg>
+                        </div>
+
+                        <div class="replay" id="replay" hidden>
+                            <button type="button" class="button-plain replay-play" id="replay-play"></button>
+                            <svg id="replay-chart" class="replay-chart" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                            <input type="range" id="replay-slider" min="0" max="1" step="1" value="0" aria-label="回放的步骤">
+                            <p class="replay-words"><strong id="replay-text"></strong> 粗线：所有站着的人。细线：其中的观察者。虚线：从这里往上，站着的人对一个跟随者来说已经足够。</p>
+                        </div>
+
+                        <div class="answer">
+                            <div class="answer-words">
+                                <p class="question" id="question" tabindex="-1"></p>
+                                <p class="remark" id="remark"></p>
+                                <dl class="round-facts" id="facts"></dl>
+                                <p class="lesson" id="lesson" hidden></p>
+                            </div>
+                            <div class="answer-buttons" id="guess-buttons">
+                                <button type="button" class="guess-button" id="guess-bus"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z"/></svg> 有公交车</button>
+                                <button type="button" class="guess-button" id="guess-none"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z" opacity="0.35"/><path class="strike" d="M3 29L29 3"/></svg> 没有公交车</button>
+                            </div>
+                            <div class="answer-buttons" id="next-buttons" hidden>
+                                <button type="button" class="button-plain button-strong" id="next-round"></button>
+                                <button type="button" class="button-plain" id="play-again" hidden>重玩本关</button>
+                                <button type="button" class="button-plain" id="show-replay">看看经过</button>
+                            </div>
+                        </div>
+
+                        <p class="board-help">使用键盘时，左方向键和右方向键分别选择左边和右边的按钮，Enter 键继续。</p>
+                        <div class="visually-hidden" id="announcer" role="status"></div>
+                    </section>
+
+                    <section class="guess-panel" aria-labelledby="tally-heading">
+                        <h2 id="tally-heading" class="panel-heading">您的猜测</h2>
+                        <table class="tally-table confusion">
+                            <caption id="tally-name"></caption>
+                            <thead>
+                                <tr><td rowspan="2"></td><th colspan="2" scope="colgroup">您猜的是</th></tr>
+                                <tr><th scope="col">有公交车</th><th scope="col">没有公交车</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">公交车在</th><td><span class="count" id="count-busBus">0</span> <span class="cell-name">真阳性</span></td><td class="is-wrong"><span class="count" id="count-busNone">0</span> <span class="cell-name">假阴性</span></td></tr>
+                                <tr><th scope="row">公交车不在</th><td class="is-wrong"><span class="count" id="count-noneBus">0</span> <span class="cell-name">假阳性</span></td><td><span class="count" id="count-noneNone">0</span> <span class="cell-name">真阴性</span></td></tr>
+                            </tbody>
+                        </table>
+                        <table class="tally-table rates">
+                            <thead>
+                                <tr><th scope="col">猜对的比例</th><th scope="col">您</th><th scope="col">最佳猜测</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">准确率 <span class="rate-meaning">所有回合</span></th><td id="rate-right">–</td><td class="best" id="best-right"></td></tr>
+                                <tr><th scope="row">灵敏度 <span class="rate-meaning">公交车在的回合</span></th><td id="rate-withBus">–</td><td class="best" id="best-withBus"></td></tr>
+                                <tr><th scope="row">特异度 <span class="rate-meaning">公交车不在的回合</span></th><td id="rate-without">–</td><td class="best" id="best-without"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="tally-actions"><button type="button" class="button-plain" id="reset-tally">清空表格</button></p>
+                    </section>
+
+                    <section class="crowd-panel" aria-labelledby="crowd-heading">
+                        <h2 id="crowd-heading" class="panel-heading">人群</h2>
+                        <div class="crowd-settings">
+                            <fieldset class="level-picker">
+                                <legend>关卡</legend>
+                                <div class="level-options" id="level-options">
+                                    <label class="level-option"><input type="radio" name="level" value="1" checked aria-label="1. 人人都看着马路"><span aria-hidden="true">1</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="2" aria-label="2. 一半人在看手机"><span aria-hidden="true">2</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="3" aria-label="3. 容易被带动"><span aria-hidden="true">3</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="4" aria-label="4. 很难带动"><span aria-hidden="true">4</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="5" aria-label="5. 没有人看马路"><span aria-hidden="true">5</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="6" aria-label="6. 看得出谁在看马路"><span aria-hidden="true">6</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="7" aria-label="7. 您自己的人群"><span aria-hidden="true">7</span></label>
+                                </div>
+                            </fieldset>
+                            <p class="crowd-note">移动一个滑块，就有了您自己的人群：第 7 关。每一种人群都有自己的猜测表。</p>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="people">车站里的人数 <span class="symbol"><var>n</var></span></label>
+                                    <span class="slider-value" id="people-value"></span>
+                                </div>
+                                <input type="range" id="people" min="10" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="watchers">观察者 <span class="symbol"><var>m</var></span></label>
+                                    <span class="slider-value" id="watchers-value"></span>
+                                </div>
+                                <input type="range" id="watchers" min="0" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="enough">对跟随者足够的人数 <span class="symbol"><var>k</var></span></label>
+                                    <span class="slider-value" id="enough-value"></span>
+                                </div>
+                                <input type="range" id="enough" min="1" max="39" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="looks">您到达前每人看几次</label>
+                                    <span class="slider-value" id="looks-value"></span>
+                                </div>
+                                <input type="range" id="looks" min="1" max="100" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="high">有理由时站着 <span class="symbol"><var>p</var><sub>1</sub></span></label>
+                                    <span class="slider-value" id="high-value"></span>
+                                </div>
+                                <input type="range" id="high" min="0.5" max="1" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="low">没有理由时站着 <span class="symbol"><var>p</var><sub>0</sub></span></label>
+                                    <span class="slider-value" id="low-value"></span>
+                                </div>
+                                <input type="range" id="low" min="0" max="0.5" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="prior">公交车在的频率 <span class="symbol"><var>θ</var></span></label>
+                                    <span class="slider-value" id="prior-value"></span>
+                                </div>
+                                <input type="range" id="prior" min="0.1" max="0.9" step="0.05">
+                            </div>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="marked">
+                                <span>在我猜测之前显示谁是观察者</span>
+                            </label>
+                        </div>
+                        <div class="chances">
+                            <h3 class="chances-heading" id="chances-heading"></h3>
+                            <div class="chances-figure">
+                                <p class="chances-side">公交车在</p>
+                                <svg id="chances-chart" class="chances-chart" preserveAspectRatio="none" role="img" aria-labelledby="chances-heading" aria-describedby="chances-text" focusable="false"></svg>
+                                <p class="chances-side">公交车不在</p>
+                                <div class="chances-ticks" id="chances-ticks" aria-hidden="true"></div>
+                            </div>
+                            <p class="chances-text" id="chances-text"></p>
+                        </div>
+                    </section>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">规则</h2>
+                        <span class="section-summary">人们做什么，您看到什么，您的猜测怎样计数</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>一个回合</h3>
+                        <p>首先，由偶然决定公交车在不在。在六个关卡中，公交车在的概率都是 50%。然后人们坐下，其中一些人又站起来。在这之后您才到达。您看到谁坐在候车亭里，谁站在人行道上，但围挡遮住了马路。请猜猜公交车在不在。</p>
+                        <h3>人们</h3>
+                        <ul>
+                        <li><strong>观察者</strong>看得到马路。公交车就是他们站着的理由。</li>
+                        <li><strong>跟随者</strong>看着手机。如果有足够多的其他人站着，他们就有理由站着。多少人才算足够，取决于关卡。</li>
+                        <li>没有人是完美的。有理由的人，10 次中有 9 次站着。没有理由的人，10 次中仍有 1 次站着。</li>
+                        </ul>
+                        <p>一开始，所有人都坐着。然后，一次又一次，随机选出的一个人抬起头，重新决定是站还是坐。到您到达时，每个人平均已经这样做了 20 次。</p>
+                        <h3>您猜测之后</h3>
+                        <p>围挡倒下，您会看到谁是谁。实心的人形是观察者。拿着手机的空心人形是跟随者。按钮“看看经过”为您展示人群从第一步到最后一步的变化。</p>
+                        <p>您还会得到在您所见情形下公交车在的精确概率。如果这个概率高于 50%，<strong>最佳猜测</strong>就是“有公交车”；如果低于 50%，就是“没有公交车”。最佳猜测仍然可能是错的，另一个猜测也可能是对的。这就是运气。因此，每一关结束时有两个结果：您猜对了几次，以及您选了几次最佳猜测。</p>
+                        <h3>您的猜测表</h3>
+                        <p>这张表是一个<strong>混淆矩阵</strong>。行表示实际情况，列表示您的猜测。由它可以得出三个数。</p>
+                        <ul>
+                        <li><strong>准确率</strong>是您猜对的回合在所有回合中所占的比例。</li>
+                        <li><strong>灵敏度</strong>是在公交车在的回合中，您猜“有公交车”的比例。</li>
+                        <li><strong>特异度</strong>是在公交车不在的回合中，您猜“没有公交车”的比例。</li>
+                        </ul>
+                        <p>在您的数字旁边，是总是选择最佳猜测的人的数字。它们是精确的平均值，所以不受运气影响。您的表格只留在这个页面上，直到您关闭或重新加载它。</p>
+                        <h3>您自己的人群</h3>
+                        <p>在“人群”下移动一个滑块，您就会面对自己设定的人群。滑块旁边的图表显示每一种站立人数的精确概率，包括公交车在和公交车不在两种情况。现在站着的人数标在柱形的下方。</p>
+                    </div>
+                </details>
+
+                <details id="crowds" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">人群为什么会出错</h2>
+                        <span class="section-summary">模仿、误报与沉默，以及每一关的精确数字</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <p>人群让我们信服，是因为它人多。但是，关于马路，跟随者并不知道任何别人不知道的事。重要的是有多少人亲自看过。</p>
+                        <h3>模仿看起来就像观察</h3>
+                        <p>在第 2 关，十个人看得到马路，另外十个人模仿他们。这个人群看起来和第 1 关的一模一样，而在第 1 关，二十个人都看得到马路：对于每一种站立人数，两关的概率相差不到 0.001 个百分点。无论怎样数人，都无法告诉您有多少人真正看过。您必须知道人群是怎样形成的。</p>
+                        <h3>误报</h3>
+                        <p>在第 3 关，只有三个人看得到马路，而对一个跟随者来说，另外五个人站着就足够了。即使没有公交车，迟早也会有五个人同时因失误而站着。这时跟随者就有了站着的理由，并且互相维持着站立。在公交车不在的回合中，有 73.4% 在您到达时有超过一半的人站着。</p>
+                        <h3>沉默</h3>
+                        <p>在第 4 关，一个跟随者需要另外十二个人站着。三个观察者做不到这一点，所以即使公交车在，跟随者也一直坐着。无论公交车在不在，每 1,000 个回合中，有超过一半的人站着的回合不到 1 个。</p>
+                        <h3>无从知道</h3>
+                        <p>在第 5 关，没有人看得到马路。无论公交车在不在，都有 35.7% 的回合有超过一半的人站着。这个人群看起来并不比别的人群更没把握，但它没有说出任何关于公交车的事。</p>
+                        <h3>猜对的频率</h3>
+                        <p>相信每一个人群的人，只要有超过一半的人站着，就说“有公交车”。下表把这条规则与最佳猜测作比较。所有数字都是精确计算出来的，方法见<a href="#theory">理论</a>。</p>
+                        <div class="table-wrap">
+                        <table class="data-table level-table">
+                        <thead><tr><th scope="col">关卡</th><th scope="col">观察者</th><th scope="col">对跟随者足够的人数</th><th scope="col">相信每一个人群</th><th scope="col">最佳猜测</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">1</th><td>20</td><td>没有跟随者</td><td>超过 99.9%</td><td><strong>超过 99.9%</strong></td></tr>
+                        <tr><th scope="row">2</th><td>10</td><td>10</td><td>超过 99.9%</td><td><strong>超过 99.9%</strong></td></tr>
+                        <tr><th scope="row">3</th><td>3</td><td>5</td><td>63.3%</td><td><strong>84.4%</strong></td></tr>
+                        <tr><th scope="row">4</th><td>3</td><td>12</td><td>50.0%</td><td><strong>81.1%</strong></td></tr>
+                        <tr><th scope="row">5</th><td>0</td><td>6</td><td>50.0%</td><td><strong>50.0%</strong></td></tr>
+                        <tr><th scope="row">6，标出观察者</th><td>3</td><td>5</td><td>63.3%</td><td><strong>97.5%</strong></td></tr>
+                        </tbody>
+                        </table>
+                        </div>
+                        <h3>什么会有帮助</h3>
+                        <p>第 6 关的人群与第 3 关相同，但您能看到谁是观察者。如果您按照三个观察者中的多数来猜，并忽略其他所有人，就会在 97.2% 的回合中猜对。跟随者几乎没有增加什么：把他们也算进来，最佳猜测在 97.5% 的回合中是对的。</p>
+                        <p>这不只是公交车的事。评论、预测和问卷的回答，都可能互为翻版。如果人们在给出自己的回答之前听到了别人的回答，那么一百个回答并不是一百次观察。好的研究会把回答彼此隔开，或者记录谁能听到谁。</p>
+                        <h3>三个实验</h3>
+                        <p>每次都先选择第 3 关，然后移动一个滑块。</p>
+                        <ul>
+                        <li><strong>“车站里的人数”从 20 到 40。</strong>人群变成原来的两倍，但最佳猜测变差了。它在 73.7% 的回合中是对的，而不是 84.4%。</li>
+                        <li><strong>“对跟随者足够的人数”从 5 到 8。</strong>误报变得少见：在公交车不在的回合中，有超过一半的人站着的占 1.9%，而不是 73.4%。但现在人群常常错过公交车。在公交车在的回合中，有超过一半的人站着的占 45.2%，而不是几乎全部。</li>
+                        <li><strong>“没有理由时站着”从 10% 到 0%。</strong>没有失误，就没有误报。凡是站着的人都看到了公交车，最佳猜测在每 1,000 个回合中有超过 999 个是对的。</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="theory" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">理论</h2>
+                        <span class="section-summary">精确概率、马尔可夫范畴与良基关系</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>精确概率</h3>
+                        <p>设 <math><mi>Y</mi></math> 在公交车在时为 1，不在时为 0，并且 <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>。</span>共有 <math><mi>n</mi></math> 个人，其中 <math><mi>m</mi></math> 个是观察者。设 <math><msub><mi>X</mi><mi>i</mi></msub></math> 在第 <math><mi>i</mi></math> 个人站着时为 1，否则为 0。您看到的是数 <span class="keep"><math><mrow><mi>Z</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo lspace="0" rspace="0">⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></math>。</span>一开始，每个 <math><msub><mi>X</mi><mi>i</mi></msub></math> 都是 0。在每一步，随机选出的一个人 <math><mi>i</mi></math> 得到一个新的值 <span class="keep"><math><msub><mi>X</mi><mi>i</mi></msub></math>。</span>如果这个人有理由站着，它为 1 的概率是 <span class="keep"><math><msub><mi>p</mi><mn>1</mn></msub></math>；</span>如果没有理由，则是 <span class="keep"><math><msub><mi>p</mi><mn>0</mn></msub></math>。</span>对观察者来说，理由是 <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mn>1</mn></mrow></math>。</span>对跟随者来说，理由是</p>
+                        <p class="formula"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>X</mi><mi>j</mi></msub><mo>≥</mo><mi>k</mi><mtext>.</mtext></mrow></math></p>
+                        <p>在六个关卡中，<span class="keep"><math><mrow><mi>θ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>，</span><span class="keep"><math><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>0.9</mn></mrow></math>，</span><span class="keep"><math><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0.1</mn></mrow></math>，</span>共有 400 步。</p>
+                        <p>这些规则对所有观察者一视同仁，对所有跟随者也一视同仁。因此，对于 <math><mi>Y</mi></math> 的每一个值，数对 <math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> 本身就是一条马尔可夫链，其中 <math><mi>W</mi></math> 是站着的观察者人数，<math><mi>F</mi></math> 是站着的跟随者人数。它只有 <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> 个状态。在第 3 关有 72 个，而不是整个人群的 <math><mrow><msup><mn>2</mn><mn>20</mn></msup><mo>=</mo><mn>1,048,576</mn></mrow></math> 个状态。本页面把这条链的转移一步一步累加起来。这样，不用任何模拟，就得到了 <span class="keep"><math><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math>，</span>即有 <math><mi>z</mi></math> 个人站着的概率，条件是 <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow></math>。</span>然后，贝叶斯法则给出公交车在的概率：</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <h3>马尔可夫范畴中的游戏</h3>
+                        <p>有限集和随机矩阵（stochastic matrices）构成 <a href="https://ncatlab.org/nlab/show/FinStoch" rel="noreferrer">FinStoch</a>，它是<a href="https://ncatlab.org/nlab/show/Markov+category" rel="noreferrer">马尔可夫范畴</a>（Markov category）的一个例子。采用 nLab 的记号，设 <math><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> 表示公交车在不在，<math><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><mi>n</mi><mo stretchy="false">}</mo></mrow></math> 表示站着的人数。</p>
+                        <ul>
+                        <li>公交车在的频率是一个态（state）<span class="keep"><math><mrow><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi></mrow></math>，</span>其中 <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>。</span></li>
+                        <li>人群是一个态射 <span class="keep"><math><mrow><mi>f</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow></math>。</span></li>
+                        <li>您的猜测方式是一个态射 <span class="keep"><math><mrow><mi>g</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math>。</span>如果您对同一个数总是给出同一个回答，它就是确定性的（deterministic）：<span class="keep"><math><mrow><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>g</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>⊗</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>C</mi></msub></mrow></math>。</span></li>
+                        </ul>
+                        <p>长期来看，您的混淆矩阵除以回合数以后，趋近于联合态（joint state）</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><msub><mi>id</mi><mi>B</mi></msub><mo>⊗</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi><mo>⊗</mo><mi>B</mi><mtext>.</mtext></mrow></math></p>
+                        <svg class="diagram" viewBox="0 0 300 330" width="225" role="img" aria-label="弦图：态 p 进入一个复制。左边的线向上到达 B。右边的线经过 f 到达 C，再经过 g 到达 B。" focusable="false">
+                                                    <path class="diagram-wire" d="M150 282V246M150 246C90 246 80 214 80 190V22M150 246C210 246 220 214 220 190V22"/>
+                                                    <circle class="diagram-dot" cx="150" cy="246" r="7"/>
+                                                    <path class="diagram-box" d="M112 282H188L150 322z"/>
+                                                    <rect class="diagram-box" x="190" y="142" width="60" height="40"/>
+                                                    <rect class="diagram-box" x="190" y="62" width="60" height="40"/>
+                                                    <g class="diagram-text"><text x="150" y="301">p</text><text x="220" y="168">f</text><text x="220" y="88">g</text></g>
+                                                    <g class="diagram-text is-small"><text x="168" y="270">B</text><text x="62" y="120">B</text><text x="238" y="128">C</text><text x="238" y="40">B</text></g>
+                                                </svg>
+                        <p>请从下往上读这幅图。公交车被复制。一份副本径直向上，它就是真相。另一份先经过人群，再经过您，最后作为您的猜测出来。对应于真相 <math><mi>y</mi></math> 和猜测 <math><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover></math> 的那一项是 <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><msub><mo>∑</mo><mi>z</mi></msub><mi>g</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math>。</span></p>
+                        <p>您在每次猜测之后看到的公交车在的概率是 <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>。</span>这里的 <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math> 是人群的<a href="https://ncatlab.org/nlab/show/Bayesian+inversion" rel="noreferrer">贝叶斯逆</a>（Bayesian inverse），相对于 <math><mi>p</mi></math> 而言。它由下式给出：</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>q</mi><mo>=</mo><mi>f</mi><mo>∘</mo><mi>p</mi><mtext>.</mtext></mrow></math></p>
+                        <p>对于 <span class="keep"><math><mi>z</mi></math>，</span>最佳猜测是使 <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math> 较大的那个 <span class="keep"><math><mi>y</mi></math>。</span></p>
+                        <p>在第 6 关您看到的更多，也就是数对 <span class="keep"><math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math>。</span>设 <math><mi>D</mi></math> 是这些数对的集合，<math><mrow><mi>h</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>D</mi></mrow></math> 是您在那里看到的人群。把两个数相加是一个确定性态射 <span class="keep"><math><mrow><mi>s</mi><mo>:</mo><mi>D</mi><mo>→</mo><mi>C</mi></mrow></math>，</span>并且 <span class="keep"><math><mrow><mi>f</mi><mo>=</mo><mi>s</mi><mo>∘</mo><mi>h</mi></mrow></math>。</span>所以，根据人数来猜的每一种方式 <span class="keep"><math><mi>g</mi></math>，</span>也是根据数对来猜的一种方式，因为 <span class="keep"><math><mrow><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∘</mo><mi>h</mi></mrow></math>。</span>因此，知道谁是观察者只会有帮助。现在最佳猜测在 97.5% 的回合中是对的，而不是 84.4%。</p>
+                        <h3>谁依赖谁</h3>
+                        <p>如果决定 <math><mi>v</mi></math> 时要看 <span class="keep"><math><mi>u</mi></math>，</span>就写作 <span class="keep"><math><mrow><mi>u</mi><mo>≺</mo><mi>v</mi></mrow></math>。</span>这是集合 <math><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><mi>Y</mi><mo>,</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false">}</mo></mrow></math> 上的一个关系：对每个观察者 <math><mi>i</mi></math> 有 <span class="keep"><math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math>，</span>对每个跟随者 <math><mi>i</mi></math> 和每个其他人 <math><mi>j</mi></math> 有 <span class="keep"><math><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math>，</span>对每个人 <math><mi>i</mi></math> 有 <span class="keep"><math><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≺</mo><mi>Z</mi></mrow></math>。</span></p>
+                        <p><math><mi>S</mi></math> 的子集 <math><mi>A</mi></math> 称为 <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-归纳的，是指每当它包含所有的</span> <math><mrow><mi>t</mi><mo>≺</mo><mi>x</mi></mrow></math> 时，它也包含 <span class="keep"><math><mi>x</mi></math>。</span>如果 <math><mi>S</mi></math> 唯一的 <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-归纳子集就是</span> <math><mi>S</mi></math> 本身，这个关系就称为<a href="https://ncatlab.org/nlab/show/well-founded+relation" rel="noreferrer">良基的</a>（well-founded）。在经典数学中，这意味着不存在无穷下降 <span class="keep"><math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>。</span></p>
+                        <svg class="diagram" viewBox="0 0 520 262" width="416" role="img" aria-label="两个图。左边，箭头从 Y 指向两个观察者，再从他们指向 Z。右边，两个跟随者互相指向对方，形成一个圆圈，也都指向 Z，没有箭头从 Y 出发。" focusable="false">
+                                                    <path class="diagram-wire" d="M105.4 204.5Q87.5 178.0 75.7 160.6"/><path class="diagram-head" d="M70.1 152.4L71.2 163.7L80.3 157.6z"/><path class="diagram-wire" d="M134.6 204.5Q152.5 178.0 164.3 160.6"/><path class="diagram-head" d="M169.9 152.4L159.7 157.6L168.8 163.7z"/><path class="diagram-wire" d="M69.6 108.5Q87.5 82.0 99.3 64.6"/><path class="diagram-head" d="M104.9 56.4L94.7 61.6L103.8 67.7z"/><path class="diagram-wire" d="M170.4 108.5Q152.5 82.0 140.7 64.6"/><path class="diagram-head" d="M135.1 56.4L136.2 67.7L145.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="120" cy="226" r="25"/><g class="diagram-text"><text x="120" y="232">Y</text></g><circle class="diagram-node " cx="55" cy="130" r="25"/><g class="diagram-text"><text x="55" y="136">X<tspan class="diagram-index" dy="5">1</tspan></text></g><circle class="diagram-node " cx="185" cy="130" r="25"/><g class="diagram-text"><text x="185" y="136">X<tspan class="diagram-index" dy="5">2</tspan></text></g><circle class="diagram-node " cx="120" cy="34" r="25"/><g class="diagram-text"><text x="120" y="40">Z</text></g>
+                                                    <g class="is-circle"><path class="diagram-wire" d="M358.0 142.1Q400.0 164.0 432.2 147.1"/><path class="diagram-head" d="M441.1 142.5L429.7 142.3L434.8 152.0z"/><path class="diagram-wire" d="M442.0 117.9Q400.0 96.0 367.8 112.9"/><path class="diagram-head" d="M358.9 117.5L370.3 117.7L365.2 108.0z"/></g><path class="diagram-wire" d="M349.6 108.5Q367.5 82.0 379.3 64.6"/><path class="diagram-head" d="M384.9 56.4L374.7 61.6L383.8 67.7z"/><path class="diagram-wire" d="M450.4 108.5Q432.5 82.0 420.7 64.6"/><path class="diagram-head" d="M415.1 56.4L416.2 67.7L425.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="400" cy="226" r="25"/><g class="diagram-text"><text x="400" y="232">Y</text></g><circle class="diagram-node " cx="335" cy="130" r="25"/><g class="diagram-text"><text x="335" y="136">X<tspan class="diagram-index" dy="5">a</tspan></text></g><circle class="diagram-node " cx="465" cy="130" r="25"/><g class="diagram-text"><text x="465" y="136">X<tspan class="diagram-index" dy="5">b</tspan></text></g><circle class="diagram-node " cx="400" cy="34" r="25"/><g class="diagram-text"><text x="400" y="40">Z</text></g>
+                                                </svg>
+                        <ul>
+                        <li>在左边，每个人都是观察者。这个关系是良基的：每一个下降都在公交车处结束，例如 <span class="keep"><math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mn>1</mn></msub><mo>≺</mo><mi>Z</mi></mrow></math>。</span></li>
+                        <li>在右边，有两个跟随者 <math><mi>a</mi></math> 和 <span class="keep"><math><mi>b</mi></math>。</span>这个关系不是良基的：下降 <math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></math> 一圈又一圈地转，永远到不了公交车。</li>
+                        </ul>
+                        <p>所以，<math><mo lspace="0" rspace="0">≺</mo></math> 是良基的，当且仅当至多有一个跟随者。这时，每个人都可以只决定一次，并且按顺序进行：先是观察者，然后是跟随者。从下往上读的弦图（string diagram）显示的就是这个顺序。两个跟随者没有这样的顺序，因为他们互相等待，图中就需要一个回路。回路是额外的结构，<a href="https://ncatlab.org/nlab/show/traced+monoidal+category" rel="noreferrer">迹幺半范畴</a>（traced monoidal category）具有这种结构，而马尔可夫范畴不一定具有。</p>
+                        <p>这个游戏不需要回路，因为它把圆圈沿着时间展开。人群在某一步做什么，只取决于公交车和前一步的人群。所以 <math><mi>f</mi></math> 是若干随机矩阵的复合：每一步一个，最后还有一个用来数站着的人。</p>
+                        <p>有两点说明。第一，“良基”说的是人群怎样形成，而不是它预测得有多好。在第 2 关，这个关系不是良基的，最佳猜测却几乎从不出错。第二，误报存在于圆圈之中：一旦开始，跟随者不需要任何别的人就能让它持续下去。这就是第 6 关有帮助的原因。仅就公交车和观察者而言，<math><mo lspace="0" rspace="0">≺</mo></math> 是良基的。</p>
+                        <h3>延伸阅读</h3>
+                        <ul class="reading">
+                        <li><span lang="en" dir="ltr">Tobias Fritz, <a href="https://arxiv.org/abs/1908.07021" rel="noreferrer">“A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics”</a>, <i>Advances in Mathematics</i> 370 (2020), 107239.</span></li>
+                        <li><span lang="en" dir="ltr">Kenta Cho and Bart Jacobs, <a href="https://arxiv.org/abs/1709.00322" rel="noreferrer">“Disintegration and Bayesian inversion via string diagrams”</a>, <i>Mathematical Structures in Computer Science</i> 29 (2019), 938–971.</span></li>
+                        <li><span lang="en" dir="ltr">Abhijit V. Banerjee, <a href="https://doi.org/10.2307/2118364" rel="noreferrer">“A Simple Model of Herd Behavior”</a>, <i>The Quarterly Journal of Economics</i> 107 (1992), 797–817.</span></li>
+                        <li><span lang="en" dir="ltr">Sushil Bikhchandani, David Hirshleifer and Ivo Welch, <a href="https://doi.org/10.1086/261849" rel="noreferrer">“A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades”</a>, <i>Journal of Political Economy</i> 100 (1992), 992–1026.</span></li>
+                        <li><span lang="en" dir="ltr">Mark Granovetter, <a href="https://doi.org/10.1086/226707" rel="noreferrer">“Threshold Models of Collective Behavior”</a>, <i>American Journal of Sociology</i> 83 (1978), 1420–1443.</span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="游戏导航">
+                    <a href="../../?lang=zh">返回首页 &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">自由职业统计咨询：试验与观察性研究的设计和分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=zh#contact">联系</a></li>
+                <li><a href="../../terms/index.zh.html">条款与条件</a></li>
+                <li><a href="#top">返回顶部 &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=012f830470" defer></script>
+    <script src="engine.js?v=012181996e" defer></script>
+    <script src="scene.js?v=786d62f0d1" defer></script>
+    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=962b70d78e"></script>
+</body>
+</html>

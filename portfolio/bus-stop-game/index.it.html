@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Il gioco della fermata dell'autobus | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Giochi a Il gioco della fermata dell'autobus: una palizzata nasconde la strada, e la folla è il Suo unico indizio. Con una matrice di confusione delle Sue risposte, probabilità esatte, folle su misura e la teoria nelle categorie di Markov.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Il gioco della fermata dell'autobus | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Una palizzata nasconde la strada. Indovini, dalle persone sedute e in piedi alla fermata, se l'autobus c'è.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Il gioco della fermata dell'autobus | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Una palizzata nasconde la strada. Indovini, dalle persone sedute e in piedi alla fermata, se l'autobus c'è.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=ad82acf9c9">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=it" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navigazione principale">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=it#services">Servizi</a></li>
+                        <li><a href="../../?lang=it#experience">Esperienza</a></li>
+                        <li><a href="../../?lang=it#portfolio" aria-current="true">Software</a></li>
+                        <li><a href="../../?lang=it#blog">Blog</a></li>
+                        <li><a href="../../?lang=it#publications">Pubblicazioni</a></li>
+                        <li><a href="../../?lang=it#contact">Contatti</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Impostazioni del sito">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select">
+                            <option value="light">Chiaro</option>
+                            <option value="dark">Scuro</option>
+                            <option value="system" selected>Sistema</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Lingua</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Percorso di navigazione">
+                    <a href="../../?lang=it">&larr; Torna alla home page</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        Il gioco della fermata dell'autobus richiede JavaScript per disegnare la fermata e far funzionare il gioco. Abiliti JavaScript oppure torni alla <a href="../../?lang=it">pagina iniziale</a>.
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>Il gioco della fermata dell'autobus</h1>
+                    <p class="article-meta">Gioco di previsione su folle e caso</p>
+                    <p class="lead">
+                        Una palizzata nasconde la strada. Si vede solo chi è seduto e chi è in piedi alla fermata. L'autobus c'è?
+                    </p>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" id="board" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">Fermata dell'autobus</h2>
+
+                        <div class="game-status-bar">
+                            <p class="level-name" id="level-name"></p>
+                            <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                        </div>
+
+                        <ul class="crowd-key" role="list" aria-label="Chi è nella folla">
+                            <li><span data-person="is-watcher"></span> <span id="watchers-text"></span></li>
+                            <li><span data-person="is-follower"></span> <span id="followers-text"></span></li>
+                        </ul>
+
+                        <div class="scene-frame" id="scene-frame">
+                            <svg id="scene" class="scene" aria-hidden="true" focusable="false"></svg>
+                        </div>
+
+                        <div class="replay" id="replay" hidden>
+                            <button type="button" class="button-plain replay-play" id="replay-play"></button>
+                            <svg id="replay-chart" class="replay-chart" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                            <input type="range" id="replay-slider" min="0" max="1" step="1" value="0" aria-label="Passo della ripetizione">
+                            <p class="replay-words"><strong id="replay-text"></strong> Linea spessa: tutte le persone in piedi. Linea sottile: gli osservatori tra loro. Linea tratteggiata: da qui in su ci sono abbastanza persone in piedi per un imitatore.</p>
+                        </div>
+
+                        <div class="answer">
+                            <div class="answer-words">
+                                <p class="question" id="question" tabindex="-1"></p>
+                                <p class="remark" id="remark"></p>
+                                <dl class="round-facts" id="facts"></dl>
+                                <p class="lesson" id="lesson" hidden></p>
+                            </div>
+                            <div class="answer-buttons" id="guess-buttons">
+                                <button type="button" class="guess-button" id="guess-bus"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z"/></svg> Autobus</button>
+                                <button type="button" class="guess-button" id="guess-none"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z" opacity="0.35"/><path class="strike" d="M3 29L29 3"/></svg> Niente autobus</button>
+                            </div>
+                            <div class="answer-buttons" id="next-buttons" hidden>
+                                <button type="button" class="button-plain button-strong" id="next-round"></button>
+                                <button type="button" class="button-plain" id="play-again" hidden>Rigioca questo livello</button>
+                                <button type="button" class="button-plain" id="show-replay">Com'è successo</button>
+                            </div>
+                        </div>
+
+                        <p class="board-help">Con la tastiera, le frecce sinistra e destra scelgono il pulsante a sinistra e quello a destra, e il tasto Invio fa proseguire.</p>
+                        <div class="visually-hidden" id="announcer" role="status"></div>
+                    </section>
+
+                    <section class="guess-panel" aria-labelledby="tally-heading">
+                        <h2 id="tally-heading" class="panel-heading">Le Sue risposte</h2>
+                        <table class="tally-table confusion">
+                            <caption id="tally-name"></caption>
+                            <thead>
+                                <tr><td rowspan="2"></td><th colspan="2" scope="colgroup">La Sua risposta</th></tr>
+                                <tr><th scope="col">Autobus</th><th scope="col">Niente autobus</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">L'autobus c'era</th><td><span class="count" id="count-busBus">0</span> <span class="cell-name">Veri positivi</span></td><td class="is-wrong"><span class="count" id="count-busNone">0</span> <span class="cell-name">Falsi negativi</span></td></tr>
+                                <tr><th scope="row">L'autobus non c'era</th><td class="is-wrong"><span class="count" id="count-noneBus">0</span> <span class="cell-name">Falsi positivi</span></td><td><span class="count" id="count-noneNone">0</span> <span class="cell-name">Veri negativi</span></td></tr>
+                            </tbody>
+                        </table>
+                        <table class="tally-table rates">
+                            <thead>
+                                <tr><th scope="col">Quota di successi</th><th scope="col">Lei</th><th scope="col">Risposta migliore</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Accuratezza <span class="rate-meaning">in tutti i turni</span></th><td id="rate-right">–</td><td class="best" id="best-right"></td></tr>
+                                <tr><th scope="row">Sensibilità <span class="rate-meaning">quando l'autobus c'era</span></th><td id="rate-withBus">–</td><td class="best" id="best-withBus"></td></tr>
+                                <tr><th scope="row">Specificità <span class="rate-meaning">quando l'autobus non c'era</span></th><td id="rate-without">–</td><td class="best" id="best-without"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="tally-actions"><button type="button" class="button-plain" id="reset-tally">Svuota la tabella</button></p>
+                    </section>
+
+                    <section class="crowd-panel" aria-labelledby="crowd-heading">
+                        <h2 id="crowd-heading" class="panel-heading">La folla</h2>
+                        <div class="crowd-settings">
+                            <fieldset class="level-picker">
+                                <legend>Livello</legend>
+                                <div class="level-options" id="level-options">
+                                    <label class="level-option"><input type="radio" name="level" value="1" checked aria-label="1. Tutti gli occhi sulla strada"><span aria-hidden="true">1</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="2" aria-label="2. Metà al telefono"><span aria-hidden="true">2</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="3" aria-label="3. Facili da trascinare"><span aria-hidden="true">3</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="4" aria-label="4. Difficili da smuovere"><span aria-hidden="true">4</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="5" aria-label="5. Nessuno guarda"><span aria-hidden="true">5</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="6" aria-label="6. Ora si vede chi guarda"><span aria-hidden="true">6</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="7" aria-label="7. Una folla tutta Sua"><span aria-hidden="true">7</span></label>
+                                </div>
+                            </fieldset>
+                            <p class="crowd-note">Sposti un cursore e avrà una folla tutta Sua: il livello 7. Ogni tipo di folla ha la propria tabella delle risposte.</p>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="people">Persone alla fermata <span class="symbol"><var>n</var></span></label>
+                                    <span class="slider-value" id="people-value"></span>
+                                </div>
+                                <input type="range" id="people" min="10" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="watchers">Osservatori <span class="symbol"><var>m</var></span></label>
+                                    <span class="slider-value" id="watchers-value"></span>
+                                </div>
+                                <input type="range" id="watchers" min="0" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="enough">Abbastanza per un imitatore <span class="symbol"><var>k</var></span></label>
+                                    <span class="slider-value" id="enough-value"></span>
+                                </div>
+                                <input type="range" id="enough" min="1" max="39" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="looks">Decisioni per persona prima del Suo arrivo</label>
+                                    <span class="slider-value" id="looks-value"></span>
+                                </div>
+                                <input type="range" id="looks" min="1" max="100" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="high">In piedi con un motivo <span class="symbol"><var>p</var><sub>1</sub></span></label>
+                                    <span class="slider-value" id="high-value"></span>
+                                </div>
+                                <input type="range" id="high" min="0.5" max="1" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="low">In piedi senza motivo <span class="symbol"><var>p</var><sub>0</sub></span></label>
+                                    <span class="slider-value" id="low-value"></span>
+                                </div>
+                                <input type="range" id="low" min="0" max="0.5" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="prior">Presenza dell'autobus <span class="symbol"><var>θ</var></span></label>
+                                    <span class="slider-value" id="prior-value"></span>
+                                </div>
+                                <input type="range" id="prior" min="0.1" max="0.9" step="0.05">
+                            </div>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="marked">
+                                <span>Mostra chi è un osservatore prima della mia risposta</span>
+                            </label>
+                        </div>
+                        <div class="chances">
+                            <h3 class="chances-heading" id="chances-heading"></h3>
+                            <div class="chances-figure">
+                                <p class="chances-side">Con l'autobus</p>
+                                <svg id="chances-chart" class="chances-chart" preserveAspectRatio="none" role="img" aria-labelledby="chances-heading" aria-describedby="chances-text" focusable="false"></svg>
+                                <p class="chances-side">Senza l'autobus</p>
+                                <div class="chances-ticks" id="chances-ticks" aria-hidden="true"></div>
+                            </div>
+                            <p class="chances-text" id="chances-text"></p>
+                        </div>
+                    </section>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Regole</h2>
+                        <span class="section-summary">Che cosa fanno le persone, che cosa si vede e come si contano le Sue risposte</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>Un turno</h3>
+                        <p>Per prima cosa, il caso decide se l'autobus c'è. Nei sei livelli, la probabilità è del 50%. Poi le persone si siedono, e alcune si alzano. Solo allora arriva Lei. Vede chi è seduto sotto la pensilina e chi è in piedi sul marciapiede, ma una palizzata Le nasconde la strada. Indovini se l'autobus c'è.</p>
+                        <h3>Le persone</h3>
+                        <ul>
+                        <li>Gli <strong>osservatori</strong> vedono la strada. Il loro motivo per stare in piedi è l'autobus.</li>
+                        <li>Gli <strong>imitatori</strong> guardano il telefono. Hanno un motivo per stare in piedi se ci sono abbastanza altre persone in piedi. Quante ne bastano dipende dal livello.</li>
+                        <li>Nessuno è perfetto. Una persona con un motivo è in piedi 9 volte su 10. Una persona senza motivo è comunque in piedi 1 volta su 10.</li>
+                        </ul>
+                        <p>All'inizio tutti sono seduti. Poi, più e più volte, una persona scelta a caso alza lo sguardo e decide di nuovo se stare in piedi o seduta. Quando Lei arriva, ogni persona lo ha fatto in media 20 volte.</p>
+                        <h3>Dopo la Sua risposta</h3>
+                        <p>La palizzata cade, e si vede chi è chi. Una figura piena è un osservatore. Una figura vuota con un telefono è un imitatore. Il pulsante «Com'è successo» Le mostra la folla dal primo passo all'ultimo.</p>
+                        <p>Ottiene anche la probabilità esatta dell'autobus per ciò che ha visto. La <strong>risposta migliore</strong> è «Autobus» se questa probabilità supera il 50%, e «Niente autobus» se è inferiore. Anche così, la risposta migliore può essere sbagliata, e l'altra può essere giusta. È questione di fortuna. Per questo ogni livello termina con due risultati: quante volte ha indovinato e quante volte ha scelto la risposta migliore.</p>
+                        <h3>La tabella delle Sue risposte</h3>
+                        <p>Questa tabella è una <strong>matrice di confusione</strong>. Le righe dicono che cosa era vero, e le colonne dicono che cosa ha risposto Lei. Ne risultano tre numeri.</p>
+                        <ul>
+                        <li>L'<strong>accuratezza</strong> è la quota di tutti i turni in cui ha indovinato.</li>
+                        <li>La <strong>sensibilità</strong> è la quota dei turni con l'autobus in cui ha risposto «Autobus».</li>
+                        <li>La <strong>specificità</strong> è la quota dei turni senza autobus in cui ha risposto «Niente autobus».</li>
+                        </ul>
+                        <p>Accanto ai Suoi numeri ci sono quelli di chi sceglie sempre la risposta migliore. Sono medie esatte, quindi la fortuna non le cambia. Le Sue tabelle restano solo in questa pagina, finché non la chiude o la ricarica.</p>
+                        <h3>Una folla tutta Sua</h3>
+                        <p>Sposti un cursore sotto «La folla», e giocherà con una folla tutta Sua. Il grafico accanto ai cursori mostra la probabilità esatta di ogni numero di persone in piedi, con l'autobus e senza. Il numero di persone in piedi in questo momento è segnato sotto le barre.</p>
+                    </div>
+                </details>
+
+                <details id="crowds" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Perché le folle sbagliano</h2>
+                        <span class="section-summary">Copie, falsi allarmi e silenzio, con numeri esatti per ogni livello</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <p>Una folla ci convince perché è grande. Ma un imitatore non sa della strada nulla che gli altri non sappiano. Ciò che conta è quante persone hanno guardato di persona.</p>
+                        <h3>Le copie sembrano osservazioni</h3>
+                        <p>Nel livello 2, dieci persone vedono la strada e dieci le copiano. Questa folla sembra uguale a quella del livello 1, dove tutte e venti vedono la strada: per ogni numero di persone in piedi, le probabilità nei due livelli differiscono di meno di 0,001 punti percentuali. Nessun conteggio può dirLe quante persone hanno guardato davvero. Bisogna sapere come si è formata la folla.</p>
+                        <h3>Falso allarme</h3>
+                        <p>Nel livello 3, solo tre persone vedono la strada, e a un imitatore ne bastano altre cinque in piedi. Anche senza autobus, prima o poi cinque persone sono in piedi per errore nello stesso momento. Allora gli imitatori hanno un motivo per stare in piedi, e si mantengono in piedi a vicenda. Quando Lei arriva, più di metà della folla è in piedi nel 73,4% dei turni senza autobus.</p>
+                        <h3>Silenzio</h3>
+                        <p>Nel livello 4, a un imitatore servono altre dodici persone in piedi. Tre osservatori non bastano, quindi gli imitatori restano seduti anche quando l'autobus c'è. Più di metà della folla è in piedi in meno di 1 turno su 1.000, con o senza autobus.</p>
+                        <h3>Niente da sapere</h3>
+                        <p>Nel livello 5, nessuno vede la strada. Più di metà della folla è in piedi nel 35,7% dei turni, con l'autobus e senza. La folla non sembra meno sicura delle altre, ma non dice nulla sull'autobus.</p>
+                        <h3>Quanto spesso una risposta è giusta</h3>
+                        <p>Chi si fida di ogni folla dice «Autobus» ogni volta che più di metà delle persone è in piedi. La tabella confronta questa regola con la risposta migliore. Tutti i numeri sono calcolati in modo esatto, come descritto in <a href="#theory">Teoria</a>.</p>
+                        <div class="table-wrap">
+                        <table class="data-table level-table">
+                        <thead><tr><th scope="col">Livello</th><th scope="col">Osservatori</th><th scope="col">Abbastanza per un imitatore</th><th scope="col">Fidarsi di ogni folla</th><th scope="col">Risposta migliore</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">1</th><td>20</td><td>nessun imitatore</td><td>più del 99,9%</td><td><strong>più del 99,9%</strong></td></tr>
+                        <tr><th scope="row">2</th><td>10</td><td>10</td><td>più del 99,9%</td><td><strong>più del 99,9%</strong></td></tr>
+                        <tr><th scope="row">3</th><td>3</td><td>5</td><td>63,3%</td><td><strong>84,4%</strong></td></tr>
+                        <tr><th scope="row">4</th><td>3</td><td>12</td><td>50,0%</td><td><strong>81,1%</strong></td></tr>
+                        <tr><th scope="row">5</th><td>0</td><td>6</td><td>50,0%</td><td><strong>50,0%</strong></td></tr>
+                        <tr><th scope="row">6, con gli osservatori segnalati</th><td>3</td><td>5</td><td>63,3%</td><td><strong>97,5%</strong></td></tr>
+                        </tbody>
+                        </table>
+                        </div>
+                        <h3>Che cosa aiuta</h3>
+                        <p>Il livello 6 ha la stessa folla del livello 3, ma Lei vede chi sono gli osservatori. Se segue la maggioranza dei tre osservatori e ignora tutti gli altri, indovina nel 97,2% dei turni. Gli imitatori non aggiungono quasi nulla: con loro, la risposta migliore è giusta nel 97,5%.</p>
+                        <p>Non si tratta solo di autobus. Recensioni, previsioni e risposte a un sondaggio possono essere copie l'una dell'altra. Se le persone sentono le risposte degli altri prima di dare la propria, cento risposte non sono cento osservazioni. Un buono studio le tiene separate, oppure registra chi poteva sentire chi.</p>
+                        <h3>Tre esperimenti</h3>
+                        <p>Scelga ogni volta il livello 3 e poi sposti un solo cursore.</p>
+                        <ul>
+                        <li><strong>«Persone alla fermata» da 20 a 40.</strong> La folla è grande il doppio, ma la risposta migliore peggiora. È giusta nel 73,7% dei turni invece che nell'84,4%.</li>
+                        <li><strong>«Abbastanza per un imitatore» da 5 a 8.</strong> I falsi allarmi diventano rari: più di metà della folla è in piedi nell'1,9% dei turni senza autobus invece che nel 73,4%. Ma ora alla folla l'autobus sfugge spesso. Con l'autobus, più di metà di essa è in piedi nel 45,2% dei turni invece che in quasi tutti.</li>
+                        <li><strong>«In piedi senza motivo» dal 10% allo 0%.</strong> Senza errori non ci sono falsi allarmi. Chi è in piedi ha visto l'autobus, e la risposta migliore è giusta in più di 999 turni su 1.000.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="theory" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Teoria</h2>
+                        <span class="section-summary">La probabilità esatta, le categorie di Markov e le relazioni ben fondate</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>La probabilità esatta</h3>
+                        <p>Sia <math><mi>Y</mi></math> uguale a 1 se l'autobus c'è e a 0 se non c'è, con <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span> Ci sono <math><mi>n</mi></math> persone, e <math><mi>m</mi></math> di loro sono osservatori. Sia <math><msub><mi>X</mi><mi>i</mi></msub></math> uguale a 1 se la persona <math><mi>i</mi></math> è in piedi e a 0 se non lo è. Ciò che si vede è il numero <span class="keep"><math><mrow><mi>Z</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo lspace="0" rspace="0">⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></math>.</span> All'inizio ogni <math><msub><mi>X</mi><mi>i</mi></msub></math> è 0. A ogni passo una persona <span class="keep"><math><mi>i</mi></math>,</span> scelta a caso, riceve un nuovo valore <span class="keep"><math><msub><mi>X</mi><mi>i</mi></msub></math>.</span> Questo è 1 con probabilità <math><msub><mi>p</mi><mn>1</mn></msub></math> se la persona ha un motivo per stare in piedi, e con probabilità <math><msub><mi>p</mi><mn>0</mn></msub></math> se non lo ha. Per un osservatore, il motivo è che <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> Per un imitatore, il motivo è</p>
+                        <p class="formula"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>X</mi><mi>j</mi></msub><mo>≥</mo><mi>k</mi><mtext>.</mtext></mrow></math></p>
+                        <p>Nei sei livelli, <span class="keep"><math><mrow><mi>θ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> <math><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>0,9</mn></mrow></math> e <span class="keep"><math><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0,1</mn></mrow></math>,</span> e ci sono 400 passi.</p>
+                        <p>Queste regole trattano allo stesso modo tutti gli osservatori, e allo stesso modo tutti gli imitatori. Perciò, per ogni valore di <span class="keep"><math><mi>Y</mi></math>,</span> la coppia <math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> è da sola una catena di Markov, dove <math><mi>W</mi></math> è il numero di osservatori in piedi e <math><mi>F</mi></math> il numero di imitatori in piedi. Ha solo <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> stati. Nel livello 3 sono 72, invece dei <math><mrow><msup><mn>2</mn><mn>20</mn></msup><mo>=</mo><mn>1.048.576</mn></mrow></math> stati dell'intera folla. La pagina somma le transizioni di questa catena passo dopo passo. Si ottiene così, senza alcuna simulazione, la probabilità <math><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math> che <math><mi>z</mi></math> persone siano in piedi quando <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow></math>.</span> La regola di Bayes dà poi la probabilità dell'autobus:</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <h3>Il gioco in una categoria di Markov</h3>
+                        <p>Gli insiemi finiti e le matrici stocastiche formano <a href="https://ncatlab.org/nlab/show/FinStoch" rel="noreferrer">FinStoch</a>, un esempio di <a href="https://ncatlab.org/nlab/show/Markov+category" rel="noreferrer">categoria di Markov</a>. Nella notazione di nLab, sia <math><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> l'insieme per l'autobus e <math><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><mi>n</mi><mo stretchy="false">}</mo></mrow></math> l'insieme per il numero di persone in piedi.</p>
+                        <ul>
+                        <li>La frequenza con cui l'autobus c'è è uno stato <span class="keep"><math><mrow><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi></mrow></math>,</span> con <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span></li>
+                        <li>La folla è un morfismo <span class="keep"><math><mrow><mi>f</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow></math>.</span></li>
+                        <li>Il Suo modo di rispondere è un morfismo <span class="keep"><math><mrow><mi>g</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math>.</span> Se dà sempre la stessa risposta allo stesso numero, è deterministico: <span class="keep"><math><mrow><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>g</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>⊗</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>C</mi></msub></mrow></math>.</span></li>
+                        </ul>
+                        <p>A lungo andare, la Sua matrice di confusione, divisa per il numero di turni, si avvicina allo stato congiunto</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><msub><mi>id</mi><mi>B</mi></msub><mo>⊗</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi><mo>⊗</mo><mi>B</mi><mtext>.</mtext></mrow></math></p>
+                        <svg class="diagram" viewBox="0 0 300 330" width="225" role="img" aria-label="Diagramma a stringhe: lo stato p entra in una copia. Il filo di sinistra sale fino a B. Il filo di destra passa per f fino a C e per g fino a B." focusable="false">
+                                                    <path class="diagram-wire" d="M150 282V246M150 246C90 246 80 214 80 190V22M150 246C210 246 220 214 220 190V22"/>
+                                                    <circle class="diagram-dot" cx="150" cy="246" r="7"/>
+                                                    <path class="diagram-box" d="M112 282H188L150 322z"/>
+                                                    <rect class="diagram-box" x="190" y="142" width="60" height="40"/>
+                                                    <rect class="diagram-box" x="190" y="62" width="60" height="40"/>
+                                                    <g class="diagram-text"><text x="150" y="301">p</text><text x="220" y="168">f</text><text x="220" y="88">g</text></g>
+                                                    <g class="diagram-text is-small"><text x="168" y="270">B</text><text x="62" y="120">B</text><text x="238" y="128">C</text><text x="238" y="40">B</text></g>
+                                                </svg>
+                        <p>Il diagramma si legge dal basso verso l'alto. L'autobus viene copiato. Una copia sale dritta ed è la verità. L'altra passa per la folla e poi per Lei, ed esce come la Sua risposta. L'elemento per la verità <math><mi>y</mi></math> e la risposta <math><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover></math> è <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><msub><mo>∑</mo><mi>z</mi></msub><mi>g</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math>.</span></p>
+                        <p>La probabilità dell'autobus che si vede dopo ogni risposta è <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</span> Qui <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math> è l'<a href="https://ncatlab.org/nlab/show/Bayesian+inversion" rel="noreferrer">inversa bayesiana</a> della folla rispetto a <span class="keep"><math><mi>p</mi></math>.</span> È data da</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>q</mi><mo>=</mo><mi>f</mi><mo>∘</mo><mi>p</mi><mtext>.</mtext></mrow></math></p>
+                        <p>La risposta migliore per <math><mi>z</mi></math> è lo <math><mi>y</mi></math> con il maggiore <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</span></p>
+                        <p>Nel livello 6 si vede di più, cioè la coppia <span class="keep"><math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math>.</span> Sia <math><mi>D</mi></math> l'insieme di queste coppie, e <math><mrow><mi>h</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>D</mi></mrow></math> la folla così come la si vede lì. Sommare i due numeri è un morfismo deterministico <span class="keep"><math><mrow><mi>s</mi><mo>:</mo><mi>D</mi><mo>→</mo><mi>C</mi></mrow></math>,</span> e <span class="keep"><math><mrow><mi>f</mi><mo>=</mo><mi>s</mi><mo>∘</mo><mi>h</mi></mrow></math>.</span> Perciò ogni modo <math><mi>g</mi></math> di rispondere a partire dal numero è anche un modo di rispondere a partire dalla coppia, perché <span class="keep"><math><mrow><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∘</mo><mi>h</mi></mrow></math>.</span> Sapere chi sono gli osservatori può quindi solo aiutare. La risposta migliore è ora giusta nel 97,5% dei turni invece che nell'84,4%.</p>
+                        <h3>Chi dipende da chi</h3>
+                        <p>Scriviamo <math><mrow><mi>u</mi><mo>≺</mo><mi>v</mi></mrow></math> se <math><mi>v</mi></math> si decide guardando <span class="keep"><math><mi>u</mi></math>.</span> È una relazione sull'insieme <span class="keep"><math><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><mi>Y</mi><mo>,</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false">}</mo></mrow></math>:</span> abbiamo <math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> per ogni osservatore <span class="keep"><math><mi>i</mi></math>,</span> <math><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> per ogni imitatore <math><mi>i</mi></math> e ogni altra persona <span class="keep"><math><mi>j</mi></math>,</span> e <math><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≺</mo><mi>Z</mi></mrow></math> per ogni persona <span class="keep"><math><mi>i</mi></math>.</span></p>
+                        <p>Un sottoinsieme <math><mi>A</mi></math> di <math><mi>S</mi></math> è <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-induttivo</span> se contiene ogni <math><mi>x</mi></math> per il quale contiene tutti i <span class="keep"><math><mrow><mi>t</mi><mo>≺</mo><mi>x</mi></mrow></math>.</span> La relazione è <a href="https://ncatlab.org/nlab/show/well-founded+relation" rel="noreferrer">ben fondata</a> se l'unico sottoinsieme <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-induttivo</span> di <math><mi>S</mi></math> è <math><mi>S</mi></math> stesso. Nella matematica classica, ciò significa che non esiste alcuna discesa infinita <span class="keep"><math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>.</span></p>
+                        <svg class="diagram" viewBox="0 0 520 262" width="416" role="img" aria-label="Due grafi. A sinistra, delle frecce vanno da Y a due osservatori e da questi a Z. A destra, due imitatori si indicano a vicenda in cerchio e indicano anche Z, e nessuna freccia parte da Y." focusable="false">
+                                                    <path class="diagram-wire" d="M105.4 204.5Q87.5 178.0 75.7 160.6"/><path class="diagram-head" d="M70.1 152.4L71.2 163.7L80.3 157.6z"/><path class="diagram-wire" d="M134.6 204.5Q152.5 178.0 164.3 160.6"/><path class="diagram-head" d="M169.9 152.4L159.7 157.6L168.8 163.7z"/><path class="diagram-wire" d="M69.6 108.5Q87.5 82.0 99.3 64.6"/><path class="diagram-head" d="M104.9 56.4L94.7 61.6L103.8 67.7z"/><path class="diagram-wire" d="M170.4 108.5Q152.5 82.0 140.7 64.6"/><path class="diagram-head" d="M135.1 56.4L136.2 67.7L145.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="120" cy="226" r="25"/><g class="diagram-text"><text x="120" y="232">Y</text></g><circle class="diagram-node " cx="55" cy="130" r="25"/><g class="diagram-text"><text x="55" y="136">X<tspan class="diagram-index" dy="5">1</tspan></text></g><circle class="diagram-node " cx="185" cy="130" r="25"/><g class="diagram-text"><text x="185" y="136">X<tspan class="diagram-index" dy="5">2</tspan></text></g><circle class="diagram-node " cx="120" cy="34" r="25"/><g class="diagram-text"><text x="120" y="40">Z</text></g>
+                                                    <g class="is-circle"><path class="diagram-wire" d="M358.0 142.1Q400.0 164.0 432.2 147.1"/><path class="diagram-head" d="M441.1 142.5L429.7 142.3L434.8 152.0z"/><path class="diagram-wire" d="M442.0 117.9Q400.0 96.0 367.8 112.9"/><path class="diagram-head" d="M358.9 117.5L370.3 117.7L365.2 108.0z"/></g><path class="diagram-wire" d="M349.6 108.5Q367.5 82.0 379.3 64.6"/><path class="diagram-head" d="M384.9 56.4L374.7 61.6L383.8 67.7z"/><path class="diagram-wire" d="M450.4 108.5Q432.5 82.0 420.7 64.6"/><path class="diagram-head" d="M415.1 56.4L416.2 67.7L425.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="400" cy="226" r="25"/><g class="diagram-text"><text x="400" y="232">Y</text></g><circle class="diagram-node " cx="335" cy="130" r="25"/><g class="diagram-text"><text x="335" y="136">X<tspan class="diagram-index" dy="5">a</tspan></text></g><circle class="diagram-node " cx="465" cy="130" r="25"/><g class="diagram-text"><text x="465" y="136">X<tspan class="diagram-index" dy="5">b</tspan></text></g><circle class="diagram-node " cx="400" cy="34" r="25"/><g class="diagram-text"><text x="400" y="40">Z</text></g>
+                                                </svg>
+                        <ul>
+                        <li>A sinistra tutti sono osservatori. La relazione è ben fondata: ogni discesa termina all'autobus, come in <span class="keep"><math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mn>1</mn></msub><mo>≺</mo><mi>Z</mi></mrow></math>.</span></li>
+                        <li>A destra ci sono due imitatori <math><mi>a</mi></math> e <span class="keep"><math><mi>b</mi></math>.</span> La relazione non è ben fondata: la discesa <math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></math> gira in tondo e non raggiunge mai l'autobus.</li>
+                        </ul>
+                        <p>Dunque <math><mo lspace="0" rspace="0">≺</mo></math> è ben fondata esattamente quando c'è al massimo un imitatore. In tal caso ognuno potrebbe decidere una volta sola, in ordine: prima gli osservatori e poi l'imitatore. Un diagramma a stringhe, letto dal basso verso l'alto, mostra questo ordine. Per due imitatori un tale ordine non esiste, perché ciascuno aspetta l'altro, e il diagramma avrebbe bisogno di un anello. Gli anelli sono una struttura aggiuntiva, che una <a href="https://ncatlab.org/nlab/show/traced+monoidal+category" rel="noreferrer">categoria monoidale con traccia</a> possiede e che una categoria di Markov non ha necessariamente.</p>
+                        <p>Il gioco non ha bisogno di anelli, perché srotola il cerchio nel tempo. Ciò che la folla fa in un passo dipende solo dall'autobus e dalla folla al passo precedente. Perciò <math><mi>f</mi></math> è una composizione di matrici stocastiche: una per ogni passo, e un'ultima che conta chi è in piedi.</p>
+                        <p>Due osservazioni. Primo, «ben fondata» dice come si forma una folla, e non quanto bene predice. Nel livello 2 la relazione non è ben fondata, eppure la risposta migliore non è quasi mai sbagliata. Secondo, un falso allarme vive nel cerchio: una volta iniziato, gli imitatori non hanno bisogno di nessun altro per tenerlo vivo. Ecco perché il livello 6 aiuta. Sul solo autobus e sugli osservatori, <math><mo lspace="0" rspace="0">≺</mo></math> è ben fondata.</p>
+                        <h3>Per approfondire</h3>
+                        <ul class="reading">
+                        <li><span lang="en" dir="ltr">Tobias Fritz, <a href="https://arxiv.org/abs/1908.07021" rel="noreferrer">“A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics”</a>, <i>Advances in Mathematics</i> 370 (2020), 107239.</span></li>
+                        <li><span lang="en" dir="ltr">Kenta Cho and Bart Jacobs, <a href="https://arxiv.org/abs/1709.00322" rel="noreferrer">“Disintegration and Bayesian inversion via string diagrams”</a>, <i>Mathematical Structures in Computer Science</i> 29 (2019), 938–971.</span></li>
+                        <li><span lang="en" dir="ltr">Abhijit V. Banerjee, <a href="https://doi.org/10.2307/2118364" rel="noreferrer">“A Simple Model of Herd Behavior”</a>, <i>The Quarterly Journal of Economics</i> 107 (1992), 797–817.</span></li>
+                        <li><span lang="en" dir="ltr">Sushil Bikhchandani, David Hirshleifer and Ivo Welch, <a href="https://doi.org/10.1086/261849" rel="noreferrer">“A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades”</a>, <i>Journal of Political Economy</i> 100 (1992), 992–1026.</span></li>
+                        <li><span lang="en" dir="ltr">Mark Granovetter, <a href="https://doi.org/10.1086/226707" rel="noreferrer">“Threshold Models of Collective Behavior”</a>, <i>American Journal of Sociology</i> 83 (1978), 1420–1443.</span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="Navigazione del gioco">
+                    <a href="../../?lang=it">Torna alla pagina iniziale &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Ospitato su</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=it#contact">Contatti</a></li>
+                <li><a href="../../terms/index.it.html">Termini e condizioni</a></li>
+                <li><a href="#top">Torna su &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=012f830470" defer></script>
+    <script src="engine.js?v=012181996e" defer></script>
+    <script src="scene.js?v=786d62f0d1" defer></script>
+    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=962b70d78e"></script>
+</body>
+</html>

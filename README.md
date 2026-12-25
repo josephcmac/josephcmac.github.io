@@ -21,6 +21,7 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `portfolio/rainproof/` | Rainproof, a planner for money and decisions, with its sources in `source/` (Apache-2.0) |
 | `portfolio/sperners-curse/` | Sperner's Curse, a browser game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/sperners-curse/verify.js` |
 | `portfolio/tuckers-curse/` | Tucker's Curse, the companion of that game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/tuckers-curse/verify.js`. With `--balance` it counts instead how often the first player wins small boards with perfect play |
+| `portfolio/bus-stop-game/` | Bus Stop Game, a guessing game about crowds; the model is in `engine.js`, the drawing in `scene.js` and the texts that its program shows in `strings.js`. Test it with `node portfolio/bus-stop-game/verify.js`, which also checks every number on its pages |
 | `games/sperners-curse/` | Only redirects from the game's former address, so that old links work |
 | `services/` | The full text of the freelance services, in every language. The homepage has the short version: when you change one, check the other, and the structured data in `index.html` |
 | `terms/` | Terms and conditions of the site and its programs, in every language. When you change them, change all versions and the date at the top |

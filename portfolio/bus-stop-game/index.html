@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bus Stop Game | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Play the Bus Stop Game: a fence hides the road, and the crowd is your only clue to the bus. With a confusion matrix of your guesses, exact chances, crowds of your own, and the theory in Markov categories.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="Bus Stop Game | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="A fence hides the road. Guess from the people who sit and stand at the stop whether the bus is there.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Freelance statistical consulting: design and analysis of experiments and observational studies.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bus Stop Game | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="A fence hides the road. Guess from the people who sit and stand at the stop whether the bus is there.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Freelance statistical consulting: design and analysis of experiments and observational studies.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=ad82acf9c9">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Primary navigation">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../#services">Services</a></li>
+                        <li><a href="../../#experience">Experience</a></li>
+                        <li><a href="../../#portfolio" aria-current="true">Software</a></li>
+                        <li><a href="../../#blog">Blog</a></li>
+                        <li><a href="../../#publications">Publications</a></li>
+                        <li><a href="../../#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Site settings">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Theme</label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system" selected>System</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Language</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../">&larr; Back to homepage</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        The Bus Stop Game needs JavaScript to draw the bus stop and run the game. Please enable JavaScript, or return to the <a href="../../">homepage</a>.
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>Bus Stop Game</h1>
+                    <p class="article-meta">Guessing game about crowds and chance</p>
+                    <p class="lead">
+                        A fence hides the road. You see only who sits and who stands at the stop. Is the bus there?
+                    </p>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" id="board" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">Bus stop</h2>
+
+                        <div class="game-status-bar">
+                            <p class="level-name" id="level-name"></p>
+                            <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                        </div>
+
+                        <ul class="crowd-key" role="list" aria-label="Who is in the crowd">
+                            <li><span data-person="is-watcher"></span> <span id="watchers-text"></span></li>
+                            <li><span data-person="is-follower"></span> <span id="followers-text"></span></li>
+                        </ul>
+
+                        <div class="scene-frame" id="scene-frame">
+                            <svg id="scene" class="scene" aria-hidden="true" focusable="false"></svg>
+                        </div>
+
+                        <div class="replay" id="replay" hidden>
+                            <button type="button" class="button-plain replay-play" id="replay-play"></button>
+                            <svg id="replay-chart" class="replay-chart" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                            <input type="range" id="replay-slider" min="0" max="1" step="1" value="0" aria-label="Step of the replay">
+                            <p class="replay-words"><strong id="replay-text"></strong> Thick line: everybody who stands. Thin line: the watchers among them. Dashed line: from here on, enough people stand for a follower.</p>
+                        </div>
+
+                        <div class="answer">
+                            <div class="answer-words">
+                                <p class="question" id="question" tabindex="-1"></p>
+                                <p class="remark" id="remark"></p>
+                                <dl class="round-facts" id="facts"></dl>
+                                <p class="lesson" id="lesson" hidden></p>
+                            </div>
+                            <div class="answer-buttons" id="guess-buttons">
+                                <button type="button" class="guess-button" id="guess-bus"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z"/></svg> Bus</button>
+                                <button type="button" class="guess-button" id="guess-none"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z" opacity="0.35"/><path class="strike" d="M3 29L29 3"/></svg> No bus</button>
+                            </div>
+                            <div class="answer-buttons" id="next-buttons" hidden>
+                                <button type="button" class="button-plain button-strong" id="next-round"></button>
+                                <button type="button" class="button-plain" id="play-again" hidden>Play this level again</button>
+                                <button type="button" class="button-plain" id="show-replay">Watch how it happened</button>
+                            </div>
+                        </div>
+
+                        <p class="board-help">With a keyboard, the left and the right arrow key choose the left and the right button, and Enter goes on.</p>
+                        <div class="visually-hidden" id="announcer" role="status"></div>
+                    </section>
+
+                    <section class="guess-panel" aria-labelledby="tally-heading">
+                        <h2 id="tally-heading" class="panel-heading">Your guesses</h2>
+                        <table class="tally-table confusion">
+                            <caption id="tally-name"></caption>
+                            <thead>
+                                <tr><td rowspan="2"></td><th colspan="2" scope="colgroup">You guessed</th></tr>
+                                <tr><th scope="col">Bus</th><th scope="col">No bus</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">The bus was there</th><td><span class="count" id="count-busBus">0</span> <span class="cell-name">True positives</span></td><td class="is-wrong"><span class="count" id="count-busNone">0</span> <span class="cell-name">False negatives</span></td></tr>
+                                <tr><th scope="row">There was no bus</th><td class="is-wrong"><span class="count" id="count-noneBus">0</span> <span class="cell-name">False positives</span></td><td><span class="count" id="count-noneNone">0</span> <span class="cell-name">True negatives</span></td></tr>
+                            </tbody>
+                        </table>
+                        <table class="tally-table rates">
+                            <thead>
+                                <tr><th scope="col">How often right</th><th scope="col">You</th><th scope="col">Best guess</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Accuracy <span class="rate-meaning">in all rounds</span></th><td id="rate-right">–</td><td class="best" id="best-right"></td></tr>
+                                <tr><th scope="row">Sensitivity <span class="rate-meaning">when the bus was there</span></th><td id="rate-withBus">–</td><td class="best" id="best-withBus"></td></tr>
+                                <tr><th scope="row">Specificity <span class="rate-meaning">when there was no bus</span></th><td id="rate-without">–</td><td class="best" id="best-without"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="tally-actions"><button type="button" class="button-plain" id="reset-tally">Clear the table</button></p>
+                    </section>
+
+                    <section class="crowd-panel" aria-labelledby="crowd-heading">
+                        <h2 id="crowd-heading" class="panel-heading">The crowd</h2>
+                        <div class="crowd-settings">
+                            <fieldset class="level-picker">
+                                <legend>Level</legend>
+                                <div class="level-options" id="level-options">
+                                    <label class="level-option"><input type="radio" name="level" value="1" checked aria-label="1. All eyes on the road"><span aria-hidden="true">1</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="2" aria-label="2. Half on the phone"><span aria-hidden="true">2</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="3" aria-label="3. Easily led"><span aria-hidden="true">3</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="4" aria-label="4. Hard to move"><span aria-hidden="true">4</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="5" aria-label="5. Nobody looks"><span aria-hidden="true">5</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="6" aria-label="6. Now you see who looks"><span aria-hidden="true">6</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="7" aria-label="7. Your own crowd"><span aria-hidden="true">7</span></label>
+                                </div>
+                            </fieldset>
+                            <p class="crowd-note">Move a slider, and you have a crowd of your own: level 7. Each kind of crowd gets its own table of guesses.</p>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="people">People at the stop <span class="symbol"><var>n</var></span></label>
+                                    <span class="slider-value" id="people-value"></span>
+                                </div>
+                                <input type="range" id="people" min="10" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="watchers">Watchers <span class="symbol"><var>m</var></span></label>
+                                    <span class="slider-value" id="watchers-value"></span>
+                                </div>
+                                <input type="range" id="watchers" min="0" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="enough">Enough for a follower <span class="symbol"><var>k</var></span></label>
+                                    <span class="slider-value" id="enough-value"></span>
+                                </div>
+                                <input type="range" id="enough" min="1" max="39" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="looks">Looks per person before you arrive</label>
+                                    <span class="slider-value" id="looks-value"></span>
+                                </div>
+                                <input type="range" id="looks" min="1" max="100" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="high">Stands with a reason <span class="symbol"><var>p</var><sub>1</sub></span></label>
+                                    <span class="slider-value" id="high-value"></span>
+                                </div>
+                                <input type="range" id="high" min="0.5" max="1" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="low">Stands without a reason <span class="symbol"><var>p</var><sub>0</sub></span></label>
+                                    <span class="slider-value" id="low-value"></span>
+                                </div>
+                                <input type="range" id="low" min="0" max="0.5" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="prior">How often the bus is there <span class="symbol"><var>θ</var></span></label>
+                                    <span class="slider-value" id="prior-value"></span>
+                                </div>
+                                <input type="range" id="prior" min="0.1" max="0.9" step="0.05">
+                            </div>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="marked">
+                                <span>Show who is a watcher before I guess</span>
+                            </label>
+                        </div>
+                        <div class="chances">
+                            <h3 class="chances-heading" id="chances-heading"></h3>
+                            <div class="chances-figure">
+                                <p class="chances-side">With the bus</p>
+                                <svg id="chances-chart" class="chances-chart" preserveAspectRatio="none" role="img" aria-labelledby="chances-heading" aria-describedby="chances-text" focusable="false"></svg>
+                                <p class="chances-side">Without the bus</p>
+                                <div class="chances-ticks" id="chances-ticks" aria-hidden="true"></div>
+                            </div>
+                            <p class="chances-text" id="chances-text"></p>
+                        </div>
+                    </section>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Rules</h2>
+                        <span class="section-summary">What the people do, what you see, and how your guesses are counted</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>A round</h3>
+                        <p>First, chance decides whether the bus is there. In the six levels, this chance is 50%. Then the people sit down, and some of them get up. Only after that do you arrive. You see who sits in the shelter and who stands on the pavement, but a fence hides the road from you. Guess whether the bus is there.</p>
+                        <h3>The people</h3>
+                        <ul>
+                        <li><strong>Watchers</strong> can see the road. The bus is their reason to stand.</li>
+                        <li><strong>Followers</strong> look at their phones. They have a reason to stand if enough of the other people stand. How many are enough depends on the level.</li>
+                        <li>Nobody is perfect. A person with a reason stands 9 times out of 10. A person without a reason still stands 1 time out of 10.</li>
+                        </ul>
+                        <p>At first everybody sits. Then, again and again, one person picked at random looks up and decides anew whether to stand or to sit. When you arrive, each person has done this 20 times on average.</p>
+                        <h3>After your guess</h3>
+                        <p>The fence falls, and you see who is who. A filled figure is a watcher. An outlined figure with a phone is a follower. The button “Watch how it happened” shows you the crowd from the first step to the last.</p>
+                        <p>You also get the exact chance of the bus for what you saw. The <strong>best guess</strong> is “Bus” if this chance is above 50%, and “No bus” if it is below. The best guess can still be wrong, and the other guess can be right. That is luck. So each level ends with two results: how often you were right, and how often you chose the best guess.</p>
+                        <h3>The table of your guesses</h3>
+                        <p>This table is a <strong>confusion matrix</strong>. The rows say what was true, and the columns say what you guessed. Three numbers follow from it.</p>
+                        <ul>
+                        <li><strong>Accuracy</strong> is the share of all rounds in which you were right.</li>
+                        <li><strong>Sensitivity</strong> is the share of the rounds with a bus in which you guessed “Bus”.</li>
+                        <li><strong>Specificity</strong> is the share of the rounds without a bus in which you guessed “No bus”.</li>
+                        </ul>
+                        <p>Beside your numbers stand those of somebody who always chooses the best guess. They are exact averages, so luck does not move them. Your tables stay on this page only, until you close it or load it again.</p>
+                        <h3>Your own crowd</h3>
+                        <p>Move a slider under “The crowd”, and you play with a crowd of your own. The chart beside the sliders shows the exact chance of each number of people standing, with the bus and without it. The number that stands now is marked below the bars.</p>
+                    </div>
+                </details>
+
+                <details id="crowds" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Why crowds go wrong</h2>
+                        <span class="section-summary">Copies, false alarms and silence, with exact numbers for each level</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <p>A crowd convinces us because it is large. But a follower knows nothing about the road that the others do not know. What counts is how many people looked for themselves.</p>
+                        <h3>Copies look like observations</h3>
+                        <p>In level 2, ten people see the road and ten copy them. This crowd looks just like the one in level 1, where all twenty see the road: for every number of people standing, the chances in the two levels differ by less than 0.001 percentage points. No count can tell you how many people really looked. You have to know how the crowd came about.</p>
+                        <h3>False alarm</h3>
+                        <p>In level 3, only three people see the road, and five others are enough for a follower. Even without a bus, five people stand by mistake at the same time sooner or later. Then the followers have a reason to stand, and they keep each other standing. When you arrive, more than half of the crowd stands in 73.4% of the rounds without a bus.</p>
+                        <h3>Silence</h3>
+                        <p>In level 4, a follower needs twelve others. Three watchers are too few for that, so the followers stay on their seats even when the bus is there. More than half of the crowd stands in fewer than 1 of 1,000 rounds, bus or no bus.</p>
+                        <h3>Nothing to know</h3>
+                        <p>In level 5, nobody sees the road. More than half of the crowd stands in 35.7% of the rounds, with the bus and without it. The crowd looks no less sure than the others, but it says nothing about the bus.</p>
+                        <h3>How often a guess is right</h3>
+                        <p>Somebody who trusts every crowd says “Bus” whenever more than half of the people stand. The table compares this rule with the best guess. All numbers are calculated exactly, as described under <a href="#theory">Theory</a>.</p>
+                        <div class="table-wrap">
+                        <table class="data-table level-table">
+                        <thead><tr><th scope="col">Level</th><th scope="col">Watchers</th><th scope="col">Enough for a follower</th><th scope="col">Trusting every crowd</th><th scope="col">Best guess</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">1</th><td>20</td><td>no followers</td><td>more than 99.9%</td><td><strong>more than 99.9%</strong></td></tr>
+                        <tr><th scope="row">2</th><td>10</td><td>10</td><td>more than 99.9%</td><td><strong>more than 99.9%</strong></td></tr>
+                        <tr><th scope="row">3</th><td>3</td><td>5</td><td>63.3%</td><td><strong>84.4%</strong></td></tr>
+                        <tr><th scope="row">4</th><td>3</td><td>12</td><td>50.0%</td><td><strong>81.1%</strong></td></tr>
+                        <tr><th scope="row">5</th><td>0</td><td>6</td><td>50.0%</td><td><strong>50.0%</strong></td></tr>
+                        <tr><th scope="row">6, with the watchers marked</th><td>3</td><td>5</td><td>63.3%</td><td><strong>97.5%</strong></td></tr>
+                        </tbody>
+                        </table>
+                        </div>
+                        <h3>What helps</h3>
+                        <p>Level 6 has the same crowd as level 3, but you see who the watchers are. If you go by the majority of the three watchers and ignore everybody else, you are right in 97.2% of the rounds. The followers add almost nothing: with them, the best guess is right in 97.5%.</p>
+                        <p>This is not only about buses. Reviews, forecasts and answers to a survey can be copies of each other. If people hear the answers of others before they give their own, a hundred answers are not a hundred observations. A good study keeps them apart, or records who could hear whom.</p>
+                        <h3>Three experiments</h3>
+                        <p>Choose level 3 each time, and then move one slider.</p>
+                        <ul>
+                        <li><strong>“People at the stop” from 20 to 40.</strong> The crowd is twice as large, but the best guess gets worse. It is right in 73.7% of the rounds instead of 84.4%.</li>
+                        <li><strong>“Enough for a follower” from 5 to 8.</strong> False alarms become rare: more than half of the crowd stands in 1.9% of the rounds without a bus instead of 73.4%. But now the crowd often misses the bus. With a bus, more than half of it stands in 45.2% of the rounds instead of almost all.</li>
+                        <li><strong>“Stands without a reason” from 10% to 0%.</strong> Without mistakes there are no false alarms. Whoever stands has seen the bus, and the best guess is right in more than 999 of 1,000 rounds.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="theory" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Theory</h2>
+                        <span class="section-summary">The exact chance, Markov categories and well-founded relations</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>The exact chance</h3>
+                        <p>Let <math><mi>Y</mi></math> be 1 if the bus is there and 0 if it is not, with <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span> There are <math><mi>n</mi></math> people, and <math><mi>m</mi></math> of them are watchers. Let <math><msub><mi>X</mi><mi>i</mi></msub></math> be 1 if person <math><mi>i</mi></math> stands and 0 if not. You see the number <span class="keep"><math><mrow><mi>Z</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo lspace="0" rspace="0">⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></math>.</span> At first every <math><msub><mi>X</mi><mi>i</mi></msub></math> is 0. At each step one person <span class="keep"><math><mi>i</mi></math>,</span> picked at random, gets a new value <span class="keep"><math><msub><mi>X</mi><mi>i</mi></msub></math>.</span> It is 1 with the chance <math><msub><mi>p</mi><mn>1</mn></msub></math> if the person has a reason to stand, and with the chance <math><msub><mi>p</mi><mn>0</mn></msub></math> if not. For a watcher, the reason is that <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> For a follower, the reason is</p>
+                        <p class="formula"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>X</mi><mi>j</mi></msub><mo>≥</mo><mi>k</mi><mtext>.</mtext></mrow></math></p>
+                        <p>In the six levels, <span class="keep"><math><mrow><mi>θ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> <math><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>0.9</mn></mrow></math> and <span class="keep"><math><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0.1</mn></mrow></math>,</span> and there are 400 steps.</p>
+                        <p>These rules treat all watchers alike and all followers alike. So for each value of <span class="keep"><math><mi>Y</mi></math>,</span> the pair <math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> is a Markov chain by itself, where <math><mi>W</mi></math> is the number of watchers standing and <math><mi>F</mi></math> the number of followers standing. It has only <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> states. In level 3 these are 72, instead of the <math><mrow><msup><mn>2</mn><mn>20</mn></msup><mo>=</mo><mn>1,048,576</mn></mrow></math> states of the whole crowd. The page adds up the transitions of this chain step by step. This gives the chance <math><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math> that <math><mi>z</mi></math> people stand when <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow></math>,</span> without any simulation. Bayes’ rule then gives the chance of the bus:</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <h3>The game in a Markov category</h3>
+                        <p>Finite sets and stochastic matrices form <a href="https://ncatlab.org/nlab/show/FinStoch" rel="noreferrer">FinStoch</a>, an example of a <a href="https://ncatlab.org/nlab/show/Markov+category" rel="noreferrer">Markov category</a>. In the notation of the nLab, let <math><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> stand for the bus and <math><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><mi>n</mi><mo stretchy="false">}</mo></mrow></math> for the number of people standing.</p>
+                        <ul>
+                        <li>How often the bus is there is a state <span class="keep"><math><mrow><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi></mrow></math>,</span> with <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span></li>
+                        <li>The crowd is a morphism <span class="keep"><math><mrow><mi>f</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow></math>.</span></li>
+                        <li>Your way of guessing is a morphism <span class="keep"><math><mrow><mi>g</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math>.</span> If you always give the same answer to the same number, it is deterministic: <span class="keep"><math><mrow><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>g</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>⊗</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>C</mi></msub></mrow></math>.</span></li>
+                        </ul>
+                        <p>In the long run, your confusion matrix, divided by the number of rounds, approaches the joint state</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><msub><mi>id</mi><mi>B</mi></msub><mo>⊗</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi><mo>⊗</mo><mi>B</mi><mtext>.</mtext></mrow></math></p>
+                        <svg class="diagram" viewBox="0 0 300 330" width="225" role="img" aria-label="String diagram: the state p goes into a copy. The left wire goes up to B. The right wire goes through f to C and through g to B." focusable="false">
+                                                    <path class="diagram-wire" d="M150 282V246M150 246C90 246 80 214 80 190V22M150 246C210 246 220 214 220 190V22"/>
+                                                    <circle class="diagram-dot" cx="150" cy="246" r="7"/>
+                                                    <path class="diagram-box" d="M112 282H188L150 322z"/>
+                                                    <rect class="diagram-box" x="190" y="142" width="60" height="40"/>
+                                                    <rect class="diagram-box" x="190" y="62" width="60" height="40"/>
+                                                    <g class="diagram-text"><text x="150" y="301">p</text><text x="220" y="168">f</text><text x="220" y="88">g</text></g>
+                                                    <g class="diagram-text is-small"><text x="168" y="270">B</text><text x="62" y="120">B</text><text x="238" y="128">C</text><text x="238" y="40">B</text></g>
+                                                </svg>
+                        <p>Read the diagram from bottom to top. The bus is copied. One copy goes straight up and is the truth. The other goes through the crowd and then through you, and comes out as your guess. The entry for the truth <math><mi>y</mi></math> and the guess <math><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover></math> is <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><msub><mo>∑</mo><mi>z</mi></msub><mi>g</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math>.</span></p>
+                        <p>The chance of the bus that you see after each guess is <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</span> Here <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math> is the <a href="https://ncatlab.org/nlab/show/Bayesian+inversion" rel="noreferrer">Bayesian inverse</a> of the crowd with respect to <span class="keep"><math><mi>p</mi></math>.</span> It is given by</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>q</mi><mo>=</mo><mi>f</mi><mo>∘</mo><mi>p</mi><mtext>.</mtext></mrow></math></p>
+                        <p>The best guess for <math><mi>z</mi></math> is the <math><mi>y</mi></math> with the larger <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</span></p>
+                        <p>In level 6 you see more, namely the pair <span class="keep"><math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math>.</span> Let <math><mi>D</mi></math> be the set of these pairs, and <math><mrow><mi>h</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>D</mi></mrow></math> the crowd as you see it there. Adding the two numbers is a deterministic morphism <span class="keep"><math><mrow><mi>s</mi><mo>:</mo><mi>D</mi><mo>→</mo><mi>C</mi></mrow></math>,</span> and <span class="keep"><math><mrow><mi>f</mi><mo>=</mo><mi>s</mi><mo>∘</mo><mi>h</mi></mrow></math>.</span> So every way <math><mi>g</mi></math> of guessing from the number is also a way of guessing from the pair, because <span class="keep"><math><mrow><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∘</mo><mi>h</mi></mrow></math>.</span> To know who the watchers are can therefore only help. The best guess is now right in 97.5% of the rounds instead of 84.4%.</p>
+                        <h3>Who depends on whom</h3>
+                        <p>Write <math><mrow><mi>u</mi><mo>≺</mo><mi>v</mi></mrow></math> if <math><mi>v</mi></math> is decided by looking at <span class="keep"><math><mi>u</mi></math>.</span> This is a relation on the set <span class="keep"><math><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><mi>Y</mi><mo>,</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false">}</mo></mrow></math>:</span> we have <math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> for every watcher <span class="keep"><math><mi>i</mi></math>,</span> <math><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> for every follower <math><mi>i</mi></math> and every other person <span class="keep"><math><mi>j</mi></math>,</span> and <math><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≺</mo><mi>Z</mi></mrow></math> for every person <span class="keep"><math><mi>i</mi></math>.</span></p>
+                        <p>A subset <math><mi>A</mi></math> of <math><mi>S</mi></math> is <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-inductive</span> if it contains every <math><mi>x</mi></math> for which it contains all <span class="keep"><math><mrow><mi>t</mi><mo>≺</mo><mi>x</mi></mrow></math>.</span> The relation is <a href="https://ncatlab.org/nlab/show/well-founded+relation" rel="noreferrer">well-founded</a> if the only <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-inductive</span> subset of <math><mi>S</mi></math> is <math><mi>S</mi></math> itself. In classical mathematics, this means that there is no infinite descent <span class="keep"><math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>.</span></p>
+                        <svg class="diagram" viewBox="0 0 520 262" width="416" role="img" aria-label="Two graphs. On the left, arrows go from Y to two watchers and from them to Z. On the right, two followers point at each other in a circle and also at Z, and no arrow leaves Y." focusable="false">
+                                                    <path class="diagram-wire" d="M105.4 204.5Q87.5 178.0 75.7 160.6"/><path class="diagram-head" d="M70.1 152.4L71.2 163.7L80.3 157.6z"/><path class="diagram-wire" d="M134.6 204.5Q152.5 178.0 164.3 160.6"/><path class="diagram-head" d="M169.9 152.4L159.7 157.6L168.8 163.7z"/><path class="diagram-wire" d="M69.6 108.5Q87.5 82.0 99.3 64.6"/><path class="diagram-head" d="M104.9 56.4L94.7 61.6L103.8 67.7z"/><path class="diagram-wire" d="M170.4 108.5Q152.5 82.0 140.7 64.6"/><path class="diagram-head" d="M135.1 56.4L136.2 67.7L145.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="120" cy="226" r="25"/><g class="diagram-text"><text x="120" y="232">Y</text></g><circle class="diagram-node " cx="55" cy="130" r="25"/><g class="diagram-text"><text x="55" y="136">X<tspan class="diagram-index" dy="5">1</tspan></text></g><circle class="diagram-node " cx="185" cy="130" r="25"/><g class="diagram-text"><text x="185" y="136">X<tspan class="diagram-index" dy="5">2</tspan></text></g><circle class="diagram-node " cx="120" cy="34" r="25"/><g class="diagram-text"><text x="120" y="40">Z</text></g>
+                                                    <g class="is-circle"><path class="diagram-wire" d="M358.0 142.1Q400.0 164.0 432.2 147.1"/><path class="diagram-head" d="M441.1 142.5L429.7 142.3L434.8 152.0z"/><path class="diagram-wire" d="M442.0 117.9Q400.0 96.0 367.8 112.9"/><path class="diagram-head" d="M358.9 117.5L370.3 117.7L365.2 108.0z"/></g><path class="diagram-wire" d="M349.6 108.5Q367.5 82.0 379.3 64.6"/><path class="diagram-head" d="M384.9 56.4L374.7 61.6L383.8 67.7z"/><path class="diagram-wire" d="M450.4 108.5Q432.5 82.0 420.7 64.6"/><path class="diagram-head" d="M415.1 56.4L416.2 67.7L425.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="400" cy="226" r="25"/><g class="diagram-text"><text x="400" y="232">Y</text></g><circle class="diagram-node " cx="335" cy="130" r="25"/><g class="diagram-text"><text x="335" y="136">X<tspan class="diagram-index" dy="5">a</tspan></text></g><circle class="diagram-node " cx="465" cy="130" r="25"/><g class="diagram-text"><text x="465" y="136">X<tspan class="diagram-index" dy="5">b</tspan></text></g><circle class="diagram-node " cx="400" cy="34" r="25"/><g class="diagram-text"><text x="400" y="40">Z</text></g>
+                                                </svg>
+                        <ul>
+                        <li>On the left, everybody is a watcher. The relation is well-founded: every descent ends at the bus, as in <span class="keep"><math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mn>1</mn></msub><mo>≺</mo><mi>Z</mi></mrow></math>.</span></li>
+                        <li>On the right are two followers <math><mi>a</mi></math> and <span class="keep"><math><mi>b</mi></math>.</span> The relation is not well-founded: the descent <math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></math> goes round and round and never reaches the bus.</li>
+                        </ul>
+                        <p>So <math><mo lspace="0" rspace="0">≺</mo></math> is well-founded exactly if there is at most one follower. Then everybody could decide just once, in order: first the watchers, and then the follower. A string diagram, read from bottom to top, shows this order. Two followers have no such order, because each of them waits for the other, and the diagram would need a loop. Loops are extra structure, which a <a href="https://ncatlab.org/nlab/show/traced+monoidal+category" rel="noreferrer">traced monoidal category</a> has and a Markov category need not have.</p>
+                        <p>The game needs no loop, because it unrolls the circle in time. What the crowd does at one step depends only on the bus and on the crowd one step before. So <math><mi>f</mi></math> is a composite of stochastic matrices: one for each step, and a last one that counts who stands.</p>
+                        <p>Two remarks. First, well-founded says how a crowd is made, and not how well it predicts. In level 2 the relation is not well-founded, and still the best guess is almost never wrong. Second, a false alarm lives in the circle: once it has begun, the followers need nobody else to keep it going. This is why level 6 helps. On the bus and the watchers alone, <math><mo lspace="0" rspace="0">≺</mo></math> is well-founded.</p>
+                        <h3>Further reading</h3>
+                        <ul class="reading">
+                        <li><span lang="en" dir="ltr">Tobias Fritz, <a href="https://arxiv.org/abs/1908.07021" rel="noreferrer">“A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics”</a>, <i>Advances in Mathematics</i> 370 (2020), 107239.</span></li>
+                        <li><span lang="en" dir="ltr">Kenta Cho and Bart Jacobs, <a href="https://arxiv.org/abs/1709.00322" rel="noreferrer">“Disintegration and Bayesian inversion via string diagrams”</a>, <i>Mathematical Structures in Computer Science</i> 29 (2019), 938–971.</span></li>
+                        <li><span lang="en" dir="ltr">Abhijit V. Banerjee, <a href="https://doi.org/10.2307/2118364" rel="noreferrer">“A Simple Model of Herd Behavior”</a>, <i>The Quarterly Journal of Economics</i> 107 (1992), 797–817.</span></li>
+                        <li><span lang="en" dir="ltr">Sushil Bikhchandani, David Hirshleifer and Ivo Welch, <a href="https://doi.org/10.1086/261849" rel="noreferrer">“A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades”</a>, <i>Journal of Political Economy</i> 100 (1992), 992–1026.</span></li>
+                        <li><span lang="en" dir="ltr">Mark Granovetter, <a href="https://doi.org/10.1086/226707" rel="noreferrer">“Threshold Models of Collective Behavior”</a>, <i>American Journal of Sociology</i> 83 (1978), 1420–1443.</span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="Game navigation">
+                    <a href="../../">Back to homepage &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Freelance statistical consulting: design and analysis of experiments and observational studies.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../#contact">Contact</a></li>
+                <li><a href="../../terms/">Terms and conditions</a></li>
+                <li><a href="#top">Back to top &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=012f830470" defer></script>
+    <script src="engine.js?v=012181996e" defer></script>
+    <script src="scene.js?v=786d62f0d1" defer></script>
+    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=962b70d78e"></script>
+</body>
+</html>

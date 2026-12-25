@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>バス停ゲーム | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="バス停ゲームで遊んでみてください。塀が道路を隠していて、バスの手がかりは群衆だけです。予想の混同行列、正確な確率、自分で決める群衆、マルコフ圏での理論も付いています。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="バス停ゲーム | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="塀が道路を隠しています。バス停で座っている人と立っている人を見て、バスが来ているかどうかを予想してください。">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="バス停ゲーム | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="塀が道路を隠しています。バス停で座っている人と立っている人を見て、バスが来ているかどうかを予想してください。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=ad82acf9c9">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=ja" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="メインナビゲーション">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=ja#services">サービス</a></li>
+                        <li><a href="../../?lang=ja#experience">経歴</a></li>
+                        <li><a href="../../?lang=ja#portfolio" aria-current="true">ソフトウェア</a></li>
+                        <li><a href="../../?lang=ja#blog">ブログ</a></li>
+                        <li><a href="../../?lang=ja#publications">論文</a></li>
+                        <li><a href="../../?lang=ja#contact">連絡先</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="サイトの設定">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">テーマ</label>
+                        <select id="theme-select">
+                            <option value="light">ライト</option>
+                            <option value="dark">ダーク</option>
+                            <option value="system" selected>システム</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">言語</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="パンくずリスト">
+                    <a href="../../?lang=ja">&larr; ホームページに戻る</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        バス停ゲームは、バス停を描いてゲームを動かすために JavaScript が必要です。JavaScript を有効にするか、<a href="../../?lang=ja">ホームページ</a>に戻ってください。
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>バス停ゲーム</h1>
+                    <p class="article-meta">群衆と偶然についての予想ゲーム</p>
+                    <p class="lead">
+                        塀が道路を隠しています。見えるのは、バス停で誰が座り、誰が立っているかだけです。バスは来ていますか？
+                    </p>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" id="board" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">バス停</h2>
+
+                        <div class="game-status-bar">
+                            <p class="level-name" id="level-name"></p>
+                            <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                        </div>
+
+                        <ul class="crowd-key" role="list" aria-label="群衆の中にいる人">
+                            <li><span data-person="is-watcher"></span> <span id="watchers-text"></span></li>
+                            <li><span data-person="is-follower"></span> <span id="followers-text"></span></li>
+                        </ul>
+
+                        <div class="scene-frame" id="scene-frame">
+                            <svg id="scene" class="scene" aria-hidden="true" focusable="false"></svg>
+                        </div>
+
+                        <div class="replay" id="replay" hidden>
+                            <button type="button" class="button-plain replay-play" id="replay-play"></button>
+                            <svg id="replay-chart" class="replay-chart" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                            <input type="range" id="replay-slider" min="0" max="1" step="1" value="0" aria-label="再生の段階">
+                            <p class="replay-words"><strong id="replay-text"></strong> 太い線：立っている人全員。細い線：そのうちの観察者。破線：ここから上では、追随者にとって十分な人数が立っています。</p>
+                        </div>
+
+                        <div class="answer">
+                            <div class="answer-words">
+                                <p class="question" id="question" tabindex="-1"></p>
+                                <p class="remark" id="remark"></p>
+                                <dl class="round-facts" id="facts"></dl>
+                                <p class="lesson" id="lesson" hidden></p>
+                            </div>
+                            <div class="answer-buttons" id="guess-buttons">
+                                <button type="button" class="guess-button" id="guess-bus"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z"/></svg> バスあり</button>
+                                <button type="button" class="guess-button" id="guess-none"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z" opacity="0.35"/><path class="strike" d="M3 29L29 3"/></svg> バスなし</button>
+                            </div>
+                            <div class="answer-buttons" id="next-buttons" hidden>
+                                <button type="button" class="button-plain button-strong" id="next-round"></button>
+                                <button type="button" class="button-plain" id="play-again" hidden>このレベルをもう一度</button>
+                                <button type="button" class="button-plain" id="show-replay">これまでの経過を見る</button>
+                            </div>
+                        </div>
+
+                        <p class="board-help">キーボードでは、左の矢印キーで左のボタン、右の矢印キーで右のボタンを選び、Enter キーで先へ進みます。</p>
+                        <div class="visually-hidden" id="announcer" role="status"></div>
+                    </section>
+
+                    <section class="guess-panel" aria-labelledby="tally-heading">
+                        <h2 id="tally-heading" class="panel-heading">あなたの予想</h2>
+                        <table class="tally-table confusion">
+                            <caption id="tally-name"></caption>
+                            <thead>
+                                <tr><td rowspan="2"></td><th colspan="2" scope="colgroup">予想した内容</th></tr>
+                                <tr><th scope="col">バスあり</th><th scope="col">バスなし</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">バスは来ていた</th><td><span class="count" id="count-busBus">0</span> <span class="cell-name">真陽性</span></td><td class="is-wrong"><span class="count" id="count-busNone">0</span> <span class="cell-name">偽陰性</span></td></tr>
+                                <tr><th scope="row">バスは来ていなかった</th><td class="is-wrong"><span class="count" id="count-noneBus">0</span> <span class="cell-name">偽陽性</span></td><td><span class="count" id="count-noneNone">0</span> <span class="cell-name">真陰性</span></td></tr>
+                            </tbody>
+                        </table>
+                        <table class="tally-table rates">
+                            <thead>
+                                <tr><th scope="col">当たった割合</th><th scope="col">あなた</th><th scope="col">最善の予想</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">正解率 <span class="rate-meaning">すべてのラウンド</span></th><td id="rate-right">–</td><td class="best" id="best-right"></td></tr>
+                                <tr><th scope="row">感度 <span class="rate-meaning">バスが来ていたとき</span></th><td id="rate-withBus">–</td><td class="best" id="best-withBus"></td></tr>
+                                <tr><th scope="row">特異度 <span class="rate-meaning">バスが来ていなかったとき</span></th><td id="rate-without">–</td><td class="best" id="best-without"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="tally-actions"><button type="button" class="button-plain" id="reset-tally">表を空にする</button></p>
+                    </section>
+
+                    <section class="crowd-panel" aria-labelledby="crowd-heading">
+                        <h2 id="crowd-heading" class="panel-heading">群衆</h2>
+                        <div class="crowd-settings">
+                            <fieldset class="level-picker">
+                                <legend>レベル</legend>
+                                <div class="level-options" id="level-options">
+                                    <label class="level-option"><input type="radio" name="level" value="1" checked aria-label="1. 全員が道路を見ている"><span aria-hidden="true">1</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="2" aria-label="2. 半分はスマートフォン"><span aria-hidden="true">2</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="3" aria-label="3. つられやすい人たち"><span aria-hidden="true">3</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="4" aria-label="4. なかなか動かない人たち"><span aria-hidden="true">4</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="5" aria-label="5. 誰も見ていない"><span aria-hidden="true">5</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="6" aria-label="6. 誰が見ているかが分かる"><span aria-hidden="true">6</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="7" aria-label="7. あなた自身の群衆"><span aria-hidden="true">7</span></label>
+                                </div>
+                            </fieldset>
+                            <p class="crowd-note">スライダーを動かすと、あなた自身の群衆になります。これがレベル 7 です。予想の表は、群衆の種類ごとに別々にあります。</p>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="people">バス停にいる人数 <span class="symbol"><var>n</var></span></label>
+                                    <span class="slider-value" id="people-value"></span>
+                                </div>
+                                <input type="range" id="people" min="10" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="watchers">観察者 <span class="symbol"><var>m</var></span></label>
+                                    <span class="slider-value" id="watchers-value"></span>
+                                </div>
+                                <input type="range" id="watchers" min="0" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="enough">追随者にとって十分な人数 <span class="symbol"><var>k</var></span></label>
+                                    <span class="slider-value" id="enough-value"></span>
+                                </div>
+                                <input type="range" id="enough" min="1" max="39" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="looks">到着までに一人が見る回数</label>
+                                    <span class="slider-value" id="looks-value"></span>
+                                </div>
+                                <input type="range" id="looks" min="1" max="100" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="high">理由があって立つ <span class="symbol"><var>p</var><sub>1</sub></span></label>
+                                    <span class="slider-value" id="high-value"></span>
+                                </div>
+                                <input type="range" id="high" min="0.5" max="1" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="low">理由がなくて立つ <span class="symbol"><var>p</var><sub>0</sub></span></label>
+                                    <span class="slider-value" id="low-value"></span>
+                                </div>
+                                <input type="range" id="low" min="0" max="0.5" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="prior">バスが来ている頻度 <span class="symbol"><var>θ</var></span></label>
+                                    <span class="slider-value" id="prior-value"></span>
+                                </div>
+                                <input type="range" id="prior" min="0.1" max="0.9" step="0.05">
+                            </div>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="marked">
+                                <span>予想する前に、誰が観察者かを表示する</span>
+                            </label>
+                        </div>
+                        <div class="chances">
+                            <h3 class="chances-heading" id="chances-heading"></h3>
+                            <div class="chances-figure">
+                                <p class="chances-side">バスあり</p>
+                                <svg id="chances-chart" class="chances-chart" preserveAspectRatio="none" role="img" aria-labelledby="chances-heading" aria-describedby="chances-text" focusable="false"></svg>
+                                <p class="chances-side">バスなし</p>
+                                <div class="chances-ticks" id="chances-ticks" aria-hidden="true"></div>
+                            </div>
+                            <p class="chances-text" id="chances-text"></p>
+                        </div>
+                    </section>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">規則</h2>
+                        <span class="section-summary">人々がすること、見えるもの、予想の数え方</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>一回のラウンド</h3>
+                        <p>まず、バスが来ているかどうかが偶然に決まります。六つのレベルでは、来ている確率は 50% です。次に人々が座り、そのうちの何人かが立ち上がります。あなたが到着するのは、その後です。待合所に誰が座り、歩道に誰が立っているかは見えますが、道路は塀に隠れて見えません。バスが来ているかどうかを予想してください。</p>
+                        <h3>人々</h3>
+                        <ul>
+                        <li><strong>観察者</strong>には道路が見えます。立つ理由はバスです。</li>
+                        <li><strong>追随者</strong>はスマートフォンを見ています。ほかの人が十分な人数だけ立っていれば、立つ理由があります。何人で十分かは、レベルによって違います。</li>
+                        <li>完璧な人はいません。理由のある人は、10 回のうち 9 回立ちます。理由のない人も、10 回のうち 1 回は立ちます。</li>
+                        </ul>
+                        <p>最初は全員が座っています。その後、無作為に選ばれた一人が顔を上げ、立つか座るかを決め直します。これが何度も繰り返されます。あなたが到着するまでに、一人ひとりがこれを平均 20 回行っています。</p>
+                        <h3>予想の後</h3>
+                        <p>塀が倒れ、誰がどちらなのかが分かります。塗りつぶした人の形は観察者です。スマートフォンを持つ、中が空の人の形は追随者です。ボタン「これまでの経過を見る」は、最初の段階から最後の段階までの群衆を見せてくれます。</p>
+                        <p>あなたが見た様子に対して、バスが来ている正確な確率も表示されます。<strong>最善の予想</strong>は、この確率が 50% より大きければ「バスあり」、小さければ「バスなし」です。それでも、最善の予想が外れ、もう一方の予想が当たることがあります。それは運です。そこで、各レベルの終わりには結果が二つ出ます。当たった回数と、最善の予想を選んだ回数です。</p>
+                        <h3>予想の表</h3>
+                        <p>この表は<strong>混同行列</strong>です。行は実際にどうだったかを、列はあなたの予想を表します。そこから三つの数が得られます。</p>
+                        <ul>
+                        <li><strong>正解率</strong>は、すべてのラウンドのうち、予想が当たった割合です。</li>
+                        <li><strong>感度</strong>は、バスが来ていたラウンドのうち、「バスあり」と予想した割合です。</li>
+                        <li><strong>特異度</strong>は、バスが来ていなかったラウンドのうち、「バスなし」と予想した割合です。</li>
+                        </ul>
+                        <p>あなたの数の隣には、いつも最善の予想を選ぶ人の数があります。これは正確な平均なので、運では変わりません。あなたの表はこのページだけに残り、ページを閉じるか読み込み直すと消えます。</p>
+                        <h3>あなた自身の群衆</h3>
+                        <p>「群衆」のスライダーを動かすと、あなた自身の群衆で遊べます。スライダーの隣の図は、立っている人数ごとの正確な確率を、バスが来ている場合と来ていない場合について示します。いま立っている人数には、棒の下に印が付いています。</p>
+                    </div>
+                </details>
+
+                <details id="crowds" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">群衆はなぜ間違えるのか</h2>
+                        <span class="section-summary">模倣、誤報、沈黙と、各レベルの正確な数</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <p>群衆に説得力があるのは、人数が多いからです。しかし追随者は、道路について、ほかの人が知らないことは何も知りません。大切なのは、何人が自分の目で見たかです。</p>
+                        <h3>模倣は観察のように見える</h3>
+                        <p>レベル 2 では、十人に道路が見え、ほかの十人がその十人をまねます。この群衆は、二十人全員に道路が見えるレベル 1 の群衆とまったく同じように見えます。立っている人数がいくつでも、二つのレベルでの確率の差は 0.001 パーセントポイント未満です。何人が本当に見たのかは、いくら数えても分かりません。群衆がどのようにできたのかを知る必要があります。</p>
+                        <h3>誤報</h3>
+                        <p>レベル 3 では、道路が見えるのは三人だけで、追随者にとってはほかの五人で十分です。バスが来ていなくても、遅かれ早かれ、五人が同時に間違って立ちます。すると追随者に立つ理由ができ、互いに相手を立たせ続けます。あなたが到着したとき、バスが来ていないラウンドの 73.4% で、群衆の半分より多くが立っています。</p>
+                        <h3>沈黙</h3>
+                        <p>レベル 4 では、追随者にとってほかの十二人が必要です。それには観察者三人では足りないので、バスが来ていても追随者は座ったままです。バスが来ていてもいなくても、群衆の半分より多くが立っているのは、1,000 ラウンドのうち 1 ラウンド未満です。</p>
+                        <h3>知りようがない</h3>
+                        <p>レベル 5 では、誰にも道路が見えません。バスが来ていてもいなくても、群衆の半分より多くが立っているのは 35.7% のラウンドです。この群衆は、ほかの群衆より自信がなさそうには見えませんが、バスについては何も語りません。</p>
+                        <h3>予想はどれくらい当たるか</h3>
+                        <p>どの群衆も信じる人は、半分より多くの人が立っているときはいつも「バスあり」と言います。次の表は、この規則と最善の予想を比べたものです。どの数も、<a href="#theory">理論</a>で説明するとおり、厳密に計算したものです。</p>
+                        <div class="table-wrap">
+                        <table class="data-table level-table">
+                        <thead><tr><th scope="col">レベル</th><th scope="col">観察者</th><th scope="col">追随者にとって十分な人数</th><th scope="col">どの群衆も信じる</th><th scope="col">最善の予想</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">1</th><td>20</td><td>追随者なし</td><td>99.9% 超</td><td><strong>99.9% 超</strong></td></tr>
+                        <tr><th scope="row">2</th><td>10</td><td>10</td><td>99.9% 超</td><td><strong>99.9% 超</strong></td></tr>
+                        <tr><th scope="row">3</th><td>3</td><td>5</td><td>63.3%</td><td><strong>84.4%</strong></td></tr>
+                        <tr><th scope="row">4</th><td>3</td><td>12</td><td>50.0%</td><td><strong>81.1%</strong></td></tr>
+                        <tr><th scope="row">5</th><td>0</td><td>6</td><td>50.0%</td><td><strong>50.0%</strong></td></tr>
+                        <tr><th scope="row">6（観察者を表示）</th><td>3</td><td>5</td><td>63.3%</td><td><strong>97.5%</strong></td></tr>
+                        </tbody>
+                        </table>
+                        </div>
+                        <h3>何が役に立つか</h3>
+                        <p>レベル 6 の群衆はレベル 3 と同じですが、誰が観察者かが見えます。三人の観察者の多数に従い、ほかの人を全員無視すると、97.2% のラウンドで当たります。追随者はほとんど何も付け加えません。追随者も合わせて考えると、最善の予想は 97.5% で当たります。</p>
+                        <p>これはバスだけの話ではありません。レビュー、予測、アンケートの回答も、互いの写しかもしれません。自分の答えを出す前にほかの人の答えを聞くなら、百の回答は百の観察ではありません。よい調査は、回答を互いに切り離すか、誰が誰の答えを聞けたかを記録します。</p>
+                        <h3>三つの実験</h3>
+                        <p>毎回レベル 3 を選び、それからスライダーを一つ動かしてください。</p>
+                        <ul>
+                        <li><strong>「バス停にいる人数」を 20 から 40 に。</strong>群衆は二倍になりますが、最善の予想は悪くなります。当たるラウンドは 84.4% から 73.7% に減ります。</li>
+                        <li><strong>「追随者にとって十分な人数」を 5 から 8 に。</strong>誤報はまれになります。バスが来ていないラウンドのうち、群衆の半分より多くが立っているものは、73.4% から 1.9% に減ります。しかし今度は、群衆がバスを見逃すことが多くなります。バスが来ているラウンドのうち、半分より多くが立っているものは、ほとんどすべてから 45.2% に減ります。</li>
+                        <li><strong>「理由がなくて立つ」を 10% から 0% に。</strong>間違いがなければ、誤報もありません。立っている人は必ずバスを見ていて、最善の予想は 1,000 ラウンドのうち 999 ラウンドより多く当たります。</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="theory" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">理論</h2>
+                        <span class="section-summary">正確な確率、マルコフ圏、整礎関係</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>正確な確率</h3>
+                        <p><math><mi>Y</mi></math> は、バスが来ていれば 1、来ていなければ 0 とし、<math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math> とします。人数は <math><mi>n</mi></math> 人で、そのうち <math><mi>m</mi></math> 人が観察者です。<math><msub><mi>X</mi><mi>i</mi></msub></math> は、人 <math><mi>i</mi></math> が立っていれば 1、そうでなければ 0 とします。あなたに見えるのは、数 <math><mrow><mi>Z</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo lspace="0" rspace="0">⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></math> です。最初は、どの <math><msub><mi>X</mi><mi>i</mi></msub></math> も 0 です。各段階で、無作為に選ばれた一人の人 <math><mi>i</mi></math> が、新しい値 <math><msub><mi>X</mi><mi>i</mi></msub></math> を得ます。この値が 1 になる確率は、立つ理由があれば <span class="keep"><math><msub><mi>p</mi><mn>1</mn></msub></math>、</span>なければ <math><msub><mi>p</mi><mn>0</mn></msub></math> です。観察者にとって、理由は <math><mrow><mi>Y</mi><mo>=</mo><mn>1</mn></mrow></math> であることです。追随者にとって、理由は次の式が成り立つことです。</p>
+                        <p class="formula"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>X</mi><mi>j</mi></msub><mo>≥</mo><mi>k</mi><mtext>.</mtext></mrow></math></p>
+                        <p>六つのレベルでは <span class="keep"><math><mrow><mi>θ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>、</span><span class="keep"><math><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>0.9</mn></mrow></math>、</span><math><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0.1</mn></mrow></math> で、段階は 400 あります。</p>
+                        <p>これらの規則は、観察者を全員同じように扱い、追随者も全員同じように扱います。そのため、<math><mi>Y</mi></math> のそれぞれの値について、組 <math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> はそれだけでマルコフ連鎖になります。ここで <math><mi>W</mi></math> は立っている観察者の人数、<math><mi>F</mi></math> は立っている追随者の人数です。状態は <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> 個しかありません。レベル 3 では、群衆全体の <math><mrow><msup><mn>2</mn><mn>20</mn></msup><mo>=</mo><mn>1,048,576</mn></mrow></math> 個の状態に対して、72 個です。このページは、この連鎖の遷移を一段階ずつ足し合わせます。こうして、シミュレーションを使わずに、確率 <math><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math> が得られます。これは、<math><mi>z</mi></math> 人が立っている確率で、<math><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow></math> のときのものです。すると、ベイズの定理から、バスが来ている確率が得られます。</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <h3>マルコフ圏の中のゲーム</h3>
+                        <p>有限集合と確率行列は <a href="https://ncatlab.org/nlab/show/FinStoch" rel="noreferrer">FinStoch</a> をなします。これは<a href="https://ncatlab.org/nlab/show/Markov+category" rel="noreferrer">マルコフ圏</a>（Markov category）の例です。nLab の記法で、<math><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> がバスを、<math><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><mi>n</mi><mo stretchy="false">}</mo></mrow></math> が立っている人数を表すとします。</p>
+                        <ul>
+                        <li>バスが来ている頻度は、状態（state）<math><mrow><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi></mrow></math> で、<math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math> です。</li>
+                        <li>群衆は、射 <math><mrow><mi>f</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow></math> です。</li>
+                        <li>あなたの予想のしかたは、射 <math><mrow><mi>g</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math> です。同じ数にいつも同じ答えを出すなら、この射は決定的（deterministic）です。つまり、<math><mrow><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>g</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>⊗</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>C</mi></msub></mrow></math> です。</li>
+                        </ul>
+                        <p>長い目で見ると、あなたの混同行列をラウンドの数で割ったものは、次の同時状態（joint state）に近づきます。</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><msub><mi>id</mi><mi>B</mi></msub><mo>⊗</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi><mo>⊗</mo><mi>B</mi><mtext>.</mtext></mrow></math></p>
+                        <svg class="diagram" viewBox="0 0 300 330" width="225" role="img" aria-label="ストリング図：状態 p が複製に入ります。左の線は上へ進み、B に着きます。右の線は f を通って C へ、g を通って B へ進みます。" focusable="false">
+                                                    <path class="diagram-wire" d="M150 282V246M150 246C90 246 80 214 80 190V22M150 246C210 246 220 214 220 190V22"/>
+                                                    <circle class="diagram-dot" cx="150" cy="246" r="7"/>
+                                                    <path class="diagram-box" d="M112 282H188L150 322z"/>
+                                                    <rect class="diagram-box" x="190" y="142" width="60" height="40"/>
+                                                    <rect class="diagram-box" x="190" y="62" width="60" height="40"/>
+                                                    <g class="diagram-text"><text x="150" y="301">p</text><text x="220" y="168">f</text><text x="220" y="88">g</text></g>
+                                                    <g class="diagram-text is-small"><text x="168" y="270">B</text><text x="62" y="120">B</text><text x="238" y="128">C</text><text x="238" y="40">B</text></g>
+                                                </svg>
+                        <p>この図は、下から上へ読んでください。バスが複製されます。一方の複製はまっすぐ上へ行き、これが真実です。もう一方は群衆を通り、次にあなたを通って、あなたの予想として出てきます。真実 <math><mi>y</mi></math> と予想 <math><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover></math> に対する成分は <math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><msub><mo>∑</mo><mi>z</mi></msub><mi>g</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math> です。</p>
+                        <p>予想のたびに表示される、バスが来ている確率は <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math> です。ここで <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math> は、群衆の<a href="https://ncatlab.org/nlab/show/Bayesian+inversion" rel="noreferrer">ベイズ逆射</a>（Bayesian inverse）で、<math><mi>p</mi></math> に関するものです。これは次の式で与えられます。</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>q</mi><mo>=</mo><mi>f</mi><mo>∘</mo><mi>p</mi><mtext>.</mtext></mrow></math></p>
+                        <p><math><mi>z</mi></math> に対する最善の予想は、<math><mi>y</mi></math> のうち <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math> が大きいほうです。</p>
+                        <p>レベル 6 ではもっと多くのもの、つまり組 <math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> が見えます。<math><mi>D</mi></math> をこれらの組の集合とし、<math><mrow><mi>h</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>D</mi></mrow></math> をそこで見える群衆とします。二つの数を足すことは決定的な射 <math><mrow><mi>s</mi><mo>:</mo><mi>D</mi><mo>→</mo><mi>C</mi></mrow></math> で、<math><mrow><mi>f</mi><mo>=</mo><mi>s</mi><mo>∘</mo><mi>h</mi></mrow></math> です。したがって、人数から予想するどの方法 <math><mi>g</mi></math> も、組から予想する方法でもあります。<math><mrow><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∘</mo><mi>h</mi></mrow></math> だからです。そのため、誰が観察者かを知ることは、助けになることはあっても、妨げにはなりません。最善の予想は、84.4% ではなく 97.5% のラウンドで当たるようになります。</p>
+                        <h3>誰が誰に依存するか</h3>
+                        <p><math><mi>v</mi></math> が <math><mi>u</mi></math> を見て決まるとき、<math><mrow><mi>u</mi><mo>≺</mo><mi>v</mi></mrow></math> と書きます。これは集合 <math><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><mi>Y</mi><mo>,</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false">}</mo></mrow></math> の上の関係です。どの観察者 <math><mi>i</mi></math> についても <span class="keep"><math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math>、</span>どの追随者 <math><mi>i</mi></math> とほかのどの人 <math><mi>j</mi></math> についても <span class="keep"><math><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math>、</span>どの人 <math><mi>i</mi></math> についても <math><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≺</mo><mi>Z</mi></mrow></math> となります。</p>
+                        <p><math><mi>S</mi></math> の部分集合 <math><mi>A</mi></math> が <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-帰納的であるとは、すべての</span> <math><mrow><mi>t</mi><mo>≺</mo><mi>x</mi></mrow></math> を含むときには必ず <math><mi>x</mi></math> も含むことをいいます。<math><mi>S</mi></math> の <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-帰納的な部分集合が</span> <math><mi>S</mi></math> 自身だけであるとき、この関係は<a href="https://ncatlab.org/nlab/show/well-founded+relation" rel="noreferrer">整礎</a>（well-founded）であるといいます。古典的な数学では、これは無限下降 <math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math> が存在しないことを意味します。</p>
+                        <svg class="diagram" viewBox="0 0 520 262" width="416" role="img" aria-label="二つのグラフ。左側では、矢印が Y から二人の観察者へ、そこから Z へ向かいます。右側では、二人の追随者が円を描いて互いを指し、Z も指します。Y から出る矢印はありません。" focusable="false">
+                                                    <path class="diagram-wire" d="M105.4 204.5Q87.5 178.0 75.7 160.6"/><path class="diagram-head" d="M70.1 152.4L71.2 163.7L80.3 157.6z"/><path class="diagram-wire" d="M134.6 204.5Q152.5 178.0 164.3 160.6"/><path class="diagram-head" d="M169.9 152.4L159.7 157.6L168.8 163.7z"/><path class="diagram-wire" d="M69.6 108.5Q87.5 82.0 99.3 64.6"/><path class="diagram-head" d="M104.9 56.4L94.7 61.6L103.8 67.7z"/><path class="diagram-wire" d="M170.4 108.5Q152.5 82.0 140.7 64.6"/><path class="diagram-head" d="M135.1 56.4L136.2 67.7L145.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="120" cy="226" r="25"/><g class="diagram-text"><text x="120" y="232">Y</text></g><circle class="diagram-node " cx="55" cy="130" r="25"/><g class="diagram-text"><text x="55" y="136">X<tspan class="diagram-index" dy="5">1</tspan></text></g><circle class="diagram-node " cx="185" cy="130" r="25"/><g class="diagram-text"><text x="185" y="136">X<tspan class="diagram-index" dy="5">2</tspan></text></g><circle class="diagram-node " cx="120" cy="34" r="25"/><g class="diagram-text"><text x="120" y="40">Z</text></g>
+                                                    <g class="is-circle"><path class="diagram-wire" d="M358.0 142.1Q400.0 164.0 432.2 147.1"/><path class="diagram-head" d="M441.1 142.5L429.7 142.3L434.8 152.0z"/><path class="diagram-wire" d="M442.0 117.9Q400.0 96.0 367.8 112.9"/><path class="diagram-head" d="M358.9 117.5L370.3 117.7L365.2 108.0z"/></g><path class="diagram-wire" d="M349.6 108.5Q367.5 82.0 379.3 64.6"/><path class="diagram-head" d="M384.9 56.4L374.7 61.6L383.8 67.7z"/><path class="diagram-wire" d="M450.4 108.5Q432.5 82.0 420.7 64.6"/><path class="diagram-head" d="M415.1 56.4L416.2 67.7L425.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="400" cy="226" r="25"/><g class="diagram-text"><text x="400" y="232">Y</text></g><circle class="diagram-node " cx="335" cy="130" r="25"/><g class="diagram-text"><text x="335" y="136">X<tspan class="diagram-index" dy="5">a</tspan></text></g><circle class="diagram-node " cx="465" cy="130" r="25"/><g class="diagram-text"><text x="465" y="136">X<tspan class="diagram-index" dy="5">b</tspan></text></g><circle class="diagram-node " cx="400" cy="34" r="25"/><g class="diagram-text"><text x="400" y="40">Z</text></g>
+                                                </svg>
+                        <ul>
+                        <li>左側では、全員が観察者です。この関係は整礎です。<math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mn>1</mn></msub><mo>≺</mo><mi>Z</mi></mrow></math> のように、どの下降もバスで終わります。</li>
+                        <li>右側には、二人の追随者 <math><mi>a</mi></math> と <math><mi>b</mi></math> がいます。この関係は整礎ではありません。下降 <math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></math> はぐるぐると回り、バスに着くことはありません。</li>
+                        </ul>
+                        <p>したがって、<math><mo lspace="0" rspace="0">≺</mo></math> が整礎であるのは、追随者が多くても一人のとき、かつそのときに限ります。その場合は、全員が順番に一度だけ決めることもできます。まず観察者、次に追随者です。下から上へ読むストリング図（string diagram）は、この順番を示します。追随者が二人いると、互いに相手を待つので、そのような順番はなく、図にはループが必要になります。ループは追加の構造です。<a href="https://ncatlab.org/nlab/show/traced+monoidal+category" rel="noreferrer">トレース付きモノイダル圏</a>（traced monoidal category）にはありますが、マルコフ圏にあるとは限りません。</p>
+                        <p>このゲームは円を時間の中に広げるので、ループを必要としません。ある段階で群衆がすることは、バスと一つ前の段階の群衆だけに依存します。したがって <math><mi>f</mi></math> は確率行列の合成です。各段階に一つずつあり、最後の一つは立っている人を数えます。</p>
+                        <p>注意が二つあります。第一に、「整礎」は群衆のでき方を表す言葉で、群衆がどれだけうまく予測するかを表すものではありません。レベル 2 では関係は整礎ではありませんが、それでも最善の予想はほとんど外れません。第二に、誤報は円の中で生きています。いったん始まると、追随者は、ほかに誰もいなくても誤報を保ち続けます。レベル 6 が役に立つのはそのためです。バスと観察者だけに限れば、<math><mo lspace="0" rspace="0">≺</mo></math> は整礎です。</p>
+                        <h3>参考文献</h3>
+                        <ul class="reading">
+                        <li><span lang="en" dir="ltr">Tobias Fritz, <a href="https://arxiv.org/abs/1908.07021" rel="noreferrer">“A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics”</a>, <i>Advances in Mathematics</i> 370 (2020), 107239.</span></li>
+                        <li><span lang="en" dir="ltr">Kenta Cho and Bart Jacobs, <a href="https://arxiv.org/abs/1709.00322" rel="noreferrer">“Disintegration and Bayesian inversion via string diagrams”</a>, <i>Mathematical Structures in Computer Science</i> 29 (2019), 938–971.</span></li>
+                        <li><span lang="en" dir="ltr">Abhijit V. Banerjee, <a href="https://doi.org/10.2307/2118364" rel="noreferrer">“A Simple Model of Herd Behavior”</a>, <i>The Quarterly Journal of Economics</i> 107 (1992), 797–817.</span></li>
+                        <li><span lang="en" dir="ltr">Sushil Bikhchandani, David Hirshleifer and Ivo Welch, <a href="https://doi.org/10.1086/261849" rel="noreferrer">“A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades”</a>, <i>Journal of Political Economy</i> 100 (1992), 992–1026.</span></li>
+                        <li><span lang="en" dir="ltr">Mark Granovetter, <a href="https://doi.org/10.1086/226707" rel="noreferrer">“Threshold Models of Collective Behavior”</a>, <i>American Journal of Sociology</i> 83 (1978), 1420–1443.</span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="ゲームのナビゲーション">
+                    <a href="../../?lang=ja">ホームページに戻る &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>ホスティング先：</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">フリーランスの統計コンサルティング：実験と観察研究の計画および分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=ja#contact">連絡先</a></li>
+                <li><a href="../../terms/index.ja.html">利用規約</a></li>
+                <li><a href="#top">ページの先頭へ &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=012f830470" defer></script>
+    <script src="engine.js?v=012181996e" defer></script>
+    <script src="scene.js?v=786d62f0d1" defer></script>
+    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=962b70d78e"></script>
+</body>
+</html>

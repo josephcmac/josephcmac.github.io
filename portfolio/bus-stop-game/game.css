@@ -1,0 +1,1085 @@
+/* Bus Stop Game: the bus stop, the guesses beside it and the settings. Everything else on the page is in the site's
+ * style.css.
+ *
+ * People are told apart by their shape, not by colour. A filled figure is a watcher, and an outlined one with a phone is
+ * a follower. Grey ones are people of whom the visitor cannot tell yet. Red is for the bus, and for wrong guesses.
+ * Lengths inside the drawing are in units of the drawing. */
+
+/* The game comes soon after the title, so that all of it is in the window. */
+.article-header {
+    padding-block-end: 1.5rem;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem var(--gap);
+    margin-block-end: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+.game-board-panel {
+    min-width: 0;
+}
+
+/* --- The level, the round, and who is in the crowd --- */
+
+.game-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.75rem;
+    border-block-start: 3px solid var(--ink);
+}
+
+.level-name {
+    font-family: var(--font-display);
+    font-size: var(--size-lead);
+    font-weight: 700;
+    letter-spacing: var(--tracking-title);
+    line-height: 1.25;
+}
+
+.round-count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    font-size: var(--size-note);
+    font-variant-numeric: tabular-nums;
+}
+
+.round-marks {
+    display: flex;
+    gap: 0.1875rem;
+}
+
+.round-marks:empty {
+    display: none;
+}
+
+.mark {
+    display: grid;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1px solid var(--edge);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.mark.is-right {
+    border-color: var(--ink);
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.mark.is-wrong {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.crowd-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    padding-block-end: 0.875rem;
+    font-size: var(--size-note);
+    line-height: 1.35;
+}
+
+.crowd-key li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.person-icon {
+    display: block;
+    flex: none;
+    width: 0.875rem;
+    height: 2rem;
+}
+
+/* --- The bus stop --- */
+
+.scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    direction: ltr;
+}
+
+/* The drawing keeps its place until it is there. */
+.scene:empty {
+    aspect-ratio: 940 / 316;
+}
+
+.scene .solid {
+    fill: var(--ink);
+}
+
+.glass {
+    fill: var(--paper);
+}
+
+.shelter-back {
+    fill: var(--tint);
+}
+
+.shelter-panes {
+    stroke: var(--hairline);
+    stroke-width: 2;
+}
+
+.ground-line {
+    stroke: var(--ink);
+    stroke-width: 2;
+}
+
+.chairs {
+    fill: none;
+    stroke: var(--edge);
+    stroke-width: 3;
+}
+
+.plate {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 2.5;
+}
+
+.sign-number,
+.bus-number,
+.fence-question {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.sign-number {
+    fill: var(--ink);
+    font-size: 25px;
+}
+
+.person {
+    fill: var(--edge);
+}
+
+.person.is-watcher {
+    fill: var(--ink);
+}
+
+.person.is-follower {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 2.25;
+}
+
+.phone,
+.phone-arm {
+    visibility: hidden;
+}
+
+.is-follower .phone {
+    fill: var(--ink);
+    stroke: none;
+    visibility: visible;
+}
+
+.is-follower .phone-arm {
+    visibility: visible;
+}
+
+/* Somebody who gets up walks from the seat to the pavement, and back again to sit down. */
+.stander {
+    opacity: 0;
+    transform: translateY(var(--to-seat));
+    transition: transform 0.3s ease-in-out, opacity 0.15s 0.15s;
+}
+
+.is-standing .stander {
+    opacity: 1;
+    transform: none;
+    transition: transform 0.3s ease-in-out, opacity 0.1s;
+}
+
+.sitter {
+    transition: opacity 0.15s 0.15s;
+}
+
+.is-standing .sitter {
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+.road,
+.fence-face {
+    fill: var(--tint-strong);
+}
+
+.road-line {
+    stroke: var(--paper);
+    stroke-width: 5;
+    stroke-dasharray: 34 26;
+}
+
+.bus-body {
+    fill: var(--red);
+}
+
+.bus-number {
+    fill: var(--paper);
+    font-size: 27px;
+}
+
+.wheel {
+    fill: var(--ink);
+}
+
+/* The fence falls out of the drawing. */
+.fence {
+    transition: transform 0.3s ease-out;
+}
+
+.fence.is-open {
+    transform: translateY(126px);
+    transition: transform 0.5s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.fence-gaps {
+    stroke: var(--edge);
+    stroke-width: 1.5;
+}
+
+.fence-rails {
+    stroke: var(--edge);
+    stroke-width: 4;
+}
+
+.fence-question {
+    fill: var(--ink);
+    font-size: 70px;
+}
+
+/* --- The replay, like the controls of a film. Time runs to the right in every language. --- */
+
+.replay {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 1rem;
+    align-items: center;
+    padding-block-start: 0.75rem;
+    direction: ltr;
+}
+
+.replay[hidden] {
+    display: none;
+}
+
+.replay-play {
+    grid-row: 1 / span 2;
+    min-width: 6.5rem;
+}
+
+.replay-chart {
+    display: block;
+    width: 100%;
+    height: 4.5rem;
+    /* The marker keeps its full width at both ends. */
+    overflow: visible;
+    border-block-end: 1px solid var(--ink);
+    background-color: var(--tint);
+}
+
+.replay-chart path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+
+.replay-chart .replay-watchers {
+    stroke-width: 1;
+}
+
+.replay-chart .replay-enough {
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+}
+
+.replay-chart .replay-marker {
+    stroke: var(--red);
+}
+
+.replay-words {
+    grid-column: 1 / -1;
+    margin-block-start: 0.25rem;
+    color: var(--ink-soft);
+    font-size: var(--size-note);
+    line-height: 1.45;
+}
+
+.replay-words strong {
+    display: block;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+[dir="rtl"] .replay-words {
+    direction: rtl;
+}
+
+/* --- The question, the answer and the buttons. The words keep their place, so that the buttons do not move. --- */
+
+.answer {
+    display: grid;
+    gap: 1rem 2rem;
+    align-items: start;
+    padding-block-start: 1.25rem;
+}
+
+.answer-words {
+    min-height: 8.5rem;
+}
+
+.question {
+    font-family: var(--font-display);
+    font-size: var(--size-title);
+    font-weight: 700;
+    letter-spacing: var(--tracking-title);
+    line-height: var(--leading-title);
+}
+
+/* It takes the focus so that a screen reader goes on from here. It is not a control. */
+.question:focus-visible {
+    outline: none;
+}
+
+.question.is-right::before {
+    content: "✓ ";
+}
+
+.question.is-wrong::before {
+    content: "✕ ";
+}
+
+.question.is-wrong {
+    color: var(--red);
+}
+
+.remark {
+    margin-block-start: 0.25rem;
+    line-height: 1.4;
+}
+
+.remark:empty {
+    display: none;
+}
+
+.round-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-block-start: 0.75rem;
+}
+
+.round-facts div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.round-facts dt {
+    color: var(--ink-soft);
+    font-size: var(--size-small);
+    line-height: 1.35;
+}
+
+.round-facts dd {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.lesson {
+    max-width: var(--measure);
+    margin-block-start: 0.75rem;
+}
+
+.answer-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+/* One button alone takes the whole width. */
+#next-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+}
+
+.answer-buttons[hidden] {
+    display: none;
+}
+
+.answer-buttons .button-plain {
+    min-height: 3.5rem;
+    touch-action: manipulation;
+}
+
+.guess-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--quick), color var(--quick);
+}
+
+.guess-icon {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: currentColor;
+}
+
+.guess-icon .strike {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+}
+
+/* The one that goes on with the game */
+.answer-buttons .button-strong,
+.answer-buttons .button-strong:hover {
+    border-color: var(--ink);
+    background-color: var(--ink);
+    color: var(--paper);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+/* On a touch screen, a button would keep this look after the finger is gone. */
+@media (hover: hover) {
+    .guess-button:hover {
+        background-color: var(--ink);
+        color: var(--paper);
+    }
+
+    /* This one stays filled, because the mouse is often on it already when it comes. */
+    .answer-buttons .button-strong:hover {
+        background-color: var(--ink-soft);
+    }
+}
+
+.guess-button:active {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.board-help {
+    max-width: var(--measure);
+    margin-block-start: 1rem;
+    color: var(--ink-soft);
+    font-size: var(--size-note);
+}
+
+/* Without a keyboard, this is of no use. */
+@media (hover: none) and (pointer: coarse) {
+    .board-help {
+        display: none;
+    }
+}
+
+/* --- Beside the bus stop: the confusion matrix, in the manner of a timetable --- */
+
+.guess-panel,
+.crowd-panel {
+    min-width: 0;
+}
+
+.panel-heading {
+    margin-block-end: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-size: var(--size-lead);
+    letter-spacing: var(--tracking-title);
+    line-height: 1.25;
+}
+
+.tally-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--size-note);
+    line-height: 1.35;
+}
+
+.tally-table caption {
+    padding-block-end: 0.5rem;
+    color: var(--ink-soft);
+    text-align: start;
+}
+
+.tally-table th {
+    padding-block: 0.375rem;
+    padding-inline: 0 0.5rem;
+    font-weight: 600;
+    text-align: start;
+}
+
+.tally-table td {
+    padding: 0.375rem 0;
+    text-align: start;
+}
+
+/* Rows are what was true, and columns what the visitor guessed. */
+.confusion {
+    table-layout: fixed;
+}
+
+.confusion tbody td {
+    height: 4.25rem;
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--ink);
+    vertical-align: top;
+}
+
+.confusion .count {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.confusion .cell-name {
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--size-small);
+    line-height: 1.3;
+}
+
+.confusion .is-wrong .count:not(.is-zero) {
+    color: var(--red);
+}
+
+.rates {
+    margin-block-start: 1rem;
+}
+
+.rates thead th {
+    border-block-end: 1px solid var(--ink);
+}
+
+.rates tbody :is(th, td) {
+    border-block-end: 1px solid var(--hairline);
+    vertical-align: baseline;
+}
+
+.rates td {
+    padding-inline-end: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* A number and its percent sign stay together, also on a narrow phone. */
+.rates td:not(.best) {
+    white-space: nowrap;
+}
+
+.rates .best {
+    font-weight: 400;
+}
+
+.rate-meaning {
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--size-small);
+    font-weight: 400;
+}
+
+.tally-actions {
+    margin-block-start: 0.75rem;
+}
+
+/* --- The exact chances: with the bus above the line, and without it below --- */
+
+.chances-heading {
+    margin-block-end: 0.5rem;
+    font-family: var(--font-text);
+    font-size: var(--size-note);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Numbers grow to the right in every language. */
+.chances-figure {
+    direction: ltr;
+}
+
+.chances-chart {
+    display: block;
+    width: 100%;
+    height: 9.5rem;
+}
+
+.bar.with-bus {
+    fill: var(--ink);
+}
+
+.bar.without-bus {
+    fill: var(--tint-strong);
+    stroke: var(--ink);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.chart-axis {
+    stroke: var(--ink);
+    vector-effect: non-scaling-stroke;
+}
+
+.chances-ticks {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    height: 1.5rem;
+    padding-block-start: 0.25rem;
+    border-block-start: 1px solid var(--hairline);
+    font-size: var(--size-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25rem;
+    white-space: nowrap;
+}
+
+.chances-ticks span {
+    display: flex;
+    justify-content: center;
+}
+
+/* The number that stands now. It may cover the tick beside it. */
+.chances-ticks b {
+    position: relative;
+    flex: none;
+    padding-inline: 0.25rem;
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.chances-side {
+    font-size: var(--size-small);
+    line-height: 1.5;
+}
+
+[dir="rtl"] .chances-side {
+    direction: rtl;
+}
+
+.chances-text {
+    margin-block-start: 0.5rem;
+    color: var(--ink-soft);
+    font-size: var(--size-note);
+    line-height: 1.45;
+}
+
+/* --- Levels and settings --- */
+
+.crowd-settings {
+    display: grid;
+    gap: 0.75rem var(--gap);
+    align-items: end;
+}
+
+.level-picker {
+    min-width: 0;
+    border: 0;
+}
+
+.level-picker legend,
+.slider-head label {
+    font-size: var(--size-note);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.level-options {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.375rem;
+    margin-block-start: 0.375rem;
+}
+
+.level-option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: var(--touch-target);
+    border: 1px solid var(--edge);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.level-option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.level-option:hover {
+    border-color: var(--ink);
+    background-color: var(--tint);
+}
+
+.level-option:has(:checked) {
+    border-color: var(--ink);
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.level-option:has(:focus-visible) {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.level-option.is-finished::after {
+    content: "✓";
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-end: 0.25rem;
+    font-size: 0.6875rem;
+    line-height: 1;
+}
+
+.crowd-note {
+    color: var(--ink-soft);
+    font-size: var(--size-note);
+    line-height: 1.45;
+}
+
+.crowd-panel .chances {
+    margin-block-start: 2rem;
+}
+
+.slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.slider-value {
+    flex: none;
+    font-size: var(--size-note);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The letter that the theory uses for it */
+.symbol {
+    margin-inline-start: 0.25rem;
+    color: var(--ink-soft);
+    font-weight: 400;
+}
+
+input[type="range"] {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2.25rem;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+}
+
+input[type="range"]:focus-visible {
+    outline-offset: 0;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background-color: var(--ink);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-block-start: calc(1px - 0.625rem);
+    border: 0;
+    border-radius: 0;
+    background-color: var(--ink);
+}
+
+input[type="range"]::-moz-range-track {
+    height: 2px;
+    background-color: var(--ink);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--ink);
+}
+
+input[type="range"]:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.toggle-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    min-height: var(--touch-target);
+    padding-block: 0.375rem;
+    font-size: var(--size-note);
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+.toggle-field input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-block-start: 0.0625rem;
+    accent-color: var(--ink);
+}
+
+/* --- Formulas and drawings in the theory --- */
+
+math {
+    font-size: 1.08em;
+}
+
+.prose > .formula {
+    max-width: 100%;
+    padding-inline-start: 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.formula math[display="block"] {
+    margin-block: 0.25rem;
+    text-align: start;
+    width: max-content;
+}
+
+/* A formula and the mark after it */
+.keep {
+    white-space: nowrap;
+}
+
+.diagram {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    direction: ltr;
+}
+
+.diagram-wire {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.25;
+}
+
+.diagram-dot,
+.diagram-head {
+    fill: var(--ink);
+}
+
+.diagram-box,
+.diagram-node {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 2.25;
+}
+
+.is-circle .diagram-wire {
+    stroke: var(--red);
+    stroke-width: 3;
+}
+
+.is-circle .diagram-head {
+    fill: var(--red);
+}
+
+.diagram-text {
+    fill: var(--ink);
+    font-family: math, 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+    font-size: 21px;
+    font-style: italic;
+    text-anchor: middle;
+}
+
+.diagram-text.is-small {
+    font-size: 17px;
+}
+
+.diagram-index {
+    font-size: 0.7em;
+}
+
+@media (min-width: 40rem) {
+    .answer {
+        grid-template-columns: minmax(0, 1fr) 18rem;
+    }
+
+    #next-buttons {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .crowd-settings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .game-layout,
+    .crowd-panel {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: var(--gap);
+        align-items: start;
+    }
+
+    .game-board-panel,
+    .crowd-settings {
+        grid-column: 1 / span 8;
+    }
+
+    .guess-panel,
+    .crowd-panel .chances {
+        grid-column: 9 / -1;
+    }
+
+    .crowd-panel,
+    .crowd-panel .panel-heading {
+        grid-column: 1 / -1;
+    }
+
+    .crowd-panel .panel-heading {
+        margin-block-end: 1.25rem;
+    }
+
+    .crowd-panel .chances {
+        margin-block-start: 0;
+    }
+}
+
+@media (max-width: 40rem) {
+    .scene:empty {
+        aspect-ratio: 494 / 464;
+    }
+
+    /* The drawing takes the whole width of a phone. */
+    .scene-frame {
+        margin-inline: calc(-1 * var(--gutter));
+    }
+
+    /* Straight under the drawing, the buttons keep their place, and a whole round fits on the screen. */
+    .answer {
+        padding-block-start: 0.75rem;
+    }
+
+    .answer-buttons {
+        order: -1;
+    }
+
+    .prose > .formula {
+        padding-inline-start: 0;
+        font-size: 0.9em;
+    }
+
+    .round-facts {
+        gap: 0.5rem 1.5rem;
+    }
+}
+
+/* The longest formula still fits on the smallest phones. */
+@media (max-width: 22rem) {
+    .prose > .formula {
+        font-size: 0.78em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fence,
+    .fence.is-open,
+    .stander,
+    .is-standing .stander,
+    .sitter,
+    .is-standing .sitter {
+        transition: none;
+    }
+}
+
+/* This mode has colours of its own, but not for drawings. So the drawings take them. */
+@media (forced-colors: active) {
+    .scene,
+    .person-icon,
+    .replay-chart,
+    .chances-chart,
+    .diagram {
+        --paper: Canvas;
+        --ink: CanvasText;
+        --ink-soft: CanvasText;
+        --edge: GrayText;
+        --hairline: GrayText;
+        --tint: Canvas;
+        --tint-strong: Canvas;
+        --red: Highlight;
+    }
+
+    .scene text,
+    .diagram text {
+        forced-color-adjust: none;
+    }
+
+    .mark.is-right,
+    .level-option:has(:checked) {
+        border: 3px solid Highlight;
+    }
+
+    .panel-heading {
+        border: 1px solid;
+    }
+
+    input[type="range"] {
+        --ink: CanvasText;
+
+        background-color: Canvas;
+        forced-color-adjust: none;
+    }
+
+    .road,
+    .fence-face {
+        stroke: CanvasText;
+        stroke-width: 2;
+    }
+
+    .road-line {
+        stroke: GrayText;
+    }
+}

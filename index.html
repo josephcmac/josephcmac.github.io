@@ -37,7 +37,7 @@
             const storageKey = 'homepage-theme';
             const themes = ['light', 'dark', 'system'];
             // Links to these pages take the chosen theme along.
-            const themedPages = ['portfolio/sperners-curse/', 'portfolio/tuckers-curse/', 'portfolio/rainproof/', 'services/', 'terms/'];
+            const themedPages = ['portfolio/sperners-curse/', 'portfolio/tuckers-curse/', 'portfolio/bus-stop-game/', 'portfolio/rainproof/', 'services/', 'terms/'];
             const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
             const themeColor = document.querySelector('meta[name="theme-color"]');
             const linkedTheme = new URLSearchParams(window.location.search).get('theme');
@@ -605,6 +605,34 @@
                         </p>
                         <div class="links">
                             <a href="portfolio/tuckers-curse/" data-i18n-html data-i18n="portfolio.play">Play the game &rarr;</a>
+                        </div>
+                    </li>
+
+                    <li>
+                        <svg class="project-drawing" viewBox="0 0 640 360" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M82 18H622V100H82z" fill="var(--paper)"/>
+                            <path d="M0 201H640V360H0z" fill="var(--tint-strong)"/>
+                            <path d="M96 286V222a7 7 0 0 1 7-7H561a5 5 0 0 1 5 5V286z" fill="var(--red)"/>
+                            <path d="M134 231h40.89v32h-40.89zM180.89 231h40.89v32h-40.89zM227.78 231h40.89v32h-40.89zM274.67 231h40.89v32h-40.89zM321.56 231h40.89v32h-40.89zM368.44 231h40.89v32h-40.89zM415.33 231h40.89v32h-40.89zM462.22 231h40.89v32h-40.89zM509.11 231h40.89v32h-40.89zM96 231h28v32h-28z" fill="var(--paper)"/>
+                            <path d="M95 62V86H115M97 86V100M113 86V100M149 62V86H169M151 86V100M167 86V100M203 62V86H223M205 86V100M221 86V100M257 62V86H277M259 86V100M275 86V100M311 62V86H331M313 86V100M329 86V100M365 62V86H385M367 86V100M383 86V100M419 62V86H439M421 86V100M437 86V100M473 62V86H493M475 86V100M491 86V100M527 62V86H547M529 86V100M545 86V100M581 62V86H601M583 86V100M599 86V100M0 287.5H640M0 302H640M24.6 286V360M73.8 286V360M123 286V360M172.2 286V360M221.4 286V360M270.6 286V360M319.8 286V360M369 286V360M418.2 286V360M467.4 286V360M516.6 286V360M565.8 286V360M615 286V360" stroke="var(--edge)" stroke-width="3"/>
+                            <path d="M72 18H632v10H72zM77 18h5V100h-5zM622 18h5V100h-5zM33 18h5V186h-5zM10 18h51v51H10zM0 99h640v2h-640zM0 195h640v6h-640z" fill="currentColor"/>
+                            <path d="M21 30h29v23h-4v4h-6v-4h-9v4h-6v-4h-4zM24 33v9h23v-9z" fill="var(--paper)" fill-rule="evenodd"/>
+                            <path d="M209.75 121.5a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M210 131H224a6.5 6.5 0 0 1 6.5 6.5V157a2.75 2.75 0 0 1-5.5 0V140h-1V182.75a3.25 3.25 0 0 1-6.5 0V159h-1V182.75a3.25 3.25 0 0 1-6.5 0V140h-1V157a2.75 2.75 0 0 1-5.5 0V137.5a6.5 6.5 0 0 1 6.5-6.5zM425.75 121.5a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M426 131H440a6.5 6.5 0 0 1 6.5 6.5V157a2.75 2.75 0 0 1-5.5 0V140h-1V182.75a3.25 3.25 0 0 1-6.5 0V159h-1V182.75a3.25 3.25 0 0 1-6.5 0V140h-1V157a2.75 2.75 0 0 1-5.5 0V137.5a6.5 6.5 0 0 1 6.5-6.5zM533.75 121.5a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M534 131H548a6.5 6.5 0 0 1 6.5 6.5V157a2.75 2.75 0 0 1-5.5 0V140h-1V182.75a3.25 3.25 0 0 1-6.5 0V159h-1V182.75a3.25 3.25 0 0 1-6.5 0V140h-1V157a2.75 2.75 0 0 1-5.5 0V137.5a6.5 6.5 0 0 1 6.5-6.5z" fill="currentColor"/>
+                            <path d="M96.75 44a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M100 53h6a4 4 0 0 1 4 4V76H118a5 5 0 0 1 5 5V96.5H127a1.75 1.75 0 0 1 0 3.5H116.5V83.5H104a6 6 0 0 1-6-6V55a2 2 0 0 1 2-2zM150.75 44a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M154 53h6a4 4 0 0 1 4 4V76H172a5 5 0 0 1 5 5V96.5H181a1.75 1.75 0 0 1 0 3.5H170.5V83.5H158a6 6 0 0 1-6-6V55a2 2 0 0 1 2-2zM258.75 44a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M262 53h6a4 4 0 0 1 4 4V76H280a5 5 0 0 1 5 5V96.5H289a1.75 1.75 0 0 1 0 3.5H278.5V83.5H266a6 6 0 0 1-6-6V55a2 2 0 0 1 2-2zM317.75 121.5a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M318 131H332a6.5 6.5 0 0 1 6.5 6.5V157a2.75 2.75 0 0 1-5.5 0V140h-1V182.75a3.25 3.25 0 0 1-6.5 0V159h-1V182.75a3.25 3.25 0 0 1-6.5 0V140h-1V157a2.75 2.75 0 0 1-5.5 0V137.5a6.5 6.5 0 0 1 6.5-6.5zM366.75 44a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M370 53h6a4 4 0 0 1 4 4V76H388a5 5 0 0 1 5 5V96.5H397a1.75 1.75 0 0 1 0 3.5H386.5V83.5H374a6 6 0 0 1-6-6V55a2 2 0 0 1 2-2zM474.75 44a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M478 53h6a4 4 0 0 1 4 4V76H496a5 5 0 0 1 5 5V96.5H505a1.75 1.75 0 0 1 0 3.5H494.5V83.5H482a6 6 0 0 1-6-6V55a2 2 0 0 1 2-2zM582.75 44a7.25 7.25 0 1 0 14.5 0a7.25 7.25 0 1 0 -14.5 0M586 53h6a4 4 0 0 1 4 4V76H604a5 5 0 0 1 5 5V96.5H613a1.75 1.75 0 0 1 0 3.5H602.5V83.5H590a6 6 0 0 1-6-6V55a2 2 0 0 1 2-2zM22 92h27v38h-27zM289 292h62v64h-62z" fill="var(--paper)" stroke="currentColor" stroke-width="2.25"/>
+                            <path d="M26.5 100h18m-18 7h18m-18 7h18m-18 7h11M105 62l11 5M159 62l11 5M267 62l11 5M375 62l11 5M483 62l11 5M591 62l11 5" stroke="currentColor" stroke-width="2.25"/>
+                            <path d="M308 314a12 12 0 1 1 18 10.4c-5 2.9-6 5-6 9.6" stroke="currentColor" stroke-width="7"/>
+                            <path d="M115 60h4.5v9h-4.5zM169 60h4.5v9h-4.5zM277 60h4.5v9h-4.5zM322.25 143h5.5v9.5h-5.5zM385 60h4.5v9h-4.5zM493 60h4.5v9h-4.5zM601 60h4.5v9h-4.5zM316.5 339h7v7h-7z" fill="currentColor"/>
+                        </svg>
+                        <h3 class="project-title">
+                            <a href="portfolio/bus-stop-game/" data-i18n="portfolio.busStopName">Bus Stop Game</a>
+                        </h3>
+                        <p class="project-summary" data-i18n="portfolio.busStop">
+                            A guessing game about crowds in which people copy each other. A fence hides the road: is the bus there?
+                            The page counts your guesses in a confusion matrix, gives the exact chances, and explains the theory
+                            with Markov categories.
+                        </p>
+                        <div class="links">
+                            <a href="portfolio/bus-stop-game/" data-i18n-html data-i18n="portfolio.play">Play the game &rarr;</a>
                         </div>
                     </li>
                 </ol>
@@ -1309,6 +1337,6 @@
             </ul>
         </footer>
     </div>
-    <script src="assets/js/i18n.js?v=92bcc68d40"></script>
+    <script src="assets/js/i18n.js?v=962b70d78e"></script>
 </body>
 </html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>O Jogo da Paragem de Autocarro | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Jogue O Jogo da Paragem de Autocarro: um tapume esconde a estrada, e a multidão é a sua única pista. Com uma matriz de confusão dos seus palpites, probabilidades exatas, multidões à sua medida e a teoria em categorias de Markov.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="O Jogo da Paragem de Autocarro | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Um tapume esconde a estrada. Adivinhe, pelas pessoas sentadas e de pé na paragem, se o autocarro está lá.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Consultoria estatística freelance: planeamento e análise de experiências e de estudos observacionais.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="O Jogo da Paragem de Autocarro | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Um tapume esconde a estrada. Adivinhe, pelas pessoas sentadas e de pé na paragem, se o autocarro está lá.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Consultoria estatística freelance: planeamento e análise de experiências e de estudos observacionais.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=ad82acf9c9">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/bus-stop-game/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/bus-stop-game/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=pt" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navegação principal">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=pt#services">Serviços</a></li>
+                        <li><a href="../../?lang=pt#experience">Experiência</a></li>
+                        <li><a href="../../?lang=pt#portfolio" aria-current="true">Software</a></li>
+                        <li><a href="../../?lang=pt#blog">Blogue</a></li>
+                        <li><a href="../../?lang=pt#publications">Publicações</a></li>
+                        <li><a href="../../?lang=pt#contact">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Definições do sítio">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select">
+                            <option value="light">Claro</option>
+                            <option value="dark">Escuro</option>
+                            <option value="system" selected>Sistema</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Idioma</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Percurso de navegação">
+                    <a href="../../?lang=pt">&larr; Voltar à página inicial</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        O Jogo da Paragem de Autocarro precisa de JavaScript para desenhar a paragem e executar o jogo. Ative o JavaScript ou regresse à <a href="../../?lang=pt">página inicial</a>.
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>O Jogo da Paragem de Autocarro</h1>
+                    <p class="article-meta">Jogo de adivinhação sobre multidões e acaso</p>
+                    <p class="lead">
+                        Um tapume esconde a estrada. Só se vê quem está sentado e quem está de pé na paragem. O autocarro está lá?
+                    </p>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" id="board" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">Paragem de autocarro</h2>
+
+                        <div class="game-status-bar">
+                            <p class="level-name" id="level-name"></p>
+                            <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                        </div>
+
+                        <ul class="crowd-key" role="list" aria-label="Quem está na multidão">
+                            <li><span data-person="is-watcher"></span> <span id="watchers-text"></span></li>
+                            <li><span data-person="is-follower"></span> <span id="followers-text"></span></li>
+                        </ul>
+
+                        <div class="scene-frame" id="scene-frame">
+                            <svg id="scene" class="scene" aria-hidden="true" focusable="false"></svg>
+                        </div>
+
+                        <div class="replay" id="replay" hidden>
+                            <button type="button" class="button-plain replay-play" id="replay-play"></button>
+                            <svg id="replay-chart" class="replay-chart" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+                            <input type="range" id="replay-slider" min="0" max="1" step="1" value="0" aria-label="Passo da repetição">
+                            <p class="replay-words"><strong id="replay-text"></strong> Linha grossa: todas as pessoas de pé. Linha fina: os observadores entre elas. Linha tracejada: a partir daqui, há pessoas de pé suficientes para um imitador.</p>
+                        </div>
+
+                        <div class="answer">
+                            <div class="answer-words">
+                                <p class="question" id="question" tabindex="-1"></p>
+                                <p class="remark" id="remark"></p>
+                                <dl class="round-facts" id="facts"></dl>
+                                <p class="lesson" id="lesson" hidden></p>
+                            </div>
+                            <div class="answer-buttons" id="guess-buttons">
+                                <button type="button" class="guess-button" id="guess-bus"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z"/></svg> Autocarro</button>
+                                <button type="button" class="guess-button" id="guess-none"><svg class="guess-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 4h24v20h-3v4h-5v-4h-8v4H7v-4H4zM7 7v9h18V7z" opacity="0.35"/><path class="strike" d="M3 29L29 3"/></svg> Sem autocarro</button>
+                            </div>
+                            <div class="answer-buttons" id="next-buttons" hidden>
+                                <button type="button" class="button-plain button-strong" id="next-round"></button>
+                                <button type="button" class="button-plain" id="play-again" hidden>Repetir este nível</button>
+                                <button type="button" class="button-plain" id="show-replay">Ver como aconteceu</button>
+                            </div>
+                        </div>
+
+                        <p class="board-help">Com o teclado, as setas para a esquerda e para a direita escolhem o botão da esquerda e o da direita, e a tecla Enter avança.</p>
+                        <div class="visually-hidden" id="announcer" role="status"></div>
+                    </section>
+
+                    <section class="guess-panel" aria-labelledby="tally-heading">
+                        <h2 id="tally-heading" class="panel-heading">Os seus palpites</h2>
+                        <table class="tally-table confusion">
+                            <caption id="tally-name"></caption>
+                            <thead>
+                                <tr><td rowspan="2"></td><th colspan="2" scope="colgroup">O seu palpite</th></tr>
+                                <tr><th scope="col">Autocarro</th><th scope="col">Sem autocarro</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">O autocarro estava lá</th><td><span class="count" id="count-busBus">0</span> <span class="cell-name">Verdadeiros positivos</span></td><td class="is-wrong"><span class="count" id="count-busNone">0</span> <span class="cell-name">Falsos negativos</span></td></tr>
+                                <tr><th scope="row">Não havia autocarro</th><td class="is-wrong"><span class="count" id="count-noneBus">0</span> <span class="cell-name">Falsos positivos</span></td><td><span class="count" id="count-noneNone">0</span> <span class="cell-name">Verdadeiros negativos</span></td></tr>
+                            </tbody>
+                        </table>
+                        <table class="tally-table rates">
+                            <thead>
+                                <tr><th scope="col">Taxa de acerto</th><th scope="col">Você</th><th scope="col">Melhor palpite</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Exatidão <span class="rate-meaning">em todas as rondas</span></th><td id="rate-right">–</td><td class="best" id="best-right"></td></tr>
+                                <tr><th scope="row">Sensibilidade <span class="rate-meaning">quando o autocarro estava lá</span></th><td id="rate-withBus">–</td><td class="best" id="best-withBus"></td></tr>
+                                <tr><th scope="row">Especificidade <span class="rate-meaning">quando não havia autocarro</span></th><td id="rate-without">–</td><td class="best" id="best-without"></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="tally-actions"><button type="button" class="button-plain" id="reset-tally">Limpar a tabela</button></p>
+                    </section>
+
+                    <section class="crowd-panel" aria-labelledby="crowd-heading">
+                        <h2 id="crowd-heading" class="panel-heading">A multidão</h2>
+                        <div class="crowd-settings">
+                            <fieldset class="level-picker">
+                                <legend>Nível</legend>
+                                <div class="level-options" id="level-options">
+                                    <label class="level-option"><input type="radio" name="level" value="1" checked aria-label="1. Todos os olhos na estrada"><span aria-hidden="true">1</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="2" aria-label="2. Metade ao telemóvel"><span aria-hidden="true">2</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="3" aria-label="3. Fáceis de arrastar"><span aria-hidden="true">3</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="4" aria-label="4. Difíceis de mover"><span aria-hidden="true">4</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="5" aria-label="5. Ninguém olha"><span aria-hidden="true">5</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="6" aria-label="6. Agora vê-se quem olha"><span aria-hidden="true">6</span></label>
+                                    <label class="level-option"><input type="radio" name="level" value="7" aria-label="7. A sua própria multidão"><span aria-hidden="true">7</span></label>
+                                </div>
+                            </fieldset>
+                            <p class="crowd-note">Mova um controlo deslizante e terá uma multidão sua: o nível 7. Cada tipo de multidão tem a sua própria tabela de palpites.</p>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="people">Pessoas na paragem <span class="symbol"><var>n</var></span></label>
+                                    <span class="slider-value" id="people-value"></span>
+                                </div>
+                                <input type="range" id="people" min="10" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="watchers">Observadores <span class="symbol"><var>m</var></span></label>
+                                    <span class="slider-value" id="watchers-value"></span>
+                                </div>
+                                <input type="range" id="watchers" min="0" max="40" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="enough">Suficientes para um imitador <span class="symbol"><var>k</var></span></label>
+                                    <span class="slider-value" id="enough-value"></span>
+                                </div>
+                                <input type="range" id="enough" min="1" max="39" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="looks">Decisões por pessoa antes da sua chegada</label>
+                                    <span class="slider-value" id="looks-value"></span>
+                                </div>
+                                <input type="range" id="looks" min="1" max="100" step="1">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="high">De pé com motivo <span class="symbol"><var>p</var><sub>1</sub></span></label>
+                                    <span class="slider-value" id="high-value"></span>
+                                </div>
+                                <input type="range" id="high" min="0.5" max="1" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="low">De pé sem motivo <span class="symbol"><var>p</var><sub>0</sub></span></label>
+                                    <span class="slider-value" id="low-value"></span>
+                                </div>
+                                <input type="range" id="low" min="0" max="0.5" step="0.05">
+                            </div>
+                            <div class="slider-field">
+                                <div class="slider-head">
+                                    <label for="prior">Presença do autocarro <span class="symbol"><var>θ</var></span></label>
+                                    <span class="slider-value" id="prior-value"></span>
+                                </div>
+                                <input type="range" id="prior" min="0.1" max="0.9" step="0.05">
+                            </div>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="marked">
+                                <span>Mostrar quem é observador antes do meu palpite</span>
+                            </label>
+                        </div>
+                        <div class="chances">
+                            <h3 class="chances-heading" id="chances-heading"></h3>
+                            <div class="chances-figure">
+                                <p class="chances-side">Com o autocarro</p>
+                                <svg id="chances-chart" class="chances-chart" preserveAspectRatio="none" role="img" aria-labelledby="chances-heading" aria-describedby="chances-text" focusable="false"></svg>
+                                <p class="chances-side">Sem o autocarro</p>
+                                <div class="chances-ticks" id="chances-ticks" aria-hidden="true"></div>
+                            </div>
+                            <p class="chances-text" id="chances-text"></p>
+                        </div>
+                    </section>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Regras</h2>
+                        <span class="section-summary">O que as pessoas fazem, o que se vê e como se contam os seus palpites</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>Uma ronda</h3>
+                        <p>Primeiro, o acaso decide se o autocarro está lá. Nos seis níveis, a probabilidade é de 50%. Depois, as pessoas sentam-se, e algumas levantam-se. Só então chega você. Vê quem está sentado no abrigo e quem está de pé no passeio, mas um tapume esconde-lhe a estrada. Adivinhe se o autocarro está lá.</p>
+                        <h3>As pessoas</h3>
+                        <ul>
+                        <li>Os <strong>observadores</strong> veem a estrada. O motivo que têm para estar de pé é o autocarro.</li>
+                        <li>Os <strong>imitadores</strong> olham para o telemóvel. Têm motivo para estar de pé se houver outras pessoas de pé em número suficiente. Esse número depende do nível.</li>
+                        <li>Ninguém é perfeito. Uma pessoa com motivo está de pé 9 vezes em 10. Uma pessoa sem motivo está de pé, mesmo assim, 1 vez em 10.</li>
+                        </ul>
+                        <p>No início, todos estão sentados. Depois, vez após vez, uma pessoa escolhida ao acaso levanta os olhos e volta a decidir se fica de pé ou sentada. Quando você chega, cada pessoa já o fez 20 vezes, em média.</p>
+                        <h3>Depois do seu palpite</h3>
+                        <p>O tapume cai, e vê-se quem é quem. Uma figura cheia é um observador. Uma figura vazia com um telemóvel é um imitador. O botão «Ver como aconteceu» mostra-lhe a multidão do primeiro ao último passo.</p>
+                        <p>Recebe também a probabilidade exata do autocarro para o que viu. O <strong>melhor palpite</strong> é «Autocarro» se esta probabilidade for superior a 50%, e «Sem autocarro» se for inferior. Ainda assim, o melhor palpite pode estar errado, e o outro pode estar certo. É uma questão de sorte. Por isso, cada nível termina com dois resultados: quantas vezes acertou e quantas vezes escolheu o melhor palpite.</p>
+                        <h3>A tabela dos seus palpites</h3>
+                        <p>Esta tabela é uma <strong>matriz de confusão</strong>. As linhas dizem o que era verdade, e as colunas dizem qual foi o seu palpite. Dela resultam três números.</p>
+                        <ul>
+                        <li>A <strong>exatidão</strong> é a proporção de todas as rondas em que acertou.</li>
+                        <li>A <strong>sensibilidade</strong> é a proporção das rondas com autocarro em que o seu palpite foi «Autocarro».</li>
+                        <li>A <strong>especificidade</strong> é a proporção das rondas sem autocarro em que o seu palpite foi «Sem autocarro».</li>
+                        </ul>
+                        <p>Ao lado dos seus números estão os de alguém que escolhe sempre o melhor palpite. São médias exatas, pelo que a sorte não as altera. As suas tabelas ficam apenas nesta página, até a fechar ou a carregar de novo.</p>
+                        <h3>A sua própria multidão</h3>
+                        <p>Mova um controlo deslizante em «A multidão», e jogará com uma multidão sua. O gráfico ao lado mostra a probabilidade exata de cada número de pessoas de pé, com o autocarro e sem ele. O número de pessoas que está de pé agora aparece assinalado por baixo das barras.</p>
+                    </div>
+                </details>
+
+                <details id="crowds" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Porque se enganam as multidões</h2>
+                        <span class="section-summary">Cópias, falsos alarmes e silêncio, com números exatos para cada nível</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <p>Uma multidão convence-nos porque é grande. Mas um imitador não sabe sobre a estrada nada que os outros não saibam. O que conta é quantas pessoas olharam por si próprias.</p>
+                        <h3>As cópias parecem observações</h3>
+                        <p>No nível 2, dez pessoas veem a estrada e dez copiam-nas. Esta multidão parece igual à do nível 1, onde todas as vinte veem a estrada: para cada número de pessoas de pé, as probabilidades nos dois níveis diferem em menos de 0,001 pontos percentuais. Nenhuma contagem lhe pode dizer quantas pessoas olharam de facto. É preciso saber como se formou a multidão.</p>
+                        <h3>Falso alarme</h3>
+                        <p>No nível 3, só três pessoas veem a estrada, e a um imitador bastam cinco outras de pé. Mesmo sem autocarro, mais cedo ou mais tarde há cinco pessoas de pé por engano ao mesmo tempo. Então os imitadores têm motivo para estar de pé, e mantêm-se de pé uns aos outros. Quando você chega, mais de metade da multidão está de pé em 73,4% das rondas sem autocarro.</p>
+                        <h3>Silêncio</h3>
+                        <p>No nível 4, um imitador precisa de doze outros. Três observadores não chegam para isso, pelo que os imitadores ficam sentados mesmo quando o autocarro está lá. Mais de metade da multidão está de pé em menos de 1 em cada 1000 rondas, com ou sem autocarro.</p>
+                        <h3>Nada a saber</h3>
+                        <p>No nível 5, ninguém vê a estrada. Mais de metade da multidão está de pé em 35,7% das rondas, com o autocarro e sem ele. A multidão não parece menos segura do que as outras, mas nada diz sobre o autocarro.</p>
+                        <h3>Com que frequência um palpite está certo</h3>
+                        <p>Quem confia em todas as multidões diz «Autocarro» sempre que mais de metade das pessoas está de pé. A tabela compara esta regra com o melhor palpite. Todos os números são calculados com exatidão, como se descreve em <a href="#theory">Teoria</a>.</p>
+                        <div class="table-wrap">
+                        <table class="data-table level-table">
+                        <thead><tr><th scope="col">Nível</th><th scope="col">Observadores</th><th scope="col">Suficientes para um imitador</th><th scope="col">Confiar em todas as multidões</th><th scope="col">Melhor palpite</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">1</th><td>20</td><td>sem imitadores</td><td>mais de 99,9%</td><td><strong>mais de 99,9%</strong></td></tr>
+                        <tr><th scope="row">2</th><td>10</td><td>10</td><td>mais de 99,9%</td><td><strong>mais de 99,9%</strong></td></tr>
+                        <tr><th scope="row">3</th><td>3</td><td>5</td><td>63,3%</td><td><strong>84,4%</strong></td></tr>
+                        <tr><th scope="row">4</th><td>3</td><td>12</td><td>50,0%</td><td><strong>81,1%</strong></td></tr>
+                        <tr><th scope="row">5</th><td>0</td><td>6</td><td>50,0%</td><td><strong>50,0%</strong></td></tr>
+                        <tr><th scope="row">6, com os observadores assinalados</th><td>3</td><td>5</td><td>63,3%</td><td><strong>97,5%</strong></td></tr>
+                        </tbody>
+                        </table>
+                        </div>
+                        <h3>O que ajuda</h3>
+                        <p>O nível 6 tem a mesma multidão que o nível 3, mas você vê quem são os observadores. Se seguir a maioria dos três observadores e ignorar todos os outros, acerta em 97,2% das rondas. Os imitadores não acrescentam quase nada: com eles, o melhor palpite está certo em 97,5%.</p>
+                        <p>Isto não diz respeito apenas a autocarros. Avaliações, previsões e respostas a um inquérito podem ser cópias umas das outras. Se as pessoas ouvirem as respostas dos outros antes de darem a sua, cem respostas não são cem observações. Um bom estudo mantém-nas separadas, ou regista quem podia ouvir quem.</p>
+                        <h3>Três experiências</h3>
+                        <p>Escolha de cada vez o nível 3 e mova depois um controlo deslizante.</p>
+                        <ul>
+                        <li><strong>«Pessoas na paragem» de 20 para 40.</strong> A multidão é duas vezes maior, mas o melhor palpite piora. Está certo em 73,7% das rondas, em vez de 84,4%.</li>
+                        <li><strong>«Suficientes para um imitador» de 5 para 8.</strong> Os falsos alarmes tornam-se raros: mais de metade da multidão está de pé em 1,9% das rondas sem autocarro, em vez de 73,4%. Mas agora o autocarro escapa muitas vezes à multidão. Com autocarro, mais de metade dela está de pé em 45,2% das rondas, em vez de quase todas.</li>
+                        <li><strong>«De pé sem motivo» de 10% para 0%.</strong> Sem enganos, não há falsos alarmes. Quem está de pé viu o autocarro, e o melhor palpite está certo em mais de 999 em cada 1000 rondas.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details id="theory" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Teoria</h2>
+                        <span class="section-summary">A probabilidade exata, as categorias de Markov e as relações bem fundadas</span>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>A probabilidade exata</h3>
+                        <p>Seja <math><mi>Y</mi></math> igual a 1 se o autocarro está lá e a 0 se não está, com <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span> Há <math><mi>n</mi></math> pessoas, e <math><mi>m</mi></math> delas são observadores. Seja <math><msub><mi>X</mi><mi>i</mi></msub></math> igual a 1 se a pessoa <math><mi>i</mi></math> está de pé e a 0 se não está. O que se vê é o número <span class="keep"><math><mrow><mi>Z</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo lspace="0" rspace="0">⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></math>.</span> No início, cada <math><msub><mi>X</mi><mi>i</mi></msub></math> é 0. Em cada passo, uma pessoa <span class="keep"><math><mi>i</mi></math>,</span> escolhida ao acaso, recebe um novo valor <span class="keep"><math><msub><mi>X</mi><mi>i</mi></msub></math>.</span> Este é 1 com probabilidade <math><msub><mi>p</mi><mn>1</mn></msub></math> se a pessoa tem motivo para estar de pé, e com probabilidade <math><msub><mi>p</mi><mn>0</mn></msub></math> se não tem. Para um observador, o motivo é que <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> Para um imitador, o motivo é</p>
+                        <p class="formula"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>X</mi><mi>j</mi></msub><mo>≥</mo><mi>k</mi><mtext>.</mtext></mrow></math></p>
+                        <p>Nos seis níveis, <span class="keep"><math><mrow><mi>θ</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></math>,</span> <math><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>0,9</mn></mrow></math> e <span class="keep"><math><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0,1</mn></mrow></math>,</span> e há 400 passos.</p>
+                        <p>Estas regras tratam todos os observadores da mesma maneira, e todos os imitadores também. Por isso, para cada valor de <span class="keep"><math><mi>Y</mi></math>,</span> o par <math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> é por si só uma cadeia de Markov, em que <math><mi>W</mi></math> é o número de observadores de pé e <math><mi>F</mi></math> o número de imitadores de pé. Tem apenas <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math> estados. No nível 3 são 72, em vez dos <math><mrow><msup><mn>2</mn><mn>20</mn></msup><mo>=</mo><mtext>1 048 576</mtext></mrow></math> estados da multidão inteira. A página soma as transições desta cadeia passo a passo. Obtém-se assim, sem qualquer simulação, a probabilidade <math><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math> de haver <math><mi>z</mi></math> pessoas de pé quando <span class="keep"><math><mrow><mi>Y</mi><mo>=</mo><mi>y</mi></mrow></math>.</span> A regra de Bayes dá então a probabilidade do autocarro:</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>θ</mi><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <h3>O jogo numa categoria de Markov</h3>
+                        <p>Os conjuntos finitos e as matrizes estocásticas formam <a href="https://ncatlab.org/nlab/show/FinStoch" rel="noreferrer">FinStoch</a>, um exemplo de <a href="https://ncatlab.org/nlab/show/Markov+category" rel="noreferrer">categoria de Markov</a>. Na notação do nLab, seja <math><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> o conjunto para o autocarro e <math><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">{</mo><mn>0</mn><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><mi>n</mi><mo stretchy="false">}</mo></mrow></math> o conjunto para o número de pessoas de pé.</p>
+                        <ul>
+                        <li>A frequência com que o autocarro está lá é um estado <span class="keep"><math><mrow><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi></mrow></math>,</span> com <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>θ</mi></mrow></math>.</span></li>
+                        <li>A multidão é um morfismo <span class="keep"><math><mrow><mi>f</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>C</mi></mrow></math>.</span></li>
+                        <li>A sua maneira de adivinhar é um morfismo <span class="keep"><math><mrow><mi>g</mi><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math>.</span> Se der sempre a mesma resposta ao mesmo número, ele é determinístico: <span class="keep"><math><mrow><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>g</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>⊗</mo><mi>g</mi><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>C</mi></msub></mrow></math>.</span></li>
+                        </ul>
+                        <p>A longo prazo, a sua matriz de confusão, dividida pelo número de rondas, aproxima-se do estado conjunto</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><msub><mi>id</mi><mi>B</mi></msub><mo>⊗</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>∘</mo><msub><mi>copy</mi><mi>B</mi></msub><mo>∘</mo><mi>p</mi><mo>:</mo><mi>I</mi><mo>→</mo><mi>B</mi><mo>⊗</mo><mi>B</mi><mtext>.</mtext></mrow></math></p>
+                        <svg class="diagram" viewBox="0 0 300 330" width="225" role="img" aria-label="Diagrama de cordas: o estado p entra numa cópia. O fio da esquerda sobe até B. O fio da direita passa por f até C e por g até B." focusable="false">
+                                                    <path class="diagram-wire" d="M150 282V246M150 246C90 246 80 214 80 190V22M150 246C210 246 220 214 220 190V22"/>
+                                                    <circle class="diagram-dot" cx="150" cy="246" r="7"/>
+                                                    <path class="diagram-box" d="M112 282H188L150 322z"/>
+                                                    <rect class="diagram-box" x="190" y="142" width="60" height="40"/>
+                                                    <rect class="diagram-box" x="190" y="62" width="60" height="40"/>
+                                                    <g class="diagram-text"><text x="150" y="301">p</text><text x="220" y="168">f</text><text x="220" y="88">g</text></g>
+                                                    <g class="diagram-text is-small"><text x="168" y="270">B</text><text x="62" y="120">B</text><text x="238" y="128">C</text><text x="238" y="40">B</text></g>
+                                                </svg>
+                        <p>O diagrama lê-se de baixo para cima. O autocarro é copiado. Uma cópia sobe a direito e é a verdade. A outra passa pela multidão e depois por si, e sai como o seu palpite. A entrada para a verdade <math><mi>y</mi></math> e o palpite <math><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover></math> é <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><msub><mo>∑</mo><mi>z</mi></msub><mi>g</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo stretchy="false">^</mo></mover><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math>.</span></p>
+                        <p>A probabilidade do autocarro que se vê depois de cada palpite é <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</span> Aqui, <math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo>:</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></math> é a <a href="https://ncatlab.org/nlab/show/Bayesian+inversion" rel="noreferrer">inversa bayesiana</a> da multidão em relação a <span class="keep"><math><mi>p</mi></math>.</span> É dada por</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>y</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>q</mi><mo>=</mo><mi>f</mi><mo>∘</mo><mi>p</mi><mtext>.</mtext></mrow></math></p>
+                        <p>O melhor palpite para <math><mi>z</mi></math> é o <math><mi>y</mi></math> com o maior <span class="keep"><math><mrow><msup><mi>f</mi><mo>†</mo></msup><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>.</span></p>
+                        <p>No nível 6 vê-se mais, a saber, o par <span class="keep"><math><mrow><mo stretchy="false">(</mo><mi>W</mi><mo>,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math>.</span> Seja <math><mi>D</mi></math> o conjunto destes pares, e <math><mrow><mi>h</mi><mo>:</mo><mi>B</mi><mo>→</mo><mi>D</mi></mrow></math> a multidão tal como aí se vê. Somar os dois números é um morfismo determinístico <span class="keep"><math><mrow><mi>s</mi><mo>:</mo><mi>D</mi><mo>→</mo><mi>C</mi></mrow></math>,</span> e <span class="keep"><math><mrow><mi>f</mi><mo>=</mo><mi>s</mi><mo>∘</mo><mi>h</mi></mrow></math>.</span> Assim, cada maneira <math><mi>g</mi></math> de adivinhar a partir do número é também uma maneira de adivinhar a partir do par, porque <span class="keep"><math><mrow><mi>g</mi><mo>∘</mo><mi>f</mi><mo>=</mo><mo stretchy="false">(</mo><mi>g</mi><mo>∘</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∘</mo><mi>h</mi></mrow></math>.</span> Saber quem são os observadores só pode, portanto, ajudar. O melhor palpite passa a estar certo em 97,5% das rondas, em vez de 84,4%.</p>
+                        <h3>Quem depende de quem</h3>
+                        <p>Escreva-se <math><mrow><mi>u</mi><mo>≺</mo><mi>v</mi></mrow></math> se <math><mi>v</mi></math> é decidido olhando para <span class="keep"><math><mi>u</mi></math>.</span> Isto é uma relação no conjunto <span class="keep"><math><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">{</mo><mi>Y</mi><mo>,</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mo lspace="0" rspace="0">…</mo><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false">}</mo></mrow></math>:</span> temos <math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> para cada observador <span class="keep"><math><mi>i</mi></math>,</span> <math><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>i</mi></msub></mrow></math> para cada imitador <math><mi>i</mi></math> e cada outra pessoa <span class="keep"><math><mi>j</mi></math>,</span> e <math><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≺</mo><mi>Z</mi></mrow></math> para cada pessoa <span class="keep"><math><mi>i</mi></math>.</span></p>
+                        <p>Um subconjunto <math><mi>A</mi></math> de <math><mi>S</mi></math> é <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-indutivo</span> se contém cada <math><mi>x</mi></math> para o qual contém todos os <span class="keep"><math><mrow><mi>t</mi><mo>≺</mo><mi>x</mi></mrow></math>.</span> A relação é <a href="https://ncatlab.org/nlab/show/well-founded+relation" rel="noreferrer">bem fundada</a> se o único subconjunto <span class="keep"><math><mo lspace="0" rspace="0">≺</mo></math>-indutivo</span> de <math><mi>S</mi></math> é o próprio <span class="keep"><math><mi>S</mi></math>.</span> Na matemática clássica, isto significa que não há nenhuma descida infinita <span class="keep"><math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>x</mi><mn>2</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>1</mn></msub><mo>≺</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></math>.</span></p>
+                        <svg class="diagram" viewBox="0 0 520 262" width="416" role="img" aria-label="Dois grafos. À esquerda, há setas de Y para dois observadores e destes para Z. À direita, dois imitadores apontam um para o outro em círculo e também para Z, e nenhuma seta sai de Y." focusable="false">
+                                                    <path class="diagram-wire" d="M105.4 204.5Q87.5 178.0 75.7 160.6"/><path class="diagram-head" d="M70.1 152.4L71.2 163.7L80.3 157.6z"/><path class="diagram-wire" d="M134.6 204.5Q152.5 178.0 164.3 160.6"/><path class="diagram-head" d="M169.9 152.4L159.7 157.6L168.8 163.7z"/><path class="diagram-wire" d="M69.6 108.5Q87.5 82.0 99.3 64.6"/><path class="diagram-head" d="M104.9 56.4L94.7 61.6L103.8 67.7z"/><path class="diagram-wire" d="M170.4 108.5Q152.5 82.0 140.7 64.6"/><path class="diagram-head" d="M135.1 56.4L136.2 67.7L145.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="120" cy="226" r="25"/><g class="diagram-text"><text x="120" y="232">Y</text></g><circle class="diagram-node " cx="55" cy="130" r="25"/><g class="diagram-text"><text x="55" y="136">X<tspan class="diagram-index" dy="5">1</tspan></text></g><circle class="diagram-node " cx="185" cy="130" r="25"/><g class="diagram-text"><text x="185" y="136">X<tspan class="diagram-index" dy="5">2</tspan></text></g><circle class="diagram-node " cx="120" cy="34" r="25"/><g class="diagram-text"><text x="120" y="40">Z</text></g>
+                                                    <g class="is-circle"><path class="diagram-wire" d="M358.0 142.1Q400.0 164.0 432.2 147.1"/><path class="diagram-head" d="M441.1 142.5L429.7 142.3L434.8 152.0z"/><path class="diagram-wire" d="M442.0 117.9Q400.0 96.0 367.8 112.9"/><path class="diagram-head" d="M358.9 117.5L370.3 117.7L365.2 108.0z"/></g><path class="diagram-wire" d="M349.6 108.5Q367.5 82.0 379.3 64.6"/><path class="diagram-head" d="M384.9 56.4L374.7 61.6L383.8 67.7z"/><path class="diagram-wire" d="M450.4 108.5Q432.5 82.0 420.7 64.6"/><path class="diagram-head" d="M415.1 56.4L416.2 67.7L425.3 61.6z"/>
+                                                    <circle class="diagram-node " cx="400" cy="226" r="25"/><g class="diagram-text"><text x="400" y="232">Y</text></g><circle class="diagram-node " cx="335" cy="130" r="25"/><g class="diagram-text"><text x="335" y="136">X<tspan class="diagram-index" dy="5">a</tspan></text></g><circle class="diagram-node " cx="465" cy="130" r="25"/><g class="diagram-text"><text x="465" y="136">X<tspan class="diagram-index" dy="5">b</tspan></text></g><circle class="diagram-node " cx="400" cy="34" r="25"/><g class="diagram-text"><text x="400" y="40">Z</text></g>
+                                                </svg>
+                        <ul>
+                        <li>À esquerda, todos são observadores. A relação é bem fundada: cada descida termina no autocarro, como em <span class="keep"><math><mrow><mi>Y</mi><mo>≺</mo><msub><mi>X</mi><mn>1</mn></msub><mo>≺</mo><mi>Z</mi></mrow></math>.</span></li>
+                        <li>À direita há dois imitadores <math><mi>a</mi></math> e <span class="keep"><math><mi>b</mi></math>.</span> A relação não é bem fundada: a descida <math><mrow><mo lspace="0" rspace="0">⋯</mo><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>b</mi></msub><mo>≺</mo><msub><mi>X</mi><mi>a</mi></msub></mrow></math> anda às voltas e nunca chega ao autocarro.</li>
+                        </ul>
+                        <p>Assim, <math><mo lspace="0" rspace="0">≺</mo></math> é bem fundada exatamente quando há no máximo um imitador. Nesse caso, cada pessoa poderia decidir uma única vez, por ordem: primeiro os observadores e depois o imitador. Um diagrama de cordas, lido de baixo para cima, mostra essa ordem. Para dois imitadores não existe tal ordem, porque cada um espera pelo outro, e o diagrama precisaria de um laço. Os laços são uma estrutura adicional, que uma <a href="https://ncatlab.org/nlab/show/traced+monoidal+category" rel="noreferrer">categoria monoidal com traço</a> tem e que uma categoria de Markov não tem necessariamente.</p>
+                        <p>O jogo não precisa de laço, porque desenrola o círculo no tempo. O que a multidão faz num passo depende apenas do autocarro e da multidão no passo anterior. Assim, <math><mi>f</mi></math> é uma composição de matrizes estocásticas: uma para cada passo, e uma última que conta quem está de pé.</p>
+                        <p>Duas observações. Primeiro, «bem fundada» diz como uma multidão se forma, e não quão bem ela prevê. No nível 2 a relação não é bem fundada, e ainda assim o melhor palpite quase nunca está errado. Segundo, um falso alarme vive no círculo: uma vez iniciado, os imitadores não precisam de mais ninguém para o manter. É por isso que o nível 6 ajuda. Só com o autocarro e os observadores, <math><mo lspace="0" rspace="0">≺</mo></math> é bem fundada.</p>
+                        <h3>Para saber mais</h3>
+                        <ul class="reading">
+                        <li><span lang="en" dir="ltr">Tobias Fritz, <a href="https://arxiv.org/abs/1908.07021" rel="noreferrer">“A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics”</a>, <i>Advances in Mathematics</i> 370 (2020), 107239.</span></li>
+                        <li><span lang="en" dir="ltr">Kenta Cho and Bart Jacobs, <a href="https://arxiv.org/abs/1709.00322" rel="noreferrer">“Disintegration and Bayesian inversion via string diagrams”</a>, <i>Mathematical Structures in Computer Science</i> 29 (2019), 938–971.</span></li>
+                        <li><span lang="en" dir="ltr">Abhijit V. Banerjee, <a href="https://doi.org/10.2307/2118364" rel="noreferrer">“A Simple Model of Herd Behavior”</a>, <i>The Quarterly Journal of Economics</i> 107 (1992), 797–817.</span></li>
+                        <li><span lang="en" dir="ltr">Sushil Bikhchandani, David Hirshleifer and Ivo Welch, <a href="https://doi.org/10.1086/261849" rel="noreferrer">“A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades”</a>, <i>Journal of Political Economy</i> 100 (1992), 992–1026.</span></li>
+                        <li><span lang="en" dir="ltr">Mark Granovetter, <a href="https://doi.org/10.1086/226707" rel="noreferrer">“Threshold Models of Collective Behavior”</a>, <i>American Journal of Sociology</i> 83 (1978), 1420–1443.</span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="Navegação do jogo">
+                    <a href="../../?lang=pt">Voltar à página inicial &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Alojado em</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Consultoria estatística freelance: planeamento e análise de experiências e de estudos observacionais.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=pt#contact">Contacto</a></li>
+                <li><a href="../../terms/index.pt.html">Termos e condições</a></li>
+                <li><a href="#top">Voltar ao topo &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=012f830470" defer></script>
+    <script src="engine.js?v=012181996e" defer></script>
+    <script src="scene.js?v=786d62f0d1" defer></script>
+    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=962b70d78e"></script>
+</body>
+</html>
