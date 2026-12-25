@@ -1055,11 +1055,21 @@
   }
 }
 
-/* With much larger letters in a narrow window, no word breaks in two. */
+/* With much larger letters in a narrow window there is no room for three columns. Each mood then has three lines, and the
+ * first three say what they are. */
 @container (width < 15rem) {
+  .beside :is(table, thead, tbody, tr, th, td) {
+    display: block;
+  }
+
+  .beside tr {
+    padding-block: 0.3125rem;
+    border-block-end: 1px solid var(--hairline);
+  }
+
   .beside :is(th, td) {
-    padding-inline-end: 0.25em;
-    font-size: 5.6cqi;
+    padding: 0;
+    border: 0;
   }
 }
 

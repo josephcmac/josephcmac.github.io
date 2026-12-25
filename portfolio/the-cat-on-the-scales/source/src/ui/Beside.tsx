@@ -16,9 +16,10 @@ export function Beside({ notes, list }: { notes: readonly Note[] | null; list: n
     <div className="beside">
       <section aria-labelledby="reading">
         <h3 id="reading">{w.reading}</h3>
-        <table>
-          <thead><tr><th scope="col">{w.mood}</th><th scope="col">{w.cat}</th><th scope="col">{w.button}</th></tr></thead>
-          <tbody>{MOODS.map((m) => <tr key={m}><th scope="row">{t.moods[m]}</th><td>{t.catTells[m]}</td><td>{t[SUITS[m]]}</td></tr>)}</tbody>
+        {/* With very large letters its cells stand below each other. The roles keep it a table for a screen reader even then. */}
+        <table role="table">
+          <thead role="rowgroup"><tr role="row">{[w.mood, w.cat, w.button].map((name) => <th role="columnheader" scope="col" key={name}>{name}</th>)}</tr></thead>
+          <tbody role="rowgroup">{MOODS.map((m) => <tr role="row" key={m}><th role="rowheader" scope="row">{t.moods[m]}</th><td role="cell">{t.catTells[m]}</td><td role="cell">{t[SUITS[m]]}</td></tr>)}</tbody>
         </table>
         <p>{w.bluff}</p>
       </section>
