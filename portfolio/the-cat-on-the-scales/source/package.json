@@ -10,7 +10,8 @@
     "test": "vitest run",
     "balance": "node --experimental-strip-types --no-warnings tools/simulate.ts",
     "optimal": "node --experimental-strip-types --no-warnings tools/optimal.ts",
-    "example": "node --experimental-strip-types --no-warnings tools/example.ts"
+    "example": "node --experimental-strip-types --no-warnings tools/example.ts",
+    "still": "node --experimental-strip-types --no-warnings tools/still.ts"
   },
   "dependencies": {
     "@fontsource/dotgothic16": "5.3.2",

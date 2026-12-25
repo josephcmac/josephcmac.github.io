@@ -1,11 +1,16 @@
 import { noFaces, type Faces } from './ledger.ts';
 
 export interface Save {
-  v: 1; chest: string[]; best: Record<string, number>; lastDay: string | null;
+  v: 1;
+  /** Haggles that were played to the end. The first one teaches. */
+  haggles: number;
+  /** The bazaar's day of the last deal: the first deal of a day brings luck. */
+  lastDay: string | null;
+  muted: boolean;
   /** Her true mood against her face, for each haggler, counted over finished haggles. */
   faces: Record<string, Faces>;
 }
-const EMPTY: Save = { v: 1, chest: [], best: {}, lastDay: null, faces: {} };
+const EMPTY: Save = { v: 1, haggles: 0, lastDay: null, muted: false, faces: {} };
 
 /** A count that was edited by hand, or cut short, starts again from nothing. */
 export const facesOf = (save: Save, who: string): Faces => {

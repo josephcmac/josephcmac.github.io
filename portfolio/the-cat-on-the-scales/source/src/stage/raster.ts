@@ -5,6 +5,8 @@ export class Layer {
   readonly px: Int16Array;
   readonly w: number;
   readonly h: number;
+  /** The corner points of the painted part, so that `outline` and `onto` need not look at the rest. */
+  private x0 = Infinity; private y0 = Infinity; private x1 = -1; private y1 = -1;
   constructor(w: number, h: number) { this.w = w; this.h = h; this.px = new Int16Array(w * h).fill(-1); }
 
   get(x: number, y: number): number { return x < 0 || y < 0 || x >= this.w || y >= this.h ? -1 : this.px[y * this.w + x]!; }
@@ -14,6 +16,10 @@ export class Layer {
     const i = y * this.w + x;
     if (over && !over.includes(this.px[i]!)) return;
     this.px[i] = c;
+    if (x < this.x0) this.x0 = x;
+    if (x > this.x1) this.x1 = x;
+    if (y < this.y0) this.y0 = y;
+    if (y > this.y1) this.y1 = y;
   }
   rect(x: number, y: number, w: number, h: number, c: number, over?: readonly number[]): void {
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.set(i, j, c, over);
@@ -54,14 +60,14 @@ export class Layer {
   }
   /** One-pixel outline around everything painted on this layer. */
   outline(c: number, corners = false): this {
-    const add: number[] = [];
-    for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) {
+    const add: P2[] = [];
+    for (let y = this.y0 - 1; y <= this.y1 + 1; y++) for (let x = this.x0 - 1; x <= this.x1 + 1; x++) {
       if (this.get(x, y) !== -1) continue;
       const near = this.get(x - 1, y) !== -1 || this.get(x + 1, y) !== -1 || this.get(x, y - 1) !== -1 || this.get(x, y + 1) !== -1
         || (corners && (this.get(x - 1, y - 1) !== -1 || this.get(x + 1, y - 1) !== -1 || this.get(x - 1, y + 1) !== -1 || this.get(x + 1, y + 1) !== -1));
-      if (near) add.push(y * this.w + x);
+      if (near) add.push([x, y]);
     }
-    for (const i of add) this.px[i] = c;
+    for (const [x, y] of add) this.set(x, y, c);
     return this;
   }
   /** Ordered dither between two colours: t = 0 gives a, t = 1 gives b. */
@@ -76,7 +82,7 @@ export class Layer {
     }
   }
   onto(dst: Layer, dx = 0, dy = 0): void {
-    for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) { const c = this.px[y * this.w + x]!; if (c !== -1) dst.set(x + dx, y + dy, c); }
+    for (let y = this.y0; y <= this.y1; y++) for (let x = this.x0; x <= this.x1; x++) { const c = this.px[y * this.w + x]!; if (c !== -1) dst.set(x + dx, y + dy, c); }
   }
 }
 

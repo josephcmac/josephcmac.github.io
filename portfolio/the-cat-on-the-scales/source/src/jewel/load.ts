@@ -2,9 +2,11 @@
 type JewelScript = typeof import('./script.ts');
 declare global { var catJewel: JewelScript | undefined }
 
-/** Three.js needs WebGL 2. Asking first saves the download, and without it a still picture is shown. */
-export function hasWebGL(): boolean {
-  try { return document.createElement('canvas').getContext('webgl2') !== null; } catch { return false; }
+/** Whether the bracelet can be drawn in 3D: the browser has WebGL 2, and a graphics chip does the work. In software one frame
+ *  takes about a second, in which the page answers to nothing, so a still picture is shown there too. */
+export function drawsIn3D(): boolean {
+  const gl = document.createElement('canvas').getContext('webgl2'), names = gl?.getExtension('WEBGL_debug_renderer_info');
+  return gl !== null && !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
 }
 
 export const loadJewel = (): Promise<JewelScript> => new Promise((resolve, reject) => {

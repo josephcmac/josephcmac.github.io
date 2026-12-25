@@ -8,7 +8,7 @@ export default defineConfig({
     // First the calculations, which take every processor, and only then the games in Chrome.
     projects: [
       { extends: true, test: { name: 'rules', include: ['src/**/*.test.ts'], sequence: { groupOrder: 1 } } },
-      { extends: true, test: { name: 'page', include: ['tests/**/*.test.ts'], sequence: { groupOrder: 2 } } },
+      { extends: true, test: { name: 'page', include: ['tests/**/*.test.ts'], sequence: { groupOrder: 2 }, maxConcurrency: 3 } },
     ],
   },
 });

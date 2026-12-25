@@ -7,7 +7,7 @@ export const H = 270;
 export const JEWEL = { x: 142, y: 24, w: 98, h: 102 } as const;
 
 /** One 24-pixel wall tile: a tulip between two leaves, quarter rosettes in the corners. */
-export function wallTile(l: Layer, x: number, y: number): void {
+function wallTile(l: Layer, x: number, y: number): void {
   l.rect(x, y, 24, 24, C.cobaltD);
   l.rect(x, y, 24, 1, C.night); l.rect(x, y, 1, 24, C.night);
   for (const [cx, cy] of [[x, y], [x + 24, y], [x, y + 24], [x + 24, y + 24]] as const) {
@@ -101,7 +101,7 @@ function lamp(l: Layer, x: number, y: number, r: number, main: number, second: n
 }
 
 /** The frame round the jewel: a border of tiles with carnations. */
-export function tileFrame(l: Layer, at: { x: number; y: number; w: number; h: number } = JEWEL): void {
+function tileFrame(l: Layer, at: { x: number; y: number; w: number; h: number } = JEWEL): void {
   const { x, y, w, h } = at, b = 11;
   const X = x - b, Y = y - b, Wd = w + b * 2, Hd = h + b * 2;
   l.rect(X - 2, Y - 2, Wd + 4, Hd + 4, C.ink); l.rect(X - 1, Y - 1, Wd + 2, Hd + 2, C.gold); l.rect(X, Y, Wd, Hd, C.white);
@@ -144,7 +144,8 @@ function column(l: Layer): void {
   l.rect(118, 0, 1, 210, C.goldD); l.rect(119, 0, 2, 210, C.gold); l.rect(121, 0, 1, 210, C.ink); l.rect(119, 0, 1, 210, C.goldB);
 }
 
-export function shop(): Layer {
+/** The empty shop. Without the frame and the left column the wall goes on, for a screen that shows only a part of it. */
+export function shop(framed: boolean): Layer {
   const l = new Layer(W, H);
   l.rect(0, 0, W, H, C.ink);
   wall(l);
@@ -152,8 +153,8 @@ export function shop(): Layer {
   arch(l, 322);
   lamp(l, 262, 34, 10, C.red, C.gold, C.goldB);
   lamp(l, 387, 30, 9, C.turq, C.cobalt, C.white);
-  tileFrame(l);
+  if (framed) tileFrame(l);
   counter(l);
-  column(l);
+  if (framed) column(l);
   return l;
 }

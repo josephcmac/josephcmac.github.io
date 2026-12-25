@@ -1,4 +1,4 @@
 import { createRoot } from 'react-dom/client';
-import { App } from './App.tsx';
+import { Game } from './ui/Game.tsx';
 
-createRoot(document.getElementById('the-cat-on-the-scales')!).render(<App />);
+createRoot(document.getElementById('the-cat-on-the-scales')!).render(<Game />);

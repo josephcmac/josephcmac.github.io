@@ -8,6 +8,8 @@ export function wovenBracelet(): THREE.Group {
 
   const R = 1, rows = 15, around = 132, pitch = 0.0475;
   const half = (rows * pitch) / 2;
+  /** The camera looks at the front of the roll from a little above. What lies behind the roll is never seen, so it is left out. */
+  const seen = (t: number) => Math.cos(t - 1.32) > -0.4;
 
   // dark band behind the weave, so the gaps read as depth
   const back = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.012, R - 0.012, half * 2, 160, 1, true), deep);
@@ -20,7 +22,7 @@ export function wovenBracelet(): THREE.Group {
   let i = 0;
   for (let r = 0; r < rows; r++) for (let a = 0; a < around; a++) {
     const t = (a / around) * Math.PI * 2;
-    for (const side of [-1, 1]) {
+    if (seen(t)) for (const side of [-1, 1]) {
       const x = (r - (rows - 1) / 2) * pitch + side * pitch * 0.245;
       const outer = new THREE.Matrix4().makeRotationX(t);
       p.set(x, R + 0.006, 0);
@@ -30,16 +32,16 @@ export function wovenBracelet(): THREE.Group {
       mesh.setMatrixAt(i++, outer.multiply(m));
     }
   }
-  g.add(mesh);
+  mesh.count = i; g.add(mesh);
 
   // beaded edges
   const bead = new THREE.InstancedMesh(new THREE.SphereGeometry(0.019, 14, 10), gold, 2 * 170);
   i = 0;
   for (const x of [-half - 0.012, half + 0.012]) for (let a = 0; a < 170; a++) {
     const t = (a / 170) * Math.PI * 2;
-    bead.setMatrixAt(i++, new THREE.Matrix4().makeTranslation(x, Math.cos(t) * (R + 0.004), Math.sin(t) * (R + 0.004)));
+    if (seen(t)) bead.setMatrixAt(i++, new THREE.Matrix4().makeTranslation(x, Math.cos(t) * (R + 0.004), Math.sin(t) * (R + 0.004)));
   }
-  g.add(bead);
+  bead.count = i; g.add(bead);
 
   // clasp: a plate with filigree scrolls and one blue glass stone, facing the camera
   const clasp = new THREE.Group();
