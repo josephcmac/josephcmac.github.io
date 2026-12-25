@@ -1,3 +1,4 @@
+// The three opponents of Sperner's Curse. A move is { vertex, colour }.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) {
         module.exports = factory(require('./engine.js'));
@@ -7,27 +8,12 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (Engine) {
     'use strict';
 
-    const DEFAULT_TIME_LIMITS = Object.freeze({ small: 430, medium: 380, large: 320 });
-    const LEVELS = Object.freeze(['random', 'tactical', 'strategic']);
+    /** In milliseconds */
+    const TIME_LIMITS = Object.freeze({ small: 430, medium: 380, large: 320 });
 
-    function now() {
-        if (typeof performance !== 'undefined' && typeof performance.now === 'function') {
-            return performance.now();
-        }
-        return Date.now();
-    }
-
-    function clamp(value, min, max) {
-        return Math.min(max, Math.max(min, value));
-    }
-
-    function chooseRandomMove(state, options) {
-        const moves = Engine.getLegalMoves(state);
-        if (!moves.length) {
-            return null;
-        }
-        const rng = (options && options.rng) || Math.random;
-        return moves[Math.min(moves.length - 1, Math.floor(rng() * moves.length))];
+    /** One of the values at random */
+    function pick(values, rng) {
+        return values[Math.floor(rng() * values.length)];
     }
 
     function applyCloned(state, move) {
@@ -36,15 +22,10 @@
         return next;
     }
 
-    function chooseTacticalMove(state, options) {
-        const rng = (options && options.rng) || Math.random;
-        const legal = Engine.getLegalMoves(state);
-        if (!legal.length) {
-            return null;
-        }
-
+    /** Leaves the other player the fewest safe moves, and among such moves the most losing ones. */
+    function chooseTacticalMove(state, { rng = Math.random } = {}) {
         const safe = Engine.getSafeMoves(state);
-        const pool = safe.length ? safe : legal;
+        const pool = safe.length ? safe : Engine.getLegalMoves(state);
         let bestSafe = Infinity;
         let bestTraps = -Infinity;
         let best = [];
@@ -65,12 +46,12 @@
             }
         }
 
-        return best[Math.min(best.length - 1, Math.floor(rng() * best.length))];
+        return pick(best, rng);
     }
 
     function staticOrderScore(state, move) {
         let traps = 0;
-        const incidentTriangles = state.board.vertexTriangles[move.vertex] || [];
+        const incidentTriangles = state.board.vertexTriangles[move.vertex];
         for (const triangleId of incidentTriangles) {
             const triangle = state.board.triangles[triangleId];
             const values = triangle.vertices.map((id) =>
@@ -118,44 +99,27 @@
             .map((entry) => entry.move);
     }
 
-    function evaluateState(state, safeMoves, legalMoves) {
-        if (!legalMoves.length) {
-            return 0;
-        }
-        const ratio = safeMoves.length / legalMoves.length;
-        const mobility = safeMoves.length / (safeMoves.length + 4);
-        const danger = (legalMoves.length - safeMoves.length) / legalMoves.length;
-        return clamp(ratio * 0.52 + mobility * 0.34 - danger * 0.14, -0.95, 0.95);
+    function evaluateState(safeCount, legalCount) {
+        const ratio = safeCount / legalCount;
+        const mobility = safeCount / (safeCount + 4);
+        return ratio * 0.52 + mobility * 0.34 - (1 - ratio) * 0.14;
     }
 
     function stateKey(state) {
-        let key = '';
-        for (const colour of state.vertexColors) {
-            key += colour === null ? '-' : String(colour);
-        }
-        return key + '|' + state.currentPlayer;
+        return state.vertexColors.map((colour) => colour ?? '-').join('') + '|' + state.currentPlayer;
     }
 
-    function timeoutError() {
-        const error = new Error('Search timeout');
-        error.name = 'SearchTimeout';
-        return error;
-    }
+    class SearchTimeout extends Error {}
 
     function negamax(state, depth, alpha, beta, context) {
         const originalAlpha = alpha;
         context.nodes += 1;
-        if ((context.nodes & 31) === 0 && now() >= context.deadline) {
-            throw timeoutError();
+        if (context.nodes % 32 === 0 && performance.now() >= context.deadline) {
+            throw new SearchTimeout();
         }
 
         if (state.status === 'finished') {
-            return state.draw ? 0 : state.winner === state.currentPlayer ? 1 : -1;
-        }
-
-        const legal = Engine.getLegalMoves(state);
-        if (!legal.length) {
-            return 0;
+            return state.winner === state.currentPlayer ? 1 : -1;
         }
 
         const safe = Engine.getSafeMoves(state);
@@ -163,7 +127,7 @@
             return -1;
         }
         if (depth <= 0) {
-            return evaluateState(state, safe, legal);
+            return evaluateState(safe.length, Engine.getLegalMoves(state).length);
         }
 
         const key = stateKey(state);
@@ -208,45 +172,26 @@
         return best;
     }
 
-    function chooseStrategicMove(state, options) {
-        const settings = options || {};
-        const rng = settings.rng || Math.random;
-        const legal = Engine.getLegalMoves(state);
-        if (!legal.length) {
-            return null;
-        }
-
+    /** Searches one move deeper after the other, until the time is over. */
+    function chooseStrategicMove(state, { rng = Math.random, timeLimit = TIME_LIMITS[state.board.size], maxDepth = Infinity } = {}) {
         const safe = Engine.getSafeMoves(state);
         if (!safe.length) {
-            return legal[Math.min(legal.length - 1, Math.floor(rng() * legal.length))];
+            return pick(Engine.getLegalMoves(state), rng);
         }
-        const pool = safe;
-        if (pool.length === 1) {
-            return pool[0];
+        if (safe.length === 1) {
+            return safe[0];
         }
-
-        const size = state.board && state.board.size ? state.board.size : 'medium';
-        const defaultTime = DEFAULT_TIME_LIMITS[size] || 380;
-        const timeLimit = clamp(
-            Number.isFinite(settings.timeLimit) ? settings.timeLimit : defaultTime,
-            30,
-            5000,
-        );
-        const remaining = Engine.getUncolouredCount(state);
-        const maximumDepth = Math.min(
-            Number.isFinite(settings.maxDepth) ? settings.maxDepth : 64,
-            remaining + 1,
-        );
 
         const context = {
-            deadline: now() + timeLimit,
+            deadline: performance.now() + timeLimit,
             nodes: 0,
             transposition: new Map(),
             rng,
         };
 
-        let ordered = rootOrder(state, pool, rng);
-        let bestMove = ordered[0] || pool[0];
+        const maximumDepth = Math.min(maxDepth, Engine.getUncolouredCount(state) + 1);
+        let ordered = rootOrder(state, safe, rng);
+        let bestMove = ordered[0];
         let bestScore = -Infinity;
 
         for (let depth = 1; depth <= maximumDepth; depth += 1) {
@@ -258,7 +203,7 @@
             let allSearchedAreLosses = true;
 
             for (const move of ordered) {
-                if (now() >= context.deadline) {
+                if (performance.now() >= context.deadline) {
                     completed = false;
                     break;
                 }
@@ -268,7 +213,7 @@
                 try {
                     value = -negamax(next, depth - 1, -Infinity, -alpha, context);
                 } catch (error) {
-                    if (error && error.name === 'SearchTimeout') {
+                    if (error instanceof SearchTimeout) {
                         completed = false;
                         break;
                     }
@@ -311,7 +256,7 @@
             if (!completed || bestScore >= 1 || bestScore <= -1) {
                 break;
             }
-            if (now() >= context.deadline) {
+            if (performance.now() >= context.deadline) {
                 break;
             }
         }
@@ -319,40 +264,18 @@
         return bestMove;
     }
 
-    function chooseMove(state, options) {
-        const settings = options || {};
-        const level = LEVELS.includes(settings.level) ? settings.level : 'tactical';
-        if (level === 'random') {
-            return chooseRandomMove(state, settings);
-        }
-
-        const legal = Engine.getLegalMoves(state);
-        if (!legal.length) {
+    function chooseMove(state, { level, ...options }) {
+        if (state.status === 'finished') {
             return null;
         }
-        const safe = Engine.getSafeMoves(state);
-
-        let move = level === 'strategic' ? chooseStrategicMove(state, settings) : chooseTacticalMove(state, settings);
-
-        if (!move) {
-            move = safe.length ? safe[0] : legal[0];
+        if (level === 'strategic') {
+            return chooseStrategicMove(state, options);
         }
-        if (
-            safe.length &&
-            (!Engine.isLegalMove(state, move.vertex, move.colour) ||
-                Engine.isLosingMove(state, move.vertex, move.colour))
-        ) {
-            move = safe[0];
+        if (level === 'tactical') {
+            return chooseTacticalMove(state, options);
         }
-        return move;
+        return pick(Engine.getLegalMoves(state), options.rng ?? Math.random);
     }
 
-    return {
-        LEVELS,
-        DEFAULT_TIME_LIMITS,
-        chooseMove,
-        chooseRandomMove,
-        chooseTacticalMove,
-        chooseStrategicMove,
-    };
+    return { chooseMove, chooseTacticalMove, chooseStrategicMove };
 });

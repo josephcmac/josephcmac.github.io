@@ -7,65 +7,9 @@
     <meta name="description" content="用于统计试验设计（DoE）的开源库、独立软件包及商业套件目录，列出每个工具的功能及其官方网站链接。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/software-for-design-of-experiments.zh.html">
-    <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
     <meta name="theme-color" content="#ffffff">
-
-    <script>
-        (() => {
-            'use strict';
-
-            const storageKey = 'homepage-theme';
-            const themes = ['light', 'dark', 'system'];
-            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-            const themeColor = document.querySelector('meta[name="theme-color"]');
-            let preference = 'system';
-
-            try {
-                const saved = window.localStorage.getItem(storageKey);
-                if (themes.includes(saved)) {
-                    preference = saved;
-                }
-            } catch {
-                // Keep default preference when browser storage is unavailable.
-            }
-
-            function applyTheme() {
-                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
-                document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
-            }
-
-            applyTheme();
-            if (typeof systemTheme.addEventListener === 'function') {
-                systemTheme.addEventListener('change', applyTheme);
-            } else {
-                systemTheme.addListener(applyTheme);
-            }
-
-            document.addEventListener('DOMContentLoaded', () => {
-                const picker = document.getElementById('theme-picker');
-                const select = document.getElementById('theme-select');
-                if (!picker || !select) {
-                    return;
-                }
-                select.value = preference;
-                picker.classList.remove('is-pending');
-
-                select.addEventListener('change', () => {
-                    if (!themes.includes(select.value)) {
-                        return;
-                    }
-                    preference = select.value;
-                    applyTheme();
-                    try {
-                        window.localStorage.setItem(storageKey, preference);
-                    } catch {
-                        // Keep the selected theme for the current page.
-                    }
-                });
-            }, { once: true });
-        })();
-    </script>
+    <script src="../assets/js/theme.js?v=f52265a2c4"></script>
 
     <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -230,7 +174,7 @@
                     </div>
 
                     <button type="button" class="button-plain" id="filter-reset" disabled>重置筛选</button>
-                    <p class="filter-status" id="filter-summary" aria-live="polite" aria-atomic="true">显示 72 个库（共 72 个）与 33 个应用程序（共 33 个）。</p>
+                    <p class="filter-status" id="filter-summary" data-text="显示 {0} 个库（共 {1} 个）与 {2} 个应用程序（共 {3} 个）。" aria-live="polite" aria-atomic="true">显示 72 个库（共 72 个）与 33 个应用程序（共 33 个）。</p>
                 </div>
 
                 <section class="section" id="libraries" aria-labelledby="libraries-heading">
@@ -1613,94 +1557,7 @@
         </footer>
     </div>
 
-    <script>
-        (() => {
-            'use strict';
-
-            document.addEventListener('DOMContentLoaded', () => {
-                const container = document.getElementById('directory-filters');
-                const problemSelect = document.getElementById('filter-problem');
-                const ecosystemSelect = document.getElementById('filter-ecosystem');
-                const licenceSelect = document.getElementById('filter-licence');
-                const resetButton = document.getElementById('filter-reset');
-                const summary = document.getElementById('filter-summary');
-
-                if (!container || !problemSelect || !ecosystemSelect || !licenceSelect || !resetButton || !summary) {
-                    return;
-                }
-
-                const libraryRows = Array.from(document.querySelectorAll('#libraries-table tbody tr[data-problem]'));
-                const appRows = Array.from(document.querySelectorAll('#applications-table tbody tr[data-problem]'));
-                const librariesEmpty = document.getElementById('libraries-empty-row');
-                const appsEmpty = document.getElementById('applications-empty-row');
-
-                container.classList.remove('is-pending');
-
-                function hasToken(raw, target) {
-                    return target === 'all' || (raw || '').split(/\s+/).filter(Boolean).includes(target);
-                }
-
-                function matches(row, problem, ecosystem, licence) {
-                    return hasToken(row.dataset.problem, problem)
-                        && hasToken(row.dataset.ecosystem, ecosystem)
-                        && hasToken(row.dataset.licence, licence);
-                }
-
-                function filterRows(rows, problem, ecosystem, licence) {
-                    let visible = 0;
-                    for (const row of rows) {
-                        const show = matches(row, problem, ecosystem, licence);
-                        row.hidden = !show;
-                        if (show) {
-                            visible += 1;
-                        }
-                    }
-                    return visible;
-                }
-
-                function applyFilters() {
-                    const problem = problemSelect.value;
-                    const ecosystem = ecosystemSelect.value;
-                    const licence = licenceSelect.value;
-
-                    const visibleLibraries = filterRows(libraryRows, problem, ecosystem, licence);
-                    const visibleApps = filterRows(appRows, problem, ecosystem, licence);
-
-                    if (librariesEmpty) {
-                        librariesEmpty.hidden = visibleLibraries > 0;
-                    }
-                    if (appsEmpty) {
-                        appsEmpty.hidden = visibleApps > 0;
-                    }
-
-                    resetButton.disabled = problem === 'all' && ecosystem === 'all' && licence === 'all';
-
-                    const nextSummary = `显示 ${visibleLibraries} 个库（共 ${libraryRows.length} 个）与 ${visibleApps} 个应用程序（共 ${appRows.length} 个）。`;
-                    if (summary.textContent !== nextSummary) {
-                        summary.textContent = nextSummary;
-                    }
-                }
-
-                problemSelect.addEventListener('change', applyFilters);
-                ecosystemSelect.addEventListener('change', applyFilters);
-                licenceSelect.addEventListener('change', applyFilters);
-                resetButton.addEventListener('click', () => {
-                    const shouldMoveFocus = document.activeElement === resetButton;
-                    problemSelect.value = 'all';
-                    ecosystemSelect.value = 'all';
-                    licenceSelect.value = 'all';
-                    applyFilters();
-                    if (shouldMoveFocus) {
-                        problemSelect.focus();
-                    }
-                });
-
-                window.addEventListener('pageshow', applyFilters);
-                applyFilters();
-            }, { once: true });
-        })();
-    </script>
-    <script src="../assets/js/i18n.js?v=f7c95c26d3"></script>
-    <script src="../assets/js/tables.js?v=bebf14260a"></script>
+    <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
+    <script src="../assets/js/blog.js?v=3e4b31d973"></script>
 </body>
 </html>

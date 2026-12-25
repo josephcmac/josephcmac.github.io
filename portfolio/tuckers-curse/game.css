@@ -4,28 +4,7 @@
  * minus. Red marks the complementary edge, the one thing that ends a game. Shapes on the board are measured in units of
  * the drawing, which is 1000 wide. */
 
-.game-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 3rem var(--gap);
-    margin-block-end: clamp(3rem, 2rem + 3vw, 5rem);
-}
-
-.game-board-panel {
-    min-width: 0;
-}
-
 /* --- Whose turn it is, and the counts --- */
-
-.game-status-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 1.5rem;
-    padding-block: 0.75rem;
-    border-block-start: 3px solid var(--ink);
-}
 
 .turn-text {
     font-family: var(--font-display);
@@ -35,35 +14,7 @@
     line-height: 1.25;
 }
 
-.game-stats {
-    display: flex;
-    gap: 1.5rem;
-    margin-inline-start: auto;
-    font-size: var(--size-note);
-}
-
-.game-stats div {
-    display: flex;
-    align-items: baseline;
-    gap: 0.375rem;
-}
-
-.game-stats dt {
-    color: var(--ink-soft);
-}
-
-.game-stats dd {
-    min-width: 1.25em;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
 /* --- The board: as large as the window allows, so that all of it is in sight --- */
-
-.board-frame {
-    padding: clamp(0.25rem, 1.5vw, 1rem);
-    background-color: var(--tint);
-}
 
 .board-wrap {
     position: relative;
@@ -346,10 +297,6 @@
     color: var(--paper);
 }
 
-.result-banner[hidden] {
-    display: none;
-}
-
 .result-words {
     flex: 1 1 16rem;
 }
@@ -430,61 +377,12 @@
 
 /* --- Settings --- */
 
-.game-controls-panel {
-    padding-block-start: 0.75rem;
-    border-block-start: 3px solid var(--ink);
-}
-
-.controls-heading {
-    margin-block-end: 1.25rem;
-    font-size: var(--size-lead);
-    letter-spacing: var(--tracking-title);
-    line-height: 1.25;
-}
-
-.setup-form,
-.control-field {
-    display: grid;
-    gap: 0.375rem;
-}
-
-.setup-form {
-    gap: 1rem;
-}
-
-.control-field {
-    font-size: var(--size-note);
-    font-weight: 600;
-}
-
-.control-field select {
-    width: 100%;
-    font-weight: 400;
-}
-
-.control-note {
-    color: var(--ink-soft);
-    font-size: var(--size-note);
-    line-height: 1.45;
-}
-
-.button-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-}
-
 /* The one that starts a game is filled. */
 .button-strong {
     grid-column: 1 / -1;
     border-color: var(--ink);
     background-color: var(--ink);
     color: var(--paper);
-}
-
-.button-strong:hover:not(:disabled) {
-    background-color: var(--paper);
-    color: var(--ink);
 }
 
 .control-section {
@@ -501,47 +399,6 @@
 
 .control-section p + p {
     margin-block-start: 0.625rem;
-}
-
-.control-subheading {
-    margin-block-end: 0.375rem;
-    font-family: var(--font-text);
-    font-size: var(--size-note);
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-.toggle-field {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.625rem;
-    min-height: var(--touch-target);
-    padding-block: 0.375rem;
-    line-height: 1.45;
-    cursor: pointer;
-}
-
-.toggle-field input {
-    flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-block-start: 0.0625rem;
-    accent-color: var(--ink);
-}
-
-@media (min-width: 64rem) {
-    .game-layout {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        align-items: start;
-    }
-
-    .game-board-panel {
-        grid-column: 1 / span 8;
-    }
-
-    .game-controls-panel {
-        grid-column: 9 / -1;
-    }
 }
 
 /* On a phone the board takes the whole width. The counts get a line of their own, so that the board stays in its place
@@ -571,12 +428,6 @@
     }
 }
 
-@media (max-width: 22rem) {
-    .button-row {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
 /* This mode has colours of its own, but not for drawings. So the board takes them. */
 @media (forced-colors: active) {
     .game-board,
@@ -592,9 +443,5 @@
 
     .mark-text {
         forced-color-adjust: none;
-    }
-
-    .result-banner {
-        border: 3px solid;
     }
 }

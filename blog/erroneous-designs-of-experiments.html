@@ -7,65 +7,9 @@
     <meta name="description" content="A directory of published empirical studies with documented design of experiments flaws, paired with published methodological critiques, corrections, and retraction notices.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html">
-    <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
     <meta name="theme-color" content="#ffffff">
-
-    <script>
-        (() => {
-            'use strict';
-
-            const storageKey = 'homepage-theme';
-            const themes = ['light', 'dark', 'system'];
-            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-            const themeColor = document.querySelector('meta[name="theme-color"]');
-            let preference = 'system';
-
-            try {
-                const saved = window.localStorage.getItem(storageKey);
-                if (themes.includes(saved)) {
-                    preference = saved;
-                }
-            } catch {
-                // Keep default preference when browser storage is unavailable.
-            }
-
-            function applyTheme() {
-                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
-                document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
-            }
-
-            applyTheme();
-            if (typeof systemTheme.addEventListener === 'function') {
-                systemTheme.addEventListener('change', applyTheme);
-            } else {
-                systemTheme.addListener(applyTheme);
-            }
-
-            document.addEventListener('DOMContentLoaded', () => {
-                const picker = document.getElementById('theme-picker');
-                const select = document.getElementById('theme-select');
-                if (!picker || !select) {
-                    return;
-                }
-                select.value = preference;
-                picker.classList.remove('is-pending');
-
-                select.addEventListener('change', () => {
-                    if (!themes.includes(select.value)) {
-                        return;
-                    }
-                    preference = select.value;
-                    applyTheme();
-                    try {
-                        window.localStorage.setItem(storageKey, preference);
-                    } catch {
-                        // Keep the selected theme for the current page.
-                    }
-                });
-            }, { once: true });
-        })();
-    </script>
+    <script src="../assets/js/theme.js?v=f52265a2c4"></script>
 
     <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -522,7 +466,7 @@
                     </div>
 
                     <button type="button" class="button-plain" id="filter-reset" disabled>Reset filters</button>
-                    <p class="filter-status" id="filter-summary" aria-live="polite" aria-atomic="true">Showing 11 of 11 paired studies.</p>
+                    <p class="filter-status" id="filter-summary" data-text="Showing {0} of {1} paired studies." aria-live="polite" aria-atomic="true">Showing 11 of 11 paired studies.</p>
                 </div>
 
                 <section class="section" id="paired-studies" aria-labelledby="paired-studies-heading">
@@ -857,102 +801,7 @@
         </footer>
     </div>
 
-    <script>
-        (() => {
-            'use strict';
-
-            document.addEventListener('DOMContentLoaded', () => {
-                const container = document.getElementById('directory-filters');
-                const domainSelect = document.getElementById('filter-domain');
-                const flawSelect = document.getElementById('filter-flaw');
-                const statusSelect = document.getElementById('filter-status');
-                const resetButton = document.getElementById('filter-reset');
-                const summary = document.getElementById('filter-summary');
-
-                if (!container || !domainSelect || !flawSelect || !statusSelect || !resetButton || !summary) {
-                    return;
-                }
-
-                const pairedRows = Array.from(document.querySelectorAll('#paired-studies-table tbody tr[data-domain]'));
-                const auditRows = Array.from(document.querySelectorAll('#field-audits-table tbody tr[data-domain]'));
-                const pairedEmpty = document.getElementById('paired-empty-row');
-                const auditsEmpty = document.getElementById('audits-empty-row');
-
-                container.classList.remove('is-pending');
-
-                function hasToken(raw, target) {
-                    return target === 'all' || (raw || '').split(/\s+/).filter(Boolean).includes(target);
-                }
-
-                function matches(row, domain, flaw, status) {
-                    const domainOk = hasToken(row.dataset.domain, domain);
-                    const flawOk = hasToken(row.dataset.flaw, flaw);
-                    const statusOk = hasToken(row.dataset.status, status);
-                    return domainOk && flawOk && statusOk;
-                }
-
-                function applyFilters() {
-                    const domain = domainSelect.value;
-                    const flaw = flawSelect.value;
-                    const status = statusSelect.value;
-
-                    let visiblePaired = 0;
-                    for (const row of pairedRows) {
-                        const show = matches(row, domain, flaw, status);
-                        row.hidden = !show;
-                        if (show) {
-                            visiblePaired += 1;
-                        }
-                    }
-
-                    let visibleAudits = 0;
-                    for (const row of auditRows) {
-                        const show = matches(row, domain, flaw, status);
-                        row.hidden = !show;
-                        if (show) {
-                            visibleAudits += 1;
-                        }
-                    }
-
-                    if (pairedEmpty) {
-                        pairedEmpty.hidden = visiblePaired > 0;
-                    }
-                    if (auditsEmpty) {
-                        auditsEmpty.hidden = visibleAudits > 0;
-                    }
-
-                    const isFiltered = domain !== 'all' || flaw !== 'all' || status !== 'all';
-                    resetButton.disabled = !isFiltered;
-
-                    const pairedTablePresent = Boolean(document.getElementById('paired-studies-table'));
-                    const nextSummary = pairedTablePresent
-                        ? `Showing ${visiblePaired} of ${pairedRows.length} paired studies.`
-                        : `Showing ${visibleAudits} of ${auditRows.length} field-wide audits.`;
-                    if (summary.textContent !== nextSummary) {
-                        summary.textContent = nextSummary;
-                    }
-                }
-
-                domainSelect.addEventListener('change', applyFilters);
-                flawSelect.addEventListener('change', applyFilters);
-                statusSelect.addEventListener('change', applyFilters);
-                resetButton.addEventListener('click', () => {
-                    const shouldMoveFocus = document.activeElement === resetButton;
-                    domainSelect.value = 'all';
-                    flawSelect.value = 'all';
-                    statusSelect.value = 'all';
-                    applyFilters();
-                    if (shouldMoveFocus) {
-                        domainSelect.focus();
-                    }
-                });
-
-                window.addEventListener('pageshow', applyFilters);
-                applyFilters();
-            }, { once: true });
-        })();
-    </script>
-    <script src="../assets/js/i18n.js?v=f7c95c26d3"></script>
-    <script src="../assets/js/tables.js?v=bebf14260a"></script>
+    <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
+    <script src="../assets/js/blog.js?v=3e4b31d973"></script>
 </body>
 </html>

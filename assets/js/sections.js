@@ -1,1 +1,53 @@
-(()=>{"use strict";function l(t){if(!t||t.length<2)return null;let n;try{n=decodeURIComponent(t.slice(1))}catch{return null}const e=document.getElementById(n),r=e?.closest("details.content-section");return!e||!r?null:(r.open=!0,e===r?{target:e,focus:r.querySelector("summary")}:(e.tabIndex<0&&!e.hasAttribute("tabindex")&&(e.tabIndex=-1),{target:e,focus:e}))}function i(){l(window.location.hash)?.target.scrollIntoView()}i(),window.addEventListener("hashchange",i),document.addEventListener("click",t=>{if(!(t instanceof MouseEvent)||!(t.target instanceof Element))return;const n=t.target.closest('a[href^="#"]');if(!n||t.defaultPrevented||t.button!==0||t.altKey||t.ctrlKey||t.metaKey||t.shiftKey)return;const e=l(n.hash)?.focus;e&&window.requestAnimationFrame(()=>e.focus({preventScroll:!0}))}),document.addEventListener("click",t=>{if(window.location.protocol!=="file:"||!(t instanceof MouseEvent)||!(t.target instanceof Element)||t.defaultPrevented||t.button!==0||t.altKey||t.ctrlKey||t.metaKey||t.shiftKey)return;const n=t.target.closest("a[href]"),e=n?.getAttribute("href");if(!n||!e||n.target==="_blank"||n.hasAttribute("download"))return;let r;try{r=new URL(e,window.location.href)}catch{return}if(r.protocol!=="file:"||!r.pathname.endsWith("/"))return;const a=new URL(r.href);a.pathname=r.pathname+"index.html",t.preventDefault(),window.location.assign(a.href)});let o=[];window.addEventListener("beforeprint",()=>{if(!o.length){o=Array.from(document.querySelectorAll("details.content-section:not([open])"));for(const t of o)t.open=!0}}),window.addEventListener("afterprint",()=>{for(const t of o)t.open=!1;o=[]})})();
+/** The sections of a page that open and close: links open the section that they lead into, and on paper all are open. */
+(() => {
+    'use strict';
+
+    /** Opens the section that a link leads into. Returns the place that the link means, or null if it is in no section. */
+    function openSection(hash) {
+        const target = document.getElementById(hash.slice(1));
+        const section = target?.closest('details.content-section');
+        if (!section) {
+            return null;
+        }
+        section.open = true;
+        return target;
+    }
+
+    function followLocation() {
+        openSection(window.location.hash)?.scrollIntoView();
+    }
+
+    followLocation();
+    window.addEventListener('hashchange', followLocation);
+
+    document.addEventListener('click', (event) => {
+        const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+        if (!link || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
+        }
+        const target = openSection(link.hash);
+        if (!target) {
+            return;
+        }
+        // The keyboard goes to the row of the section, or to the place itself if it is inside the section.
+        const focus = target.matches('details') ? target.querySelector('summary') : target;
+        if (focus === target && target.tabIndex < 0) {
+            target.tabIndex = -1;
+        }
+        // First the browser follows the link.
+        window.requestAnimationFrame(() => focus.focus({ preventScroll: true }));
+    });
+
+    let closed = [];
+    window.addEventListener('beforeprint', () => {
+        closed = [...document.querySelectorAll('details.content-section:not([open])')];
+        for (const section of closed) {
+            section.open = true;
+        }
+    });
+    window.addEventListener('afterprint', () => {
+        for (const section of closed) {
+            section.open = false;
+        }
+    });
+})();

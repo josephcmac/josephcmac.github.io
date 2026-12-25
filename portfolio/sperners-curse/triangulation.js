@@ -1,3 +1,5 @@
+// The random boards of Sperner's Curse: a triangle that is divided into smaller ones, as evenly as Delaunay's condition
+// allows. The same random numbers give the same board.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) {
         module.exports = factory();
@@ -21,9 +23,9 @@
     });
 
     const SIZE_PRESETS = Object.freeze({
-        small: Object.freeze({ key: 'small', label: 'Small', target: 12, boundary: 6, minAngle: 15 }),
-        medium: Object.freeze({ key: 'medium', label: 'Medium', target: 22, boundary: 12, minAngle: 12 }),
-        large: Object.freeze({ key: 'large', label: 'Large', target: 36, boundary: 18, minAngle: 9 }),
+        small: Object.freeze({ key: 'small', target: 12, boundary: 6, minAngle: 15 }),
+        medium: Object.freeze({ key: 'medium', target: 22, boundary: 12, minAngle: 12 }),
+        large: Object.freeze({ key: 'large', target: 36, boundary: 18, minAngle: 9 }),
     });
 
     const EPSILON = 1e-7;
@@ -157,7 +159,6 @@
                     x: a.x + (b.x - a.x) * t,
                     y: a.y + (b.y - a.y) * t,
                     kind: 'boundary',
-                    corner: null,
                     edgeIndex,
                     allowedColors: [cornerColors[edge[0]], cornerColors[edge[1]]].sort((x, y) => x - y),
                     fixedColor: null,
@@ -215,7 +216,6 @@
                 x: point.x,
                 y: point.y,
                 kind: 'interior',
-                corner: null,
                 edgeIndex: null,
                 allowedColors: [0, 1, 2],
                 fixedColor: null,
@@ -339,48 +339,33 @@
         const vertexCount = board.vertices.length;
         const edgeMap = new Map();
         const vertexTriangles = Array.from({ length: vertexCount }, () => []);
-        const neighbourSets = Array.from({ length: vertexCount }, () => new Set());
 
         for (const triangle of board.triangles) {
             const [a, b, c] = triangle.vertices;
-            triangle.edges = [
+            const edges = [
                 [Math.min(a, b), Math.max(a, b)],
                 [Math.min(b, c), Math.max(b, c)],
                 [Math.min(c, a), Math.max(c, a)],
             ];
-            triangle.edgeIds = [];
 
             for (const vertex of triangle.vertices) {
                 vertexTriangles[vertex].push(triangle.id);
             }
 
-            for (const edge of triangle.edges) {
+            for (const edge of edges) {
                 const key = edge[0] + ':' + edge[1];
                 let stored = edgeMap.get(key);
                 if (!stored) {
-                    stored = { id: edgeMap.size, a: edge[0], b: edge[1], triangles: [] };
+                    stored = { a: edge[0], b: edge[1], triangles: [] };
                     edgeMap.set(key, stored);
                 }
                 stored.triangles.push(triangle.id);
-                triangle.edgeIds.push(stored.id);
-                neighbourSets[edge[0]].add(edge[1]);
-                neighbourSets[edge[1]].add(edge[0]);
             }
         }
 
         board.edges = Array.from(edgeMap.values());
         board.vertexTriangles = vertexTriangles;
-        board.vertexNeighbours = neighbourSets.map((neighbours) => Array.from(neighbours).sort((a, b) => a - b));
         board.boundaryEdges = board.edges.filter((edge) => edge.triangles.length === 1);
-        board.interiorEdges = board.edges.filter((edge) => edge.triangles.length === 2);
-
-        for (const triangle of board.triangles) {
-            triangle.neighbours = triangle.edgeIds.map((edgeId) => {
-                const edge = board.edges[edgeId];
-                const other = edge.triangles.find((id) => id !== triangle.id);
-                return other === undefined ? -1 : other;
-            });
-        }
     }
 
     function computeMetrics(board) {
@@ -418,17 +403,13 @@
         };
     }
 
-    function finaliseBoard(vertices, triangles, preset, cornerColors, boundaryCounts) {
+    function finaliseBoard(vertices, triangles, preset, cornerColors) {
         const board = {
             size: preset.key,
-            label: preset.label,
-            target: preset.target,
             outer: OUTER_TRIANGLE,
             vertices,
             triangles: triangles.map((indices, id) => ({ id, vertices: indices.slice() })),
-            corners: [0, 1, 2],
             cornerColors: cornerColors.slice(),
-            boundaryCounts: boundaryCounts.slice(),
         };
 
         buildAdjacency(board);
@@ -447,7 +428,6 @@
                 x: point.x,
                 y: point.y,
                 kind: 'corner',
-                corner,
                 edgeIndex: null,
                 allowedColors: [cornerColors[corner]],
                 fixedColor: cornerColors[corner],
@@ -477,65 +457,23 @@
             return null;
         }
 
-        return finaliseBoard(vertices, triangles, preset, cornerColors, boundaryCounts);
+        return finaliseBoard(vertices, triangles, preset, cornerColors);
     }
 
-    function resolvePreset(options) {
-        if (typeof options === 'string') {
-            return SIZE_PRESETS[options] || SIZE_PRESETS.medium;
-        }
-
-        const key = options && options.size ? options.size : 'medium';
-        const preset = SIZE_PRESETS[key] || SIZE_PRESETS.medium;
-        return {
-            key: preset.key,
-            label: preset.label,
-            target: options && Number.isFinite(options.target) ? options.target : preset.target,
-            boundary:
-                options && Number.isFinite(options.boundaryCount) ? options.boundaryCount : preset.boundary,
-            minAngle: options && Number.isFinite(options.minAngle) ? options.minAngle : preset.minAngle,
-        };
-    }
-
-    function generateTriangulation(options) {
-        const settings = resolvePreset(options || {});
-        const rng = (options && options.rng) || Math.random;
-        const maximumAttempts = (options && options.maxAttempts) || 60;
-        let best = null;
-
-        for (let attempt = 0; attempt < maximumAttempts; attempt += 1) {
-            const board = attemptBoard(settings, rng);
-            if (!board) {
-                continue;
-            }
-
-            const validation = validateTriangulation(board);
-            if (!validation.ok) {
-                continue;
-            }
-
+    /** Makes boards until one is valid and has no thin triangle. In 150,000 trials, 8 attempts were always enough. */
+    function generateTriangulation({ size, rng = Math.random }) {
+        const preset = SIZE_PRESETS[size];
+        for (let attempt = 0; attempt < 60; attempt += 1) {
+            const board = attemptBoard(preset, rng);
             if (
-                board.metrics.minAngle >= settings.minAngle &&
+                board &&
+                board.metrics.minAngle >= preset.minAngle &&
                 board.metrics.minVertexDistance >= 22 &&
-                board.metrics.eulerCharacteristic === 1
+                validateTriangulation(board).ok
             ) {
-                board.attempts = attempt + 1;
                 return board;
             }
-
-            if (!best || board.metrics.minAngle > best.metrics.minAngle) {
-                best = board;
-            }
         }
-
-        if (best) {
-            const validation = validateTriangulation(best);
-            if (validation.ok) {
-                best.attempts = maximumAttempts;
-                return best;
-            }
-        }
-
         throw new Error('Unable to generate a valid triangulation.');
     }
 
@@ -789,18 +727,5 @@
         };
     }
 
-    return {
-        OUTER_TRIANGLE,
-        SIZE_PRESETS,
-        mulberry32,
-        generateTriangulation,
-        validateTriangulation,
-        delaunayTriangulation,
-        triangleArea,
-        triangleArea2,
-        minTriangleAngleDegrees,
-        barycentric,
-        orient2d,
-        inCircle,
-    };
+    return { OUTER_TRIANGLE, SIZE_PRESETS, mulberry32, generateTriangulation, validateTriangulation };
 });

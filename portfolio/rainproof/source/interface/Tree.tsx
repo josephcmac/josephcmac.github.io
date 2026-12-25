@@ -10,7 +10,6 @@ import {
   useReactFlow,
 } from "@xyflow/react";
 import {
-  type CSSProperties,
   type KeyboardEvent,
   createContext,
   useCallback,
@@ -22,7 +21,7 @@ import {
 } from "react";
 import type { Answer } from "./api";
 import { type Offsets, type Spot, card, layOut, nextId, stretchId } from "./layout";
-import { Outline } from "./Outline";
+import { Outline, StretchEnd, StretchTitle } from "./Outline";
 import { useNarrow } from "./narrow";
 import { isReached, key, startsWith } from "./plan";
 import { type Look, branchingFacts, cardFacts } from "./treeFacts";
@@ -66,17 +65,7 @@ function Card({ spot, ...look }: Look & { spot: Spot }) {
         onClick={() => onSelect({ turns, part: "stretch" })}
       >
         <span className="head">
-          <strong>{f.name}</strong>
-          {f.weight && (
-            <span
-              className={f.isOpen ? "share open" : "share"}
-              title={f.weight}
-              style={{ "--share": `${f.portion}%` } as CSSProperties}
-            >
-              {f.share}
-            </span>
-          )}
-          {f.picked && <span className="tag">{text.tree.picked}</span>}
+          <StretchTitle f={f} />
         </span>
         {turns.length === 0 && (
           <span className="line">
@@ -96,8 +85,7 @@ function Card({ spot, ...look }: Look & { spot: Spot }) {
         )}
         {(f.isFolded || f.isEnd) && (
           <span className="foot">
-            {f.isEnd && f.sure && <span aria-hidden="true">{f.sure.failure ? "✕" : "✓"}</span>}
-            {f.isFolded ? fill(text.tree.hidden, { n: f.hidden }) : f.endText}
+            <StretchEnd f={f} />
           </span>
         )}
       </button>

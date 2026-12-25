@@ -26,99 +26,7 @@
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.">
     <meta name="theme-color" content="#ffffff">
-
-    <script>
-        (() => {
-            'use strict';
-
-            const storageKey = 'homepage-theme';
-            const themes = ['light', 'dark', 'system'];
-            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-            const themeColor = document.querySelector('meta[name="theme-color"]');
-            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
-            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
-
-            try {
-                const saved = window.localStorage.getItem(storageKey);
-                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
-                    preference = saved;
-                }
-            } catch {
-                // Keep the default preference when browser storage is unavailable.
-            }
-
-            if (themes.includes(linkedTheme)) {
-                try {
-                    window.localStorage.setItem(storageKey, preference);
-                } catch {
-                    // The URL preference remains available for this page.
-                }
-                try {
-                    const cleanUrl = new URL(window.location.href);
-                    cleanUrl.searchParams.delete('theme');
-                    window.history.replaceState(window.history.state, '', cleanUrl.href);
-                } catch {
-                    // Keep the applied theme if the browser forbids URL cleanup.
-                }
-            }
-
-            function applyTheme() {
-                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
-                document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
-            }
-
-            applyTheme();
-            if (typeof systemTheme.addEventListener === 'function') {
-                systemTheme.addEventListener('change', applyTheme);
-            } else {
-                systemTheme.addListener(applyTheme);
-            }
-
-            document.addEventListener('click', (event) => {
-                if (!(event.target instanceof Element)) {
-                    return;
-                }
-
-                const link = event.target.closest('a[href]');
-                if (!link || link.hasAttribute('download')) {
-                    return;
-                }
-
-                const destination = new URL(link.href, window.location.href);
-                const homeUrl = new URL('../', window.location.href);
-                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
-                    return;
-                }
-
-                destination.searchParams.set('theme', preference);
-                link.href = destination.href;
-            });
-
-            document.addEventListener('DOMContentLoaded', () => {
-                const picker = document.getElementById('theme-picker');
-                const select = document.getElementById('theme-select');
-                if (!picker || !select) {
-                    return;
-                }
-                select.value = preference;
-                picker.classList.remove('is-pending');
-
-                select.addEventListener('change', () => {
-                    if (!themes.includes(select.value)) {
-                        return;
-                    }
-                    preference = select.value;
-                    applyTheme();
-                    try {
-                        window.localStorage.setItem(storageKey, preference);
-                    } catch {
-                        // Keep the selected theme for the current page.
-                    }
-                });
-            }, { once: true });
-        })();
-    </script>
+    <script src="../assets/js/theme.js?v=f52265a2c4"></script>
 
     <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -352,7 +260,7 @@
         </footer>
     </div>
 
-    <script src="../assets/js/sections.js?v=a9d45a275b" defer></script>
-    <script src="../assets/js/i18n.js?v=f7c95c26d3"></script>
+    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
 </html>

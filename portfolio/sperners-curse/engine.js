@@ -1,3 +1,6 @@
+// The rules of Sperner's Curse: whoever completes a triangle with three colours loses.
+//
+// By Sperner's Lemma every complete colouring has such a triangle. So a game always ends with a loser, and never in a draw.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) {
         module.exports = factory();
@@ -8,242 +11,110 @@
     'use strict';
 
     const COLOURS = Object.freeze([
-        Object.freeze({ id: 0, key: 'red', name: 'Red', letter: 'R' }),
-        Object.freeze({ id: 1, key: 'green', name: 'Green', letter: 'G' }),
-        Object.freeze({ id: 2, key: 'blue', name: 'Blue', letter: 'B' }),
+        Object.freeze({ key: 'red', letter: 'R' }),
+        Object.freeze({ key: 'green', letter: 'G' }),
+        Object.freeze({ key: 'blue', letter: 'B' }),
     ]);
 
-    function getColour(colour) {
-        return COLOURS[colour] || null;
-    }
-
-    function getUncolouredCount(state) {
-        let count = 0;
-        for (const colour of state.vertexColors) {
-            if (colour === null) {
-                count += 1;
-            }
-        }
-        return count;
-    }
-
-    function isColourAllowed(board, vertexId, colour) {
-        const vertex = board.vertices[vertexId];
-        if (!vertex) {
-            return false;
-        }
-        return vertex.allowedColors.includes(colour);
-    }
-
-    function isRainbowTriangle(colours) {
-        if (!colours || colours.length !== 3 || colours.some((colour) => colour === null || colour === undefined)) {
-            return false;
-        }
-        return new Set(colours).size === 3;
-    }
-
-    function createGame(board, options) {
-        const settings = options || {};
-        const vertexColors = board.vertices.map((vertex) =>
-            vertex.fixedColor === null || vertex.fixedColor === undefined ? null : vertex.fixedColor,
-        );
-        const startingPlayer = settings.startingPlayer === 1 ? 1 : 0;
-        const state = {
+    function createGame(board, { startingPlayer = 0 } = {}) {
+        return {
             board,
-            vertexColors,
+            /** The colour of each vertex, or null */
+            vertexColors: board.vertices.map(({ fixedColor }) => fixedColor),
             currentPlayer: startingPlayer,
-            startingPlayer,
             moveHistory: [],
-            moveCount: 0,
             status: 'playing',
             winner: null,
             loser: null,
             winningTriangles: [],
-            draw: false,
         };
-        return state;
     }
 
     function cloneState(state) {
         return {
-            board: state.board,
+            ...state,
             vertexColors: state.vertexColors.slice(),
-            currentPlayer: state.currentPlayer,
-            startingPlayer: state.startingPlayer,
             moveHistory: state.moveHistory.slice(),
-            moveCount: state.moveCount,
-            status: state.status,
-            winner: state.winner,
-            loser: state.loser,
             winningTriangles: state.winningTriangles.slice(),
-            draw: state.draw,
         };
     }
 
-    function getLegalColours(state, vertexId) {
-        if (state.status !== 'playing') {
-            return [];
-        }
-        if (vertexId < 0 || vertexId >= state.board.vertices.length) {
-            return [];
-        }
-        if (state.vertexColors[vertexId] !== null) {
-            return [];
-        }
-        return state.board.vertices[vertexId].allowedColors.slice();
+    function getUncolouredCount(state) {
+        return state.vertexColors.filter((colour) => colour === null).length;
     }
 
-    function isLegalMove(state, vertexId, colour) {
-        if (state.status !== 'playing') {
-            return false;
-        }
-        if (vertexId < 0 || vertexId >= state.board.vertices.length) {
-            return false;
-        }
-        if (state.vertexColors[vertexId] !== null) {
-            return false;
-        }
-        return isColourAllowed(state.board, vertexId, colour);
+    function getLegalColours(state, vertex) {
+        const isFree = state.status === 'playing' && state.vertexColors[vertex] === null;
+        return isFree ? state.board.vertices[vertex].allowedColors : [];
+    }
+
+    function isLegalMove(state, vertex, colour) {
+        return getLegalColours(state, vertex).includes(colour);
     }
 
     function getLegalMoves(state) {
-        const moves = [];
-        if (state.status !== 'playing') {
-            return moves;
-        }
-        for (const vertex of state.board.vertices) {
-            if (state.vertexColors[vertex.id] !== null) {
-                continue;
-            }
-            for (const colour of vertex.allowedColors) {
-                moves.push({ vertex: vertex.id, colour });
-            }
-        }
-        return moves;
+        return state.board.vertices.flatMap(({ id }) => getLegalColours(state, id).map((colour) => ({ vertex: id, colour })));
     }
 
-    function completedRainbowTriangles(state, vertexId, colour) {
-        const result = [];
-        const incidentTriangles = state.board.vertexTriangles[vertexId] || [];
-        for (const triangleId of incidentTriangles) {
-            const triangle = state.board.triangles[triangleId];
-            const colours = triangle.vertices.map((id) => (id === vertexId ? colour : state.vertexColors[id]));
-            if (isRainbowTriangle(colours)) {
-                result.push(triangleId);
-            }
-        }
-        return result;
+    /** The triangles that get three colours when this vertex gets this colour */
+    function completedRainbowTriangles(state, vertex, colour) {
+        return state.board.vertexTriangles[vertex].filter((id) => {
+            const [a, b, c] = state.board.triangles[id].vertices.map((other) =>
+                other === vertex ? colour : state.vertexColors[other]);
+            return a !== null && b !== null && c !== null && a !== b && b !== c && c !== a;
+        });
     }
 
-    function isLosingMove(state, vertexId, colour) {
-        if (!isLegalMove(state, vertexId, colour)) {
-            return false;
-        }
-        const incidentTriangles = state.board.vertexTriangles[vertexId] || [];
-        for (const triangleId of incidentTriangles) {
-            const triangle = state.board.triangles[triangleId];
-            let hasAll = true;
-            const seen = new Set();
-            for (const id of triangle.vertices) {
-                const value = id === vertexId ? colour : state.vertexColors[id];
-                if (value === null) {
-                    hasAll = false;
-                    break;
-                }
-                seen.add(value);
-            }
-            if (hasAll && seen.size === 3) {
-                return true;
-            }
-        }
-        return false;
+    function isLosingMove(state, vertex, colour) {
+        return completedRainbowTriangles(state, vertex, colour).length > 0;
     }
 
     function getSafeMoves(state) {
-        return getLegalMoves(state).filter((move) => !isLosingMove(state, move.vertex, move.colour));
+        return getLegalMoves(state).filter(({ vertex, colour }) => !isLosingMove(state, vertex, colour));
     }
 
-    function getLosingMoves(state) {
-        return getLegalMoves(state).filter((move) => isLosingMove(state, move.vertex, move.colour));
-    }
-
-    function applyMove(state, vertexId, colour) {
-        if (!isLegalMove(state, vertexId, colour)) {
-            throw new Error('Illegal move: vertex ' + vertexId + ', colour ' + colour + '.');
+    function applyMove(state, vertex, colour) {
+        if (!isLegalMove(state, vertex, colour)) {
+            throw new Error('Illegal move: vertex ' + vertex + ', colour ' + colour + '.');
         }
-
         const player = state.currentPlayer;
-        state.vertexColors[vertexId] = colour;
-        const move = { vertex: vertexId, colour, player };
-        state.moveHistory.push(move);
-        state.moveCount = state.moveHistory.length;
-
-        const rainbowTriangles = completedRainbowTriangles(state, vertexId, colour);
-        if (rainbowTriangles.length) {
+        const rainbows = completedRainbowTriangles(state, vertex, colour);
+        state.vertexColors[vertex] = colour;
+        state.moveHistory.push({ vertex, colour, player });
+        if (rainbows.length > 0) {
             state.status = 'finished';
             state.loser = player;
             state.winner = 1 - player;
-            state.winningTriangles = rainbowTriangles;
-            state.draw = false;
+            state.winningTriangles = rainbows;
         } else {
             state.currentPlayer = 1 - player;
-            if (getUncolouredCount(state) === 0) {
-                state.status = 'finished';
-                state.winner = null;
-                state.loser = null;
-                state.draw = true;
-                state.winningTriangles = [];
-            }
         }
-
-        return { move, rainbowTriangles, losing: rainbowTriangles.length > 0 };
     }
 
+    /** Takes back the last move and returns it. */
     function undoMove(state) {
         const move = state.moveHistory.pop();
-        if (!move) {
-            return null;
-        }
-
         state.vertexColors[move.vertex] = null;
         state.currentPlayer = move.player;
-        state.moveCount = state.moveHistory.length;
         state.status = 'playing';
         state.winner = null;
         state.loser = null;
         state.winningTriangles = [];
-        state.draw = false;
         return move;
-    }
-
-    function getRainbowTriangles(state) {
-        const result = [];
-        for (const triangle of state.board.triangles) {
-            const colours = triangle.vertices.map((id) => state.vertexColors[id]);
-            if (isRainbowTriangle(colours)) {
-                result.push(triangle.id);
-            }
-        }
-        return result;
     }
 
     return {
         COLOURS,
-        getColour,
         createGame,
         cloneState,
-        isColourAllowed,
-        isRainbowTriangle,
+        getUncolouredCount,
         getLegalColours,
         isLegalMove,
         getLegalMoves,
         completedRainbowTriangles,
         isLosingMove,
         getSafeMoves,
-        getLosingMoves,
         applyMove,
         undoMove,
-        getUncolouredCount,
-        getRainbowTriangles,
     };
 });

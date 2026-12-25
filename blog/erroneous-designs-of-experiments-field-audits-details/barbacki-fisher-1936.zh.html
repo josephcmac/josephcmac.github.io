@@ -7,56 +7,9 @@
     <meta name="description" content="关于 Barbacki &amp; Fisher（1936）：系统性田间排列的审查说明、方法学批评与来源。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.zh.html">
-    <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
     <meta name="theme-color" content="#ffffff">
-    <script>
-        (() => {
-            'use strict';
-            const storageKey = 'homepage-theme';
-            const themes = ['light', 'dark', 'system'];
-            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-            const themeColor = document.querySelector('meta[name="theme-color"]');
-            let preference = 'system';
-
-            try {
-                const saved = window.localStorage.getItem(storageKey);
-                if (themes.includes(saved)) preference = saved;
-            } catch {
-                // Keep the system preference when browser storage is unavailable.
-            }
-
-            function applyTheme() {
-                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
-                document.documentElement.dataset.theme = theme;
-                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
-            }
-
-            applyTheme();
-            if (typeof systemTheme.addEventListener === 'function') {
-                systemTheme.addEventListener('change', applyTheme);
-            } else {
-                systemTheme.addListener(applyTheme);
-            }
-
-            document.addEventListener('DOMContentLoaded', () => {
-                const picker = document.getElementById('theme-picker');
-                const select = document.getElementById('theme-select');
-                if (!picker || !select) return;
-                select.value = preference;
-                picker.classList.remove('is-pending');
-                select.addEventListener('change', () => {
-                    if (!themes.includes(select.value)) return;
-                    preference = select.value;
-                    applyTheme();
-                    try {
-                        window.localStorage.setItem(storageKey, preference);
-                    } catch {
-                        // Keep the selected theme for this page.
-                    }
-                });
-            }, { once: true });
-        })();
-    </script>
+    <script src="../../assets/js/theme.js?v=f52265a2c4"></script>
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=e672058b58">
@@ -172,6 +125,6 @@
             </ul>
         </footer>
     </div>
-    <script src="../../assets/js/i18n.js?v=f7c95c26d3"></script>
+    <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
 </html>

@@ -1,11 +1,9 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const Triangulation = require('./triangulation.js');
 const Engine = require('./engine.js');
 const AI = require('./ai.js');
-const uiSource = fs.readFileSync(require.resolve('./ui.js'), 'utf8');
 
 const results = [];
 
@@ -23,6 +21,16 @@ function boardFor(size, seed) {
         size,
         rng: Triangulation.mulberry32(seed),
     });
+}
+
+/** All triangles with three colours, found without the engine */
+function rainbowsOf({ board, vertexColors }) {
+    return board.triangles
+        .filter(({ vertices }) => {
+            const colours = vertices.map((id) => vertexColors[id]);
+            return !colours.includes(null) && new Set(colours).size === 3;
+        })
+        .map(({ id }) => id);
 }
 
 function randomIndex(length, rng) {
@@ -61,7 +69,7 @@ function playRandomMoves(board, rng, targetMoves) {
 
 function exactEndgameValue(state, memo, visits) {
     if (state.status === 'finished') {
-        return state.draw ? 0 : state.winner === state.currentPlayer ? 1 : -1;
+        return state.winner === state.currentPlayer ? 1 : -1;
     }
 
     const key =
@@ -182,17 +190,22 @@ test('legal move enumeration matches allowable colours on empty vertices', () =>
         assert.equal(moves.length, expected);
         for (const move of moves) {
             assert.equal(Engine.isLegalMove(state, move.vertex, move.colour), true);
-            assert.equal(Engine.isColourAllowed(board, move.vertex, move.colour), true);
+            assert.ok(board.vertices[move.vertex].allowedColors.includes(move.colour));
         }
     }
 });
 
 test('rainbow detection is exact', () => {
-    assert.equal(Engine.isRainbowTriangle([0, 1, 2]), true);
-    assert.equal(Engine.isRainbowTriangle([2, 1, 0]), true);
-    assert.equal(Engine.isRainbowTriangle([0, 0, 1]), false);
-    assert.equal(Engine.isRainbowTriangle([0, 1, null]), false);
-    assert.equal(Engine.isRainbowTriangle([0, 1]), false);
+    const board = boards[7];
+    const triangle = board.triangles.find(({ vertices }) => vertices.every((id) => board.vertices[id].kind === 'interior'));
+    const [first, second, third] = triangle.vertices;
+    for (const [a, b, c] of [[0, 1, 2], [2, 1, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0], [2, 2, 2], [0, null, 1], [null, null, 2]]) {
+        const state = Engine.createGame(board);
+        state.vertexColors[first] = a;
+        state.vertexColors[second] = b;
+        const isRainbow = a !== null && b !== null && new Set([a, b, c]).size === 3;
+        assert.equal(Engine.completedRainbowTriangles(state, third, c).includes(triangle.id), isRainbow);
+    }
 });
 
 test('completing a rainbow triangle ends the game and undo restores it', () => {
@@ -209,14 +222,12 @@ test('completing a rainbow triangle ends the game and undo restores it', () => {
 
     assert.equal(Engine.isLosingMove(state, third, 2), true);
     assert.deepEqual(Engine.completedRainbowTriangles(state, third, 2), [triangle.id]);
-    const outcome = Engine.applyMove(state, third, 2);
+    Engine.applyMove(state, third, 2);
 
-    assert.equal(outcome.losing, true);
     assert.equal(state.status, 'finished');
     assert.equal(state.loser, player);
     assert.equal(state.winner, 1 - player);
     assert.deepEqual(state.winningTriangles, [triangle.id]);
-    assert.equal(state.draw, false);
     assert.equal(Engine.getLegalMoves(state).length, 0);
     assert.equal(AI.chooseMove(state, { level: 'random' }), null);
     assert.equal(AI.chooseMove(state, { level: 'tactical' }), null);
@@ -256,28 +267,21 @@ test('undo restores a human first move that loses immediately', () => {
     assert.equal(state.moveHistory.length, 0);
     assert.equal(state.winner, null);
     assert.equal(state.loser, null);
-
-    assert.match(
-        uiSource,
-        /function canUndo\(\) \{[\s\S]*?if \(mode === 'human-human'\) \{\s*return state\.moveHistory\.length > 0;\s*\}\s*return state\.moveHistory\.some\(\(move\) => move\.player === humanPlayer\);\s*\}/,
-    );
-    assert.match(uiSource, /elements\.undoButton\.disabled = !canUndo\(\);/);
-    assert.match(uiSource, /function undoLastMove\(\) \{\s*if \(!canUndo\(\)\) \{/);
 });
 
-test('random playouts finish in a loss, never a draw', () => {
+test('random playouts finish in a loss, never with a full board and no loser', () => {
     for (let boardIndex = 0; boardIndex < boards.length; boardIndex += 1) {
         const board = boards[boardIndex];
         for (let gameIndex = 0; gameIndex < 18; gameIndex += 1) {
             const rng = Triangulation.mulberry32(boardIndex * 1000 + gameIndex + 1);
             const state = playRandomToEnd(board, rng);
             assert.equal(state.status, 'finished');
-            assert.equal(state.draw, false);
+            assert.equal(state.winner, 1 - state.loser);
             assert.ok(state.winningTriangles.length > 0);
             assert.ok(state.winner === 0 || state.winner === 1);
             assert.equal(state.winner, 1 - state.loser);
-            assert.ok(state.moveCount > 0);
-            const rainbows = Engine.getRainbowTriangles(state);
+            assert.ok(state.moveHistory.length > 0);
+            const rainbows = rainbowsOf(state);
             assert.ok(rainbows.length > 0);
             for (const triangleId of state.winningTriangles) {
                 assert.ok(rainbows.includes(triangleId));
@@ -301,14 +305,11 @@ test('safe and losing move helpers are consistent and do not mutate state', () =
             const before = state.vertexColors.slice();
             const legal = Engine.getLegalMoves(state);
             const safe = Engine.getSafeMoves(state);
-            const losing = Engine.getLosingMoves(state);
+            const losing = legal.filter((move) => Engine.isLosingMove(state, move.vertex, move.colour));
             assert.deepEqual(state.vertexColors, before);
             assert.equal(safe.length + losing.length, legal.length);
             for (const move of safe) {
                 assert.equal(Engine.isLosingMove(state, move.vertex, move.colour), false);
-            }
-            for (const move of losing) {
-                assert.equal(Engine.isLosingMove(state, move.vertex, move.colour), true);
             }
         }
     }

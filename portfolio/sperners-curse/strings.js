@@ -1,10 +1,20 @@
-// User-visible strings for Sperner's Curse, in the ten languages of the site.
-// Plain browser script: load before the other game scripts.
-// Each row is key: [one text for each language, in the order of LANGS]. Placeholders use {name}.
-(function (global) {
+// The words that the program of Sperner's Curse shows or says, in the ten languages of the site.
+//
+// Each row is key: [one text for each language, in the order of LANGUAGES]. {name} is a place for a value.
+(function (root, factory) {
+    if (typeof module === 'object' && module.exports) {
+        module.exports = factory();
+    } else {
+        root.SpernerStrings = factory();
+    }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
     'use strict';
 
-    var ROWS = {
+    const LANGUAGES = Object.freeze([
+        'en-GB', 'pt-PT', 'fr-FR', 'es-ES', 'it-IT', 'de-DE', 'he-IL', 'ar', 'zh-CN', 'ja-JP',
+    ]);
+
+    const ROWS = {
         'colour.red': [
             'Red',
             'Vermelho',
@@ -173,18 +183,6 @@
             '玩家 2',
             'プレイヤー2',
         ],
-        'player.generic': [
-            'Player',
-            'Jogador',
-            'Joueur',
-            'Jugador',
-            'Giocatore',
-            'Spieler',
-            'שחקן',
-            'اللاعب',
-            '玩家',
-            'プレイヤー',
-        ],
         'turn.over': [
             'Game over',
             'Jogo terminado',
@@ -352,30 +350,6 @@
             'انتهت اللعبة',
             '游戏结束',
             'ゲーム終了',
-        ],
-        'result.draw.title': [
-            'Draw',
-            'Empate',
-            'Match nul',
-            'Empate',
-            'Pareggio',
-            'Unentschieden',
-            'תיקו',
-            'تعادل',
-            '平局',
-            '引き分け',
-        ],
-        'result.draw.text': [
-            'The board filled without a rainbow triangle, which should not happen under Sperner’s Lemma.',
-            'O tabuleiro ficou cheio sem triângulo arco-íris, o que não deveria acontecer pelo Lema de Sperner.',
-            'Le plateau est rempli sans triangle arc-en-ciel, ce qui ne devrait pas arriver selon le lemme de Sperner.',
-            'El tablero se llenó sin ningún triángulo arcoíris, lo que no debería ocurrir según el lema de Sperner.',
-            'Il tabellone si è riempito senza un triangolo arcobaleno, il che non dovrebbe accadere secondo il lemma di Sperner.',
-            'Das Feld wurde ohne Regenbogendreieck vollständig gefüllt, was nach dem Spernerschen Lemma nicht passieren sollte.',
-            'הלוח התמלא ללא משולש קשת, דבר שלא אמור לקרות לפי הלמה של שפרנר.',
-            'امتلأت اللوحة دون مثلث قوس قزح، وهذا لا يحدث بحسب مبرهنة سبيرنر.',
-            '棋盘已填满却没有出现彩虹三角形，根据斯佩纳引理，这本不应发生。',
-            '虹色の三角形が現れないまま盤面が埋まりました。スペルナーの補題の下では、これは起こらないはずです。',
         ],
         'phrase.one': [
             'a rainbow triangle',
@@ -605,18 +579,6 @@
             '{vertex} 已经着色。',
             '{vertex} にはすでに色が付いています。',
         ],
-        'announce.illegal': [
-            '{colour} is not legal for this vertex.',
-            '{colour} não é permitido neste vértice.',
-            '{colour} n’est pas autorisé pour ce sommet.',
-            '{colour} no está permitido para este vértice.',
-            '{colour} non è ammesso per questo vertice.',
-            '{colour} ist für diesen Eckpunkt nicht zulässig.',
-            '{colour} אינו חוקי לקודקוד זה.',
-            '{colour} غير مسموح به لهذا الرأس.',
-            '{colour} 不能用于该顶点。',
-            '{colour} はこの頂点では使用できません。',
-        ],
         'announce.notAllowed': [
             '{colour} is not allowed there.',
             '{colour} não é permitido aqui.',
@@ -725,42 +687,6 @@
             '新的{size}棋盘。{starter}',
             '新しい{size}盤面。{starter}',
         ],
-        'fatal.title': [
-            'Could not create a board',
-            'Não foi possível criar o tabuleiro',
-            'Impossible de créer le plateau',
-            'No se pudo crear el tablero',
-            'Impossibile creare il tabellone',
-            'Spielfeld konnte nicht erstellt werden',
-            'לא ניתן ליצור לוח',
-            'تعذّر إنشاء لوحة',
-            '无法创建棋盘',
-            '盤面を作成できませんでした',
-        ],
-        'fatal.text': [
-            'The triangulation generator could not produce a valid board. Please try again.',
-            'O gerador de triangulação não conseguiu produzir um tabuleiro válido. Tente novamente.',
-            'Le générateur de triangulation n’a pas pu produire un plateau valide. Veuillez réessayer.',
-            'El generador de triangulaciones no pudo producir un tablero válido. Inténtelo de nuevo.',
-            'Il generatore di triangolazioni non è riuscito a produrre un tabellone valido. Riprovi.',
-            'Der Triangulierungsgenerator konnte kein gültiges Spielfeld erzeugen. Bitte versuchen Sie es erneut.',
-            'מחולל הטריאנגולציה לא הצליח ליצור לוח תקין. נא לנסות שוב.',
-            'لم يتمكن مولّد التثليث من إنتاج لوحة صالحة. يرجى المحاولة مرة أخرى.',
-            '三角剖分生成器未能生成有效的棋盘。请重试。',
-            '三角分割の生成器が有効な盤面を作れませんでした。もう一度お試しください。',
-        ],
-        'fatal.announce': [
-            'The board generator failed. Please try again.',
-            'O gerador de tabuleiros falhou. Tente novamente.',
-            'Le générateur de plateau a échoué. Veuillez réessayer.',
-            'El generador del tablero ha fallado. Inténtelo de nuevo.',
-            'Il generatore del tabellone non è riuscito. Riprovi.',
-            'Der Spielfeldgenerator ist fehlgeschlagen. Bitte versuchen Sie es erneut.',
-            'מחולל הלוח נכשל. נא לנסות שוב.',
-            'فشل مولّد اللوحة. يرجى المحاولة مرة أخرى.',
-            '棋盘生成器失败。请重试。',
-            '盤面の生成に失敗しました。もう一度お試しください。',
-        ],
         'picker.title': [
             'Vertex {n}: choose a colour',
             'Vértice {n}: escolha uma cor',
@@ -787,44 +713,15 @@
         ],
     };
 
-    var LANGS = ['en', 'pt-PT', 'fr-FR', 'es-ES', 'it-IT', 'de-DE', 'he-IL', 'ar', 'zh-CN', 'ja-JP'];
-    var tables = {};
-    LANGS.forEach(function (lang, index) {
-        tables[lang] = {};
-        Object.keys(ROWS).forEach(function (key) {
-            tables[lang][key] = ROWS[key][index];
-        });
-    });
-    global.SpernerStrings = tables;
-
-    function currentLanguage() {
-        var lang = '';
-        try {
-            lang = (document.documentElement && document.documentElement.lang) || '';
-        } catch (error) {
-            lang = '';
-        }
-        return LANGS.filter(function (known) {
-            return known.slice(0, 2) === lang.slice(0, 2).toLowerCase();
-        })[0] || 'en';
+    /** The text for a key in a language of the site, such as "fr-FR" or "fr". Other languages get English. */
+    function translate(language, key, values) {
+        const row = ROWS[key];
+        const index = LANGUAGES.findIndex((known) => known.slice(0, 2) === String(language).slice(0, 2).toLowerCase());
+        const text = row[index] === undefined ? row[0] : row[index];
+        return text.replace(/\{(\w+)\}/g, (place, name) =>
+            values && Object.hasOwn(values, name) ? String(values[name]) : place,
+        );
     }
 
-    function gameText(key, values) {
-        var lang = currentLanguage();
-        var text = tables[lang] ? tables[lang][key] : undefined;
-        if (text === undefined) {
-            text = tables.en[key];
-        }
-        if (text === undefined) {
-            return key;
-        }
-        if (!values) {
-            return text;
-        }
-        return text.replace(/\{(\w+)\}/g, function (match, name) {
-            return Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match;
-        });
-    }
-
-    global.gameText = gameText;
-})(typeof window !== 'undefined' ? window : this);
+    return { LANGUAGES, ROWS, translate };
+});

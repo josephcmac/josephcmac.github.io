@@ -9,11 +9,13 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Homepage (services, evidence, experience, software, blog list, publications, contact) |
-| `assets/css/` | `style.css`, the look of the whole site; `blog.css`, for the directories of the blog; and `project.css`, for the pages of projects, the services and the terms (see [Design](#design)) |
-| `assets/js/i18n.js` | Language switcher and the translations of the homepage |
-| `assets/js/sections.js` / `sections.ts` | Section toggles, link handling |
-| `assets/js/tables.js` | On the three entries of the blog: shows the top of a long table when the Tab key reaches it |
-| `assets/js/walks.js` / `walks.ts` | The figure "First exit" on the homepage: a simulation of Brownian motion, and exact Bayesian inference from it. Test its mathematics with `node assets/js/walks.verify.js` |
+| `assets/css/` | `style.css`, the look of the whole site; `blog.css`, for the directories of the blog; `project.css`, for the pages of projects, the services and the terms; and `board-game.css`, for what the two games on a board have in common (see [Design](#design)) |
+| `assets/js/theme.js` | The light and the dark theme, on every page |
+| `assets/js/i18n.js` | Language switcher, on every page |
+| `assets/js/messages.js` | The translations of the homepage |
+| `assets/js/sections.js` | Sections that open and close |
+| `assets/js/blog.js` | On the three entries of the blog: the filters of the directories. It also shows the top of a long table when the Tab key reaches it |
+| `assets/js/walks.js` | The figure "First exit" on the homepage: a simulation of Brownian motion, and exact Bayesian inference from it. Test its mathematics with `node assets/js/walks.verify.js` |
 | `assets/fonts/`, `assets/images/` | Fonts with their licences, icon, portrait and the picture for social sharing |
 | `blog/` | Scientific blog entries and their detail pages |
 | `portfolio/` | Software development portfolio: one folder for each project |
@@ -21,13 +23,12 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `portfolio/sperners-curse/` | Sperner's Curse, a browser game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/sperners-curse/verify.js` |
 | `portfolio/tuckers-curse/` | Tucker's Curse, the companion of that game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/tuckers-curse/verify.js`. With `--balance` it counts instead how often the first player wins small boards with perfect play |
 | `portfolio/bus-stop-game/` | Bus Stop Game, a guessing game about crowds; the model is in `engine.js`, the drawing in `scene.js` and the texts that its program shows in `strings.js`. Test it with `node portfolio/bus-stop-game/verify.js`, which also checks every number on its pages |
-| `games/sperners-curse/` | Only redirects from the game's former address, so that old links work |
 | `services/` | The full text of the freelance services, in every language. The homepage has the short version: when you change one, check the other, and the structured data in `index.html` |
 | `terms/` | Terms and conditions of the site and its programs, in every language. When you change them, change all versions and the date at the top |
 | `sitemap.xml`, `robots.txt` | Search engine files |
 | `tools/version-marks.mjs` | Updates the version marks in the pages (see [Version marks](#version-marks)) |
 
-The `.ts` files are the sources of the `.js` files that the pages load. There is no compiler in the repository, so when you change a `.ts` file, make the same change in its `.js` file (or compile it with `tsc` and commit the output).
+Outside Rainproof, every script is plain JavaScript, and the pages load it as it is.
 
 ## Version marks
 
@@ -67,7 +68,7 @@ Visitors can choose from ten languages in the header. The choice is remembered i
 | 简体中文 | `zh-CN` | `page.zh.html` |
 | 日本語 | `ja-JP` | `page.ja.html` |
 
-- **Homepage.** There is one `index.html`, with the English text in it, so that it works without JavaScript. Translatable elements carry `data-i18n="key"` (or `data-i18n-html` for text with markup, and `data-i18n-attr="aria-label:key"` for attributes). The translations are in the `MESSAGES` object of `assets/js/i18n.js`. To translate a new element, add `data-i18n` with a new key and add that key to every language.
+- **Homepage.** There is one `index.html`, with the English text in it, so that it works without JavaScript. Translatable elements carry `data-i18n="key"` (or `data-i18n-html` for text with markup, and `data-i18n-attr="aria-label:key"` for attributes). The translations are in `assets/js/messages.js`. To translate a new element, add `data-i18n` with a new key and add that key to every language.
 - **All other pages** (blog, portfolio, services, terms) are one file for each language. Each file lists its versions with `<link rel="alternate" hreflang="…">`, which the switcher follows. When you change a page, change all of its versions. When you add a page, add its versions to `sitemap.xml` too.
 - **Rainproof's program** has its words in `portfolio/rainproof/source/interface/text.*.json` and `statements.*.json`. Build it after changing them.
 - **Styles** use `margin-inline-start`, `text-align: start` and the like instead of left and right, so that Hebrew and Arabic pages are mirrored.
@@ -80,10 +81,9 @@ To add a project:
 1. Make a folder in `portfolio/`.
 2. Give it a page that uses `assets/css/style.css` and `assets/css/project.css`.
 3. Add an entry to the section `id="portfolio"` of `index.html`.
-4. Add the translation keys to `assets/js/i18n.js`, for every language.
+4. Add the translation keys to `assets/js/messages.js`, for every language.
 5. Add the page to `sitemap.xml`.
-6. Add the folder to the list `themedPages` in the theme script of `index.html`, so that links take the theme along.
-7. Link to `terms/` from its footer, and check that the terms are still true for it (data that it keeps or sends, advice, licences).
+6. Link to `terms/` from its footer, and check that the terms are still true for it (data that it keeps or sends, advice, licences).
 
 Rainproof is the only part of the site with a build step. Its sources are in `portfolio/rainproof/source`, and `ARCHITECTURE.md` there explains them. To make and test it, run in that folder:
 
