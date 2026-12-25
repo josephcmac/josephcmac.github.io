@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>La maledizione di Tucker | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Giochi a La maledizione di Tucker, un gioco combinatorio per due giocatori su un disco triangolato. Dia ai vertici le etichette +1, −1, +2 e −2, eviti un lato complementare e scopra perché il lemma di Tucker non ammette il pareggio.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="La maledizione di Tucker | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Un gioco combinatorio per due giocatori, con etichette opposte su un disco, dove un lato complementare è inevitabile.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="La maledizione di Tucker | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Un gioco combinatorio per due giocatori, con etichette opposte su un disco, dove un lato complementare è inevitabile.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=125373621f">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=it" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navigazione principale">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=it#services">Servizi</a></li>
+                        <li><a href="../../?lang=it#experience">Esperienza</a></li>
+                        <li><a href="../../?lang=it#portfolio" aria-current="true">Software</a></li>
+                        <li><a href="../../?lang=it#blog">Blog</a></li>
+                        <li><a href="../../?lang=it#publications">Pubblicazioni</a></li>
+                        <li><a href="../../?lang=it#contact">Contatti</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Impostazioni del sito">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select">
+                            <option value="light">Chiaro</option>
+                            <option value="dark">Scuro</option>
+                            <option value="system" selected>Sistema</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Lingua</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Percorso di navigazione">
+                    <a href="../../?lang=it">&larr; Torna alla home page</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        La maledizione di Tucker richiede JavaScript per disegnare il tabellone e far funzionare il
+                        gioco. Abiliti JavaScript oppure torni alla <a href="../../?lang=it">pagina iniziale</a>.
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>La maledizione di Tucker</h1>
+                    <p class="article-meta">Gioco combinatorio per due giocatori</p>
+                    <p class="lead">
+                        Dia ai vertici di un disco le etichette +1, −1, +2 e −2, e non lasci mai che la somma di due
+                        vicini sia zero. Sul bordo i vertici opposti devono avere etichette opposte. Perciò, per il
+                        lemma di Tucker, la partita può finire in un solo modo: qualcuno subisce la maledizione.
+                    </p>
+                    <ul class="inline-list" role="list" aria-label="Caratteristiche del gioco">
+                        <li>Umano contro computer</li>
+                        <li>Due persone sullo stesso schermo</li>
+                        <li>Nessun pareggio</li>
+                    </ul>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">Tabellone di gioco</h2>
+
+                        <div class="game-status-bar">
+                            <p class="turn-text" id="turn-text"></p>
+                            <dl class="game-stats">
+                                <div>
+                                    <dt>Mosse</dt>
+                                    <dd id="move-counter">0</dd>
+                                </div>
+                                <div>
+                                    <dt>Senza etichetta</dt>
+                                    <dd id="remaining-counter">0</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <div class="board-frame">
+                            <div class="board-wrap" id="board-wrap">
+                                <svg id="game-board" class="game-board" viewBox="0 0 1000 1000" role="group"
+                                    aria-labelledby="board-heading" aria-describedby="board-help" focusable="false"></svg>
+                                <div class="label-picker" id="label-picker" role="dialog" aria-describedby="picker-note" hidden>
+                                    <div class="picker-head">
+                                        <p class="picker-title" id="picker-title"></p>
+                                        <button type="button" class="picker-cancel" id="picker-cancel">Annulla</button>
+                                    </div>
+                                    <div class="picker-options" id="picker-options"></div>
+                                    <p class="picker-note" id="picker-note"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-banner" id="result-banner" hidden>
+                            <div class="result-words">
+                                <p class="result-title" id="result-title"></p>
+                                <p id="result-text"></p>
+                            </div>
+                            <button type="button" class="button-plain" id="result-again">Nuova partita</button>
+                        </div>
+
+                        <ul class="board-legend" role="list" aria-label="Lati che fanno perdere">
+                            <li><span data-edge="1"></span> <span>+1 accanto a −1 fa perdere</span></li>
+                            <li><span data-edge="2"></span> <span>+2 accanto a −2 fa perdere</span></li>
+                        </ul>
+                        <p class="board-help" id="board-help">
+                            Scelga un vertice senza etichetta e poi una delle etichette che può avere. Su uno schermo
+                            touch può toccare vicino a un vertice. Con la tastiera, il tasto Tab porta ai vertici
+                            senza etichetta, le frecce seguono i lati e il tasto Invio mostra le etichette tra cui
+                            scegliere. Lì può anche digitare l'etichetta, per esempio 1 o -2.
+                        </p>
+                        <div class="visually-hidden" id="game-announcer" role="status"></div>
+                    </section>
+
+                    <aside class="game-controls-panel" aria-labelledby="controls-heading">
+                        <h2 id="controls-heading" class="controls-heading">Impostazione della partita</h2>
+
+                        <div class="setup-form">
+                            <label class="control-field">
+                                <span>Modalità</span>
+                                <select id="mode-select">
+                                    <option value="computer" selected>Umano contro computer</option>
+                                    <option value="two">Umano contro umano</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Avversario computer</span>
+                                <select id="difficulty-select">
+                                    <option value="random">Principiante — mosse a caso</option>
+                                    <option value="tactical" selected>Tattico — una mossa in anticipo</option>
+                                    <option value="strategic">Strategico — calcola il finale</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Dimensione del tabellone</span>
+                                <select id="size-select">
+                                    <option value="small">Piccolo — 13 vertici</option>
+                                    <option value="medium" selected>Medio — 22 vertici</option>
+                                    <option value="large">Grande — 36 vertici</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Ordine di gioco</span>
+                                <select id="order-select">
+                                    <option value="first" selected>Inizia Lei</option>
+                                    <option value="second">Inizia il computer</option>
+                                    <option value="random">A caso</option>
+                                </select>
+                            </label>
+
+                            <p class="control-note" id="setup-note"></p>
+
+                            <div class="button-row">
+                                <button type="button" class="button-plain button-strong" id="new-game">Nuova partita</button>
+                                <button type="button" class="button-plain" id="same-board">Ripeti lo stesso tabellone</button>
+                                <button type="button" class="button-plain" id="undo-button">Annulla mossa</button>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">Aiuto</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-losing">
+                                <span>Segnala le etichette che farebbero perdere subito e barra i vertici dove nessuna etichetta è sicura</span>
+                            </label>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">Come leggere il tabellone</h3>
+                            <p>
+                                Un cerchio è 1 e un quadrato è 2. Una forma piena è più e una forma vuota è meno.
+                            </p>
+                            <p>
+                                Una forma tratteggiata mostra l'unica etichetta rimasta a un vertice del bordo, perché
+                                il vertice opposto ha già un'etichetta. Indichi un vertice del bordo, oppure lo
+                                scelga, per vedere qual è il vertice opposto.
+                            </p>
+                            <p id="board-info"></p>
+                        </div>
+                    </aside>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Regole e lemma di Tucker</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>Il tabellone</h3>
+                        <p>
+                            Il tabellone è un disco suddiviso a caso in triangoli. Due triangoli hanno in comune un
+                            lato intero, oppure un vertice, oppure nulla. Il bordo è simmetrico rispetto al centro,
+                            quindi ogni vertice del bordo ha un vertice opposto, esattamente dall'altra parte del
+                            disco. L'interno non deve essere per forza simmetrico.
+                        </p>
+
+                        <h3>Etichette</h3>
+                        <ul>
+                            <li>Un vertice all'interno del disco può avere una qualsiasi delle etichette +1, −1,
+                                +2 e −2.</li>
+                            <li>Anche un vertice del bordo, finché il vertice opposto non ha un'etichetta. Da quel
+                                momento è ammessa solo l'etichetta opposta: se uno dei due ha +2, l'altro può avere
+                                solo −2.</li>
+                            <li>Un'etichetta non viene mai cambiata.</li>
+                        </ul>
+
+                        <h3>Turni e sconfitta</h3>
+                        <p>
+                            I giocatori si alternano. Quando tocca a Lei, scelga un vertice senza etichetta e gli dia
+                            un'etichetta. Un lato è <strong>complementare</strong> se la somma delle etichette ai suoi
+                            due estremi è zero: +1 e −1, oppure +2 e −2. Se la mossa completa un lato complementare,
+                            Lei perde subito, e il tabellone mostra quel lato in rosso.
+                        </p>
+
+                        <h3>Perché il pareggio è impossibile</h3>
+                        <p>
+                            Il <strong>lemma di Tucker</strong>, che prende il nome da Albert W. Tucker, dice: se ogni
+                            vertice di un disco di questo tipo ha una delle quattro etichette, e se i vertici opposti
+                            del bordo hanno etichette opposte, allora c'è un lato complementare. I giocatori non
+                            possono quindi riempire il tabellone senza crearne uno, e chi completa il primo ha perso.
+                        </p>
+                        <p>
+                            Ecco una dimostrazione. Scriva le etichette intorno a un anello: +1, +2, −1, −2 e di nuovo
+                            +1. Sull'anello le etichette opposte stanno una di fronte all'altra.
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 380 380" width="176" aria-hidden="true" focusable="false">
+                            <line class="axis" x1="190" y1="50" x2="190" y2="330"/>
+                            <line class="axis" x1="50" y1="190" x2="330" y2="190"/>
+                            <circle class="ring" cx="190" cy="190" r="140"/>
+                            <g class="mark is-plus" transform="translate(190 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-plus" transform="translate(330 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                            <g class="mark is-minus" transform="translate(190 330)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <g class="mark is-minus" transform="translate(50 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                        </svg>
+                        <p>
+                            Se un lato del bordo è complementare, la dimostrazione è finita. Altrimenti, percorra una
+                            volta tutto il bordo: da un vertice al successivo, l'etichetta resta la stessa oppure si
+                            sposta di un passo lungo l'anello. A metà del percorso è diventata la sua opposta, quindi
+                            ha compiuto un numero dispari di mezzi giri dell'anello. La seconda metà del percorso
+                            ripete gli stessi passi, perché lì tutte le etichette sono quelle opposte. L'intero
+                            percorso compie quindi un numero dispari di giri completi, e passa un numero dispari di
+                            volte tra +1 e −2. In altre parole, il numero di lati del bordo con le etichette +1 e −2 è
+                            dispari.
+                        </p>
+                        <p>
+                            Ora conti, in ogni triangolo, i lati con le etichette +1 e −2, e faccia la somma. Un lato
+                            all'interno del disco è contato due volte, perché appartiene a due triangoli, e un lato
+                            del bordo una volta sola. La somma è quindi dispari, e qualche triangolo ha un numero
+                            dispari di questi lati. Un triangolo non può averne tre, quindi ne ha esattamente uno.
+                            Allora la sua terza etichetta non è né +1 né −2, perché così ce ne sarebbe un secondo. È
+                            −1 o +2, ed è quindi l'opposta di un'etichetta accanto.
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 710 330" width="330" aria-hidden="true" focusable="false">
+                            <line class="edge is-cursed" x1="165" y1="50" x2="280" y2="280"/>
+                            <line class="edge" x1="50" y1="280" x2="280" y2="280"/>
+                            <line class="edge is-counted" x1="165" y1="50" x2="50" y2="280"/>
+                            <g class="mark is-plus" transform="translate(165 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(50 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-minus" transform="translate(280 280)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <line class="edge" x1="545" y1="50" x2="660" y2="280"/>
+                            <line class="edge is-cursed" x1="430" y1="280" x2="660" y2="280"/>
+                            <line class="edge is-counted" x1="545" y1="50" x2="430" y2="280"/>
+                            <g class="mark is-plus" transform="translate(545 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(430 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-plus" transform="translate(660 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                        </svg>
+                        <p>
+                            Il lemma di Sperner garantisce un numero dispari di triangoli arcobaleno. Il lemma di
+                            Tucker garantisce meno: c'è almeno un lato complementare, ma il loro numero può essere
+                            pari.
+                        </p>
+
+                        <h3>A che cosa serve il lemma</h3>
+                        <p>
+                            Il lemma di Tucker è la forma combinatoria del teorema di Borsuk-Ulam, come il lemma di
+                            Sperner è quella del teorema del punto fisso di Brouwer. Il teorema di Borsuk-Ulam dice
+                            che, per ogni funzione continua da una sfera a un piano, ci sono due punti opposti che
+                            hanno la stessa immagine. Per esempio, se la temperatura e la pressione dell'aria variano
+                            con continuità sulla Terra, ci sono sempre due luoghi opposti che hanno la stessa
+                            temperatura e la stessa pressione.
+                        </p>
+
+                        <h3>Note sulla strategia</h3>
+                        <p>
+                            Ogni etichetta toglie qualcosa ai suoi vicini: accanto a un +1, l'etichetta −1 fa perdere.
+                            Un vertice a cui sono state tolte in questo modo tutte le etichette è morto, e chi deve
+                            usarlo perde. La partita è quindi una lotta per l'ultima mossa sicura. I vertici del bordo
+                            muoiono facilmente. Quando il vertice opposto ha un'etichetta, ne resta una sola, e basta
+                            che un vicino abbia l'opposta di quella.
+                        </p>
+                        <p>
+                            L'avversario tattico non perde mai finché ha una mossa sicura, e le lascia il minor numero
+                            possibile di mosse sicure. L'avversario strategico calcola per un secondo al massimo.
+                            Verso la fine della partita questo basta per vedere il finale, e da lì in poi gioca alla
+                            perfezione.
+                        </p>
+                        <p>
+                            Il gioco è equilibrato in questo senso: se entrambi giocano alla perfezione, il primo
+                            giocatore vince su 507 di 1000 tabelloni piccoli creati a caso, e il secondo sugli altri
+                            493. Questi numeri vengono da un calcolo esatto per ciascuno di questi tabelloni.
+                        </p>
+
+                        <p>
+                            Letture di approfondimento:
+                            <a href="https://en.wikipedia.org/wiki/Tucker%27s_lemma" hreflang="en" rel="noreferrer">Lemma
+                            di Tucker su Wikipedia</a> (in inglese) e
+                            <a href="https://it.wikipedia.org/wiki/Teorema_di_Borsuk-Ulam" rel="noreferrer">Teorema di
+                            Borsuk-Ulam su Wikipedia</a>. Il gioco gemello di questo è
+                            <a href="../sperners-curse/index.it.html">La maledizione di Sperner</a>.
+                        </p>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="Navigazione del gioco">
+                    <a href="../../?lang=it">Torna alla pagina iniziale &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Ospitato su</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Consulenza statistica freelance: disegno e analisi di esperimenti e di studi osservazionali.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=it#contact">Contatti</a></li>
+                <li><a href="../../terms/index.it.html">Termini e condizioni</a></li>
+                <li><a href="#top">Torna su &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=9fa26b6dfc"></script>
+    <script src="triangulation.js?v=6466bf43dd" defer></script>
+    <script src="engine.js?v=379014b637" defer></script>
+    <script src="solver.js?v=f85acfb75c" defer></script>
+    <script src="ai.js?v=a816ad15dd" defer></script>
+    <script src="ui.js?v=03ef0292fe" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=92bcc68d40"></script>
+</body>
+</html>

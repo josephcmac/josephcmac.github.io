@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://josephcmac.github.io/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html</loc>
@@ -3003,6 +3003,156 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/sperners-curse/index.zh.html"/>
     <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/sperners-curse/index.ja.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/sperners-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+  </url>
+  <url>
+    <loc>https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html"/>
+    <xhtml:link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/"/>
   </url>
   <url>
     <loc>https://josephcmac.github.io/portfolio/rainproof/</loc>

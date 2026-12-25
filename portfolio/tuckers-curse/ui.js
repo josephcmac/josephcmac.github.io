@@ -1,0 +1,721 @@
+// The page of Tucker's Curse: it draws the board, takes the visitor's moves, and asks the computer for its own.
+(function () {
+    'use strict';
+
+    const Triangulation = window.TuckerTriangulation;
+    const Engine = window.TuckerEngine;
+    const AI = window.TuckerAI;
+
+    const SVG = 'http://www.w3.org/2000/svg';
+    /** In a game against the computer, the visitor is player 0, whoever starts. */
+    const VISITOR = 0;
+    /** The least time between a move and the computer's answer, in milliseconds: enough to see both */
+    const PAUSE = 450;
+    /** How far from a vertex a click or a tap still means that vertex, in units of the drawing */
+    const REACH = 75;
+    /** The shape of a label, in a drawing where a circle has the radius 40. Circles and squares have the same area. */
+    const HALF_SIDE = 35.5;
+    const ARROWS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+
+    const page = {};
+    for (const id of [
+        'game-board', 'board-wrap', 'turn-text', 'move-counter', 'remaining-counter', 'label-picker', 'picker-title',
+        'picker-options', 'picker-note', 'picker-cancel', 'result-banner', 'result-title', 'result-text',
+        'result-again', 'game-announcer', 'mode-select', 'difficulty-select', 'size-select', 'order-select',
+        'setup-note', 'new-game', 'same-board', 'undo-button', 'show-losing', 'board-info',
+    ]) {
+        page[id] = document.getElementById(id);
+    }
+
+    let board = null;
+    let state = null;
+    /** What was chosen when this game began: { mode, level } */
+    let match = null;
+    /** Counts the games, so that an answer to an earlier game can be told apart. */
+    let gameNumber = 0;
+    let isThinking = false;
+    /** The vertex whose label is being chosen, and the label that is shown there on trial */
+    let selected = null;
+    let trial = 0;
+    /** The vertex under the mouse */
+    let pointed = null;
+    /** The sign that was typed before the number of a label */
+    let typedSign = 1;
+    let drawing = null;
+
+    // --- Words ---
+
+    function say(key, values) {
+        return window.TuckerStrings.translate(document.documentElement.lang, key, values);
+    }
+
+    /** A label with its sign, for the drawings. */
+    function signed(label) {
+        return (label > 0 ? '+' : '\u2212') + Math.abs(label);
+    }
+
+    /** A label in a sentence. On Hebrew and Arabic pages, the sign must not move to the other side of the number. */
+    function written(label) {
+        return document.documentElement.dir === 'rtl' ? '\u2066' + signed(label) + '\u2069' : signed(label);
+    }
+
+    function playerName(player) {
+        return say(player === 0 ? 'player.1' : 'player.2');
+    }
+
+    function turnText() {
+        if (state.status === 'finished') {
+            return resultText().title;
+        }
+        if (match.mode === 'two') {
+            return say('turn.player', { player: playerName(state.currentPlayer) });
+        }
+        return say(state.currentPlayer === VISITOR ? 'turn.you' : 'turn.computer');
+    }
+
+    function resultText() {
+        const { label } = state.history[state.history.length - 1];
+        const values = {
+            label: written(label),
+            other: written(-label),
+            winner: playerName(state.winner),
+            loser: playerName(state.loser),
+        };
+        const kind = match.mode === 'two' ? 'player' : state.loser === VISITOR ? 'lose' : 'win';
+        return { title: say(kind + '.title', values), text: say(kind + '.text', values) };
+    }
+
+    /** What a screen reader says for a vertex: enough to play without seeing the board */
+    function vertexText(id) {
+        const { opposite, neighbours } = board.vertices[id];
+        const label = state.labels[id];
+        const reserved = Engine.reservedLabel(state, id);
+        return say(opposite === null ? 'vertex.inside' : 'vertex.boundary', {
+            n: id + 1,
+            opposite: opposite + 1,
+            label: label
+                ? written(label)
+                : reserved
+                  ? say('vertex.reserved', { label: written(reserved) })
+                  : say('vertex.free'),
+            neighbours: neighbours
+                .map((other) =>
+                    state.labels[other]
+                        ? say('vertex.neighbour', { n: other + 1, label: written(state.labels[other]) })
+                        : other + 1,
+                )
+                .join(say('vertex.comma')),
+        });
+    }
+
+    function announce(message) {
+        // The same text twice would not be read again.
+        const announcer = page['game-announcer'];
+        announcer.textContent = announcer.textContent === message ? message + '\u00a0' : message;
+    }
+
+    // --- Drawing ---
+
+    function draw(name, attributes, ...children) {
+        const element = document.createElementNS(SVG, name);
+        for (const [key, value] of Object.entries(attributes)) {
+            element.setAttribute(key, value);
+        }
+        element.append(...children);
+        return element;
+    }
+
+    /** A circle for 1 and a square for 2, larger by a margin */
+    function shapeOf(label, className, margin = 0) {
+        const side = HALF_SIDE + margin;
+        return Math.abs(label) === 1
+            ? draw('circle', { class: className, r: 40 + margin })
+            : draw('rect', { class: className, x: -side, y: -side, width: 2 * side, height: 2 * side });
+    }
+
+    /** The mark of a label: filled for plus and empty for minus, so that two opposite labels look like opposites */
+    function markOf(label) {
+        const text = draw('text', { class: 'mark-text' });
+        // game.css keeps the sign on its side here. With the marks of `written`, Firefox would not draw the text at all.
+        text.textContent = signed(label);
+        return draw('g', { class: label > 0 ? 'mark is-plus' : 'mark is-minus' }, shapeOf(label, 'mark-shape'), text);
+    }
+
+    function iconOf(label) {
+        return draw(
+            'svg',
+            { class: 'mark-icon', viewBox: '-46 -46 92 92', 'aria-hidden': 'true', focusable: 'false' },
+            markOf(label),
+        );
+    }
+
+    /** A complementary edge, for the legend */
+    function edgeIconOf(label) {
+        const other = markOf(-label);
+        other.setAttribute('transform', 'translate(150)');
+        return draw(
+            'svg',
+            { class: 'edge-icon', viewBox: '-46 -46 242 92', 'aria-hidden': 'true', focusable: 'false' },
+            draw('line', { class: 'edge is-cursed', x2: 150 }),
+            markOf(label),
+            other,
+        );
+    }
+
+    function drawBoard() {
+        const { vertices, edges, boundaryCount, size } = board;
+        const isBoundaryEdge = ({ a, b }) => b < boundaryCount && [1, boundaryCount - 1].includes(b - a);
+        const outline = vertices.slice(0, boundaryCount).map(({ x, y }) => x + ',' + y);
+        const lines = edges.map((edge) => {
+            const [a, b] = [vertices[edge.a], vertices[edge.b]];
+            const className = isBoundaryEdge(edge) ? 'edge is-boundary' : 'edge';
+            return draw('line', { class: className, x1: a.x, y1: a.y, x2: b.x, y2: b.y });
+        });
+        const axis = draw('line', { class: 'axis', visibility: 'hidden' });
+        const places = vertices.map(({ id, x, y }) => {
+            const group = draw(
+                'g',
+                { transform: 'translate(' + x + ' ' + y + ')', role: 'button' },
+                draw('circle', { class: 'vertex-area', r: 44 }),
+                draw('circle', { class: 'vertex-ring', r: 60 }),
+                draw('g', { class: 'vertex-content' }),
+            );
+            group.addEventListener('keydown', (event) => handleVertexKey(event, id));
+            return { group, look: '' };
+        });
+
+        page['game-board'].dataset.size = size;
+        page['game-board'].replaceChildren(
+            draw(
+                'g',
+                { 'aria-hidden': 'true' },
+                draw('polygon', { class: 'disc', points: outline.join(' ') }),
+                draw('g', {}, ...lines),
+                axis,
+            ),
+            draw('g', {}, ...places.map(({ group }) => group)),
+        );
+        drawing = { lines, axis, places };
+        page['board-info'].textContent = say('board.info', {
+            vertices: vertices.length,
+            boundary: boundaryCount,
+            edges: edges.length,
+            triangles: board.triangles.length,
+        });
+    }
+
+    /** The label that a vertex shows on trial while the visitor chooses, or 0 */
+    function trialLabel(id) {
+        if (selected === null || trial === 0 || state.labels[id] !== 0) {
+            return 0;
+        }
+        return id === selected ? trial : board.vertices[selected].opposite === id ? -trial : 0;
+    }
+
+    function renderVertex(id) {
+        const place = drawing.places[id];
+        const label = state.labels[id];
+        const onTrial = trialLabel(id);
+        const reserved = label ? 0 : onTrial || Engine.reservedLabel(state, id);
+        const last = state.history[state.history.length - 1];
+        const isLast = last !== undefined && last.vertex === id;
+        const isCursed = state.cursedEdges.some((edge) => board.edges[edge].a === id || board.edges[edge].b === id);
+        const legal = Engine.getLegalLabels(state, id);
+        const isDead =
+            page['show-losing'].checked &&
+            legal.length > 0 &&
+            legal.every((option) => Engine.isLosingMove(state, id, option));
+
+        const look = [label, reserved, isLast, isCursed, isDead].join();
+        if (place.look !== look) {
+            place.look = look;
+            const mark = label || reserved ? markOf(label || reserved) : draw('circle', { class: 'point', r: 13 });
+            const parts = [mark];
+            if (label && (isLast || isCursed)) {
+                parts.unshift(shapeOf(label, 'mark-outline', 11));
+            }
+            if (isDead) {
+                const cross = draw('path', { class: 'cross', d: 'M-34-34L34 34M34-34L-34 34' });
+                if (reserved) {
+                    // Between the shape and its label, so that the label can still be read
+                    mark.lastElementChild.before(cross);
+                } else {
+                    parts.push(cross);
+                }
+            }
+            place.group.lastElementChild.replaceChildren(...parts);
+        }
+
+        const classes = {
+            'is-labelled': label !== 0,
+            'is-reserved': reserved !== 0,
+            'is-last': isLast,
+            'is-cursed': isCursed,
+            'is-selected': id === selected,
+            'is-pointed': id === pointed && canBeLabelled(id),
+        };
+        place.group.setAttribute(
+            'class',
+            ['vertex', ...Object.keys(classes).filter((name) => classes[name])].join(' '),
+        );
+        place.group.setAttribute('aria-label', vertexText(id));
+        place.group.setAttribute('aria-disabled', String(!canBeLabelled(id)));
+        // The Tab key stops where a label is missing. The arrow keys reach the other vertices.
+        place.group.setAttribute('tabindex', label === 0 && state.status === 'playing' ? '0' : '-1');
+    }
+
+    /** The line through the centre from a boundary vertex to its opposite */
+    function renderAxis() {
+        const focused = drawing.places.findIndex(({ group }) => group.matches(':focus-visible'));
+        const id = [selected, pointed, focused].find((vertex) => vertex !== null && vertex !== -1);
+        const vertex = board.vertices[id];
+        const isShown = vertex !== undefined && vertex.opposite !== null && state.status === 'playing';
+        drawing.axis.setAttribute('visibility', isShown ? 'visible' : 'hidden');
+        if (isShown) {
+            const opposite = board.vertices[vertex.opposite];
+            for (const [key, value] of [['x1', vertex.x], ['y1', vertex.y], ['x2', opposite.x], ['y2', opposite.y]]) {
+                drawing.axis.setAttribute(key, value);
+            }
+        }
+    }
+
+    function render() {
+        board.vertices.forEach(({ id }) => renderVertex(id));
+        drawing.lines.forEach((line, id) => {
+            const isCursed = state.cursedEdges.includes(id);
+            line.classList.toggle('is-cursed', isCursed);
+            if (isCursed) {
+                line.parentNode.append(line);
+            }
+        });
+        renderAxis();
+        page['game-board'].classList.toggle('is-active', pointed !== null && canBeLabelled(pointed));
+
+        page['turn-text'].textContent = turnText();
+        page['move-counter'].textContent = state.history.length;
+        page['remaining-counter'].textContent = Engine.getUnlabelledCount(state);
+        page['undo-button'].disabled = !canUndo();
+
+        const isFinished = state.status === 'finished';
+        page['result-banner'].hidden = !isFinished;
+        if (isFinished) {
+            const { title, text } = resultText();
+            page['result-title'].textContent = title;
+            page['result-text'].textContent = text;
+        }
+    }
+
+    // --- Settings ---
+
+    function renderSettings() {
+        const isForTwo = page['mode-select'].value === 'two';
+        page['difficulty-select'].disabled = isForTwo;
+        const [first, second] = page['order-select'].options;
+        first.textContent = say(isForTwo ? 'order.player1' : 'order.you');
+        second.textContent = say(isForTwo ? 'order.player2' : 'order.computer');
+        page['setup-note'].textContent =
+            say(isForTwo ? 'hint.two' : 'hint.' + page['difficulty-select'].value) + ' ' + say('hint.settings');
+    }
+
+    /** Has the visitor begun this game, and is it still open? */
+    function isUnderWay() {
+        return state.status === 'playing' && state.history.some(({ player }) => match.mode === 'two' || player === VISITOR);
+    }
+
+    function changeSettings() {
+        renderSettings();
+        if (!isUnderWay()) {
+            startGame(Triangulation.generateBoard(page['size-select'].value));
+        }
+    }
+
+    // --- The course of a game ---
+
+    function startGame(nextBoard) {
+        const order = page['order-select'].value;
+        const starter = order === 'random' ? Math.floor(2 * Math.random()) : order === 'second' ? 1 : 0;
+        gameNumber += 1;
+        forgetQuestion();
+        isThinking = false;
+        selected = null;
+        pointed = null;
+        page['label-picker'].hidden = true;
+        match = { mode: page['mode-select'].value, level: page['difficulty-select'].value };
+        board = nextBoard;
+        state = Engine.createGame(board, starter);
+        page['size-select'].value = board.size;
+        drawBoard();
+        render();
+        announce(say('said.new') + ' ' + turnText());
+        letComputerPlay();
+    }
+
+    function isVisitorsTurn() {
+        return state.status === 'playing' && (match.mode === 'two' || state.currentPlayer === VISITOR);
+    }
+
+    function canBeLabelled(id) {
+        return isVisitorsTurn() && state.labels[id] === 0;
+    }
+
+    function play(vertex, label) {
+        const player = state.currentPlayer;
+        Engine.applyMove(state, vertex, label);
+        render();
+
+        const who = match.mode === 'two' ? 'player' : player === VISITOR ? 'you' : 'computer';
+        const said = say('said.' + who, { player: playerName(player), label: written(label), n: vertex + 1 });
+        if (state.status === 'finished') {
+            const { title, text } = resultText();
+            announce([said, text, title].join(' '));
+        } else {
+            announce(isVisitorsTurn() ? said + ' ' + turnText() : said);
+            letComputerPlay();
+        }
+    }
+
+    function letComputerPlay() {
+        if (state.status !== 'playing' || isVisitorsTurn()) {
+            return;
+        }
+        isThinking = true;
+        page['undo-button'].disabled = true;
+        const number = gameNumber;
+        const pause = new Promise((resolve) => window.setTimeout(resolve, PAUSE));
+        Promise.all([computerMove(), pause]).then(([{ vertex, label }]) => {
+            if (number === gameNumber) {
+                isThinking = false;
+                play(vertex, label);
+            }
+        });
+    }
+
+    function canUndo() {
+        return !isThinking && state.history.some(({ player }) => match.mode === 'two' || player === VISITOR);
+    }
+
+    /** Takes back the last move, and against the computer all moves since the visitor's last one */
+    function undo() {
+        if (!canUndo()) {
+            return;
+        }
+        closePicker();
+        let move = Engine.undoMove(state);
+        while (match.mode !== 'two' && move.player !== VISITOR) {
+            move = Engine.undoMove(state);
+        }
+        render();
+        announce(say('said.undone') + ' ' + turnText());
+    }
+
+    // --- The strategic opponent calculates in a worker, so that the page stays responsive ---
+
+    let worker = null;
+    let isWorkerBroken = false;
+    /** Stops a calculation whose answer is not needed any more, if there is one. */
+    let forgetQuestion = () => {};
+
+    /** Asks the worker for a move. The answer is null if the worker fails or takes far too long. */
+    function askWorker(question, level) {
+        return new Promise((resolve) => {
+            const finish = (move) => {
+                window.clearTimeout(timer);
+                forgetQuestion = () => {};
+                resolve(move);
+            };
+            const dropWorker = () => {
+                window.clearTimeout(timer);
+                worker?.terminate();
+                worker = null;
+            };
+            const fail = () => {
+                dropWorker();
+                isWorkerBroken = true;
+                finish(null);
+            };
+            const timer = window.setTimeout(fail, 5 * AI.TIME_LIMIT);
+            forgetQuestion = dropWorker;
+            try {
+                worker ??= new Worker('ai-worker.js');
+                worker.onmessage = ({ data }) => finish(data);
+                worker.onerror = fail;
+                worker.postMessage({ state: question, level });
+            } catch {
+                fail();
+            }
+        });
+    }
+
+    async function computerMove() {
+        const { level } = match;
+        const question = Engine.cloneState(state);
+        if (level === 'strategic' && !isWorkerBroken) {
+            const move = await askWorker(question, level);
+            if (move && Engine.isLegalMove(question, move.vertex, move.label)) {
+                return move;
+            }
+        }
+        // Without a worker the page waits for the answer, so the time must be short.
+        return AI.chooseMove(question, { level, timeLimit: 250 });
+    }
+
+    // --- The choice of a label ---
+
+    function openPicker(id) {
+        selected = id;
+        trial = 0;
+        typedSign = 1;
+        const { opposite } = board.vertices[id];
+        const reserved = Engine.reservedLabel(state, id);
+        const options = Engine.getLegalLabels(state, id).map((label) => {
+            const button = document.createElement('button');
+            const loses = page['show-losing'].checked && Engine.isLosingMove(state, id, label);
+            button.type = 'button';
+            button.className = 'label-option';
+            button.dataset.label = label;
+            button.append(iconOf(label));
+            button.setAttribute('aria-label', written(label));
+            if (loses) {
+                const warning = document.createElement('span');
+                warning.className = 'label-warning';
+                warning.textContent = say('picker.loses');
+                button.append(warning);
+                button.setAttribute('aria-label', written(label) + say('vertex.comma') + say('picker.loses'));
+            }
+            button.addEventListener('click', () => choose(label));
+            button.addEventListener('pointerenter', () => tryLabel(label));
+            button.addEventListener('pointerleave', () => tryLabel(0));
+            button.addEventListener('focus', () => button.matches(':focus-visible') && tryLabel(label));
+            button.addEventListener('blur', () => tryLabel(0));
+            return button;
+        });
+
+        page['picker-options'].replaceChildren(...options);
+        page['picker-title'].textContent = say('picker.title');
+        page['picker-note'].textContent = reserved
+            ? say('picker.reserved', { label: written(reserved), other: written(-reserved) })
+            : opposite === null
+              ? ''
+              : say('picker.boundary');
+        page['label-picker'].setAttribute('aria-label', say('picker.name', { n: id + 1 }));
+        page['label-picker'].hidden = false;
+        render();
+        placePicker();
+        options[0].focus({ preventScroll: true });
+    }
+
+    /**
+     * Puts the choice as near to its vertex as it can be without hiding that vertex, a neighbour or the opposite one:
+     * the visitor needs to see their labels. It tries places on a fine grid, in the visible part of the window first.
+     */
+    function placePicker() {
+        const picker = page['label-picker'];
+        const frame = page['board-wrap'].parentElement.getBoundingClientRect();
+        const wrap = page['board-wrap'].getBoundingClientRect();
+        const scale = wrap.width / 1000;
+        const width = picker.offsetWidth;
+        const height = picker.offsetHeight;
+        const vertex = board.vertices[selected];
+        const x = vertex.x * scale;
+        const y = vertex.y * scale;
+        const radius = 50 * scale;
+        const obstacles = [vertex, ...vertex.neighbours.map((id) => board.vertices[id])];
+        if (vertex.opposite !== null) {
+            obstacles.push(board.vertices[vertex.opposite]);
+        }
+
+        const header = document.querySelector('.site-header');
+        const covered = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+        const windowTop = covered + 4 - wrap.top;
+        const windowBottom = document.documentElement.clientHeight - 4 - wrap.top;
+        const firstLeft = frame.left - wrap.left + 4;
+        const lastLeft = Math.max(firstLeft, frame.right - wrap.left - width - 4);
+
+        let best = { cost: Infinity, left: 0, top: 0 };
+        for (let left = firstLeft; left <= lastLeft; left += 6) {
+            for (let top = -height; top <= wrap.height; top += 6) {
+                const hidden = obstacles.filter((other) => {
+                    const dx = Math.max(left - other.x * scale, 0, other.x * scale - left - width);
+                    const dy = Math.max(top - other.y * scale, 0, other.y * scale - top - height);
+                    return Math.hypot(dx, dy) < radius;
+                }).length;
+                const outside = Math.max(windowTop - top, 0) + Math.max(top + height - windowBottom, 0);
+                const distance = Math.hypot(left + width / 2 - x, top + height / 2 - y);
+                const cost = distance + 1e3 * hidden + 1e2 * outside;
+                if (cost < best.cost) {
+                    best = { cost, left, top };
+                }
+            }
+        }
+        picker.style.left = best.left + 'px';
+        picker.style.top = best.top + 'px';
+    }
+
+    function tryLabel(label) {
+        if (selected !== null && trial !== label) {
+            trial = label;
+            render();
+        }
+    }
+
+    /** Closes the choice, and gives the focus back to its vertex if it was in the choice */
+    function closePicker() {
+        if (selected === null) {
+            return;
+        }
+        const { group } = drawing.places[selected];
+        const hadFocus = page['label-picker'].contains(document.activeElement);
+        selected = null;
+        trial = 0;
+        page['label-picker'].hidden = true;
+        render();
+        if (hadFocus) {
+            group.focus({ preventScroll: true });
+        }
+    }
+
+    function choose(label) {
+        const vertex = selected;
+        closePicker();
+        play(vertex, label);
+    }
+
+    function activate(id) {
+        if (id === selected) {
+            closePicker();
+        } else if (canBeLabelled(id)) {
+            openPicker(id);
+        } else if (state.status === 'playing') {
+            announce(state.labels[id] ? say('said.taken', { n: id + 1 }) : turnText());
+        }
+    }
+
+    // --- Mouse, touch and keyboard ---
+
+    /** The vertex that is nearest to a click or to the mouse, if it is near enough */
+    function vertexAt(event) {
+        const matrix = page['game-board'].getScreenCTM();
+        if (!matrix) {
+            return null;
+        }
+        const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+        const distance = ({ x, y }) => Math.hypot(point.x - x, point.y - y);
+        const nearest = board.vertices.reduce((best, vertex) => (distance(vertex) < distance(best) ? vertex : best));
+        return distance(nearest) <= REACH ? nearest.id : null;
+    }
+
+    function point(id) {
+        if (pointed !== id) {
+            pointed = id;
+            render();
+        }
+    }
+
+    function handleVertexKey(event, id) {
+        if (event.ctrlKey || event.metaKey || event.altKey) {
+            return;
+        }
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            activate(id);
+        } else if (event.key in ARROWS) {
+            event.preventDefault();
+            const next = Triangulation.neighbourTowards(board, id, ...ARROWS[event.key]);
+            if (next !== null) {
+                drawing.places[next].group.focus();
+            }
+        }
+    }
+
+    function handlePickerKey(event) {
+        if (event.ctrlKey || event.metaKey || event.altKey) {
+            return;
+        }
+        const options = [...page['picker-options'].children];
+        const isRightToLeft = document.documentElement.dir === 'rtl';
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            closePicker();
+        } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const step = (event.key === 'ArrowRight') === isRightToLeft ? -1 : 1;
+            const from = options.indexOf(document.activeElement);
+            options[(from + step + options.length) % options.length].focus({ preventScroll: true });
+        } else if (['+', '-', '\u2212', '\u2013'].includes(event.key)) {
+            // The sign first: the focus shows that it was understood.
+            event.preventDefault();
+            typedSign = event.key === '+' ? 1 : -1;
+            options.find((option) => Number(option.dataset.label) === typedSign)?.focus({ preventScroll: true });
+        } else if (event.key === '1' || event.key === '2') {
+            event.preventDefault();
+            const label = typedSign * Number(event.key);
+            typedSign = 1;
+            if (Engine.isLegalMove(state, selected, label)) {
+                choose(label);
+            } else {
+                announce(say('said.only', { label: written(Engine.reservedLabel(state, selected)) }));
+            }
+        }
+    }
+
+    function listen() {
+        const svg = page['game-board'];
+        svg.addEventListener('click', (event) => {
+            const id = vertexAt(event);
+            if (id === null) {
+                closePicker();
+            } else {
+                activate(id);
+            }
+        });
+        svg.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'touch') {
+                point(vertexAt(event));
+            }
+        });
+        svg.addEventListener('pointerleave', () => point(null));
+        svg.addEventListener('focusin', renderAxis);
+        svg.addEventListener('focusout', renderAxis);
+
+        page['label-picker'].addEventListener('keydown', handlePickerKey);
+        page['picker-cancel'].addEventListener('click', closePicker);
+        // The choice closes when the visitor goes on to something else. The path of the click is asked, not its target,
+        // because the click may have redrawn its target already.
+        document.addEventListener('click', (event) => {
+            if (!event.composedPath().includes(page['board-wrap'])) {
+                closePicker();
+            }
+        });
+        page['label-picker'].addEventListener('focusout', (event) => {
+            if (event.relatedTarget && !page['label-picker'].contains(event.relatedTarget)) {
+                closePicker();
+            }
+        });
+        window.addEventListener('resize', () => {
+            if (selected !== null) {
+                placePicker();
+            }
+        });
+
+        const startWithNewBoard = () => startGame(Triangulation.generateBoard(page['size-select'].value));
+        page['new-game'].addEventListener('click', startWithNewBoard);
+        page['result-again'].addEventListener('click', () => {
+            startWithNewBoard();
+            // The button is gone now, so the focus goes to the board.
+            drawing.places[0].group.focus({ preventScroll: true });
+        });
+        page['same-board'].addEventListener('click', () => startGame(board));
+        page['undo-button'].addEventListener('click', undo);
+        page['show-losing'].addEventListener('change', render);
+        for (const id of ['mode-select', 'difficulty-select', 'size-select', 'order-select']) {
+            page[id].addEventListener('change', changeSettings);
+        }
+    }
+
+    for (const place of document.querySelectorAll('[data-edge]')) {
+        place.replaceChildren(edgeIconOf(Number(place.dataset.edge)));
+    }
+    listen();
+    renderSettings();
+    startGame(Triangulation.generateBoard(page['size-select'].value));
+})();

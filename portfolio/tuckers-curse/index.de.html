@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tuckers Fluch | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Spielen Sie Tuckers Fluch, ein kombinatorisches Spiel für zwei Personen auf einer triangulierten Kreisscheibe. Geben Sie den Eckpunkten die Zahlen +1, −1, +2 und −2, vermeiden Sie eine komplementäre Kante, und sehen Sie, warum das Lemma von Tucker kein Unentschieden zulässt.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Tuckers Fluch | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Ein kombinatorisches Spiel für zwei Personen mit entgegengesetzten Zahlen auf einer Kreisscheibe, bei dem eine komplementäre Kante unvermeidbar ist.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Statistische Beratung auf Freelance-Basis: Planung und Auswertung von Experimenten und Beobachtungsstudien.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tuckers Fluch | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Ein kombinatorisches Spiel für zwei Personen mit entgegengesetzten Zahlen auf einer Kreisscheibe, bei dem eine komplementäre Kante unvermeidbar ist.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Statistische Beratung auf Freelance-Basis: Planung und Auswertung von Experimenten und Beobachtungsstudien.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=125373621f">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=de" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Hauptnavigation">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=de#services">Leistungen</a></li>
+                        <li><a href="../../?lang=de#experience">Erfahrung</a></li>
+                        <li><a href="../../?lang=de#portfolio" aria-current="true">Software</a></li>
+                        <li><a href="../../?lang=de#blog">Blog</a></li>
+                        <li><a href="../../?lang=de#publications">Veröffentlichungen</a></li>
+                        <li><a href="../../?lang=de#contact">Kontakt</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Website-Einstellungen">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Design</label>
+                        <select id="theme-select">
+                            <option value="light">Hell</option>
+                            <option value="dark">Dunkel</option>
+                            <option value="system" selected>System</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Sprache</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Navigationspfad">
+                    <a href="../../?lang=de">&larr; Zurück zur Startseite</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        Tuckers Fluch benötigt JavaScript, um das Spielfeld zu zeichnen und das Spiel auszuführen.
+                        Bitte aktivieren Sie JavaScript oder kehren Sie zur <a href="../../?lang=de">Startseite</a> zurück.
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>Tuckers Fluch</h1>
+                    <p class="article-meta">Kombinatorisches Spiel für zwei Personen</p>
+                    <p class="lead">
+                        Geben Sie den Eckpunkten einer Kreisscheibe die Zahlen +1, −1, +2 und −2, und lassen Sie nie
+                        zwei Nachbarn zusammen null ergeben. Am Rand müssen gegenüberliegende Eckpunkte
+                        entgegengesetzte Zahlen haben. Nach dem Lemma von Tucker kann das Spiel deshalb nur auf eine
+                        Weise enden: Jemand erhält den Fluch.
+                    </p>
+                    <ul class="inline-list" role="list" aria-label="Spieleigenschaften">
+                        <li>Mensch gegen Computer</li>
+                        <li>Zwei Personen an einem Bildschirm</li>
+                        <li>Kein Unentschieden</li>
+                    </ul>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">Spielfeld</h2>
+
+                        <div class="game-status-bar">
+                            <p class="turn-text" id="turn-text"></p>
+                            <dl class="game-stats">
+                                <div>
+                                    <dt>Züge</dt>
+                                    <dd id="move-counter">0</dd>
+                                </div>
+                                <div>
+                                    <dt>Ohne Zahl</dt>
+                                    <dd id="remaining-counter">0</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <div class="board-frame">
+                            <div class="board-wrap" id="board-wrap">
+                                <svg id="game-board" class="game-board" viewBox="0 0 1000 1000" role="group"
+                                    aria-labelledby="board-heading" aria-describedby="board-help" focusable="false"></svg>
+                                <div class="label-picker" id="label-picker" role="dialog" aria-describedby="picker-note" hidden>
+                                    <div class="picker-head">
+                                        <p class="picker-title" id="picker-title"></p>
+                                        <button type="button" class="picker-cancel" id="picker-cancel">Abbrechen</button>
+                                    </div>
+                                    <div class="picker-options" id="picker-options"></div>
+                                    <p class="picker-note" id="picker-note"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-banner" id="result-banner" hidden>
+                            <div class="result-words">
+                                <p class="result-title" id="result-title"></p>
+                                <p id="result-text"></p>
+                            </div>
+                            <button type="button" class="button-plain" id="result-again">Neues Spiel</button>
+                        </div>
+
+                        <ul class="board-legend" role="list" aria-label="Kanten, die verlieren">
+                            <li><span data-edge="1"></span> <span>+1 neben −1 verliert</span></li>
+                            <li><span data-edge="2"></span> <span>+2 neben −2 verliert</span></li>
+                        </ul>
+                        <p class="board-help" id="board-help">
+                            Wählen Sie einen Eckpunkt ohne Zahl und dann eine der Zahlen, die er haben darf. Auf einem
+                            Touchscreen können Sie nahe einem Eckpunkt tippen. Auf der Tastatur führt die
+                            Tabulatortaste zu den Eckpunkten ohne Zahl, die Pfeiltasten folgen den Kanten, und die
+                            Eingabetaste zeigt die Zahlen zur Auswahl. Dort können Sie die Zahl auch eintippen, zum
+                            Beispiel 1 oder -2.
+                        </p>
+                        <div class="visually-hidden" id="game-announcer" role="status"></div>
+                    </section>
+
+                    <aside class="game-controls-panel" aria-labelledby="controls-heading">
+                        <h2 id="controls-heading" class="controls-heading">Spielaufbau</h2>
+
+                        <div class="setup-form">
+                            <label class="control-field">
+                                <span>Modus</span>
+                                <select id="mode-select">
+                                    <option value="computer" selected>Mensch gegen Computer</option>
+                                    <option value="two">Mensch gegen Mensch</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Computergegner</span>
+                                <select id="difficulty-select">
+                                    <option value="random">Anfänger — zufällige Züge</option>
+                                    <option value="tactical" selected>Taktisch — einen Zug voraus</option>
+                                    <option value="strategic">Strategisch — berechnet das Ende</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Spielfeldgröße</span>
+                                <select id="size-select">
+                                    <option value="small">Klein — 13 Eckpunkte</option>
+                                    <option value="medium" selected>Mittel — 22 Eckpunkte</option>
+                                    <option value="large">Groß — 36 Eckpunkte</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Zugreihenfolge</span>
+                                <select id="order-select">
+                                    <option value="first" selected>Sie beginnen</option>
+                                    <option value="second">Der Computer beginnt</option>
+                                    <option value="random">Zufällig</option>
+                                </select>
+                            </label>
+
+                            <p class="control-note" id="setup-note"></p>
+
+                            <div class="button-row">
+                                <button type="button" class="button-plain button-strong" id="new-game">Neues Spiel</button>
+                                <button type="button" class="button-plain" id="same-board">Spielfeld wiederholen</button>
+                                <button type="button" class="button-plain" id="undo-button">Zug zurücknehmen</button>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">Hilfe</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-losing">
+                                <span>Zahlen kennzeichnen, die sofort verlieren würden, und Eckpunkte durchstreichen, an denen keine Zahl sicher ist</span>
+                            </label>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">So lesen Sie das Spielfeld</h3>
+                            <p>
+                                Ein Kreis ist 1 und ein Quadrat ist 2. Eine gefüllte Form ist plus und eine leere ist
+                                minus.
+                            </p>
+                            <p>
+                                Eine gestrichelte Form zeigt die einzige Zahl, die einem Randpunkt noch bleibt, weil
+                                der gegenüberliegende Randpunkt schon eine Zahl hat. Zeigen Sie auf einen Randpunkt,
+                                oder wählen Sie ihn, um zu sehen, welcher Punkt gegenüberliegt.
+                            </p>
+                            <p id="board-info"></p>
+                        </div>
+                    </aside>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">Regeln und Lemma von Tucker</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>Das Spielfeld</h3>
+                        <p>
+                            Das Spielfeld ist eine Kreisscheibe, die zufällig in Dreiecke zerlegt ist. Zwei Dreiecke
+                            haben eine ganze Kante, einen Eckpunkt oder nichts gemeinsam. Der Rand ist symmetrisch zum
+                            Mittelpunkt. Deshalb hat jeder Randpunkt einen gegenüberliegenden Randpunkt, genau auf der
+                            anderen Seite der Scheibe. Das Innere muss nicht symmetrisch sein.
+                        </p>
+
+                        <h3>Zahlen</h3>
+                        <ul>
+                            <li>Ein Eckpunkt im Inneren der Scheibe darf jede der Zahlen +1, −1, +2 und −2
+                                haben.</li>
+                            <li>Ein Randpunkt auch, bis der gegenüberliegende Randpunkt eine Zahl hat. Von da an
+                                ist nur die entgegengesetzte Zahl erlaubt: Hat einer der beiden +2, so darf der andere
+                                nur −2 haben.</li>
+                            <li>Eine Zahl wird nie geändert.</li>
+                        </ul>
+
+                        <h3>Züge und Niederlage</h3>
+                        <p>
+                            Die Spielenden wechseln sich ab. Wählen Sie in Ihrem Zug einen Eckpunkt ohne Zahl, und
+                            geben Sie ihm eine Zahl. Eine Kante ist <strong>komplementär</strong>, wenn die Zahlen an
+                            ihren beiden Enden zusammen null ergeben: +1 und −1 oder +2 und −2. Vervollständigt Ihr
+                            Zug eine komplementäre Kante, verlieren Sie sofort, und das Spielfeld zeigt diese Kante in
+                            Rot.
+                        </p>
+
+                        <h3>Warum ein Unentschieden unmöglich ist</h3>
+                        <p>
+                            Das <strong>Lemma von Tucker</strong>, benannt nach Albert W. Tucker, besagt: Wenn jeder
+                            Eckpunkt einer solchen Scheibe eine der vier Zahlen hat und gegenüberliegende Randpunkte
+                            entgegengesetzte Zahlen haben, dann gibt es eine komplementäre Kante. Die Spielenden
+                            können das Spielfeld also nicht ohne eine solche Kante füllen, und wer die erste
+                            vervollständigt, hat verloren.
+                        </p>
+                        <p>
+                            Hier ist ein Beweis. Schreiben Sie die Zahlen rund um einen Ring: +1, +2, −1, −2 und
+                            wieder +1. Auf dem Ring liegen entgegengesetzte Zahlen einander gegenüber.
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 380 380" width="176" aria-hidden="true" focusable="false">
+                            <line class="axis" x1="190" y1="50" x2="190" y2="330"/>
+                            <line class="axis" x1="50" y1="190" x2="330" y2="190"/>
+                            <circle class="ring" cx="190" cy="190" r="140"/>
+                            <g class="mark is-plus" transform="translate(190 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-plus" transform="translate(330 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                            <g class="mark is-minus" transform="translate(190 330)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <g class="mark is-minus" transform="translate(50 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                        </svg>
+                        <p>
+                            Ist eine Kante am Rand komplementär, so ist der Beweis fertig. Wenn nicht, gehen Sie
+                            einmal um den Rand: Von einem Randpunkt zum nächsten bleibt die Zahl gleich, oder sie
+                            rückt auf dem Ring um einen Schritt weiter. Nach der Hälfte des Weges ist aus ihr die
+                            entgegengesetzte Zahl geworden, also hat sie eine ungerade Anzahl halber Umläufe um den
+                            Ring gemacht. Die zweite Hälfte des Weges wiederholt dieselben Schritte, weil dort alle
+                            Zahlen die entgegengesetzten sind. Der ganze Weg macht also eine ungerade Anzahl voller
+                            Umläufe, und dabei wechselt die Zahl ungerade oft zwischen +1 und −2. Mit anderen Worten:
+                            Die Anzahl der Randkanten mit den Zahlen +1 und −2 ist ungerade.
+                        </p>
+                        <p>
+                            Zählen Sie nun in jedem Dreieck die Kanten mit den Zahlen +1 und −2, und bilden Sie die
+                            Summe. Eine Kante im Inneren der Scheibe wird zweimal gezählt, weil sie zu zwei Dreiecken
+                            gehört, und eine Kante am Rand einmal. Die Summe ist also ungerade, und irgendein Dreieck
+                            hat eine ungerade Anzahl dieser Kanten. Drei davon kann ein Dreieck nicht haben, also hat
+                            es genau eine. Dann ist seine dritte Zahl weder +1 noch −2, denn sonst gäbe es eine
+                            zweite. Sie ist −1 oder +2 und damit einer Zahl neben ihr entgegengesetzt.
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 710 330" width="330" aria-hidden="true" focusable="false">
+                            <line class="edge is-cursed" x1="165" y1="50" x2="280" y2="280"/>
+                            <line class="edge" x1="50" y1="280" x2="280" y2="280"/>
+                            <line class="edge is-counted" x1="165" y1="50" x2="50" y2="280"/>
+                            <g class="mark is-plus" transform="translate(165 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(50 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-minus" transform="translate(280 280)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <line class="edge" x1="545" y1="50" x2="660" y2="280"/>
+                            <line class="edge is-cursed" x1="430" y1="280" x2="660" y2="280"/>
+                            <line class="edge is-counted" x1="545" y1="50" x2="430" y2="280"/>
+                            <g class="mark is-plus" transform="translate(545 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(430 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-plus" transform="translate(660 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                        </svg>
+                        <p>
+                            Das Spernersche Lemma verspricht eine ungerade Anzahl von Regenbogendreiecken. Das Lemma
+                            von Tucker verspricht weniger: Es gibt mindestens eine komplementäre Kante, aber ihre
+                            Anzahl kann gerade sein.
+                        </p>
+
+                        <h3>Wozu das Lemma gut ist</h3>
+                        <p>
+                            Das Lemma von Tucker ist die kombinatorische Form des Satzes von Borsuk-Ulam, so wie das
+                            Spernersche Lemma die des Fixpunktsatzes von Brouwer ist. Der Satz von Borsuk-Ulam besagt:
+                            Bei jeder stetigen Abbildung einer Kugeloberfläche in eine Ebene gibt es zwei
+                            gegenüberliegende Punkte mit demselben Bild. Ein Beispiel: Wenn Temperatur und Luftdruck
+                            sich auf der Erde stetig von Ort zu Ort ändern, gibt es immer zwei gegenüberliegende Orte
+                            mit derselben Temperatur und demselben Luftdruck.
+                        </p>
+
+                        <h3>Strategiehinweise</h3>
+                        <p>
+                            Jede Zahl nimmt ihren Nachbarn etwas weg: Neben einer +1 verliert die Zahl −1. Ein
+                            Eckpunkt, dem auf diese Weise alle Zahlen genommen sind, ist tot, und wer ihn benutzen
+                            muss, verliert. Das Spiel ist also ein Kampf um den letzten sicheren Zug. Randpunkte
+                            sterben leicht. Sobald der gegenüberliegende Randpunkt eine Zahl hat, bleibt nur noch eine
+                            Zahl übrig, und es genügt, dass ein Nachbar die ihr entgegengesetzte hat.
+                        </p>
+                        <p>
+                            Der taktische Gegner verliert nie, solange er einen sicheren Zug hat, und lässt Ihnen so
+                            wenige sichere Züge wie möglich. Der strategische Gegner rechnet bis zu einer Sekunde
+                            lang. Gegen Ende des Spiels reicht das, um den Ausgang zu sehen, und von da an spielt er
+                            perfekt.
+                        </p>
+                        <p>
+                            Das Spiel ist in diesem Sinn ausgeglichen: Wenn beide Seiten perfekt spielen, gewinnt auf
+                            507 von 1000 zufällig erzeugten kleinen Spielfeldern, wer beginnt, und auf den anderen 493
+                            die andere Seite. Diese Werte stammen aus einer exakten Berechnung für jedes dieser
+                            Spielfelder.
+                        </p>
+
+                        <p>
+                            Weiterführende Literatur:
+                            <a href="https://de.wikipedia.org/wiki/Lemma_von_Tucker" rel="noreferrer">Lemma von Tucker
+                            auf Wikipedia</a> und
+                            <a href="https://de.wikipedia.org/wiki/Satz_von_Borsuk-Ulam" rel="noreferrer">Satz von
+                            Borsuk-Ulam auf Wikipedia</a>. Das Gegenstück zu diesem Spiel ist
+                            <a href="../sperners-curse/index.de.html">Sperners Fluch</a>.
+                        </p>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="Spielnavigation">
+                    <a href="../../?lang=de">Zurück zur Startseite &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Gehostet bei</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Statistische Beratung auf Freelance-Basis: Planung und Auswertung von Experimenten und Beobachtungsstudien.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=de#contact">Kontakt</a></li>
+                <li><a href="../../terms/index.de.html">Nutzungsbedingungen</a></li>
+                <li><a href="#top">Nach oben &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=9fa26b6dfc"></script>
+    <script src="triangulation.js?v=6466bf43dd" defer></script>
+    <script src="engine.js?v=379014b637" defer></script>
+    <script src="solver.js?v=f85acfb75c" defer></script>
+    <script src="ai.js?v=a816ad15dd" defer></script>
+    <script src="ui.js?v=03ef0292fe" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=92bcc68d40"></script>
+</body>
+</html>

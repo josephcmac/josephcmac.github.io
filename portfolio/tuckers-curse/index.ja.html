@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>タッカーの呪い | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="三角分割された円板の上で遊べる、二人用の組合せゲーム「タッカーの呪い」。頂点に +1、−1、+2、−2 のラベルを付け、相補的な辺を避けながら、タッカーの補題によって引き分けがあり得ない理由を確かめてください。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="タッカーの呪い | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="円板の上の反対のラベルをめぐる、相補的な辺が避けられない二人用の組合せゲーム。">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="タッカーの呪い | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="円板の上の反対のラベルをめぐる、相補的な辺が避けられない二人用の組合せゲーム。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=125373621f">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=ja" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="メインナビゲーション">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=ja#services">サービス</a></li>
+                        <li><a href="../../?lang=ja#experience">経歴</a></li>
+                        <li><a href="../../?lang=ja#portfolio" aria-current="true">ソフトウェア</a></li>
+                        <li><a href="../../?lang=ja#blog">ブログ</a></li>
+                        <li><a href="../../?lang=ja#publications">論文</a></li>
+                        <li><a href="../../?lang=ja#contact">連絡先</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="サイトの設定">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">テーマ</label>
+                        <select id="theme-select">
+                            <option value="light">ライト</option>
+                            <option value="dark">ダーク</option>
+                            <option value="system" selected>システム</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">言語</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="パンくずリスト">
+                    <a href="../../?lang=ja">&larr; ホームページに戻る</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        タッカーの呪いは、盤面を描いてゲームを動かすために JavaScript が必要です。JavaScript
+                        を有効にするか、<a href="../../?lang=ja">ホームページ</a>に戻ってください。
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>タッカーの呪い</h1>
+                    <p class="article-meta">二人用の組合せゲーム</p>
+                    <p class="lead">
+                        円板の頂点に +1、−1、+2、−2
+                        のラベルを付けます。ただし、隣り合う二つのラベルの和をゼロにしてはいけません。外縁で向かい合う頂点には、反対のラベルを付けなければなりません。そのためタッカーの補題により、このゲームには一つの結末しかありえません。つまり、誰かが呪いを受けることになります。
+                    </p>
+                    <ul class="inline-list" role="list" aria-label="ゲームの特徴">
+                        <li>人間対コンピュータ</li>
+                        <li>一つの画面で二人対戦</li>
+                        <li>引き分けなし</li>
+                    </ul>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">ゲーム盤</h2>
+
+                        <div class="game-status-bar">
+                            <p class="turn-text" id="turn-text"></p>
+                            <dl class="game-stats">
+                                <div>
+                                    <dt>手数</dt>
+                                    <dd id="move-counter">0</dd>
+                                </div>
+                                <div>
+                                    <dt>ラベルなし</dt>
+                                    <dd id="remaining-counter">0</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <div class="board-frame">
+                            <div class="board-wrap" id="board-wrap">
+                                <svg id="game-board" class="game-board" viewBox="0 0 1000 1000" role="group"
+                                    aria-labelledby="board-heading" aria-describedby="board-help" focusable="false"></svg>
+                                <div class="label-picker" id="label-picker" role="dialog" aria-describedby="picker-note" hidden>
+                                    <div class="picker-head">
+                                        <p class="picker-title" id="picker-title"></p>
+                                        <button type="button" class="picker-cancel" id="picker-cancel">キャンセル</button>
+                                    </div>
+                                    <div class="picker-options" id="picker-options"></div>
+                                    <p class="picker-note" id="picker-note"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-banner" id="result-banner" hidden>
+                            <div class="result-words">
+                                <p class="result-title" id="result-title"></p>
+                                <p id="result-text"></p>
+                            </div>
+                            <button type="button" class="button-plain" id="result-again">新しいゲーム</button>
+                        </div>
+
+                        <ul class="board-legend" role="list" aria-label="負けになる辺">
+                            <li><span data-edge="1"></span> <span>+1 と −1 が隣り合うと負け</span></li>
+                            <li><span data-edge="2"></span> <span>+2 と −2 が隣り合うと負け</span></li>
+                        </ul>
+                        <p class="board-help" id="board-help">
+                            ラベルのない頂点を選び、続けてその頂点に付けられるラベルを一つ選んでください。タッチ画面では、頂点の近くをタップできます。キーボードでは、Tab
+                            キーでラベルのない頂点へ移動し、矢印キーで辺に沿って動き、Enter キーで選べるラベルを表示します。そこでは 1 や -2 のように、ラベルを入力することもできます。
+                        </p>
+                        <div class="visually-hidden" id="game-announcer" role="status"></div>
+                    </section>
+
+                    <aside class="game-controls-panel" aria-labelledby="controls-heading">
+                        <h2 id="controls-heading" class="controls-heading">対戦の設定</h2>
+
+                        <div class="setup-form">
+                            <label class="control-field">
+                                <span>モード</span>
+                                <select id="mode-select">
+                                    <option value="computer" selected>人間対コンピュータ</option>
+                                    <option value="two">人間対人間</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>コンピュータの対戦相手</span>
+                                <select id="difficulty-select">
+                                    <option value="random">初心者 — ランダムな手</option>
+                                    <option value="tactical" selected>戦術型 — 一手先を読む</option>
+                                    <option value="strategic">戦略型 — 終局を計算する</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>盤面のサイズ</span>
+                                <select id="size-select">
+                                    <option value="small">小 — 13頂点</option>
+                                    <option value="medium" selected>中 — 22頂点</option>
+                                    <option value="large">大 — 36頂点</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>手番の順序</span>
+                                <select id="order-select">
+                                    <option value="first" selected>あなたが先手</option>
+                                    <option value="second">コンピュータが先手</option>
+                                    <option value="random">ランダムに決める</option>
+                                </select>
+                            </label>
+
+                            <p class="control-note" id="setup-note"></p>
+
+                            <div class="button-row">
+                                <button type="button" class="button-plain button-strong" id="new-game">新しいゲーム</button>
+                                <button type="button" class="button-plain" id="same-board">同じ盤面でもう一度</button>
+                                <button type="button" class="button-plain" id="undo-button">手を取り消す</button>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">ヘルプ</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-losing">
+                                <span>すぐに負けになるラベルに印を付け、安全なラベルがない頂点にバツ印を付ける</span>
+                            </label>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">盤面の読み方</h3>
+                            <p>
+                                円は 1、四角は 2 を表します。塗りつぶした形はプラス、中が空の形はマイナスです。
+                            </p>
+                            <p>
+                                破線の形は、外縁の頂点に残された唯一のラベルを示します。向かい側の頂点にすでにラベルがあるためです。外縁の頂点にポインタを合わせるか、その頂点を選ぶと、どの頂点が向かい側かが分かります。
+                            </p>
+                            <p id="board-info"></p>
+                        </div>
+                    </aside>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">規則とタッカーの補題</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>盤面</h3>
+                        <p>
+                            盤面は、ランダムに三角形へ分割された円板です。どの二つの三角形も、一つの辺全体を共有するか、一つの頂点を共有するか、何も共有しないかのいずれかです。外縁は中心について対称なので、外縁のどの頂点にも、円板のちょうど反対側に向かい合う頂点があります。内部は対称でなくてもかまいません。
+                        </p>
+
+                        <h3>ラベル</h3>
+                        <ul>
+                            <li>円板の内部の頂点には、+1、−1、+2、−2 のどのラベルも付けられます。</li>
+                            <li>外縁の頂点も、向かい側の頂点にラベルが付くまでは同じです。その後は、反対のラベルだけが許されます。一方が +2 なら、もう一方に付けられるのは −2
+                                だけです。</li>
+                            <li>一度付けたラベルは変更できません。</li>
+                        </ul>
+
+                        <h3>手番と負け</h3>
+                        <p>
+                            プレイヤーは交互に手番を行います。自分の番では、ラベルのない頂点を一つ選び、ラベルを付けてください。両端のラベルの和がゼロになる辺、つまり +1 と −1、または +2 と −2
+                            を結ぶ辺を、<strong>相補的な辺</strong>と呼びます。自分の手によって相補的な辺が完成すると、直ちに負けになり、盤面はその辺を赤で示します。
+                        </p>
+
+                        <h3>引き分けが不可能な理由</h3>
+                        <p>
+                            アルバート・W・タッカーの名にちなむ<strong>タッカーの補題</strong>は、次のことを述べています。このような円板のどの頂点にも四つのラベルのどれかが付いていて、外縁で向かい合う頂点のラベルが互いに反対なら、相補的な辺が存在します。したがって、相補的な辺なしに盤面を埋めることはできず、最初の一本を完成させた人が負けます。
+                        </p>
+                        <p>
+                            証明は次のとおりです。ラベルを輪の上に +1、+2、−1、−2 の順に書き、+1 に戻ります。輪の上では、反対のラベルどうしが向かい合います。
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 380 380" width="176" aria-hidden="true" focusable="false">
+                            <line class="axis" x1="190" y1="50" x2="190" y2="330"/>
+                            <line class="axis" x1="50" y1="190" x2="330" y2="190"/>
+                            <circle class="ring" cx="190" cy="190" r="140"/>
+                            <g class="mark is-plus" transform="translate(190 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-plus" transform="translate(330 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                            <g class="mark is-minus" transform="translate(190 330)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <g class="mark is-minus" transform="translate(50 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                        </svg>
+                        <p>
+                            外縁の辺の一つが相補的なら、証明は終わりです。そうでなければ、外縁を一周します。頂点から次の頂点へ進むとき、ラベルは変わらないか、輪の上を一歩だけ動きます。道のりの半分でラベルは反対のラベルになっているので、輪の上を半周の奇数倍だけ回ったことになります。残りの半分では、どのラベルも反対のラベルなので、同じ歩みが繰り返されます。したがって、全体では輪を奇数周し、+1
+                            と −2 の間を奇数回通ります。言い換えると、両端のラベルが +1 と −2 である外縁の辺の本数は奇数です。
+                        </p>
+                        <p>
+                            次に、両端のラベルが +1 と −2
+                            である辺を三角形ごとに数え、合計します。円板の内部の辺は二つの三角形に属するので二回数えられ、外縁の辺は一回数えられます。したがって合計は奇数で、そのような辺を奇数本持つ三角形があります。三角形がそのような辺を三本持つことはできないので、ちょうど一本持ちます。すると、三つ目のラベルは
+                            +1 でも −2 でもありません。もしそうなら、二本目があることになるからです。三つ目のラベルは −1 か +2 であり、したがって、隣にあるラベルの一つの反対です。
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 710 330" width="330" aria-hidden="true" focusable="false">
+                            <line class="edge is-cursed" x1="165" y1="50" x2="280" y2="280"/>
+                            <line class="edge" x1="50" y1="280" x2="280" y2="280"/>
+                            <line class="edge is-counted" x1="165" y1="50" x2="50" y2="280"/>
+                            <g class="mark is-plus" transform="translate(165 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(50 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-minus" transform="translate(280 280)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <line class="edge" x1="545" y1="50" x2="660" y2="280"/>
+                            <line class="edge is-cursed" x1="430" y1="280" x2="660" y2="280"/>
+                            <line class="edge is-counted" x1="545" y1="50" x2="430" y2="280"/>
+                            <g class="mark is-plus" transform="translate(545 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(430 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-plus" transform="translate(660 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                        </svg>
+                        <p>
+                            スペルナーの補題は、虹色の三角形が奇数個あることを保証します。タッカーの補題が保証することは、それより少なくなります。相補的な辺は少なくとも一本ありますが、その本数は偶数のこともあります。
+                        </p>
+
+                        <h3>補題の使い道</h3>
+                        <p>
+                            スペルナーの補題がブラウワーの不動点定理の組合せ論的な形であるように、タッカーの補題はボルスク・ウラムの定理の組合せ論的な形です。ボルスク・ウラムの定理によれば、球面から平面へのどの連続写像にも、同じ点に写る、正反対の位置の二点があります。たとえば、気温と気圧が地球上で連続的に変化するなら、気温も気圧も等しい、正反対の位置の二地点が必ずあります。
+                        </p>
+
+                        <h3>戦略に関する注記</h3>
+                        <p>
+                            どのラベルも、隣の頂点から何かを奪います。+1 の隣では、ラベル −1
+                            は負けになります。こうしてすべてのラベルを奪われた頂点は死んでおり、それを使わなければならない人が負けます。つまりこのゲームは、最後の安全な手をめぐる争いです。外縁の頂点は簡単に死にます。向かい側の頂点にラベルが付くと、残るラベルは一つだけになり、その反対のラベルが隣に一つあれば十分だからです。
+                        </p>
+                        <p>
+                            戦術型の相手は、安全な手があるかぎり負けることはなく、あなたに残る安全な手をできるだけ少なくします。戦略型の相手は、最長で一秒間計算します。終盤では、それで終局まで見通すことができ、そこからは完璧にプレイします。
+                        </p>
+                        <p>
+                            このゲームは次の意味で公平です。両者が完璧にプレイした場合、ランダムに作った 1000 個の小さな盤面のうち、先手が勝つのは 507 個、後手が勝つのは残りの 493
+                            個です。これらの数は、それぞれの盤面についての厳密な計算から得られました。
+                        </p>
+
+                        <p>
+                            参考文献：<a href="https://en.wikipedia.org/wiki/Tucker%27s_lemma" hreflang="en" rel="noreferrer">Wikipedia
+                            の「タッカーの補題」</a>（英語）、<a href="https://ja.wikipedia.org/wiki/%E3%83%9C%E3%83%AB%E3%82%B9%E3%82%AF%E3%83%BB%E3%82%A6%E3%83%A9%E3%83%A0%E3%81%AE%E5%AE%9A%E7%90%86" rel="noreferrer">Wikipedia
+                            の「ボルスク・ウラムの定理」</a>。このゲームの姉妹作は<a href="../sperners-curse/index.ja.html">スペルナーの呪い</a>です。
+                        </p>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="ゲームのナビゲーション">
+                    <a href="../../?lang=ja">ホームページに戻る &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>ホスティング先：</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">フリーランスの統計コンサルティング：実験と観察研究の計画および分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=ja#contact">連絡先</a></li>
+                <li><a href="../../terms/index.ja.html">利用規約</a></li>
+                <li><a href="#top">ページの先頭へ &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=9fa26b6dfc"></script>
+    <script src="triangulation.js?v=6466bf43dd" defer></script>
+    <script src="engine.js?v=379014b637" defer></script>
+    <script src="solver.js?v=f85acfb75c" defer></script>
+    <script src="ai.js?v=a816ad15dd" defer></script>
+    <script src="ui.js?v=03ef0292fe" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=92bcc68d40"></script>
+</body>
+</html>

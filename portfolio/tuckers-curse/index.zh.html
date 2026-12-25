@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>塔克的诅咒 | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="玩塔克的诅咒：这是一款在三角剖分的圆盘上进行的双人组合游戏。为顶点标上 +1、−1、+2 和 −2，避免出现互补边，并了解塔克引理为何不允许平局。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="塔克的诅咒 | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="一款双人组合游戏：在圆盘上标注相反的标号，而互补边无法避免。">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. 自由职业统计咨询：试验与观察性研究的设计和分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="塔克的诅咒 | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="一款双人组合游戏：在圆盘上标注相反的标号，而互补边无法避免。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. 自由职业统计咨询：试验与观察性研究的设计和分析。">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=125373621f">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳至主要内容</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=zh" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="主导航">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=zh#services">服务</a></li>
+                        <li><a href="../../?lang=zh#experience">经历</a></li>
+                        <li><a href="../../?lang=zh#portfolio" aria-current="true">软件</a></li>
+                        <li><a href="../../?lang=zh#blog">博客</a></li>
+                        <li><a href="../../?lang=zh#publications">出版物</a></li>
+                        <li><a href="../../?lang=zh#contact">联系</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="网站设置">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">主题</label>
+                        <select id="theme-select">
+                            <option value="light">浅色</option>
+                            <option value="dark">深色</option>
+                            <option value="system" selected>跟随系统</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">语言</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="面包屑导航">
+                    <a href="../../?lang=zh">&larr; 返回首页</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        塔克的诅咒需要 JavaScript 来绘制棋盘并运行游戏。请启用 JavaScript，或返回<a href="../../?lang=zh">首页</a>。
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>塔克的诅咒</h1>
+                    <p class="article-meta">双人组合游戏</p>
+                    <p class="lead">
+                        为圆盘的顶点标上 +1、−1、+2 和 −2，绝不要让两个相邻的标号之和为零。边界上相对的顶点必须有相反的标号，因此根据塔克引理，游戏只能以一种方式结束：总有人要承受这份诅咒。
+                    </p>
+                    <ul class="inline-list" role="list" aria-label="游戏特点">
+                        <li>人机对战</li>
+                        <li>两人共用一个屏幕</li>
+                        <li>无平局</li>
+                    </ul>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">游戏棋盘</h2>
+
+                        <div class="game-status-bar">
+                            <p class="turn-text" id="turn-text"></p>
+                            <dl class="game-stats">
+                                <div>
+                                    <dt>走法数</dt>
+                                    <dd id="move-counter">0</dd>
+                                </div>
+                                <div>
+                                    <dt>没有标号</dt>
+                                    <dd id="remaining-counter">0</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <div class="board-frame">
+                            <div class="board-wrap" id="board-wrap">
+                                <svg id="game-board" class="game-board" viewBox="0 0 1000 1000" role="group"
+                                    aria-labelledby="board-heading" aria-describedby="board-help" focusable="false"></svg>
+                                <div class="label-picker" id="label-picker" role="dialog" aria-describedby="picker-note" hidden>
+                                    <div class="picker-head">
+                                        <p class="picker-title" id="picker-title"></p>
+                                        <button type="button" class="picker-cancel" id="picker-cancel">取消</button>
+                                    </div>
+                                    <div class="picker-options" id="picker-options"></div>
+                                    <p class="picker-note" id="picker-note"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-banner" id="result-banner" hidden>
+                            <div class="result-words">
+                                <p class="result-title" id="result-title"></p>
+                                <p id="result-text"></p>
+                            </div>
+                            <button type="button" class="button-plain" id="result-again">新游戏</button>
+                        </div>
+
+                        <ul class="board-legend" role="list" aria-label="会输的边">
+                            <li><span data-edge="1"></span> <span>+1 与 −1 相邻就输</span></li>
+                            <li><span data-edge="2"></span> <span>+2 与 −2 相邻就输</span></li>
+                        </ul>
+                        <p class="board-help" id="board-help">
+                            先选择一个没有标号的顶点，再从它可以使用的标号中选择一个。在触屏上，可以点击顶点附近。使用键盘时，Tab 键会到达没有标号的顶点，方向键沿着边移动，Enter
+                            键显示可选的标号。这时也可以直接输入标号，例如 1 或 -2。
+                        </p>
+                        <div class="visually-hidden" id="game-announcer" role="status"></div>
+                    </section>
+
+                    <aside class="game-controls-panel" aria-labelledby="controls-heading">
+                        <h2 id="controls-heading" class="controls-heading">对局设置</h2>
+
+                        <div class="setup-form">
+                            <label class="control-field">
+                                <span>模式</span>
+                                <select id="mode-select">
+                                    <option value="computer" selected>人机对战</option>
+                                    <option value="two">双人对弈</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>电脑对手</span>
+                                <select id="difficulty-select">
+                                    <option value="random">新手——随机走法</option>
+                                    <option value="tactical" selected>战术——多看一步</option>
+                                    <option value="strategic">策略——计算终局</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>棋盘大小</span>
+                                <select id="size-select">
+                                    <option value="small">小——13 个顶点</option>
+                                    <option value="medium" selected>中——22 个顶点</option>
+                                    <option value="large">大——36 个顶点</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>先后手</span>
+                                <select id="order-select">
+                                    <option value="first" selected>您先手</option>
+                                    <option value="second">电脑先手</option>
+                                    <option value="random">随机决定</option>
+                                </select>
+                            </label>
+
+                            <p class="control-note" id="setup-note"></p>
+
+                            <div class="button-row">
+                                <button type="button" class="button-plain button-strong" id="new-game">新游戏</button>
+                                <button type="button" class="button-plain" id="same-board">再玩同一棋盘</button>
+                                <button type="button" class="button-plain" id="undo-button">撤销走法</button>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">帮助</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-losing">
+                                <span>标出会立即输掉的标号，并划掉没有安全标号的顶点</span>
+                            </label>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">如何阅读棋盘</h3>
+                            <p>
+                                圆形表示 1，方形表示 2。实心表示正，空心表示负。
+                            </p>
+                            <p>
+                                虚线图形表示某个边界顶点只剩下这一个标号，因为对面的顶点已有标号。指向一个边界顶点，或选择它，就能看到对面是哪个顶点。
+                            </p>
+                            <p id="board-info"></p>
+                        </div>
+                    </aside>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">规则与塔克引理</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>棋盘</h3>
+                        <p>
+                            棋盘是一个随机划分成三角形的圆盘。任意两个三角形要么有一条完整的公共边，要么有一个公共顶点，要么没有公共点。边界关于圆心对称，因此每个边界顶点都有一个相对的顶点，正好在圆盘的另一侧。内部不必对称。
+                        </p>
+
+                        <h3>标号</h3>
+                        <ul>
+                            <li>圆盘内部的顶点可以使用 +1、−1、+2 和 −2 中的任何一个标号。</li>
+                            <li>边界顶点也是如此，直到对面的顶点有了标号。此后只允许使用相反的标号：如果其中一个是 +2，另一个就只能是 −2。</li>
+                            <li>标号一经写上，就不再改变。</li>
+                        </ul>
+
+                        <h3>轮次与失败</h3>
+                        <p>
+                            双方轮流走棋。轮到您时，选择一个没有标号的顶点，并给它一个标号。如果一条边两端的标号之和为零，即 +1 与 −1，或 +2 与
+                            −2，这条边就是<strong>互补边</strong>。如果您的走法使一条互补边完成，您将立即失败，棋盘会用红色显示这条边。
+                        </p>
+
+                        <h3>为何不可能出现平局</h3>
+                        <p>
+                            <strong>塔克引理</strong>以阿尔伯特·塔克（Albert W.
+                            Tucker）的名字命名，内容是：如果这样一个圆盘的每个顶点都有四个标号之一，并且边界上相对的顶点有相反的标号，那么必有一条互补边。因此，双方不可能填满棋盘而不出现互补边，而谁完成第一条互补边，谁就输了。
+                        </p>
+                        <p>
+                            证明如下。把标号依次写在一个圆环上：+1、+2、−1、−2，然后回到 +1。在圆环上，相反的标号正好相对。
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 380 380" width="176" aria-hidden="true" focusable="false">
+                            <line class="axis" x1="190" y1="50" x2="190" y2="330"/>
+                            <line class="axis" x1="50" y1="190" x2="330" y2="190"/>
+                            <circle class="ring" cx="190" cy="190" r="140"/>
+                            <g class="mark is-plus" transform="translate(190 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-plus" transform="translate(330 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                            <g class="mark is-minus" transform="translate(190 330)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <g class="mark is-minus" transform="translate(50 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                        </svg>
+                        <p>
+                            如果边界上有一条边是互补边，证明就完成了。否则，沿边界走一圈：从一个顶点到下一个顶点，标号要么不变，要么在圆环上移动一步。走完一半路程时，标号变成了相反的标号，所以它在圆环上转了奇数个半圈。后一半路程重复同样的步子，因为那里的标号都是相反的标号。因此，整个路程在圆环上转了奇数个整圈，并且在
+                            +1 与 −2 之间经过了奇数次。换句话说，两端标号为 +1 和 −2 的边界边有奇数条。
+                        </p>
+                        <p>
+                            现在，在每个三角形中数出两端标号为 +1 和 −2
+                            的边，然后相加。圆盘内部的边被数了两次，因为它属于两个三角形；边界上的边只数了一次。所以总和是奇数，必有某个三角形含有奇数条这样的边。一个三角形不可能有三条这样的边，所以恰好有一条。于是它的第三个标号既不是
+                            +1 也不是 −2，否则就会有第二条这样的边。它是 −1 或 +2，因此与旁边的某个标号相反。
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 710 330" width="330" aria-hidden="true" focusable="false">
+                            <line class="edge is-cursed" x1="165" y1="50" x2="280" y2="280"/>
+                            <line class="edge" x1="50" y1="280" x2="280" y2="280"/>
+                            <line class="edge is-counted" x1="165" y1="50" x2="50" y2="280"/>
+                            <g class="mark is-plus" transform="translate(165 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(50 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-minus" transform="translate(280 280)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <line class="edge" x1="545" y1="50" x2="660" y2="280"/>
+                            <line class="edge is-cursed" x1="430" y1="280" x2="660" y2="280"/>
+                            <line class="edge is-counted" x1="545" y1="50" x2="430" y2="280"/>
+                            <g class="mark is-plus" transform="translate(545 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(430 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-plus" transform="translate(660 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                        </svg>
+                        <p>
+                            斯佩纳引理保证彩虹三角形的个数是奇数。塔克引理保证的较少：至少有一条互补边，但互补边的条数可以是偶数。
+                        </p>
+
+                        <h3>这个引理有什么用</h3>
+                        <p>
+                            塔克引理是博苏克-乌拉姆定理的组合形式，正如斯佩纳引理是布劳威尔不动点定理的组合形式。博苏克-乌拉姆定理说：对于从球面到平面的任何连续映射，总有两个相对的点具有相同的像。例如，如果地球表面的气温和气压连续变化，那么总有两个相对的地点，气温相同，气压也相同。
+                        </p>
+
+                        <h3>策略说明</h3>
+                        <p>
+                            每个标号都会从相邻顶点那里拿走一些东西：在 +1 旁边，标号 −1
+                            会输。所有标号都这样被拿走的顶点是死点，谁不得不使用它，谁就输。因此，这个游戏争夺的是最后一步安全走法。边界顶点很容易成为死点。一旦对面的顶点有了标号，它就只剩一个标号，而只要有一个相邻顶点带着与之相反的标号就够了。
+                        </p>
+                        <p>
+                            战术型对手只要还有安全走法就绝不会输，并且尽可能少地给您留下安全走法。策略型对手最多计算一秒钟。在游戏后期，这足以看到终局，从那时起它的走法完美无缺。
+                        </p>
+                        <p>
+                            这个游戏在以下意义上是公平的：如果双方都走得完美无缺，在 1000 个随机生成的小棋盘中，先手在 507 个上获胜，后手在其余 493 个上获胜。这些数字来自对每个棋盘的精确计算。
+                        </p>
+
+                        <p>
+                            延伸阅读：<a href="https://en.wikipedia.org/wiki/Tucker%27s_lemma" hreflang="en" rel="noreferrer">维基百科上的塔克引理</a>（英文）与<a href="https://zh.wikipedia.org/wiki/%E5%8D%9A%E8%8B%8F%E5%85%8B-%E4%B9%8C%E6%8B%89%E5%A7%86%E5%AE%9A%E7%90%86" rel="noreferrer">维基百科上的博苏克-乌拉姆定理</a>。本游戏的姊妹篇是<a href="../sperners-curse/index.zh.html">斯佩纳的诅咒</a>。
+                        </p>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="游戏导航">
+                    <a href="../../?lang=zh">返回首页 &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">自由职业统计咨询：试验与观察性研究的设计和分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=zh#contact">联系</a></li>
+                <li><a href="../../terms/index.zh.html">条款与条件</a></li>
+                <li><a href="#top">返回顶部 &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=9fa26b6dfc"></script>
+    <script src="triangulation.js?v=6466bf43dd" defer></script>
+    <script src="engine.js?v=379014b637" defer></script>
+    <script src="solver.js?v=f85acfb75c" defer></script>
+    <script src="ai.js?v=a816ad15dd" defer></script>
+    <script src="ui.js?v=03ef0292fe" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=92bcc68d40"></script>
+</body>
+</html>

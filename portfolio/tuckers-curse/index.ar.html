@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>لعنة تاكر | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="العب لعنة تاكر، وهي لعبة تركيبية للاعبَين على قرص مقسّم إلى مثلثات. أعطِ الرؤوس الوسوم ⁦+1⁩ و⁦−1⁩ و⁦+2⁩ و⁦−2⁩، وتجنّب الضلع المتتام، واكتشف لماذا لا تسمح مبرهنة تاكر بالتعادل.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="لعنة تاكر | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="لعبة تركيبية للاعبَين بوسوم متعاكسة على قرص، لا مفر فيها من ضلع متتام.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. استشارات إحصائية بنظام العمل الحر: تصميم التجارب والدراسات الرصدية وتحليلها.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="لعنة تاكر | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="لعبة تركيبية للاعبَين بوسوم متعاكسة على قرص، لا مفر فيها من ضلع متتام.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. استشارات إحصائية بنظام العمل الحر: تصميم التجارب والدراسات الرصدية وتحليلها.">
+    <meta name="theme-color" content="#ffffff">
+
+    <script>
+        (() => {
+            'use strict';
+
+            const storageKey = 'homepage-theme';
+            const themes = ['light', 'dark', 'system'];
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            const linkedTheme = new URLSearchParams(window.location.search).get('theme');
+            let preference = themes.includes(linkedTheme) ? linkedTheme : 'system';
+
+            try {
+                const saved = window.localStorage.getItem(storageKey);
+                if (!themes.includes(linkedTheme) && themes.includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // Keep the default preference when browser storage is unavailable.
+            }
+
+            if (themes.includes(linkedTheme)) {
+                try {
+                    window.localStorage.setItem(storageKey, preference);
+                } catch {
+                    // The URL preference remains available for this page.
+                }
+                try {
+                    const cleanUrl = new URL(window.location.href);
+                    cleanUrl.searchParams.delete('theme');
+                    window.history.replaceState(window.history.state, '', cleanUrl.href);
+                } catch {
+                    // Keep the applied theme if the browser forbids URL cleanup.
+                }
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+                document.documentElement.dataset.theme = theme;
+                themeColor?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff');
+            }
+
+            applyTheme();
+            if (typeof systemTheme.addEventListener === 'function') {
+                systemTheme.addEventListener('change', applyTheme);
+            } else {
+                systemTheme.addListener(applyTheme);
+            }
+
+            document.addEventListener('click', (event) => {
+                if (!(event.target instanceof Element)) {
+                    return;
+                }
+
+                const link = event.target.closest('a[href]');
+                if (!link || link.hasAttribute('download')) {
+                    return;
+                }
+
+                const destination = new URL(link.href, window.location.href);
+                const homeUrl = new URL('../../', window.location.href);
+                if (destination.origin !== homeUrl.origin || destination.pathname !== homeUrl.pathname) {
+                    return;
+                }
+
+                destination.searchParams.set('theme', preference);
+                link.href = destination.href;
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                const select = document.getElementById('theme-select');
+                if (!picker || !select) {
+                    return;
+                }
+                select.value = preference;
+                picker.classList.remove('is-pending');
+
+                select.addEventListener('change', () => {
+                    if (!themes.includes(select.value)) {
+                        return;
+                    }
+                    preference = select.value;
+                    applyTheme();
+                    try {
+                        window.localStorage.setItem(storageKey, preference);
+                    } catch {
+                        // Keep the selected theme for the current page.
+                    }
+                });
+            }, { once: true });
+        })();
+    </script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=10a0077c79">
+    <link rel="stylesheet" href="game.css?v=125373621f">
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../?lang=ar" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="التنقل الرئيسي">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../?lang=ar#services">الخدمات</a></li>
+                        <li><a href="../../?lang=ar#experience">الخبرة</a></li>
+                        <li><a href="../../?lang=ar#portfolio" aria-current="true">البرمجيات</a></li>
+                        <li><a href="../../?lang=ar#blog">المدونة</a></li>
+                        <li><a href="../../?lang=ar#publications">المنشورات</a></li>
+                        <li><a href="../../?lang=ar#contact">التواصل</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="إعدادات الموقع">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">السمة</label>
+                        <select id="theme-select">
+                            <option value="light">فاتح</option>
+                            <option value="dark">داكن</option>
+                            <option value="system" selected>النظام</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">اللغة</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="مسار التنقل">
+                    <a href="../../?lang=ar">&rarr; الرجوع إلى الصفحة الرئيسية</a>
+                </nav>
+
+                <noscript>
+                    <p class="text">
+                        تحتاج لعنة تاكر إلى JavaScript لرسم اللوحة وتشغيل اللعبة. يرجى تفعيل JavaScript، أو العودة إلى
+                        <a href="../../?lang=ar">الصفحة الرئيسية</a>.
+                    </p>
+                </noscript>
+
+                <header class="article-header">
+                    <h1>لعنة تاكر</h1>
+                    <p class="article-meta">لعبة تركيبية للاعبَين</p>
+                    <p class="lead">
+                        أعطِ رؤوس قرصٍ الوسوم <bdi dir="ltr">+1</bdi> و<bdi dir="ltr">−1</bdi>
+                        و<bdi dir="ltr">+2</bdi> و<bdi dir="ltr">−2</bdi>، ولا تدع مجموع وسمين متجاورين يساوي صفرًا
+                        أبدًا. وعلى الحد يجب أن يكون للرأسين المتقابلين وسمان متعاكسان. ولذلك لا يمكن أن تنتهي اللعبة،
+                        بحسب مبرهنة تاكر، إلا بطريقة واحدة: يتحمّل أحدهم اللعنة.
+                    </p>
+                    <ul class="inline-list" role="list" aria-label="خصائص اللعبة">
+                        <li>إنسان ضد حاسوب</li>
+                        <li>شخصان على شاشة واحدة</li>
+                        <li>لا تعادل</li>
+                    </ul>
+                </header>
+
+                <div class="game-layout">
+                    <section class="game-board-panel" aria-labelledby="board-heading">
+                        <h2 id="board-heading" class="visually-hidden">لوحة اللعب</h2>
+
+                        <div class="game-status-bar">
+                            <p class="turn-text" id="turn-text"></p>
+                            <dl class="game-stats">
+                                <div>
+                                    <dt>الحركات</dt>
+                                    <dd id="move-counter">0</dd>
+                                </div>
+                                <div>
+                                    <dt>بلا وسم</dt>
+                                    <dd id="remaining-counter">0</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <div class="board-frame">
+                            <div class="board-wrap" id="board-wrap">
+                                <svg id="game-board" class="game-board" viewBox="0 0 1000 1000" role="group"
+                                    aria-labelledby="board-heading" aria-describedby="board-help" focusable="false"></svg>
+                                <div class="label-picker" id="label-picker" role="dialog" aria-describedby="picker-note" hidden>
+                                    <div class="picker-head">
+                                        <p class="picker-title" id="picker-title"></p>
+                                        <button type="button" class="picker-cancel" id="picker-cancel">إلغاء</button>
+                                    </div>
+                                    <div class="picker-options" id="picker-options"></div>
+                                    <p class="picker-note" id="picker-note"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-banner" id="result-banner" hidden>
+                            <div class="result-words">
+                                <p class="result-title" id="result-title"></p>
+                                <p id="result-text"></p>
+                            </div>
+                            <button type="button" class="button-plain" id="result-again">لعبة جديدة</button>
+                        </div>
+
+                        <ul class="board-legend" role="list" aria-label="أضلاع تؤدي إلى الخسارة">
+                            <li><span data-edge="1"></span> <span><bdi dir="ltr">+1</bdi> بجوار <bdi dir="ltr">−1</bdi> يعني الخسارة</span></li>
+                            <li><span data-edge="2"></span> <span><bdi dir="ltr">+2</bdi> بجوار <bdi dir="ltr">−2</bdi> يعني الخسارة</span></li>
+                        </ul>
+                        <p class="board-help" id="board-help">
+                            اختر رأسًا بلا وسم، ثم أحد الوسوم المسموحة له. على الشاشات التي تعمل باللمس يمكنك النقر
+                            قرب الرأس. وفي لوحة المفاتيح ينتقل مفتاح Tab بين الرؤوس التي بلا وسم، وتتبع مفاتيح الأسهم
+                            الأضلاع، ويعرض مفتاح Enter الوسوم التي يمكنك اختيارها. ويمكنك هناك أيضًا كتابة الوسم، مثل
+                            1 أو <bdi dir="ltr">-2</bdi>.
+                        </p>
+                        <div class="visually-hidden" id="game-announcer" role="status"></div>
+                    </section>
+
+                    <aside class="game-controls-panel" aria-labelledby="controls-heading">
+                        <h2 id="controls-heading" class="controls-heading">إعداد المباراة</h2>
+
+                        <div class="setup-form">
+                            <label class="control-field">
+                                <span>الوضع</span>
+                                <select id="mode-select">
+                                    <option value="computer" selected>إنسان ضد حاسوب</option>
+                                    <option value="two">إنسان ضد إنسان</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>خصم حاسوبي</span>
+                                <select id="difficulty-select">
+                                    <option value="random">مبتدئ — حركات عشوائية</option>
+                                    <option value="tactical" selected>تكتيكي — حركة واحدة إلى الأمام</option>
+                                    <option value="strategic">استراتيجي — يحسب النهاية</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>حجم اللوحة</span>
+                                <select id="size-select">
+                                    <option value="small">صغيرة — 13 رأسًا</option>
+                                    <option value="medium" selected>متوسطة — 22 رأسًا</option>
+                                    <option value="large">كبيرة — 36 رأسًا</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>ترتيب الدور</span>
+                                <select id="order-select">
+                                    <option value="first" selected>تبدأ أنت</option>
+                                    <option value="second">يبدأ الحاسوب</option>
+                                    <option value="random">عشوائي</option>
+                                </select>
+                            </label>
+
+                            <p class="control-note" id="setup-note"></p>
+
+                            <div class="button-row">
+                                <button type="button" class="button-plain button-strong" id="new-game">لعبة جديدة</button>
+                                <button type="button" class="button-plain" id="same-board">اللوحة نفسها مرة أخرى</button>
+                                <button type="button" class="button-plain" id="undo-button">تراجع عن الحركة</button>
+                            </div>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">مساعدة</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-losing">
+                                <span>إظهار الوسوم التي تؤدي إلى خسارة فورية، وشطب الرؤوس التي ليس لها وسم آمن</span>
+                            </label>
+                        </div>
+
+                        <div class="control-section">
+                            <h3 class="control-subheading">كيفية قراءة اللوحة</h3>
+                            <p>
+                                الدائرة تعني 1 والمربع يعني 2. والشكل الممتلئ يعني زائد، والشكل الفارغ يعني ناقص.
+                            </p>
+                            <p>
+                                يبيّن الشكل المتقطّع الوسم الوحيد المتبقي لرأس حدّي، لأن للرأس المقابل وسمًا. أشر إلى
+                                رأس حدّي، أو اختره، لترى أي رأس يقابله.
+                            </p>
+                            <p id="board-info"></p>
+                        </div>
+                    </aside>
+                </div>
+
+                <details id="rules" class="content-section">
+                    <summary class="section-toggle">
+                        <h2 class="section-title">القواعد ومبرهنة تاكر</h2>
+                        <span class="section-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="section-content prose">
+                        <h3>اللوحة</h3>
+                        <p>
+                            اللوحة قرص مقسّم عشوائيًا إلى مثلثات. ويشترك أي مثلثين في ضلع كامل، أو في رأس واحد، أو لا
+                            يشتركان في شيء. والحدّ متناظر حول المركز، ولذلك فلكل رأس حدّي رأس مقابل، يقع تمامًا في
+                            الجهة الأخرى من القرص. أما الداخل فلا يلزم أن يكون متناظرًا.
+                        </p>
+
+                        <h3>الوسوم</h3>
+                        <ul>
+                            <li>يجوز لرأس داخل القرص أن يأخذ أيًّا من الوسوم <bdi dir="ltr">+1</bdi>
+                                و<bdi dir="ltr">−1</bdi> و<bdi dir="ltr">+2</bdi> و<bdi dir="ltr">−2</bdi>.</li>
+                            <li>وكذلك الرأس الحدّي، إلى أن يصبح للرأس المقابل وسم. وبعد ذلك لا يُسمح إلا بالوسم
+                                المعاكس: إذا كان لأحدهما <bdi dir="ltr">+2</bdi>، فلا يجوز للآخر إلا
+                                <bdi dir="ltr">−2</bdi>.</li>
+                            <li>لا يتغيّر أي وسم أبدًا.</li>
+                        </ul>
+
+                        <h3>الأدوار والخسارة</h3>
+                        <p>
+                            يتناوب اللاعبان الأدوار. في دورك اختر رأسًا واحدًا بلا وسم وأعطِه وسمًا. يكون الضلع
+                            <strong>متتامًا</strong> إذا كان مجموع الوسمين عند طرفيه صفرًا: <bdi dir="ltr">+1</bdi>
+                            و<bdi dir="ltr">−1</bdi>، أو <bdi dir="ltr">+2</bdi> و<bdi dir="ltr">−2</bdi>. إذا أكملت
+                            حركتك ضلعًا متتامًا، تخسر فورًا، وتُظهر اللوحة هذا الضلع بالأحمر.
+                        </p>
+
+                        <h3>لماذا يستحيل التعادل</h3>
+                        <p>
+                            تنص <strong>مبرهنة تاكر</strong>، التي تحمل اسم ألبرت تاكر، على ما يلي: إذا كان لكل رأس في
+                            قرص كهذا أحد الوسوم الأربعة، وكان لكل رأسين متقابلين على الحد وسمان متعاكسان، فهناك ضلع
+                            متتام. ولذلك لا يستطيع اللاعبان ملء اللوحة من دون ضلع كهذا، ومن يُكمل أول ضلع منها يخسر.
+                        </p>
+                        <p>
+                            وهذا برهان. اكتب الوسوم حول حلقة: <bdi dir="ltr">+1</bdi> ثم <bdi dir="ltr">+2</bdi> ثم
+                            <bdi dir="ltr">−1</bdi> ثم <bdi dir="ltr">−2</bdi> ثم <bdi dir="ltr">+1</bdi> من جديد.
+                            وعلى الحلقة يقع كل وسم مقابل الوسم المعاكس له.
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 380 380" width="176" aria-hidden="true" focusable="false">
+                            <line class="axis" x1="190" y1="50" x2="190" y2="330"/>
+                            <line class="axis" x1="50" y1="190" x2="330" y2="190"/>
+                            <circle class="ring" cx="190" cy="190" r="140"/>
+                            <g class="mark is-plus" transform="translate(190 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-plus" transform="translate(330 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                            <g class="mark is-minus" transform="translate(190 330)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <g class="mark is-minus" transform="translate(50 190)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                        </svg>
+                        <p>
+                            إذا كان أحد أضلاع الحد متتامًا، فقد انتهى البرهان. وإلا فسِر مرة واحدة حول الحد: من رأس
+                            إلى الرأس التالي يبقى الوسم كما هو أو يتحرك خطوة واحدة على الحلقة. وبعد نصف المسار يكون قد
+                            أصبح الوسم المعاكس، أي إنه قطع عددًا فرديًا من أنصاف الدورات حول الحلقة. ويكرر النصف
+                            الثاني من المسار الخطوات نفسها، لأن كل الوسوم فيه هي الوسوم المعاكسة. إذن يقطع المسار كله
+                            عددًا فرديًا من الدورات الكاملة، ويمر بين <bdi dir="ltr">+1</bdi> و<bdi dir="ltr">−2</bdi>
+                            عددًا فرديًا من المرات. وبعبارة أخرى، فإن عدد أضلاع الحد التي وسماها
+                            <bdi dir="ltr">+1</bdi> و<bdi dir="ltr">−2</bdi> عدد فردي.
+                        </p>
+                        <p>
+                            والآن عُدّ في كل مثلث الأضلاع التي وسماها <bdi dir="ltr">+1</bdi>
+                            و<bdi dir="ltr">−2</bdi>، ثم اجمع. يُحسب الضلع الواقع داخل القرص مرتين، لأنه ينتمي إلى
+                            مثلثين، ويُحسب ضلع الحد مرة واحدة. فالمجموع فردي، وهناك مثلث فيه عدد فردي من هذه الأضلاع.
+                            ولا يمكن أن يكون في المثلث ثلاثة منها، إذن فيه ضلع واحد منها بالضبط. وعندئذ لا يكون وسمه
+                            الثالث <bdi dir="ltr">+1</bdi> ولا <bdi dir="ltr">−2</bdi>، وإلا لكان فيه ضلع ثانٍ منها.
+                            فهو <bdi dir="ltr">−1</bdi> أو <bdi dir="ltr">+2</bdi>، أي إنه معاكس لوسم مجاور له.
+                        </p>
+                        <svg class="proof-drawing" viewBox="0 0 710 330" width="330" aria-hidden="true" focusable="false">
+                            <line class="edge is-cursed" x1="165" y1="50" x2="280" y2="280"/>
+                            <line class="edge" x1="50" y1="280" x2="280" y2="280"/>
+                            <line class="edge is-counted" x1="165" y1="50" x2="50" y2="280"/>
+                            <g class="mark is-plus" transform="translate(165 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(50 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-minus" transform="translate(280 280)"><circle class="mark-shape" r="40"/><text class="mark-text">−1</text></g>
+                            <line class="edge" x1="545" y1="50" x2="660" y2="280"/>
+                            <line class="edge is-cursed" x1="430" y1="280" x2="660" y2="280"/>
+                            <line class="edge is-counted" x1="545" y1="50" x2="430" y2="280"/>
+                            <g class="mark is-plus" transform="translate(545 50)"><circle class="mark-shape" r="40"/><text class="mark-text">+1</text></g>
+                            <g class="mark is-minus" transform="translate(430 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">−2</text></g>
+                            <g class="mark is-plus" transform="translate(660 280)"><rect class="mark-shape" x="-35.5" y="-35.5" width="71" height="71"/><text class="mark-text">+2</text></g>
+                        </svg>
+                        <p>
+                            تضمن مبرهنة سبيرنر عددًا فرديًا من مثلثات قوس القزح. أما مبرهنة تاكر فتضمن أقل من ذلك:
+                            هناك ضلع متتام واحد على الأقل، لكن عدد هذه الأضلاع قد يكون زوجيًا.
+                        </p>
+
+                        <h3>ما فائدة المبرهنة</h3>
+                        <p>
+                            مبرهنة تاكر هي الصيغة التركيبية لمبرهنة بورسوك–أولام، كما أن مبرهنة سبيرنر هي الصيغة
+                            التركيبية لمبرهنة النقطة الثابتة لبراور. وتنص مبرهنة بورسوك–أولام على أنه لكل دالة متصلة
+                            من سطح كرة إلى مستوٍ توجد نقطتان متقابلتان لهما الصورة نفسها. فمثلًا، إذا كانت درجة
+                            الحرارة وضغط الهواء يتغيران باتصال على سطح الأرض، فهناك دائمًا مكانان متقابلان لهما درجة
+                            الحرارة نفسها وضغط الهواء نفسه.
+                        </p>
+
+                        <h3>ملاحظات استراتيجية</h3>
+                        <p>
+                            يأخذ كل وسم شيئًا من جيرانه: بجوار <bdi dir="ltr">+1</bdi> يخسر الوسم
+                            <bdi dir="ltr">−1</bdi>. والرأس الذي أُخذت منه كل الوسوم بهذه الطريقة رأس ميت، ومن يضطر
+                            إلى استخدامه يخسر. فاللعبة إذن صراع على آخر حركة آمنة. وتموت الرؤوس الحدّية بسهولة. فعندما
+                            يصبح للرأس المقابل وسم، لا يبقى لها إلا وسم واحد، ويكفي أن يكون لأحد الجيران الوسم المعاكس
+                            له.
+                        </p>
+                        <p>
+                            لا يخسر الخصم التكتيكي أبدًا ما دامت لديه حركة آمنة، ويترك لك أقل عدد ممكن من الحركات
+                            الآمنة. أما الخصم الاستراتيجي فيحسب مدة ثانية واحدة على الأكثر. وقرب نهاية اللعبة يكفي ذلك
+                            لرؤية النتيجة، ومن هناك يلعب بإتقان تام.
+                        </p>
+                        <p>
+                            اللعبة عادلة بهذا المعنى: إذا لعب الطرفان بإتقان تام، يفوز اللاعب الأول في 507 من أصل 1000
+                            لوحة صغيرة أُنشئت عشوائيًا، ويفوز اللاعب الثاني في اللوحات الأخرى وعددها 493. وقد جاءت هذه
+                            الأعداد من حساب دقيق لكل لوحة منها.
+                        </p>
+
+                        <p>
+                            للمزيد من القراءة:
+                            <a href="https://en.wikipedia.org/wiki/Tucker%27s_lemma" hreflang="en" rel="noreferrer">مبرهنة
+                            تاكر على ويكيبيديا</a>،
+                            و<a href="https://en.wikipedia.org/wiki/Borsuk%E2%80%93Ulam_theorem" hreflang="en" rel="noreferrer">مبرهنة
+                            بورسوك–أولام على ويكيبيديا</a> (كلتا المقالتين بالإنجليزية). واللعبة المرافقة لهذه اللعبة
+                            هي <a href="../sperners-curse/index.ar.html">لعنة سبيرنر</a>.
+                        </p>
+                    </div>
+                </details>
+
+                <nav class="article-footer-nav" aria-label="التنقل في اللعبة">
+                    <a href="../../?lang=ar">العودة إلى الصفحة الرئيسية &larr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>مستضاف على</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">استشارات إحصائية بنظام العمل الحر: تصميم التجارب والدراسات الرصدية وتحليلها.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../?lang=ar#contact">التواصل</a></li>
+                <li><a href="../../terms/index.ar.html">الشروط والأحكام</a></li>
+                <li><a href="#top">العودة إلى الأعلى &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="strings.js?v=9fa26b6dfc"></script>
+    <script src="triangulation.js?v=6466bf43dd" defer></script>
+    <script src="engine.js?v=379014b637" defer></script>
+    <script src="solver.js?v=f85acfb75c" defer></script>
+    <script src="ai.js?v=a816ad15dd" defer></script>
+    <script src="ui.js?v=03ef0292fe" defer></script>
+    <script src="../../assets/js/sections.js?v=a9d45a275b" defer></script>
+    <script src="../../assets/js/i18n.js?v=92bcc68d40"></script>
+</body>
+</html>
