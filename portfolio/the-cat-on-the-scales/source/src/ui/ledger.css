@@ -40,6 +40,13 @@
   .ledger-moves .chance { flex: none; inline-size: 4.25rem; }
   .ledger-moves .bar { flex: 1; }
 }
+/* With very large letters there is no room beside the names, so the values stand under them. */
+@container ledger (width < 16rem) {
+  .ledger-moves :is(tbody th, td) { padding-inline-start: 0; }
+  .ledger-moves :is(tbody th, td)::before { float: none; display: block; margin: 0; inline-size: auto; }
+  .ledger-moves td.odds { flex-wrap: wrap; }
+  .ledger-moves .odds::before { flex-basis: 100%; }
+}
 @container ledger (width < 40rem) {
   .ledger-moves :not(.odds) + .odds, .ledger-moves .odds + :not(.odds) { margin-block-start: 0.5rem; }
 }

@@ -32,6 +32,30 @@ describe('whatever the player does', () => {
     }), { numRuns: 5000 });
   });
 
+  test('offers only go up, and a lower one counts as the best one so far', async () => {
+    await fc.assert(fc.property(game, fc.integer({ min: 1, max: 4000 }), ([seed, moves], amount) => {
+      const all = states(seed, moves);
+      all.forEach((h, i) => {
+        expect(h.ask).toBeGreaterThanOrEqual(h.offered);
+        if (i > 0) expect(h.offered).toBeGreaterThanOrEqual(all[i - 1]!.offered);
+        if (amount < h.offered) expect(play(h, { verb: 'offer', amount }, usta)).toEqual(play(h, { verb: 'offer', amount: h.offered }, usta));
+      });
+    }), { numRuns: 2000 });
+  });
+
+  test('she drops a claim that was called, and comes back to one only after all four. It cannot be caught twice', async () => {
+    let again = 0;
+    await fc.assert(fc.property(fc.integer(), fc.array(fc.constantFrom<Move>({ verb: 'renegotiate' }, { verb: 'inspect' }), { minLength: 7, maxLength: 7 }), (seed, moves) => {
+      for (const h of states(seed, moves)) {
+        if (h.result || h.sips === 0 || !h.called.includes(h.claim)) continue;
+        expect(new Set(h.called).size).toBe(4);
+        expect(play(h, { verb: 'renegotiate' }, usta).events[0]).toEqual({ type: 'answer', how: 'wrong' });
+        again++;
+      }
+    }), { numRuns: 5000 });
+    expect(again).toBeGreaterThan(20);
+  });
+
   test('the cat never lies', async () => {
     await fc.assert(fc.property(game, ([seed, moves]) => {
       for (const h of states(seed, moves)) if (h.cat) expect(h.cat).toBe(h.secret.mood);

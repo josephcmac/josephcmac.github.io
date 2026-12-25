@@ -3,10 +3,10 @@ import { usta } from '../content/usta.ts';
 import { dice } from '../engine/dice.ts';
 import { begin, play, visible } from '../engine/haggle.ts';
 import { MOODS, type Move, type Piece, type Topic, type Visible } from '../engine/types.ts';
-import { bluffs, fits, noFaces, review, stretchedOdds, tally, wilson } from './ledger.ts';
+import { beadsFor, bluffs, fits, gaveAway, noFaces, review, stretchedOdds, tally, thumb, wilson } from './ledger.ts';
 
 const piece: Piece = { id: 'woven', list: 3500, room: [15, 35] };
-/** The haggle that PLAN.md follows move by move. */
+/** A whole haggle, move by move. `tools/example.ts` prints its ledger. */
 const moves: Move[] = [{ verb: 'offer', amount: 1900 }, { verb: 'inspect' }, { verb: 'renegotiate' }, { verb: 'inspect' }, { verb: 'refuse' }, { verb: 'inspect' }, { verb: 'refuse' }, { verb: 'offer', amount: 2530 }];
 
 test('the ledger of the haggle in the plan', () => {
@@ -58,6 +58,26 @@ test('the rule of thumb never throws a move away', () => {
     });
   }
   for (const times of Object.values(met)) expect(times).toBeGreaterThan(20);
+});
+
+test('a fair offer may always be repeated, and no other one is made before her floor is known roughly', () => {
+  const h = { ...visible(begin(piece, usta, 1690)), offered: 2900 }, stubborn = [0, 0, 1, 0] as const;
+  expect(thumb(h, stubborn, [2300, 2900])).toBe('offer');
+  expect(thumb(h, stubborn, [2300, 2910])).toBe('inspect');
+  expect(thumb(h, stubborn, [2710, 2910])).toBe('offer');
+});
+
+test('the beads fit the per cent beside them, for every floor and every price', () => {
+  for (let floor = 2280; floor <= 2980; floor += 10) for (let price = floor; price <= 3500; price += 10) {
+    const won = (3500 - price) / (3500 - floor), shown = Math.round(100 * won);
+    expect(beadsFor(won)).toBe(1 + [20, 40, 60, 80].filter((limit) => shown >= limit).length);
+  }
+  expect([0, 0.194, 0.2, 0.4, 0.6, 0.794, 0.8, 1].map(beadsFor)).toEqual([1, 1, 2, 3, 4, 4, 5, 5]);
+});
+
+test('her price gave her floor away only if little of the range is left', () => {
+  const ledger = review(piece, usta, 1690, moves), { lines } = ledger, upTo = (n: number) => gaveAway({ lines: lines.slice(0, n) });
+  expect([gaveAway(ledger), upTo(3), upTo(4)]).toEqual([true, false, true]);
 });
 
 test('counting her faces', () => {

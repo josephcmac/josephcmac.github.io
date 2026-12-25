@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { fill, plural } from '../app/i18n.ts';
-import { bluffs, fits, wilson, type Faces, type Ledger, type Line } from '../app/ledger.ts';
+import { bluffs, fits, gaveAway, wilson, type Faces, type Ledger, type Line } from '../app/ledger.ts';
 import { MOODS } from '../engine/types.ts';
 import { coins, locale, percent, t } from './words.ts';
 import './ledger.css';
@@ -131,7 +131,7 @@ function Matrix({ faces }: { faces: Faces }) {
  * Shown after a haggle, never during one: what she hid, beside what a perfect reader would have made of the same faces,
  * cats and prices. Everything is a table first, so a screen reader gets the same numbers as the eye.
  */
-export function LedgerView({ ledger, faces, name, first }: { ledger: Ledger; faces: Faces; name: string; first: boolean }) {
+export function LedgerView({ ledger, faces, name, first, lucky }: { ledger: Ledger; faces: Faces; name: string; first: boolean; lucky: boolean }) {
   const { lines, end, floor, won } = ledger;
   const moves = lines.filter((l) => l.sips > 0);
   const figures = [
@@ -149,12 +149,12 @@ export function LedgerView({ ledger, faces, name, first }: { ledger: Ledger; fac
       </div>
       <div className="ledger-part">
         <h3 id="ledger-moves" className="subsection-title">{w.moves}</h3>
-        <p className="text">{w.movesNote}</p>
+        <p className="text">{w.movesNote}{lucky && ` ${w.movesLucky}`}</p>
         <Moves lines={lines} />
         <p className="ledger-rule"><strong>{w.likeliest}</strong> <span>{w.ruleNote}</span></p>
       </div>
       <div className="ledger-part">
-        <h3 className="subsection-title">{lines.at(-1)!.ask < lines[0]!.ask ? w.funnel : w.funnelStill}</h3>
+        <h3 className="subsection-title">{gaveAway(ledger) ? w.funnel : w.funnelStill}</h3>
         <p className="text">{w.funnelNote}</p>
         <Chart ledger={ledger} />
       </div>

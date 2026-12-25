@@ -45,6 +45,7 @@ export default {
     caught: 'Caught!',
     wrong: 'Nothing to catch',
     admired: 'You looked through the loupe',
+    again: 'You have called this claim before',
   },
 
   /** She says the same words whether a claim is true or stretched. Only what the loupe finds is different. */
@@ -151,7 +152,7 @@ export default {
         'Go. I will dust the place where you almost bought something.',
         'I do not run after customers. I tried it once, and the bangles rattled.',
         'A fine exit. The last customer did it with a hat.',
-        'You walk very well. It has no effect on gold.',
+        'You walk very well. The gold did not look up.',
         'The street is full of doors. This one has the bracelet behind it.',
       ],
       offended: [
@@ -213,7 +214,7 @@ export default {
         'Good. Gold likes a question better than a number.',
         'Breathe on the glass, not on the gold. There, now you look like one of us.',
         'Take your time. The bracelet is not going anywhere, and neither am I.',
-        'My teacher looked at everything three times. He also drank three teas, so we never knew why.',
+        'My teacher looked at everything three times. He also drank three teas, so who knows why.',
         'You hold the loupe the right way round. That puts you in the better half.',
       ],
       businesslike: [
@@ -242,23 +243,46 @@ export default {
     'The glass is empty, so here it is: {price}. Yes or no, and no hard feelings.',
     '{price}, and I am already ashamed of myself. Take it before I think again.',
   ],
-  /** One for each number of beads. The game shows her floor after every haggle, so she may as well say it. */
+  /** For one bead, for two, and so on. The game shows her floor after every haggle, so she may as well say it. */
   deals: [
-    'Wear it in good health. I could have gone down to {floor}, but I am shy about such things.',
-    'Sold. My floor was {floor}, so I will sleep very well tonight.',
-    'We met in the middle, like good neighbours. My floor was {floor}, if you want something to think about.',
-    'You haggle like one of my cousins. My floor was {floor}, and you could already smell it.',
-    'Wear it in good health. My floor was {floor}, and I will deny it in front of the cat.',
+    [
+      'Wear it in good health. I could have gone down to {floor}, but I am shy about such things.',
+      'Sold! At this price I should carry it home for you. My floor was {floor}.',
+      'May it shine as brightly as my evening will. My floor was {floor}, by the way.',
+    ],
+    [
+      'Sold. My floor was {floor}, so I will sleep very well tonight.',
+      'It is yours. My floor was {floor}, and we did not even disturb it.',
+      'A good price, and a little better for me than for you. My floor was {floor}.',
+    ],
+    [
+      'We met in the middle, like good neighbours. My floor was {floor}, if you want something to think about.',
+      'Half for you, half for me, and the cat gets nothing. My floor was {floor}.',
+      'Fair is fair. You saw through about half of my stories, and my floor was {floor}.',
+    ],
+    [
+      'You haggle like one of my cousins. My floor was {floor}, and you could already smell it.',
+      'Not bad at all. My floor was {floor}, and I could hear you knocking on it.',
+      'Take it quickly, before I do the sum. My floor was {floor}, and you were close.',
+    ],
+    [
+      'Wear it in good health. My floor was {floor}, and I will deny it in front of the cat.',
+      'My floor was {floor}. One more sip of tea, and you would have owned the shop.',
+      'You read me like a price tag. My floor was {floor}, so please do not teach this to anybody.',
+      'Go, before the other goldsmiths hear of it. My floor was {floor}, and I am rather proud of you.',
+    ],
   ],
   fullPrice: 'The first price! My mother told me about such customers, and I never believed her. My floor was {floor}.',
   noDeal: {
     putAway: [
-      'Enough for today. The bracelet goes back into its box. Come again when I have forgotten this.',
+      'Enough for today. The bracelet goes back into its box. Come again when I have forgotten.',
       'The box is closed. I am not angry, I am only finished.',
+      'That was one push too many. The bracelet is asleep now, and I am next.',
     ],
     left: [
       'Go well. The tea was free, and the bracelet will be here when you miss it.',
       'No? Then it stays with me. Between us, I am a little relieved.',
+      'Then it goes back into the window. It likes the view, and it has seen people come back.',
     ],
   },
 
@@ -277,19 +301,24 @@ export default {
   task: 'You have seven sips of tea to bring her price down. Every move costs one sip.',
   sitDown: 'Sit down',
 
-  /** The tips of the first haggle. They know only what the player can see. */
+  /** The tips of the first haggle. They know only what the player can see. First how to read her, then what to do. */
   tips: {
     catFirst: 'The cat can’t bluff, so she really is {mood}.',
     catAgrees: 'The cat says the same, so it is true.',
     catDiffers: 'Her face is bluffing! The cat can’t bluff, so she is {mood}.',
     noCat: 'No cat, so go by her face. But take care: one time in four it bluffs.',
     noCatAgain: 'No cat, so go by her face.',
+    faceDoubtful: 'No cat, and this face does not fit what came before. She is probably {mood}.',
     warm: 'Get up to leave, and she will come down to keep you: Refuse.',
-    offended: 'Do not push her. She calms down when you ask to look at something: Inspect.',
-    stubborn: 'Only real money moves her now: Offer.',
-    unknown: 'She will give a lot if you catch a stretched claim. First check this one: Inspect.',
-    known: 'You know that this claim is stretched. Now is the time to say so: Renegotiate.',
+    offended: 'Push her now, and the haggle is over. She calms down when you ask to look at something: Inspect.',
+    careful: 'She may be offended, and then a push would end the haggle. Play it safe: Inspect.',
+    stubborn: 'Real money moves her now: Offer.',
+    howMuch: 'You do not know yet how much money would move her. Put her in a better mood first: Inspect.',
+    higher: 'Your last offer was under her floor, so go higher: Offer.',
+    polite: 'A push could end the haggle now, but a polite offer is safe: Offer.',
     nothingToCatch: 'There is nothing to catch in this claim, so talk about money: Offer.',
+    unknown: 'Two of her four claims are stretched, and she gives a lot when you catch one: Renegotiate.',
+    known: 'You know that this claim is stretched. Now is the time to say so: Renegotiate.',
     last: 'The tea is finished, and this is her last price. Take it, or leave without the bracelet.',
   },
   moodWords: { warm: 'warm', businesslike: 'businesslike', stubborn: 'stubborn', offended: 'offended' },
@@ -320,10 +349,12 @@ export default {
     start: '{piece}. Her first price is {price} akçe.',
     stays: 'Her price stays at {price} akçe.',
     falls: 'Her price falls to {price} akçe.',
+    says: '{name}: {line}',
     shout: '{shout} {meaning}',
     claim: 'Her claim: {claim} {mark}.',
     paid: 'You paid {price} akçe. Her floor was {floor} akçe, so you won {share} of the room, and {beads}.',
     noDeal: 'There is no deal. Her floor was {floor} akçe.',
+    tip: 'Tip: {tip}',
     ledger: 'The ledger is open below. It shows what she hid, and what a perfect reader would have known.',
   },
 
@@ -333,23 +364,24 @@ export default {
     suited: 'Moves by the rule of thumb', countOf: '{k} of {n}',
     moves: 'Move by move',
     movesNote: 'The chance of each mood just before you pressed, by Bayes’ rule from all that you had seen. Her true mood has a square and the red bar. Where that bar is short, even a perfect reader would have been surprised.',
-    ruleNote: 'Go by her likeliest mood: refuse when she is warm, renegotiate when she is businesslike, offer when she is stubborn, and inspect when she is offended. Three things change that, in this order. While there is more than one chance in twenty that she is offended, inspect instead of refusing, or of renegotiating about a claim that may be true. Until you know roughly where her floor is, inspect instead of offering. When her claim has nothing left to catch, offer instead of renegotiating or inspecting, and with the last sip offer instead of inspecting. It is a good rule, not the best play.',
+    movesLucky: 'Nobody had bought anything yet that day, so she was certain to be warm at the start.',
+    ruleNote: 'Go by her likeliest mood: refuse when she is warm, renegotiate when she is businesslike, offer when she is stubborn, and inspect when she is offended. Three things change that, in this order. While there is more than one chance in twenty that she is offended, inspect instead of refusing, or of renegotiating about a claim that may be true. Until you know roughly where her floor is, or have made a fair offer, inspect instead of offering. When her claim has nothing left to catch, offer instead of renegotiating or inspecting, and with the last sip offer instead of inspecting. It is a good rule, not the best play.',
     sipsLeft: 'Sips left', herFace: 'Her face', theCat: 'The cat', youPressed: 'You pressed', likeliest: 'Rule of thumb',
     chances: 'Chance of each mood', under: '<{chance}', over: '>{chance}',
     floorRange: 'Her floor, 90%\u00a0range', range: '{low} to {high}', none: '–',
     bluff: '(bluff)', differs: '(differs)', insult: '(an insult)', atMost: ', at most {amount}', trueMood: '(her true mood)',
-    /** The second title is for a haggle in which her price never moved. */
+    /** The second title is for a haggle in which much of the range was left. */
     funnel: 'Her price gave her floor away', funnelStill: 'Her price and her floor',
-    funnelNote: 'The band held her floor with a chance of at least 90%. Her price narrows it: each drop is a share of what is left above both her floor and your best offer, and the share depends only on her mood and on how your move lands. Her answer to an offer narrows it too, because it tells on which side of the offer her floor lies.',
+    funnelNote: 'The band held her floor with a chance of at least 90%. Her price narrows it: each drop is a share of what is left above both her floor and your best offer, and the share depends only on her mood and on how your move lands. Her answer to an offer narrows it too, because it tells on which side of the offer her floor lies. But after an offer above her floor, later drops say nothing more about it.',
     funnelAlt: '{price} At first the 90% range of her floor was {before}, and at the end {after}. Her floor was {floor}. The figures and the table above have every number.',
     fell: 'Her price fell from {from} to {to} akçe.', stayed: 'Her price stayed at {from} akçe.',
     slotTip: '{left}. Her price: {price}. Her floor, 90% range: {range}',
     sipsAxis: 'Sips of tea left',
     faces: 'Her face against her mood',
-    facesNote: 'Every moment you have seen her, in all your haggles after the first. The diagonal is an honest face.',
+    facesNote: 'Every moment you have seen her, in all the haggles without tips that you finished. The diagonal is an honest face.',
     faceShowed: 'Her face showed', sheWas: 'She was',
     verdict: 'Her bluff rate so far is {share}: {bluffed} of {seen}.',
     verdictRange: 'Any true rate from {low} to {high} fits this count (Wilson’s 95% confidence interval).',
-    firstNote: 'Your first haggle was chosen to show you all four moods, so it does not count here. The next one will.',
+    firstNote: 'This haggle was chosen to show you all four moods, so it does not count here. The haggles without tips do.',
   },
 };

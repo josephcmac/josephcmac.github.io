@@ -7,7 +7,7 @@ import { dice } from '../src/engine/dice.ts';
 import { begin, play, roomWon, visible } from '../src/engine/haggle.ts';
 import type { GameEvent, Move, Persona } from '../src/engine/types.ts';
 
-/** Only Usta is in the game so far. The other three have the settings of the plan: they bluff more or less often, and so does the cat visit. */
+/** Only Usta is in the game so far. The other three bluff more or less often, and the cat visits them more or less often. */
 export const HAGGLERS: readonly Persona[] = [
   { ...usta, id: 'cirak', bluff: 0, catVisits: 70 }, usta,
   { ...usta, id: 'komsu', bluff: 45, catVisits: 40 }, { ...usta, id: 'buyukhanim', bluff: 75, catVisits: 30 },

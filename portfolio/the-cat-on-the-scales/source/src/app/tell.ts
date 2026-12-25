@@ -33,7 +33,15 @@ export function teller(t: Messages, locale: string, pick = picker()) {
   const mark = (h: Visible, topic: Topic) => (h.called.includes(topic) ? 'called' : h.notes[topic] ?? 'open');
   const look = (h: Visible): string => `${t.faces[h.face]} ${t.cat[h.cat ?? 'away']}`;
   const sips = (h: Visible): string => plural(t.sipsLeft, h.sips, locale);
+  const says = (line: string): string => fill(t.heard.says, { name: t.hagglers.usta, line });
   const shout = (line: ShoutLine): string => fill(t.heard.shout, { shout: TURKISH.shouts[line], meaning: t.shouts[line] });
+  /** How a move landed, and what it showed about her claim. */
+  const landed = (events: readonly GameEvent[]) => {
+    const how = find(events, 'answer')?.how, learnt = find(events, 'learnt');
+    // A stretched claim can be caught only once. When all four have been called, she may come back to one of them.
+    const again = how === 'wrong' && learnt?.truth === 'stretched';
+    return { how, label: how ? stopped(t.landings[again ? 'again' : how]) : '', finding: learnt && !again ? t.findings[learnt.topic][learnt.truth] : '' };
+  };
   /** Everything that a customer sees before the next move. At her last price there is nothing left to say about a claim. */
   const now = (h: Visible): string =>
     [look(h), h.sips > 0 && fill(t.heard.claim, { claim: quote(t.claims[h.claim]), mark: t.marks[mark(h, h.claim)] }), `${sips(h)}.`].filter(Boolean).join(' ');
@@ -41,36 +49,34 @@ export function teller(t: Messages, locale: string, pick = picker()) {
   return {
     coins, look, mark, sips,
     greeting: (firstOfTheDay: boolean): string => quote(firstOfTheDay ? t.greeting.firstOfTheDay : t.greeting.later),
-    opening(h: Visible): Told {
-      const line = quote(pick(t.firstWords), { price: coins(h.ask) });
-      return { label: '', finding: '', line, heard: [fill(t.heard.start, { piece: t.pieces.woven, price: coins(h.ask) }), line, now(h)].join(' ') };
+    /** Her first words. A new player is told once more what to do, because the door may have been out of sight. */
+    opening(h: Visible, first: boolean): Told {
+      const line = quote(pick(t.firstWords), { price: coins(h.ask) }), finding = first ? t.task : '';
+      return { label: '', finding, line, heard: [finding, fill(t.heard.start, { piece: t.pieces.woven, price: coins(h.ask) }), says(line), now(h)].filter(Boolean).join(' ') };
     },
     turn(move: Move, events: readonly GameEvent[], after: Visible): Told {
-      const how = find(events, 'answer')!.how, learnt = find(events, 'learnt'), fell = find(events, 'ask');
-      const label = t.landings[how], finding = learnt ? t.findings[learnt.topic][learnt.truth] : '';
+      const { how, label, finding } = landed(events), fell = find(events, 'ask');
       const line = after.sips === 0
         ? quote(pick(t.lastPrice), { price: coins(after.ask) })
-        : reply(how, after.face, move.verb === 'offer' ? after.offered : 0);
+        : reply(how!, after.face, move.verb === 'offer' ? after.offered : 0);
       const shouts = events.filter((e) => e.type === 'shout').map((e) => shout(e.line));
       const price = fill(fell ? t.heard.falls : t.heard.stays, { price: coins(after.ask) });
-      return { label: how === 'admired' ? '' : stopped(label), finding, line, heard: [stopped(label), finding, ...shouts, line, price, now(after)].filter(Boolean).join(' ') };
+      return { label: how === 'admired' ? '' : label, finding, line, heard: [label, finding, ...shouts, says(line), price, now(after)].filter(Boolean).join(' ') };
     },
     /** The last words, when the bracelet is yours or stays with her. Only now is her floor told. */
     ending(before: Visible, events: readonly GameEvent[], ledger: Ledger): Told {
       const { end, floor, won } = ledger, deal = end.result?.kind === 'deal' ? end.result : null;
-      const learnt = find(events, 'learnt'), finding = learnt ? t.findings[learnt.topic][learnt.truth] : '';
-      const how = find(events, 'answer')?.how, label = !deal && how ? stopped(t.landings[how]) : '';
+      const { label: how, finding } = landed(events), label = deal ? '' : how;
       const line = !deal
         ? quote(pick(before.sips === 0 ? t.noDeal.left : t.noDeal.putAway))
-        : quote(before.sips === SIPS && deal.price === end.list ? t.fullPrice : t.deals[beadsFor(won) - 1]!, { floor: coins(floor) });
+        : quote(before.sips === SIPS && deal.price === end.list ? t.fullPrice : pick(t.deals[beadsFor(won) - 1]!), { floor: coins(floor) });
       const shouts = events.filter((e) => e.type === 'shout').map((e) => shout(e.line));
       const sum = deal
         ? fill(t.heard.paid, { price: coins(deal.price), floor: coins(floor), share: fill(t.percent, { n: Math.round(100 * won) }), beads: fill(t.beads, { n: beadsFor(won) }) })
         : fill(t.heard.noDeal, { floor: coins(floor) });
-      return { label, finding, line, heard: [label, finding, ...shouts, line, sum, t.heard.ledger].filter(Boolean).join(' ') };
+      return { label, finding, line, heard: [label, finding, ...shouts, says(line), sum, t.heard.ledger].filter(Boolean).join(' ') };
     },
-    tip: ({ read, act }: Tip, h: Visible): string =>
-      [read && fill(t.tips[read], { mood: t.moodWords[h.cat ?? h.face] }), t.tips[act]].filter(Boolean).join(' '),
+    tip: ({ read, act, mood }: Tip): string => [read && fill(t.tips[read], { mood: t.moodWords[mood] }), t.tips[act]].filter(Boolean).join(' '),
   };
 }
 export type Teller = ReturnType<typeof teller>;

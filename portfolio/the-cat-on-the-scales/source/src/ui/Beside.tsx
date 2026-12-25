@@ -1,12 +1,13 @@
 import { fill } from '../app/i18n.ts';
 import { SUITS } from '../app/ledger.ts';
+import type { Step } from '../app/tips.ts';
 import { MOODS, type Move, type Visible } from '../engine/types.ts';
 import { coins, t } from './words.ts';
 
 const w = t.beside;
 
-/** What you saw, what you pressed, and her price after it. */
-export interface Note { before: Visible; move: Move; after: Visible }
+/** What you saw, what you pressed, how it landed, and her price after it. */
+export interface Note extends Step { move: Move; after: Visible }
 
 /** Beside the stage, in the style of the site: how to read her, and your own notes until the ledger has them. It never says
  *  how likely anything is. */

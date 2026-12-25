@@ -2,11 +2,11 @@ import * as fc from 'fast-check';
 import { expect, test } from 'vitest';
 import { usta } from '../content/usta.ts';
 import { woven } from '../content/woven.ts';
-import type { Move, Visible } from '../engine/types.ts';
+import type { Move } from '../engine/types.ts';
 import { messages } from './i18n.ts';
 import { openSession } from './session.ts';
 import { picker, teller } from './tell.ts';
-import { tip } from './tips.ts';
+import { tip, type Step } from './tips.ts';
 
 const strings = (value: unknown): string[] => (typeof value === 'string' ? [value] : Object.values(value as object).flatMap(strings));
 const move: fc.Arbitrary<Move> = fc.oneof(
@@ -17,22 +17,38 @@ const move: fc.Arbitrary<Move> = fc.oneof(
 test.each(Object.entries(messages))('%s: a haggle never says a word with a gap in it', async (locale, t) => {
   const say = teller(t, locale);
   await fc.assert(fc.property(fc.integer({ min: 0, max: 2 ** 32 - 1 }), fc.boolean(), fc.array(move, { minLength: 8, maxLength: 8 }), (seed, lucky, moves) => {
-    const session = openSession(woven, usta, seed, lucky), before: Visible[] = [];
-    const said = [say.greeting(lucky), ...Object.values(say.opening(session.view()))];
+    const session = openSession(woven, usta, seed, lucky), past: Step[] = [];
+    const said = [say.greeting(lucky), ...Object.values(say.opening(session.view(), lucky))];
     for (const m of moves) {
       const h = session.view();
       if (h.result) break;
       const events = session.press(m), ledger = session.ledger();
       if (!events.length) continue;
-      said.push(say.look(h), say.sips(h), say.tip(tip(h, before), h));
-      before.push(h);
+      said.push(say.look(h), say.sips(h));
+      // The tips are for the first haggle, which always starts warm.
+      if (lucky) said.push(say.tip(tip(h, past)));
+      past.push({ before: h, how: events.find((e) => e.type === 'answer')?.how ?? null });
       const told = ledger ? say.ending(h, events, ledger) : say.turn(m, events, session.view());
       said.push(...Object.values(told));
       expect(told.line).not.toBe('');
-      expect(told.heard).toContain(told.line);
+      expect(told.heard).toContain(`${t.hagglers.usta}: ${told.line}`);
     }
     for (const text of said) expect(text).not.toMatch(/[{}]|undefined|NaN|null|\s\s/);
   }), { numRuns: 500 });
+});
+
+test.each(Object.entries(messages))('%s: no text is missing', (_, t) => {
+  for (const text of strings(t)) expect(text.trim()).toBe(text);
+  expect(strings(t)).not.toContain('');
+});
+
+test('a stretched claim that was called before is not found stretched again, and never called true', () => {
+  const say = teller(messages.en, 'en-GB', (all) => all[0]!), { called: _, ...h } = openSession(woven, usta, 1, true).view();
+  const told = (how: 'caught' | 'wrong', truth: 'stretched' | 'true') => say.turn({ verb: 'renegotiate' }, [{ type: 'answer', how }, { type: 'learnt', topic: 'age', truth }], { ...h, called: ['age'] });
+  expect([told('caught', 'stretched').finding, told('wrong', 'true').finding]).toEqual([messages.en.findings.age.stretched, messages.en.findings.age.true]);
+  const again = told('wrong', 'stretched');
+  expect([again.label, again.finding]).toEqual([`${messages.en.landings.again}.`, '']);
+  expect(again.heard).not.toContain(messages.en.findings.age.stretched);
 });
 
 test.each(Object.entries(messages))('%s: every line of hers is short, and none comes twice', (_, t) => {

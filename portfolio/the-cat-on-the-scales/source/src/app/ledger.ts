@@ -23,8 +23,8 @@ export function thumb(h: Visible, odds: Row, floor: Range): Move['verb'] {
   let verb: Move['verb'] = SUITS[likeliest(odds)];
   // Do not push her while she may well be offended.
   if (odds[3] > 0.05 && (verb === 'refuse' || (verb === 'renegotiate' && claim < 1))) verb = 'inspect';
-  // Do not offer before her price has shown roughly where her floor is.
-  if (verb === 'offer' && floor[1] - floor[0] > 0.06 * h.list) verb = 'inspect';
+  // Do not offer before her price has shown roughly where her floor is. An offer that was fair may always come again.
+  if (verb === 'offer' && h.offered < floor[1] && floor[1] - floor[0] > NARROW * h.list) verb = 'inspect';
   // Do not call or inspect a claim that cannot be stretched, and do not spend the last sip on looking.
   if (claim === 0 ? verb === 'renegotiate' || verb === 'inspect' : h.sips <= 1 && verb === 'inspect') verb = 'offer';
   return verb;
@@ -71,8 +71,14 @@ export function review(piece: Piece, who: Persona, seed: number, moves: readonly
   return { lines, end: h, floor: h.secret.floor, won: roomWon(h) };
 }
 
-/** The glass beads for a deal: one for the deal itself, and one more at 20, 40, 60 and 80% of the room. */
-export const beadsFor = (won: number): number => Math.min(5, 1 + Math.floor(5 * won + 1e-9));
+/** The glass beads for a deal: one for the deal itself, and one more at 20, 40, 60 and 80% of the room. The whole per cent
+ *  that the player sees is what counts, so 80% never stands beside four beads. */
+export const beadsFor = (won: number): number => Math.min(5, 1 + Math.floor(Math.round(100 * won) / 20));
+
+/** Her floor is known roughly when the range that holds it is not wider than this share of her first price. */
+const NARROW = 0.06;
+/** Whether her price gave her floor away in the end. */
+export const gaveAway = ({ lines }: Pick<Ledger, 'lines'>): boolean => { const [low, high] = lines.at(-1)!.floor; return high - low <= NARROW * lines[0]!.ask; };
 
 /** Her true mood (row) against her face (column), counted over every moment you have seen. */
 export type Faces = number[][];

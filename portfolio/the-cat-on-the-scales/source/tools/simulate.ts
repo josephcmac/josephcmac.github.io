@@ -1,6 +1,6 @@
 /**
  * Is the game balanced, and what is the cat worth? `npm run balance` lets practice players haggle, prints how they do, and
- * ends with an error if a limit of the plan is broken.
+ * ends with an error if a limit is broken.
  *
  * The numbers of games are fixed here, before anything is played. If a limit lies inside an interval, these games cannot
  * decide it, and that is an error too. To play on until the interval leaves the limit would make a wrong verdict more likely.
@@ -29,7 +29,7 @@ const PLAYERS: Record<string, { games: number; player: (who: Persona) => (seed: 
   'never sees the cat': { games: SLOW, player: (who) => (seed) => withoutCat(who, woven, dice(seed * 15485863)) },
   'watches the cat too': { games: SLOW, player: careful },
 };
-/** The limits of the plan: how much of the room a player may win in an ordinary game, in %. Reading her must pay, and no button may be enough on its own. */
+/** The limits: how much of the room a player may win in an ordinary game, in %. Reading her must pay, and no button may be enough on its own. */
 const LIMITS: Record<string, readonly ['at least' | 'less than' | 'at most', number]> = {
   'random buttons': ['less than', 40], 'only offers': ['at most', 55], 'only walks': ['at most', 55], 'only calls': ['at most', 55], 'watches the cat too': ['at least', 70],
 };

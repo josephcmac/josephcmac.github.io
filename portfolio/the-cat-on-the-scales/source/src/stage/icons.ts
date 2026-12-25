@@ -20,6 +20,13 @@ export function sign(name: Sign): Layer {
   return l;
 }
 
+/** A flower for the corners of the tile that Usta's words stand on. */
+export function flower(): Layer {
+  const l = new Layer(9, 9);
+  l.poly([[4, 0], [8, 4], [4, 8], [0, 4]], C.red); l.poly([[4, 2], [6, 4], [4, 6], [2, 4]], C.goldB);
+  return l;
+}
+
 /** Seven small glasses, one for each sip. */
 export function glasses(left: number): Layer {
   const l = new Layer(7 * 12, 12);

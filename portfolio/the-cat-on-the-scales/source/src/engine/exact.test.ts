@@ -83,7 +83,7 @@ function strike(all: readonly Outcome[], seen: Turn): Outcome[] {
 
 const offer = (amount: number): Move => ({ verb: 'offer', amount }), refuse: Move = { verb: 'refuse' }, call: Move = { verb: 'renegotiate' }, look: Move = { verb: 'inspect' };
 const games: { who: Persona; first: boolean; seed: number; moves: Move[]; lands: string; cats: number }[] = [
-  // The haggle of the plan.
+  // The haggle of `tools/example.ts`.
   { who: usta, first: false, seed: 1690, moves: [offer(1900), look, call, look, refuse, look, refuse], lands: 'insult admired caught admired walkaway admired walkaway', cats: 4 },
   // A first game of the day, so she starts warm. The cat never shows himself.
   { who: { ...usta, bluff: 45, catVisits: 40 }, first: true, seed: 2254, moves: [offer(2500), call, offer(2700), refuse, look, call, refuse], lands: 'low wrong fair walkaway admired caught walkaway', cats: 0 },

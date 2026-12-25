@@ -1,4 +1,4 @@
-/** Replays the haggle that PLAN.md describes, then prints its ledger: what a perfect reader knew at each move, and what the rule of thumb says. */
+/** Replays one whole haggle, then prints its ledger: what a perfect reader knew at each move, and what the rule of thumb says. */
 import { fits, review } from '../src/app/ledger.ts';
 import { usta } from '../src/content/usta.ts';
 import { woven } from '../src/content/woven.ts';

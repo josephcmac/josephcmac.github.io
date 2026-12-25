@@ -1,6 +1,17 @@
 /* The game. Around the stage everything follows the site. The stage is a painted world with its own colours, the same in
  * the light and the dark theme. Lengths in --u are game pixels. */
 
+/* The header of the site stays in sight where there is room for it. In a low window the stage needs that room. */
+@media (max-height: 48rem) {
+  :root {
+    --under-header: 0px;
+  }
+
+  .site-header {
+    position: relative;
+  }
+}
+
 /* The game comes soon after the title, so that much of it is in the window. */
 .article-header {
   padding-block-end: 1rem;
@@ -9,6 +20,11 @@
 .game {
   container: game / inline-size;
   margin-block-end: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+/* It takes the focus so that the keys work after a click on the picture. It is not a control. */
+.game:focus-visible {
+  outline: none;
 }
 
 .game-bar {
@@ -34,12 +50,6 @@
   }
 }
 
-@container game (max-width: 21rem) {
-  .big {
-    --s-button: 1.1875rem;
-  }
-}
-
 .table {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -61,8 +71,10 @@
   --c-turquoise: #1f9aa0;
   --c-turquoise-deep: #0f5c6b;
   --c-turquoise-light: #74d3c4;
+  --c-cobalt-light: #6f93e0;
   --c-red: #cf3f2e;
   --c-red-deep: #7a1f24;
+  --c-red-light: #f08a5d;
   --c-gold: #c98a1c;
   --c-gold-deep: #6e4212;
   --c-gold-bright: #f4c542;
@@ -72,15 +84,20 @@
   --s-label: 1.0625rem;
   --s-text: 1.125rem;
   --s-line: 1.25rem;
-  --s-price: 2.125rem;
-  --s-button: 1.375rem;
+  --s-price: min(2.125rem, 14cqi);
+  /* A button: its height, the light above, the edge below, and how far it goes down when it is pressed */
+  --high: 3rem;
+  --shine: 2px;
+  --edge: 0.3125rem;
+  --down: 0.1875rem;
   position: relative;
   background-color: var(--c-ink);
   color: var(--c-white);
   font-family: "Jersey 20", sans-serif;
   font-size: var(--s-text);
   line-height: 1.15;
-  scroll-margin-block: 0.5rem;
+  scroll-margin-block-start: -1rem;
+  touch-action: manipulation;
 }
 
 .stage :focus-visible {
@@ -182,7 +199,6 @@
   color: var(--c-gold-bright);
   font-size: var(--s-price);
   line-height: 0.95;
-  white-space: nowrap;
 }
 
 .plaque small {
@@ -195,12 +211,29 @@
 }
 
 .box {
+  position: relative;
   padding: 0.5rem 0.75rem;
   border: 2px solid var(--c-cobalt-deep);
   background-color: var(--c-white);
   color: var(--c-ink);
   outline: 2px solid var(--c-cobalt);
   outline-offset: -6px;
+}
+
+/* The flowers sit on the corners of the inner line. */
+.box canvas {
+  --u: var(--icon);
+  --out: calc(3px - 4.5 * var(--u));
+  position: absolute;
+  inset: var(--out) auto auto var(--out);
+}
+
+.box canvas:nth-of-type(even) {
+  inset-inline: auto var(--out);
+}
+
+.box canvas:nth-of-type(n + 3) {
+  inset-block: auto var(--out);
 }
 
 .box .label {
@@ -219,6 +252,15 @@
 
 .box .look {
   color: var(--c-wood-dark);
+}
+
+/* Her name, before her words */
+.who {
+  display: inline-block;
+  margin-inline-end: 0.25em;
+  padding: 0.125em 0.375em 0;
+  background-color: var(--c-red);
+  color: #ffffff;
 }
 
 .claims ul {
@@ -248,6 +290,11 @@
   background-color: var(--c-turquoise-deep);
 }
 
+/* While she answers, both keep their place, so the buttons below do not jump under a finger. */
+.stage[data-busy] :is(.look, .tip) {
+  visibility: hidden;
+}
+
 .tip .k {
   margin-inline-end: 0.25rem;
   color: var(--c-gold-bright);
@@ -257,15 +304,17 @@
 
 .big,
 .step {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   min-width: 0;
-  min-height: 3rem;
+  min-height: var(--high);
   padding: 0.125rem 0.625rem 0.375rem;
   border: 0;
-  border-block-end: 0.3125rem solid;
+  border-block-end: var(--edge) solid;
   border-radius: 0;
+  box-shadow: inset 0 var(--shine) 0 var(--light);
   color: #ffffff;
   font: 400 var(--s-button) / 1 "Jersey 20", sans-serif;
   text-align: start;
@@ -275,9 +324,13 @@
 
 .big:active,
 .step:active {
-  border-block-end-width: 0.125rem;
-  margin-block-start: 0.1875rem;
-  min-height: 2.8125rem;
+  border-block-end-width: calc(var(--edge) - var(--down));
+  margin-block-start: var(--down);
+  min-height: calc(var(--high) - var(--down));
+}
+
+.big {
+  --u: var(--icon);
 }
 
 .big canvas {
@@ -291,23 +344,27 @@
 
 .offer,
 .again {
+  --light: var(--c-gold-bright);
   border-color: var(--c-gold-deep);
   background-color: var(--c-gold);
   color: var(--c-ink);
 }
 
 .refuse {
+  --light: var(--c-red-light);
   border-color: var(--c-red-deep);
   background-color: var(--c-red);
 }
 
 .renegotiate,
 .ledger-button {
+  --light: var(--c-cobalt-light);
   border-color: var(--c-cobalt-deep);
   background-color: var(--c-cobalt);
 }
 
 .inspect {
+  --light: var(--c-turquoise-light);
   border-color: var(--c-turquoise-deep);
   background-color: var(--c-turquoise);
   color: var(--c-ink);
@@ -315,28 +372,47 @@
 
 .step,
 .back {
+  --light: var(--c-wood-light);
   border-color: var(--c-wood-dark);
   background-color: var(--c-wood);
 }
 
 .step {
   justify-content: center;
-  inline-size: 3rem;
+  inline-size: clamp(44px, 16cqi, 3rem);
 }
 
-/* The tip names the button too, so the frame is only a help for the eye. */
-.big[data-hint] {
-  box-shadow: 0 0 0 3px var(--c-ink), 0 0 0 6px var(--c-gold-bright);
+/* The tip names the button too, so the flag is only a help for the eye. A frame would look like the focus. */
+.flag {
+  position: absolute;
+  inset-block-start: -0.75em;
+  inset-inline-end: 0.5em;
+  padding: 0.125em 0.375em;
+  border: 2px solid var(--c-gold-bright);
+  background-color: var(--c-turquoise-deep);
+  color: var(--c-gold-bright);
+  font: 400 calc(0.9 * var(--s-label)) / 1 "Jersey 10", sans-serif;
+  letter-spacing: 0.06em;
 }
 
+/* The letters are as large as the number of buttons in a row allows, so that no word breaks in two. */
 .controls {
+  --across: 2;
+  --s-button: min(1.375rem, calc(12.8cqi / var(--across)));
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
   gap: 0.5rem;
 }
 
 .controls > :only-child {
   grid-column: 1 / -1;
+}
+
+/* For whoever has set much larger letters in the browser */
+@container game (max-width: 14.5rem) {
+  .controls {
+    --across: 1;
+  }
 }
 
 .offering {
@@ -358,24 +434,26 @@
   grid-column: 2 / -1;
 }
 
+/* The red part of the track is an insult. A dark gap parts it from the rest, for eyes that see no red. */
 .offering input {
-  --track: 0.75rem;
+  --tall: 3rem;
+  --part: var(--c-red) calc(var(--insult) - 2px), var(--c-ink) 0 calc(var(--insult) + 2px), var(--c-gold) 0;
   width: 100%;
   min-width: 0;
-  height: 3rem;
+  height: var(--tall);
   margin: 0;
   appearance: none;
-  background: linear-gradient(to right, var(--c-red-deep) var(--insult), var(--c-gold-deep) var(--insult)) center / 100% var(--track) no-repeat;
+  background: linear-gradient(to right, var(--part)) center / 100% calc(var(--tall) / 4) no-repeat;
   cursor: pointer;
 }
 
 .offering input:dir(rtl) {
-  background-image: linear-gradient(to left, var(--c-red-deep) var(--insult), var(--c-gold-deep) var(--insult));
+  background-image: linear-gradient(to left, var(--part));
 }
 
 .offering input::-webkit-slider-thumb {
-  width: 1.5rem;
-  height: 2.25rem;
+  width: calc(var(--tall) / 2);
+  height: calc(0.75 * var(--tall));
   border: 2px solid var(--c-ink);
   border-radius: 0;
   appearance: none;
@@ -383,8 +461,8 @@
 }
 
 .offering input::-moz-range-thumb {
-  width: 1.5rem;
-  height: 2.25rem;
+  width: calc(var(--tall) / 2);
+  height: calc(0.75 * var(--tall));
   border: 2px solid var(--c-ink);
   border-radius: 0;
   box-sizing: border-box;
@@ -401,7 +479,6 @@
 
 .tall {
   padding-block-end: 0.5rem;
-  scroll-margin-block-start: -1rem;
 }
 
 .tall .picture {
@@ -414,6 +491,11 @@
 
 :is(.tall, .side) .piece {
   display: none;
+}
+
+:is(.tall, .side) .big {
+  gap: 6px;
+  padding-inline: 8px;
 }
 
 .plaques {
@@ -434,7 +516,7 @@
   --u: 1px;
 }
 
-/* The words of nearly every turn fit into this, so the buttons stay where they are. */
+/* Most words fit into this, so the buttons seldom move from turn to turn. */
 .tall .box {
   min-block-size: 9.25rem;
 }
@@ -448,29 +530,79 @@
   order: 1;
 }
 
-/* On a phone her price and the tea hang on the wall of the shop, and before the haggle the first button does. So the picture
- * and all buttons are in one window. */
-.tall.small > :is(.picture, .plaques:not(.ends)),
+/* On a phone every pixel of the window counts. */
+.tall.small {
+  --high: 2.75rem;
+  row-gap: 0.25rem;
+}
+
+.tall.small .box {
+  padding-block: 0.375rem;
+}
+
+/* The flag on the button below comes up to here. */
+.tall.small .tip {
+  padding-block-end: 0.5rem;
+}
+
+.tall.small .controls {
+  gap: 0.375rem;
+}
+
+/* Her price and the tea hang on the wall of the shop, and before the haggle the first button does. So the picture and all
+ * buttons are in one window. The plaques have the size of the wall and not that of the text, so that they never
+ * cover her face. In the narrowest windows there is no room for them beside her, so they stand under the picture. */
+.tall.small > .picture,
 .tall.small[data-moment="door"] > .controls {
   grid-area: 1 / 1;
 }
 
-.tall.small > .plaques:not(.ends),
 .tall.small[data-moment="door"] > .controls {
   place-self: end left;
   z-index: 1;
   margin: 0 0 calc(13 * var(--u)) calc(3 * var(--u));
 }
 
-.tall.small > .plaques:not(.ends) {
-  --s-price: 1.625rem;
-  --s-label: 0.9375rem;
-  grid-template-columns: 5.25rem;
-  gap: 0.25rem;
+@container game (min-width: 264px) {
+  /* While she haggles, the box has room for her longest words, as far as the window allows it, and for the longest tip. So
+   * the buttons stay where they are, whatever she says. The narrower the window, the more lines the words need. */
+  .tall.small[data-moment="haggle"] {
+    grid-template-rows: auto 1fr;
+    min-block-size: min(100svh - 0.5rem, 160 * var(--u) + 30.25rem - 36cqi);
+  }
+
+  .tall.small.teaches[data-moment="haggle"] {
+    min-block-size: min(100svh - 0.5rem, 160 * var(--u) + 37.25rem - 42.5cqi);
+  }
+
+  .tall.small > .plaques:not(.ends) {
+    --s-price: max(26px, calc(17 * var(--u)));
+    --s-label: max(15px, calc(10 * var(--u)));
+    grid-area: 1 / 1;
+    place-self: end left;
+    z-index: 1;
+    grid-template-columns: max(84px, calc(55 * var(--u)));
+    gap: 4px;
+    margin: 0 0 calc(13 * var(--u)) calc(3 * var(--u));
+  }
+
+  .tall.small[data-moment="door"] > .plaques {
+    margin-block-end: calc(13 * var(--u) + 3.25rem);
+  }
+
+  .tall.small .plaques:not(.ends) .plaque {
+    padding: 3px 6px;
+  }
+
+  /* They hang where she throws up her hand at an insult. */
+  .tall.small[data-pose="yok-artik"] > .plaques {
+    visibility: hidden;
+  }
 }
 
-.tall.small .plaques:not(.ends) .plaque {
-  padding: 0.1875rem 0.375rem;
+.tall.small .plaques:not(.ends) small,
+.tall.small[data-moment="door"] .tea {
+  display: none;
 }
 
 .tall.small .ends {
@@ -486,23 +618,9 @@
   padding-block: 0.5rem;
 }
 
-.tall.small .plaques:not(.ends) small,
-.tall.small[data-moment="door"] .tea {
-  display: none;
-}
-
-/* They hang where she throws up her hand at an insult. */
-.tall.small[data-pose="yok-artik"] > .plaques {
-  visibility: hidden;
-}
-
-.tall.small[data-moment="door"] > .plaques {
-  margin-block-end: calc(13 * var(--u) + 3.25rem);
-}
-
 @container game (min-width: 40rem) {
   .tall[data-moment="haggle"] .controls:not(:has(.offering)) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --across: 4;
   }
 
   .tall .box {
@@ -513,7 +631,10 @@
 /* --- A phone on its side --- */
 
 .side {
-  grid-template: "picture box" 1fr "plaques claims" auto "tip tip" auto "controls controls" auto / auto minmax(0, 1fr);
+  --s-text: max(1.125rem, calc(10 * var(--u)));
+  --s-line: max(1.25rem, calc(12 * var(--u)));
+  --s-price: 1.625rem;
+  grid-template: "picture box" 1fr "plaques claims" auto "tip tip" auto "controls controls" auto / var(--picture) minmax(0, 1fr);
   padding: 0.5rem;
 }
 
@@ -529,8 +650,13 @@
   grid-area: plaques;
 }
 
+.side .ends {
+  grid-column-end: -1;
+}
+
 .side .box {
   grid-area: box;
+  align-content: center;
 }
 
 .side .tip {
@@ -551,50 +677,67 @@
 }
 
 .side .controls {
+  --across: 4;
   grid-area: controls;
   position: relative;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 /* --- Wide: everything lies on the picture --- */
 
-/* A window can be a few pixels narrower than the picture. Then a little of the wall is cut off. */
+/* A window can be a few pixels narrower than the picture. Then a little of the wall is cut off. The rows have a smallest
+ * height only, so whoever needs more space between letters and lines gets a higher stage, not hidden words. */
 .wide {
+  --s-small: max(14px, calc(8 * var(--u)));
   --s-label: calc(9 * var(--u));
   --s-text: calc(10 * var(--u));
   --s-line: calc(12 * var(--u));
   --s-price: calc(26 * var(--u));
-  --s-button: calc(13 * var(--u));
+  --high: calc(22 * var(--u));
+  --shine: calc(1 * var(--u));
+  --edge: calc(3 * var(--u));
+  --down: calc(2 * var(--u));
+  display: grid;
+  grid-template: minmax(calc(185 * var(--u)), auto) minmax(calc(61 * var(--u)), auto) minmax(calc(24 * var(--u)), auto) / minmax(0, 1fr);
   width: calc(480 * var(--u));
   max-width: 100%;
   overflow-x: clip;
   line-height: 1.1;
 }
 
-.wide > :not(.picture) {
-  position: absolute;
+.wide > .picture {
+  grid-area: 1 / 1 / span 3;
+}
+
+.wide > :is(.english, .plaques, .claims) {
+  grid-area: 1 / 1;
+  z-index: 1;
 }
 
 .wide .english {
-  inset: calc(66 * var(--u)) auto auto 0;
+  margin-block-start: calc(66 * var(--u));
   inline-size: calc(118 * var(--u));
-  font-size: calc(8 * var(--u));
+  font-size: var(--s-small);
   text-align: center;
 }
 
 .wide .plaques {
-  inset: calc(76 * var(--u)) auto auto calc(6 * var(--u));
-  grid-template: calc(26 * var(--u)) calc(38 * var(--u)) calc(33 * var(--u)) / calc(106 * var(--u));
+  place-self: start;
+  margin: calc(76 * var(--u)) 0 calc(6 * var(--u)) calc(6 * var(--u));
+  grid-template: minmax(calc(26 * var(--u)), auto) minmax(calc(38 * var(--u)), auto) minmax(calc(33 * var(--u)), auto) / calc(106 * var(--u));
   gap: calc(3 * var(--u));
 }
 
 .wide .plaques.ends {
   --s-price: calc(22 * var(--u));
-  grid-template-rows: calc(35 * var(--u)) calc(35 * var(--u)) calc(27 * var(--u));
+  grid-template-rows: minmax(calc(35 * var(--u)), auto) minmax(calc(35 * var(--u)), auto) minmax(calc(27 * var(--u)), auto);
 }
 
 .wide .plaque {
-  padding-inline: calc(5 * var(--u));
+  padding: 0 calc(5 * var(--u));
+}
+
+.wide .piece {
+  gap: 0;
 }
 
 .wide .plaque small {
@@ -606,25 +749,32 @@
 }
 
 .wide .box {
-  inset: calc(185 * var(--u)) calc(5 * var(--u)) auto;
-  block-size: calc(58 * var(--u));
+  grid-area: 2 / 1;
+  z-index: 1;
+  margin: 0 calc(5 * var(--u)) calc(3 * var(--u));
   padding: calc(4 * var(--u)) calc(8 * var(--u));
 }
 
 .wide .controls {
-  inset: calc(246 * var(--u)) calc(6 * var(--u)) auto;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  --across: 4;
+  --s-button: calc(13 * var(--u));
+  grid-area: 3 / 1;
+  align-self: start;
+  z-index: 1;
+  margin-inline: calc(6 * var(--u));
   gap: calc(5 * var(--u));
 }
 
 /* The first thing to press stands under the logo, as on the title of a game. */
 .wide[data-moment="door"] .controls {
-  inset: calc(76 * var(--u)) auto auto calc(6 * var(--u));
+  grid-area: 1 / 1;
+  margin-block-start: calc(76 * var(--u));
   grid-template-columns: calc(106 * var(--u));
 }
 
 .wide[data-moment="door"] .plaques {
-  inset-block-start: calc(103 * var(--u));
+  margin-block-start: calc(103 * var(--u));
+  grid-template-rows: minmax(calc(26 * var(--u)), auto) minmax(calc(38 * var(--u)), auto);
 }
 
 .wide[data-moment="door"] .tea {
@@ -632,14 +782,17 @@
 }
 
 :is(.wide, .side):is([data-moment="last"], [data-moment="over"]) .controls {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  --across: 2;
 }
 
 .wide .big,
 .wide .step {
-  min-height: calc(22 * var(--u));
-  padding-block: 0 calc(1 * var(--u));
-  border-block-end-width: calc(3 * var(--u));
+  gap: calc(4 * var(--u));
+  padding: 0 calc(5 * var(--u)) calc(1 * var(--u));
+}
+
+.wide .flag {
+  inset-inline-end: calc(18 * var(--u));
 }
 
 .wide .big kbd {
@@ -650,19 +803,13 @@
   font: 400 calc(9 * var(--u)) / 1 "Jersey 10", sans-serif;
 }
 
-.wide .big:active,
-.wide .step:active {
-  margin-block-start: calc(2 * var(--u));
-  min-height: calc(20 * var(--u));
-  border-block-end-width: calc(1 * var(--u));
-}
-
 .wide .claims {
   display: flex;
   gap: calc(3 * var(--u));
-  inset: calc(161 * var(--u)) calc(6 * var(--u)) auto auto;
+  place-self: end;
+  margin: 0 calc(6 * var(--u)) calc(3 * var(--u)) 0;
   inline-size: calc(347 * var(--u));
-  block-size: calc(21 * var(--u));
+  min-block-size: calc(21 * var(--u));
 }
 
 .wide .claims ul {
@@ -672,7 +819,7 @@
 
 .wide .claim,
 .wide .claims li {
-  padding: calc(2 * var(--u)) calc(4 * var(--u));
+  padding: 0 calc(4 * var(--u));
   background-color: var(--c-wood-dark);
   outline: 2px solid var(--c-wood-light);
   outline-offset: -2px;
@@ -689,12 +836,12 @@
 }
 
 .wide .claims .k {
-  font-size: calc(8 * var(--u));
+  font-size: var(--s-small);
   line-height: 1;
 }
 
 .wide .claims .mark {
-  font-size: calc(8 * var(--u));
+  font-size: var(--s-small);
 }
 
 .wide .claim {
@@ -709,32 +856,53 @@
 
 .wide .claim .said {
   font-size: calc(9 * var(--u));
-  white-space: nowrap;
 }
 
+/* The claim she is making now has a thicker frame, and not only one of another colour. */
 .wide .claims .now {
-  outline-color: var(--c-gold-bright);
+  outline: 4px solid var(--c-gold-bright);
+  outline-offset: -4px;
+}
+
+/* In the first haggle there is a place for the tip between the text and the buttons, so that nothing moves when it comes
+ * and goes. It needs 14 game pixels more, which are kept free from the start. */
+.wide.teaches:not([data-moment="door"]) {
+  grid-template-rows: minmax(calc(185 * var(--u)), auto) minmax(calc(49 * var(--u)), auto) minmax(calc(26 * var(--u)), auto) minmax(calc(24 * var(--u)), auto);
+}
+
+.wide.teaches:not([data-moment="door"]) > .picture {
+  grid-row-end: span 4;
+}
+
+.wide.teaches:not([data-moment="door"]) .controls {
+  grid-row: 4;
+}
+
+.wide.teaches[data-moment="door"] {
+  margin-block-end: calc(14 * var(--u));
 }
 
 .wide .tip {
-  inset: 100% 0 auto;
-  min-block-size: calc(30 * var(--u));
-  padding: calc(4 * var(--u)) calc(8 * var(--u));
-}
-
-.wide.teaches {
-  margin-block-end: calc(30 * var(--u));
-  scroll-margin-block-end: calc(32 * var(--u));
+  grid-area: 3 / 1;
+  align-self: start;
+  z-index: 1;
+  min-block-size: calc(23 * var(--u));
+  margin-inline: calc(5 * var(--u));
+  padding: 0 calc(7 * var(--u));
 }
 
 .wide .offering {
   gap: calc(5 * var(--u));
 }
 
+.wide .offering input {
+  --tall: calc(22 * var(--u));
+}
+
 .wide .offering .note {
-  inset: calc(-85 * var(--u)) 0 auto auto;
+  inset: auto calc(6 * var(--u)) calc(100% - 182 * var(--u)) auto;
   inline-size: calc(347 * var(--u));
-  block-size: calc(21 * var(--u));
+  min-block-size: calc(21 * var(--u));
   padding: calc(1 * var(--u)) calc(4 * var(--u));
   font-size: calc(8.5 * var(--u));
 }
@@ -793,10 +961,7 @@
   width: 100%;
   border-collapse: collapse;
   line-height: 1.35;
-}
-
-.beside :is(th, td:last-child) {
-  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 .beside :is(th, td) {
@@ -805,6 +970,20 @@
   border-block-end: 1px solid var(--hairline);
   text-align: start;
   vertical-align: baseline;
+}
+
+@container (width < 17rem) {
+  .beside :is(th, td) {
+    padding-inline-end: 0.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Only much larger letters in a narrow window need this. */
+@container (width < 15rem) {
+  .beside table {
+    overflow-wrap: anywhere;
+  }
 }
 
 .beside thead th {
@@ -847,6 +1026,29 @@
 
 .once-more {
   margin-block-start: 2rem;
+}
+
+/* The system's own colours. What is painted has to be drawn again as lines. */
+@media (forced-colors: active) {
+  .stage,
+  .controls {
+    background-color: Canvas;
+  }
+
+  /* Inside the button, because the ground around it is a dark picture in a light theme too. */
+  .stage :focus-visible {
+    outline-color: Highlight;
+    outline-offset: -3px;
+  }
+
+  .offering input {
+    border-block: calc(0.375 * var(--tall)) solid Canvas;
+    background: CanvasText;
+  }
+
+  .wide .claims .now {
+    outline-color: Highlight;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
