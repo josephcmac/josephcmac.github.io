@@ -1,6 +1,5 @@
 {
   "name": "Rainproof",
-  "tagline": "何が起きても、お金が足りるかを確かめましょう。",
   "advice": "Rainproof は金融アドバイスではありません。すべての答えは、入力された数値に基づいています。",
   "plan": "私の計画",
   "actions": {
@@ -17,8 +16,7 @@
     "delete": "削除",
     "keep": "残す",
     "yesDelete": "はい、削除します",
-    "tryAgain": "もう一度試す",
-    "download": "ダウンロード"
+    "tryAgain": "もう一度試す"
   },
   "example": {
     "choice": "アナはどのように生計を立てていますか？",
@@ -613,8 +611,7 @@
     "damaged": "このファイルは破損しています。",
     "other-version": "新しいバージョンの Rainproof で書かれたファイルです。",
     "cannot-save": "このブラウザでは、Rainproof が計画を保持できません。ファイルにコピーを保存してください。",
-    "other": "ここの何かが合いません（{code}、場所：{place}）。",
-    "no-rates": "Rainproof には参照用の為替レートがありません。手入力することはできます。"
+    "other": "ここの何かが合いません（{code}、場所：{place}）。"
   },
   "offlineFirst": "あなたの計画はこのブラウザに残ります。このページは、どこにも何も送信しません。",
   "terms": {

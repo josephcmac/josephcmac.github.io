@@ -7,7 +7,6 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
     'use strict';
 
-    const COLOUR_COUNT = 3;
     const OUTER_TRIANGLE = Object.freeze({
         vertices: Object.freeze([
             Object.freeze({ x: 500, y: 96 }),
@@ -791,7 +790,6 @@
     }
 
     return {
-        COLOUR_COUNT,
         OUTER_TRIANGLE,
         SIZE_PRESETS,
         mulberry32,

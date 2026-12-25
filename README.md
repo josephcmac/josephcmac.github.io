@@ -14,7 +14,6 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `assets/js/sections.js` / `sections.ts` | Section toggles, link handling |
 | `assets/js/tables.js` | On the three entries of the blog: shows the top of a long table when the Tab key reaches it |
 | `assets/js/walks.js` / `walks.ts` | The figure "First exit" on the homepage: a simulation of Brownian motion, and exact Bayesian inference from it. Test its mathematics with `node assets/js/walks.verify.js` |
-| `assets/js/brownian.js` / `brownian.ts` | The former animated background. No page uses it now |
 | `assets/fonts/`, `assets/images/` | Fonts with their licences, icon, portrait and the picture for social sharing |
 | `blog/` | Scientific blog entries and their detail pages |
 | `portfolio/` | Software development portfolio: one folder for each project |

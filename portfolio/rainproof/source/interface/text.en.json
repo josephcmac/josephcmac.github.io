@@ -1,6 +1,5 @@
 {
   "name": "Rainproof",
-  "tagline": "See whether your money lasts, whatever happens.",
   "advice": "Rainproof is not financial advice. Every answer depends on the numbers entered.",
   "plan": "My plan",
   "actions": {
@@ -17,8 +16,7 @@
     "delete": "Delete",
     "keep": "Keep it",
     "yesDelete": "Yes, delete it",
-    "tryAgain": "Try again",
-    "download": "Download"
+    "tryAgain": "Try again"
   },
   "example": {
     "choice": "How does Ana earn her living?",
@@ -613,8 +611,7 @@
     "damaged": "This file is damaged.",
     "other-version": "A newer Rainproof wrote this file.",
     "cannot-save": "This browser does not let Rainproof keep the plan. Save a copy to a file.",
-    "other": "Something here does not fit ({code}, at {place}).",
-    "no-rates": "Rainproof has no reference rates. You can still type one."
+    "other": "Something here does not fit ({code}, at {place})."
   },
   "offlineFirst": "Your plans stay in this browser. This page sends nothing anywhere.",
   "terms": {

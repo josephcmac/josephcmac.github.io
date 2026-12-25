@@ -13,14 +13,8 @@
         Object.freeze({ id: 2, key: 'blue', name: 'Blue', letter: 'B' }),
     ]);
 
-    const PLAYER_LABELS = Object.freeze(['Player 1', 'Player 2']);
-
     function getColour(colour) {
         return COLOURS[colour] || null;
-    }
-
-    function getPlayerLabel(player) {
-        return PLAYER_LABELS[player] || 'Player';
     }
 
     function getUncolouredCount(state) {
@@ -67,24 +61,6 @@
             winningTriangles: [],
             draw: false,
         };
-        return state;
-    }
-
-    function resetGame(state, startingPlayer) {
-        const start = startingPlayer === 1 ? 1 : 0;
-        for (const vertex of state.board.vertices) {
-            state.vertexColors[vertex.id] =
-                vertex.fixedColor === null || vertex.fixedColor === undefined ? null : vertex.fixedColor;
-        }
-        state.currentPlayer = start;
-        state.startingPlayer = start;
-        state.moveHistory = [];
-        state.moveCount = 0;
-        state.status = 'playing';
-        state.winner = null;
-        state.loser = null;
-        state.winningTriangles = [];
-        state.draw = false;
         return state;
     }
 
@@ -251,23 +227,10 @@
         return result;
     }
 
-    function countSafeMovesForColour(state, colour) {
-        let count = 0;
-        for (const move of getLegalMoves(state)) {
-            if (move.colour === colour && !isLosingMove(state, move.vertex, move.colour)) {
-                count += 1;
-            }
-        }
-        return count;
-    }
-
     return {
         COLOURS,
-        PLAYER_LABELS,
         getColour,
-        getPlayerLabel,
         createGame,
-        resetGame,
         cloneState,
         isColourAllowed,
         isRainbowTriangle,
@@ -282,6 +245,5 @@
         undoMove,
         getUncolouredCount,
         getRainbowTriangles,
-        countSafeMovesForColour,
     };
 });

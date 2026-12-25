@@ -55,17 +55,6 @@ export function shapeOf(plan: Plan): Shape {
   return grow(plan.tree, one, [], [], []);
 }
 
-/** Every branch, from left to right. */
-export function endsOf(shape: Shape): Branch[] {
-  const ends: Branch[] = [];
-  const walk = (s: Shape): void => {
-    if (s.kind === "end") ends.push(s.branch);
-    else for (const way of s.ways) walk(way.shape);
-  };
-  walk(shape);
-  return ends;
-}
-
 /** Every branch that these picks can reach. A choice that is not settled counts with all its options. */
 export function openEnds(shape: Shape, settled: Settled): Branch[] {
   const ends: Branch[] = [];

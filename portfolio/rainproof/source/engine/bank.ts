@@ -53,8 +53,6 @@ export type Bank = {
   readonly savingsYearly: Rational;
 };
 
-export const noBank: Bank = { overdraft: 0n, overdraftYearly: zero, savingsAbove: 0n, savingsYearly: zero };
-
 export const hasInterest = (k: Bank): boolean => !isZero(k.overdraftYearly) || !isZero(k.savingsYearly);
 
 /** This share of the year's income above some amount is tax, up to where the next band starts. */

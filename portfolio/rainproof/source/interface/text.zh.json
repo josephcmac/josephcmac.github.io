@@ -1,6 +1,5 @@
 {
   "name": "Rainproof",
-  "tagline": "无论发生什么，看看您的钱能否撑下去。",
   "advice": "Rainproof 不构成理财建议。每项结果都取决于所输入的数字。",
   "plan": "我的计划",
   "actions": {
@@ -17,8 +16,7 @@
     "delete": "删除",
     "keep": "保留",
     "yesDelete": "是的，删除",
-    "tryAgain": "重试",
-    "download": "下载"
+    "tryAgain": "重试"
   },
   "example": {
     "choice": "安娜靠什么谋生？",
@@ -613,8 +611,7 @@
     "damaged": "此文件已损坏。",
     "other-version": "此文件由较新版本的 Rainproof 写入。",
     "cannot-save": "本浏览器不允许 Rainproof 保存计划。请将副本保存为文件。",
-    "other": "此处有内容不符（{code}，位于 {place}）。",
-    "no-rates": "Rainproof 没有参考汇率。您仍可手动输入。"
+    "other": "此处有内容不符（{code}，位于 {place}）。"
   },
   "offlineFirst": "您的计划保存在本浏览器中。本页面不会将任何内容发送到其他地方。",
   "terms": {

@@ -286,26 +286,6 @@ test('random playouts finish in a loss, never a draw', () => {
     }
 });
 
-test('reset clears all moves and restores fixed corner colours', () => {
-    const board = boards[0];
-    const state = Engine.createGame(board, { startingPlayer: 1 });
-    for (let index = 0; index < 4 && state.status === 'playing'; index += 1) {
-        const moves = Engine.getLegalMoves(state);
-        const move = moves[randomIndex(moves.length, Triangulation.mulberry32(index + 40))];
-        Engine.applyMove(state, move.vertex, move.colour);
-    }
-    Engine.resetGame(state, 0);
-    assert.equal(state.status, 'playing');
-    assert.equal(state.currentPlayer, 0);
-    assert.equal(state.moveCount, 0);
-    assert.equal(state.moveHistory.length, 0);
-    assert.equal(state.winner, null);
-    assert.equal(state.draw, false);
-    for (const vertex of board.vertices) {
-        assert.equal(state.vertexColors[vertex.id], vertex.fixedColor);
-    }
-});
-
 test('safe and losing move helpers are consistent and do not mutate state', () => {
     for (let boardIndex = 0; boardIndex < 6; boardIndex += 1) {
         const board = boards[boardIndex];

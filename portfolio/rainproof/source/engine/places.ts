@@ -6,8 +6,7 @@
  */
 
 import type { Day } from "./calendar.ts";
-import { type Shape, branchesOf } from "./search.ts";
-import { type Item, type Picks, type Plan, type Tree, type Turns, wayAt } from "./tree.ts";
+import { type Item, type Plan, type Tree, type Turns, wayAt } from "./tree.ts";
 
 /** Where an item stands in a tree: the turns to it, and its number among the items after the last of them. */
 export type Place = { readonly turns: Turns; readonly item: number };
@@ -52,14 +51,4 @@ export function pathTrail(tree: Tree, turns: Turns): string[] {
     }
   }
   return trail;
-}
-
-/** The first branch that goes broke of those that the picks can reach, by its turns, with the day and the missing
- * amount. */
-export function firstFailPlace(shape: Shape, picks: Picks): { turns: Turns; day: Day; short: bigint } | null {
-  for (const branch of branchesOf(shape, picks)) {
-    const short = branch.firstShort;
-    if (short) return { turns: branch.path.turns, day: short.day, short: short.short };
-  }
-  return null;
 }

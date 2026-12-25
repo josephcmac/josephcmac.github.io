@@ -1,6 +1,5 @@
 {
   "name": "Rainproof",
-  "tagline": "Verifichi se il suo denaro basta, qualunque cosa accada.",
   "advice": "Rainproof non è una consulenza finanziaria. Ogni risposta dipende dai numeri inseriti.",
   "plan": "Il mio piano",
   "actions": {
@@ -17,8 +16,7 @@
     "delete": "Eliminare",
     "keep": "Conservare",
     "yesDelete": "Sì, eliminare",
-    "tryAgain": "Riprovare",
-    "download": "Scaricare"
+    "tryAgain": "Riprovare"
   },
   "example": {
     "choice": "Come si guadagna da vivere Ana?",
@@ -613,8 +611,7 @@
     "damaged": "Questo file è danneggiato.",
     "other-version": "Questo file è stato scritto da una versione più recente di Rainproof.",
     "cannot-save": "Questo browser non permette a Rainproof di conservare il piano. Salvi una copia in un file.",
-    "other": "Qualcosa qui non va ({code}, in {place}).",
-    "no-rates": "Rainproof non dispone di tassi di riferimento. Può comunque inserirne uno."
+    "other": "Qualcosa qui non va ({code}, in {place})."
   },
   "offlineFirst": "I suoi piani restano in questo browser. Questa pagina non invia nulla da nessuna parte.",
   "terms": {
