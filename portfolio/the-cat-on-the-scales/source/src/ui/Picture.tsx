@@ -20,16 +20,16 @@ const REST = -0.34;
  *  turns once under the loupe. */
 function Bracelet({ turning }: { turning: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null), view = useRef<{ draw(turn: number): void; dispose(): void } | null>(null);
-  const [solid, setSolid] = useState(false);
+  const [solid, setSolid] = useState(false), angle = useRef(REST), frame = useRef(0);
 
   useEffect(() => {
-    const place = canvas.current!, rest = () => view.current?.draw(REST), seen = new ResizeObserver(rest);
+    const place = canvas.current!, draw = () => view.current?.draw(angle.current), seen = new ResizeObserver(draw);
     let gone = false;
     const end = () => { gone = true; seen.disconnect(); view.current?.dispose(); view.current = null; };
     const begin = async () => {
       const { jewelView, wovenBracelet } = await loadJewel(), made = await jewelView(place, wovenBracelet());
       if (gone) return made.dispose();
-      view.current = made; rest(); seen.observe(place); setSolid(true);
+      view.current = made; draw(); seen.observe(place); setSolid(true);
     };
     // The shop is painted first. If the script does not come, the still picture stays.
     requestAnimationFrame(() => setTimeout(() => { if (!gone && drawsIn3D()) begin().catch(() => {}); }));
@@ -38,16 +38,14 @@ function Bracelet({ turning }: { turning: boolean }) {
     return end;
   }, []);
 
-  // Once it turns, it goes all the way back to its rest, even if the next move can be made before that.
-  const frame = useRef(0);
+  // Once it turns, it goes all the way back to its rest, even if the next move is made before that.
   useEffect(() => {
-    if (!turning || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    cancelAnimationFrame(frame.current);
+    if (!turning || frame.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const from = performance.now();
     const step = (now: number) => {
       const part = Math.min(1, (now - from) / 1100);
-      view.current?.draw(REST + 0.7 * Math.sin(part * Math.PI));
-      if (part < 1) frame.current = requestAnimationFrame(step);
+      view.current?.draw(angle.current = REST + 0.7 * Math.sin(part * Math.PI));
+      frame.current = part < 1 ? requestAnimationFrame(step) : 0;
     };
     frame.current = requestAnimationFrame(step);
   }, [turning]);

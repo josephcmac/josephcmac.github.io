@@ -14,6 +14,9 @@ export function stretchedOdds(h: Visible): number {
   return note ? +(note === 'stretched') : (2 - known.filter((x) => x === 'stretched').length) / (4 - known.length);
 }
 
+/** Her floor is known roughly when the range that holds it is not wider than this share of her first price. */
+export const narrow = ([low, high]: Range, list: number): boolean => high - low <= 0.06 * list;
+
 /**
  * The rule of thumb of the ledger: the button that suits her likeliest mood, unless that would throw the move away. It
  * is a good rule, not the best play, which would weigh every mood at once.
@@ -24,7 +27,7 @@ export function thumb(h: Visible, odds: Row, floor: Range): Move['verb'] {
   // Do not push her while she may well be offended.
   if (odds[3] > 0.05 && (verb === 'refuse' || (verb === 'renegotiate' && claim < 1))) verb = 'inspect';
   // Do not offer before her price has shown roughly where her floor is. An offer that was fair may always come again.
-  if (verb === 'offer' && h.offered < floor[1] && floor[1] - floor[0] > NARROW * h.list) verb = 'inspect';
+  if (verb === 'offer' && h.offered < floor[1] && !narrow(floor, h.list)) verb = 'inspect';
   // Do not call or inspect a claim that cannot be stretched, and do not spend the last sip on looking.
   if (claim === 0 ? verb === 'renegotiate' || verb === 'inspect' : h.sips <= 1 && verb === 'inspect') verb = 'offer';
   return verb;
@@ -75,10 +78,8 @@ export function review(piece: Piece, who: Persona, seed: number, moves: readonly
  *  that the player sees is what counts, so 80% never stands beside four beads. */
 export const beadsFor = (won: number): number => Math.min(5, 1 + Math.floor(Math.round(100 * won) / 20));
 
-/** Her floor is known roughly when the range that holds it is not wider than this share of her first price. */
-const NARROW = 0.06;
 /** Whether she gave her floor away in the end, by her prices or by her answers to offers. */
-export const gaveAway = ({ lines }: Pick<Ledger, 'lines'>): boolean => { const [low, high] = lines.at(-1)!.floor; return high - low <= NARROW * lines[0]!.ask; };
+export const gaveAway = ({ lines }: Pick<Ledger, 'lines'>): boolean => narrow(lines.at(-1)!.floor, lines[0]!.ask);
 
 /** Her true mood (row) against her face (column), counted over every moment you have seen. */
 export type Faces = number[][];

@@ -27,7 +27,7 @@ test('whoever follows the tips of the first haggle meets everything once', () =>
   expect(new Set(moods.slice(0, 4))).toEqual(new Set(MOODS));
   expect(new Set(tips.slice(0, 4).map(({ move }) => move.verb))).toEqual(new Set(['offer', 'refuse', 'renegotiate', 'inspect']));
   // The cat confirms her face first, and on the second move he exposes a bluff. Later he does it again, the other way round.
-  expect(tips.slice(0, 4).map(({ read, act }) => `${read}, ${act}`)).toEqual(['catFirst, warm', 'catDiffers, offended', 'noCat, known', 'catAgrees, stubborn']);
+  expect(tips.slice(0, 5).map(({ read, act }) => `${read}, ${act}`)).toEqual(['catFirst, warm', 'catDiffers, offended', 'noCat, known', 'catAgrees, stubborn', 'catAgrees, oneLeft']);
   expect([1, 5].map((i) => [past[i]!.before.face, past[i]!.before.cat, moods[i]])).toEqual([['businesslike', 'offended', 'offended'], ['offended', 'warm', 'warm']]);
   // Her face shows all four moods, and so does the cat. Each move lands as it should, and is the button beside that mood.
   for (const who of ['face', 'cat'] as const) expect(new Set(past.map(({ before }) => before[who]).filter(Boolean))).toEqual(new Set(MOODS));
@@ -66,19 +66,27 @@ test('a tip still makes sense to a player who does something else at times, and 
       if (before.cat) expect(mood).toBe(before.cat);
       expect(read === 'catDiffers').toBe(before.cat !== null && before.cat !== before.face);
       expect(read === 'faceDoubtful').toBe(before.cat === null && mood !== before.face);
-      if (move.verb === 'renegotiate') expect(act).toBe(before.notes[before.claim] === 'stretched' || Object.values(before.notes).filter((x) => x === 'true').length === 2 ? 'known' : 'unknown');
+      if (move.verb === 'renegotiate') {
+        const notes = Object.values(before.notes), found = (note: string) => notes.filter((x) => x === note).length;
+        expect(act).toBe(before.notes[before.claim] === 'stretched' || found('true') === 2 ? 'known' : found('stretched') ? 'oneLeft' : 'unknown');
+      }
       if (line.sips === 1) expect(move.verb).not.toBe('inspect');
       // It never names a price that she has already called too low, and never more than her own price.
       if (move.verb !== 'offer') return;
-      const last = past.slice(0, i).findLast(({ how }) => how === 'fair' || how === 'low' || how === 'insult')?.how;
+      const last = past.slice(0, i).findLast(({ how }) => how === 'fair' || how === 'low' || how === 'insult')?.how, [low, high] = line.floor;
       expect(act === 'higher').toBe(last === 'low' || last === 'insult');
       expect(move.amount).toBeLessThanOrEqual(before.ask);
       if (last === 'fair') expect(move.amount).toBe(before.offered);
-      else expect(move.amount).toBeGreaterThan(before.offered);
+      else {
+        expect(move.amount).toBeGreaterThan(before.offered);
+        // It goes to the top of the range that the ledger shows. When that is wider than 6% of her first price, it goes to
+        // the middle, but not with the last two sips.
+        expect(move.amount).toBe(high - low > 210 && line.sips > 2 ? Math.round((low + high) / 20) * 10 : high);
+      }
     });
   }), { numRuns: 5000 });
   // Every tip there is comes up.
   expect([...said].sort()).toEqual([
-    'careful', 'catAgrees', 'catDiffers', 'catFirst', 'faceDoubtful', 'higher', 'howMuch', 'known', 'last', 'noCat', 'noCatAgain', 'nothingToCatch', 'offended', 'polite', 'stubborn', 'unknown', 'warm',
+    'careful', 'catAgrees', 'catDiffers', 'catFirst', 'faceDoubtful', 'higher', 'howMuch', 'known', 'last', 'noCat', 'noCatAgain', 'nothingToCatch', 'offended', 'oneLeft', 'polite', 'stubborn', 'unknown', 'warm',
   ]);
 });

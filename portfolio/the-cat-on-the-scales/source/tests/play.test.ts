@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright-core';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import { beadsFor, bluffs, fits, gaveAway, noFaces, tally, wilson, type Ledger, type Line } from '../src/app/ledger.ts';
+import { beadsFor, bluffs, fits, gaveAway, noFaces, SUITS, tally, wilson, type Ledger, type Line } from '../src/app/ledger.ts';
 import { openSession } from '../src/app/session.ts';
 import { teller } from '../src/app/tell.ts';
 import { FIRST_SEED, tip, type Step } from '../src/app/tips.ts';
@@ -13,9 +13,9 @@ import { MOODS, TOPICS, type Move, type Visible } from '../src/engine/types.ts';
 import { beads, glasses } from '../src/stage/icons.ts';
 import { paint } from '../src/stage/paint.ts';
 import type { Layer } from '../src/stage/raster.ts';
-import { crop, logoLayer, scene, type Shot } from '../src/stage/screens.ts';
+import { crop, logoLayer, scene, shoutLayer, type Shot } from '../src/stage/screens.ts';
 import en from '../src/words/en.ts';
-import { fill, logoRows, TURKISH } from '../src/app/i18n.ts';
+import { fill, logoRows, shoutRows, TURKISH, type ShoutLine } from '../src/app/i18n.ts';
 import { serveSite } from './site-server.ts';
 
 const folder = new URL('../../', import.meta.url);
@@ -54,6 +54,12 @@ const it = test.extend<{ visit(setting: Setting): Promise<Page> }>({
       // The size of the letters, as a visitor sets it in the browser.
       if (font) await (await context.newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: font, fixed: font } });
       if (args === SOFTWARE) await page.addInitScript(drawAnyway);
+      // Two sounds that tell something can be known by how fast they fade: the purr, and the string that gives way when a claim is stretched.
+      await page.addInitScript(() => {
+        const heard = { purr: 0, bent: 0 }, fade = AudioParam.prototype.setTargetAtTime;
+        AudioParam.prototype.setTargetAtTime = function (value, at, time) { if (time === 0.4) heard.purr = value; if (time === 0.1) heard.bent++; return fade.call(this, value, at, time); };
+        Object.assign(window, { heard });
+      });
       if (seed !== undefined) {
         await page.addInitScript((n) => {
           if (!localStorage.getItem('terazideki-kedi')) localStorage.setItem('terazideki-kedi', JSON.stringify({ v: 1, haggles: 3, lastDay: null, muted: true, faces: {} }));
@@ -72,6 +78,7 @@ const it = test.extend<{ visit(setting: Setting): Promise<Page> }>({
 const settled = (page: Page) => page.locator('.stage:not([data-busy])').waitFor();
 /** Waits until buttons that have just come take a press. */
 const awake = (page: Page) => page.waitForFunction(() => !document.querySelector('.controls')!.getAnimations().length);
+const VERBS = ['offer', 'refuse', 'renegotiate', 'inspect'] as const;
 /** The name of what has the focus, as a screen reader says it: without the parts that are hidden from it. */
 const focused = (page: Page) => page.evaluate(() => {
   const e = document.activeElement!.cloneNode(true) as HTMLElement;
@@ -81,13 +88,15 @@ const focused = (page: Page) => page.evaluate(() => {
 async function tabTo(page: Page, name: string) {
   for (let i = 0; i < 30; i++) {
     await page.keyboard.press('Tab');
-    if (await focused(page) === name.toLowerCase()) return;
+    if (await focused(page) !== name.toLowerCase()) continue;
+    expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle), `${name} shows that it has the focus`).not.toBe('none');
+    return;
   }
   throw new Error(`The Tab key never reaches “${name}”`);
 }
 
 /** Nothing sticks out to the side or is cut off, and no text is missing, has a gap in it or breaks inside a word, except in
- *  the part that may do so. Every button and picture has a name or is hidden. */
+ *  the part that may do so. Every button and picture has a name or is hidden, and a finger can hit every button. */
 async function inOrder(page: Page, mayBreak = 'none') {
   // After a change of the window the stage needs a moment to find its new size.
   await page.waitForFunction(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
@@ -110,12 +119,35 @@ async function inOrder(page: Page, mayBreak = 'none') {
       empty: seen('h2, h3, p, b, strong, small, span, li, dt, dd, th, button').filter((e) => !e.textContent!.trim() && !e.querySelector('canvas, img, i')).map((e) => e.outerHTML),
       nameless: [...document.querySelectorAll<HTMLElement>('.game :is(button, input, canvas, img, svg, [role="img"], [role="group"])')]
         .filter((e) => !e.parentElement!.closest('[aria-hidden="true"], [role="img"]') && e.ariaHidden !== 'true' && !(e.matches('button') && e.innerText.trim() || e.ariaLabel || e.getAttribute('alt') === '')).map((e) => e.outerHTML),
+      small: seen('button, input').filter((e) => { const { width, height } = e.getBoundingClientRect(); return Math.min(width, height) < 43.95; }).map((e) => e.outerHTML),
       fonts: [...document.fonts].filter((f) => f.status === 'error').map((f) => f.family),
     };
   }, mayBreak);
   expect(found.text).not.toMatch(/[{}]|undefined|NaN|\[object/);
-  expect({ ...found, text: '' }).toEqual({ broken: [], cut: [], empty: [], nameless: [], text: '', fonts: [] });
+  expect({ ...found, text: '' }).toEqual({ broken: [], cut: [], empty: [], nameless: [], small: [], text: '', fonts: [] });
 }
+
+/** What sticks out of its place, or covers what somebody wants to read. */
+const outOfPlace = (page: Page) => page.evaluate(() => {
+  const box = (e: Element) => e.getBoundingClientRect(), all = (parts: string) => [...document.querySelectorAll(parts)].filter((e) => e.checkVisibility());
+  /** Where the words of an element are, line by line. */
+  const words = (e: Element) => { const r = new Range(); r.selectNodeContents(e); return [...r.getClientRects()]; };
+  const touch = (p: DOMRect, q: DOMRect) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 3;
+  const meet = (row: Element[]) => row.filter((e, i) => row.slice(i + 1).some((f) => words(e).some((p) => words(f).some((q) => touch(p, q)))));
+  const picture = box(document.querySelector('.picture')!);
+  return [
+    ...all('.game *').filter((e) => !e.closest('.picture, .visually-hidden') && (box(e).left < -1 || box(e).right > innerWidth + 1)),
+    ...meet(all('.ledger-matrix thead span')), ...meet(all('.ledger-chart .sip')),
+    // The box under a shout ends above the cat's ears. In the small picture they begin 102 game pixels from its top.
+    ...all('.meaning').filter((e) => box(e).bottom > picture.top + 102.5 * parseFloat(getComputedStyle(e).getPropertyValue('--u')) || box(e).right > picture.right + 1),
+    // The note about an offer hides nothing of what she says and how she looks.
+    ...all('.offering .note').filter((e) => all('.box p').flatMap(words).some((r) => r.bottom > box(e).top + 1 && r.top < box(e).bottom && r.right > box(e).left)),
+    // The table of faces is not wider than the ledger.
+    ...all('.ledger-matrix').filter((e) => e.clientWidth > e.closest('.ledger')!.clientWidth),
+    // The bar has one line, or a second one for its button.
+    ...all('.game-bar').filter((e) => e.clientHeight > 8 * parseFloat(getComputedStyle(e).fontSize)),
+  ].map((e) => e.outerHTML.slice(0, 200));
+});
 
 /** A canvas of the page shows this layer, pixel for pixel. All pixels together become one number. */
 async function painted(page: Page, canvas: string, layer: (w: number, h: number) => Layer) {
@@ -125,41 +157,57 @@ async function painted(page: Page, canvas: string, layer: (w: number, h: number)
   paint(paper as unknown as HTMLCanvasElement, layer(w, h));
   expect(seen, canvas).toBe(new Uint32Array(data.buffer).reduce((sum, p) => Math.imul(sum ^ p, 16777619), 1));
 }
-/** The shop shows this pose, this cat and this much tea. */
-async function picture(page: Page, shot: Shot) {
+/** The shop shows this pose, this cat and this much tea, and above them this shout with its meaning, or none. */
+async function picture(page: Page, shot: Shot, shout?: ShoutLine) {
   const framed = await page.locator('.stage.small').count() === 0, shop = scene(shot, framed);
   if (framed) logoLayer(logoRows()).onto(shop);
   await painted(page, '.picture > canvas', (w, h) => crop(shop, shop.w - w, framed ? 0 : 2, w, h));
+  expect(await page.locator('.meaning').allInnerTexts()).toEqual(shout ? [en.shouts[shout]] : []);
+  if (shout) await painted(page, '.slam', (w, h) => crop(shoutLayer(shout, shoutRows(shout))!, shop.w - w, framed ? 0 : 2, w, h));
 }
 
 /** Plays one haggle to its end in the page, and the same moves in the engine. After each move both must agree. */
 async function haggle(page: Page, seed: number, choose: (h: Visible, past: readonly Step[]) => Move, digits: boolean): Promise<Ledger> {
-  const twin = openSession(woven, usta, seed, true), past: Step[] = [], log = page.locator('[role="log"] p');
+  const twin = openSession(woven, usta, seed, true), past: (Step & { move: Move })[] = [], log = page.locator('[role="log"] p');
   const teaches = (await page.locator('.game-bar p').innerText()) === en.bar.first, texts = (parts: string) => page.locator(parts).allInnerTexts();
   /** Her box has how the last move landed and what the loupe found, then her tag and her words, and how she and the cat look. */
   const box = async (landed: string, look: string) => expect(await texts('.box p')).toEqual([...(landed ? [landed] : []), expect.stringMatching(/^USTA ‘.+’$/), look]);
-  let landed = teaches ? en.task : '';
+  /** What a screen reader hears has all of these in it. */
+  const hears = async (...parts: string[]) => { const text = await log.last().innerText(); for (const part of parts) expect(text).toContain(part); };
+  /** The texts of the parts of every element. */
+  const parts = (every: string) => page.locator(every).evaluateAll((all) => all.map((e) => [...e.children].map((part) => part.textContent!).filter(Boolean)));
+  let landed = teaches ? en.task : '', shout: ShoutLine | undefined, stretched = 0;
+  expect(await parts('.beside tbody tr')).toEqual(MOODS.map((mood) => [en.moods[mood], en.catTells[mood], en[SUITS[mood]]]));
   await box('', en.task); await picture(page, { pose: 'warm', cat: 'businesslike', sips: 7 });
   await tabTo(page, en.sitDown);
   await page.keyboard.press('Enter');
   for (let h = twin.view(); !h.result; h = twin.view()) {
     await settled(page); await inOrder(page);
-    await box(landed, say.look(h)); await picture(page, { pose: h.face, cat: h.cat, sips: h.sips });
+    await box(landed, say.look(h)); await picture(page, { pose: h.face, cat: h.cat, sips: h.sips }, shout);
     expect(await page.locator('.asks .price').innerText()).toContain(say.coins(h.ask));
     expect(await page.locator('.tea').innerText()).toMatch(new RegExp(say.sips(h), 'i')); await painted(page, '.tea canvas', () => glasses(h.sips));
     // What she claims now, and what is known about each of her claims
     expect(await page.locator('.claims :is(.said, .mark)').evaluateAll((parts) => parts.map((e) => e.textContent)))
       .toEqual(h.sips > 0 ? [en.marks[say.mark(h, h.claim)], fill(en.quote, { line: en.claims[h.claim] }), ...TOPICS.map((topic) => en.marks[say.mark(h, topic)])] : []);
-    expect(await page.locator('.notes .price').evaluateAll((parts) => parts.map((e) => e.textContent))).toEqual(past.length ? [...past.map(({ before }) => before), h].map(({ ask }) => say.coins(ask)) : []);
-    // The first haggle has a tip for each move, and a screen reader hears it too.
-    expect(await page.locator('.tip').allInnerTexts()).toEqual(teaches ? [`${en.tipLabel.toUpperCase()} ${say.tip(tip(h, past))}`] : []);
-    if (teaches) expect(await log.last().innerText()).toContain(say.tip(tip(h, past)));
+    // What the player saw before each move, the move, and her price after it
+    expect(await parts('.notes li')).toEqual(past.length ? [[en.beside.firstPrice, say.coins(woven.list)], ...past.map(({ before, move }, i) => [
+      `${en.moods[before.face]}, ${before.cat ? fill(en.beside.catWas, { mood: en.moodWords[before.cat] }) : en.beside.noCat}`,
+      en[move.verb] + (move.verb === 'offer' ? ` ${say.coins(move.amount)}` : ''), say.coins((past[i + 1]?.before ?? h).ask),
+    ])] : []);
+    // The first haggle has a tip for each move and a flag on its button. A screen reader hears the tip, and all that the eye sees.
+    const hint = teaches ? tip(h, past) : null;
+    expect(await page.locator('.tip').allInnerTexts()).toEqual(hint ? [`${en.tipLabel.toUpperCase()} ${say.tip(hint)}`] : []);
+    expect(await parts('.controls button')).toEqual(h.sips > 0 ? VERBS.map((verb, i) => [en[verb], `${i + 1}`, ...(hint?.move.verb === verb ? [en.tipLabel] : [])]) : [[fill(en.takeIt, { price: say.coins(h.ask) }), '1'], [en.leave, '2']]);
+    await hears(landed, say.look(h), `${say.sips(h)}.`, say.coins(h.ask), hint ? say.tip(hint) : '');
+    // The cat purrs when he is warm, whatever her face says, and the loupe sounds as it finds. The other players have the sound off.
+    const { purr, bent } = await page.evaluate(() => (window as unknown as { heard: { purr: number; bent: number } }).heard);
+    expect([purr > 0, bent]).toEqual(teaches ? [h.cat === 'warm', stretched] : [false, 0]);
     // Nothing gives her away before the end.
     expect(await page.locator('.ledger').count()).toBe(0);
     const move = choose(h, past);
     // At her last price the first two buttons take it or leave.
     if (h.sips === 0) await awake(page);
-    if (digits) await page.keyboard.press(`Digit${['offer', 'refuse', 'renegotiate', 'inspect'].indexOf(move.verb) + 1}`);
+    if (digits) await page.keyboard.press(`Digit${VERBS.indexOf(move.verb) + 1}`);
     else {
       await tabTo(page, h.sips > 0 ? en[move.verb] : move.verb === 'offer' ? en.takeIt.replace('{price}', say.coins(h.ask)) : en.leave);
       await page.keyboard.press('Space');
@@ -167,23 +215,29 @@ async function haggle(page: Page, seed: number, choose: (h: Visible, past: reado
     if (h.sips > 0 && move.verb === 'offer') {
       const slider = page.locator('.offering input');
       expect(await focused(page)).toBe(en.yourOffer.toLowerCase());
+      if (hint?.move.verb === 'offer') expect(await slider.inputValue()).toBe(`${hint.move.amount}`);
       for (let at = Number(await slider.inputValue()); at !== move.amount; at += 10 * Math.sign(move.amount - at)) await page.keyboard.press(move.amount > at ? 'ArrowRight' : 'ArrowLeft');
       await inOrder(page);
-      await page.keyboard.press('Enter');
+      if (digits) await page.keyboard.press('Enter');
+      else { await tabTo(page, fill(en.offerThis, { amount: say.coins(move.amount) })); await page.keyboard.press('Space'); }
     }
     const events = twin.press(move);
     expect(events.length).toBeGreaterThan(0);
-    past.push({ before: h, how: events.find((e) => e.type === 'answer')?.how ?? null });
+    past.push({ before: h, move, how: events.find((e) => e.type === 'answer')?.how ?? null });
     const ledger = twin.ledger(), { label, finding } = ledger ? say.ending(h, events, ledger) : say.turn(move, events, twin.view());
-    landed = [label, finding].filter(Boolean).join(' ');
+    stretched += events.filter((e) => e.type === 'learnt' && e.truth === 'stretched').length;
+    landed = [label, finding].filter(Boolean).join(' '); shout = events.findLast((e) => e.type === 'shout')?.line;
     // A screen reader hears one text for each move, and the shouts in it with a Turkish voice.
     await page.waitForFunction((n) => document.querySelectorAll('[role="log"] p').length === n, past.length + 1);
     expect(await log.last().locator('[lang="tr"]').allInnerTexts()).toEqual(events.filter((e) => e.type === 'shout').map((e) => TURKISH.shouts[e.line]));
+    // The haggle is stored before its last scene, because the page may be closed during it.
+    if (ledger) expect(await page.evaluate(() => JSON.parse(localStorage.getItem('terazideki-kedi')!).haggles)).toBe(teaches ? 1 : 4);
   }
   await settled(page); await inOrder(page);
   const ledger = twin.ledger()!, { result, sips } = ledger.end, deal = result?.kind === 'deal', won = deal ? beadsFor(ledger.won) : 0;
-  await box(landed, en.heard.ledger); await picture(page, { pose: deal ? 'deal' : 'no-deal', cat: deal ? 'warm' : past.at(-1)!.before.cat, sips });
-  expect(await texts('.ends .price')).toEqual([deal ? `${say.coins(result.price)} ${en.akce}` : en.noDealShort, `${say.coins(ledger.floor)} ${en.akce}`]);
+  await box(landed, en.heard.ledger); await picture(page, { pose: deal ? 'deal' : 'no-deal', cat: deal ? 'warm' : past.at(-1)!.before.cat, sips }, shout);
+  await hears(landed, say.coins(ledger.floor), ...(deal ? [say.coins(result.price), fill(en.beads, { n: won })] : []), en.heard.ledger);
+  expect(await texts('.ends .price')).toEqual([deal ? `${say.coins(result.price)} ${en.akce}` : en.noDealShort, `${say.coins(ledger.floor)} ${en.akce}`, `${Math.round(100 * ledger.won)}%`]);
   expect(await page.locator('.won').innerText()).toContain(fill(en.beads, { n: won })); await painted(page, '.won canvas', () => beads(won));
   return ledger;
 }
@@ -214,14 +268,17 @@ async function readLedger(page: Page, ledger: Ledger, widths = [320, 360, 768, 1
     result?.kind === 'deal' ? say.coins(result.price) : en.noDealShort, say.coins(ledger.floor), `${Math.round(100 * ledger.won)}%`,
     en.ledger.countOf.replace('{k}', String(moves.filter(fits).length)).replace('{n}', String(moves.length)),
   ]);
+  expect(await page.locator('.ledger').innerText()).toContain(fill(en.ledger.roomNote, { room: say.coins(woven.list - ledger.floor) }));
   const table = (name: string) => page.locator(`${name} tbody tr`).evaluateAll((rows) => rows.map((r) => [...r.children].map((cell) => cell.textContent!)));
   expect(await table('.ledger-moves')).toEqual(ledger.lines.map(row));
+  expect(await page.locator('.ledger-moves .bar i').evaluateAll((bars) => bars.map((bar) => bar.clientWidth / bar.parentElement!.clientWidth))).toEqual(ledger.lines.flatMap(({ odds }) => odds.map((p) => expect.closeTo(p, 1))));
   const text = await page.locator('.ledger').innerText(), { lines } = ledger, end = result?.kind === 'deal' ? result.price : lines.at(-1)!.ask;
   expect(text).toContain(`${en.ledger.movesNote} ${en.ledger.movesLucky}`);
   // The chart in words
   const alt = { price: fill(lines.at(-1)!.ask < woven.list ? en.ledger.fell : en.ledger.stayed, { from: say.coins(woven.list), to: say.coins(lines.at(-1)!.ask) }), before: range(lines[0]!.floor), after: range(lines.at(-1)!.floor), floor: say.coins(ledger.floor) };
   expect(text).toContain(gaveAway(ledger) ? en.ledger.funnel : en.ledger.funnelStill);
   expect(await page.locator('.ledger-chart').getAttribute('aria-label')).toBe(fill(en.ledger.funnelAlt, alt));
+  expect(await page.locator('.ledger-chart b').allInnerTexts()).toEqual([en.herPrice, result?.kind === 'deal' ? `${en.youPaid}\n${say.coins(result.price)}` : en.noDealShort, `${en.herFloor}\n${say.coins(ledger.floor)}`]);
   // And its drawing. Two numbers of its scale say how many akçe a height is.
   const drawn = await page.locator('.ledger-chart').evaluate((chart) => {
     const top = (part: string) => [...chart.querySelectorAll(part)].map((e) => e.getBoundingClientRect().top), scale = top('i:not([class])'), numbers = [...chart.querySelectorAll('.tick')].map((e) => Number(e.textContent!.replace(/\D/g, '')));
@@ -284,7 +341,7 @@ describe.concurrent('a whole haggle with the keyboard alone', { timeout: 110_000
 });
 
 describe.concurrent('small things', { timeout: 110_000 }, () => {
-  it('the slider closes with Escape, and the focus goes back to the buttons', async ({ visit }) => {
+  it('the slider closes with Escape or “Back”, and the focus goes back to the buttons', async ({ visit }) => {
     const page = await visit({ width: 1360, height: 768 });
     await tabTo(page, en.sitDown); await page.keyboard.press('Enter'); await settled(page);
     await page.keyboard.press('Digit1');
@@ -292,12 +349,16 @@ describe.concurrent('small things', { timeout: 110_000 }, () => {
     expect(await page.locator('.offering input').getAttribute('aria-valuetext')).toBe('2,980 akçe');
     await page.getByRole('button', { name: en.more }).click();
     expect(await page.locator('.offering [role="status"]').innerText()).toBe('2,990 akçe');
+    for (let i = 0; i < 2; i++) await page.getByRole('button', { name: en.less }).click();
+    expect(await page.locator('.offering [role="status"]').innerText()).toBe('2,970 akçe');
     await page.locator('.offering input').focus();
     await page.keyboard.press('Home');
     expect(await page.locator('.offering .note').innerText()).toContain('1,750 akçe'.replace(' akçe', ''));
-    await page.keyboard.press('Escape');
-    expect(await page.locator('.offering').count()).toBe(0);
-    await page.waitForFunction(() => document.activeElement!.matches('.controls .offer'));
+    for (const back of [false, true]) {
+      if (back) { await page.keyboard.press('Digit1'); await page.getByRole('button', { name: en.back, exact: true }).click(); } else await page.keyboard.press('Escape');
+      expect(await page.locator('.offering').count()).toBe(0);
+      await page.waitForFunction(() => document.activeElement!.matches('.controls .offer'));
+    }
     expect(await page.locator('.tea').innerText()).toMatch(/7 sips left/i);
   });
 
@@ -370,20 +431,9 @@ describe.concurrent('small things', { timeout: 110_000 }, () => {
 
   it('with letters up to twice as large, nothing is cut off, sticks out or lies on something else, from the door to the ledger', async ({ visit }) => {
     // Twice as large, a long word in what she says may be wider than her box. The last one is an ordinary size in a very narrow window.
-    for (const [width, height, font, seed] of [[1360, 768, 24], [360, 664, 24], [360, 664, 32, 15], [430, 740, 32, 15], [844, 390, 32, 15], [300, 640, 16]] as const) {
-      const page = await visit({ width, height, font, ...(seed && { seed }) }), whole = async () => { await inOrder(page, font > 24 ? '.beside, .box, .tip' : '.beside table'); expect(await page.evaluate(() => {
-        const box = (e: Element) => e.getBoundingClientRect(), all = (parts: string) => [...document.querySelectorAll(parts)].filter((e) => e.checkVisibility());
-        const words = (e: Element) => { const r = new Range(); r.selectNodeContents(e); return [...r.getClientRects()]; };
-        const picture = box(document.querySelector('.picture')!), names = all('.ledger-matrix thead span'), sips = all('.ledger-chart .sip');
-        const meet = (row: Element[]) => row.filter((e, i) => row.slice(i + 1).some((f) => words(e).some((p) => words(f).some((q) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 3))));
-        return [
-          ...all('.game *').filter((e) => !e.closest('.picture, .visually-hidden') && (box(e).left < -1 || box(e).right > innerWidth + 1)), ...meet(names), ...meet(sips),
-          // The box under a shout ends above the cat's ears. In the small picture they begin 102 game pixels from its top.
-          ...all('.meaning').filter((e) => box(e).bottom > picture.top + 102.5 * parseFloat(getComputedStyle(e).getPropertyValue('--u')) || box(e).right > picture.right + 1),
-          // The bar has one line, or a second one for its button.
-          ...all('.game-bar').filter((e) => e.clientHeight > 8 * parseFloat(getComputedStyle(e).fontSize)),
-        ].map((e) => e.outerHTML.slice(0, 200));
-      })).toEqual([]); };
+    for (const [width, height, font, seed] of [[1360, 768, 24], [360, 664, 24], [320, 640, 32, 15], [430, 740, 32, 15], [844, 390, 24, 15], [667, 375, 32, 15], [280, 640, 16, 15]] as const) {
+      const page = await visit({ width, height, font, ...(seed && { seed }) });
+      const whole = async () => { await inOrder(page, font > 24 ? '.box, .tip' : 'none'); expect(await outOfPlace(page)).toEqual([]); };
       await whole(); await page.locator('.controls button').click(); await settled(page); await whole();
       await page.keyboard.press('Digit1'); await whole();
       // An insult, and then every move that is left. A second press ends the show of each turn.
@@ -452,6 +502,27 @@ describe.concurrent('small things', { timeout: 110_000 }, () => {
     }
   });
 
+  it('a press between the end of a turn and the drawing of the new buttons does not leave the shop either', async ({ visit }) => {
+    const page = await visit({ width: 1360, height: 768, seed: 5 });
+    /** Refuses with the last sip, waits for the end of the turn, and says how many timers it had. After one of them, “Refuse” is pressed again at once. */
+    const refuse = async (again: number) => {
+      await page.locator('.controls button').first().click(); await settled(page);
+      for (let left = 7; left > 1; left--) { await page.keyboard.press('Digit4'); await page.keyboard.press('Digit4'); await settled(page); }
+      return page.evaluate((again) => new Promise<number>((done) => {
+        const later = window.setTimeout, { port1, port2 } = new MessageChannel(), stage = document.querySelector<HTMLElement>('.stage')!, button = stage.querySelector<HTMLElement>('.refuse')!;
+        let timers = 0;
+        // This message comes before the one with which React begins to draw.
+        port1.onmessage = () => button.click();
+        window.setTimeout = ((run: () => void, ms: number) => later(() => { run(); if (++timers === again) port2.postMessage(0); }, ms)) as typeof setTimeout;
+        new MutationObserver((_, watcher) => { if (!stage.dataset.busy) { watcher.disconnect(); window.setTimeout = later; done(timers); } }).observe(stage, { attributes: true });
+        button.click();
+      }), again);
+    };
+    const timers = await refuse(0);
+    await awake(page); await page.locator('.controls .refuse').click(); await page.locator('.again').waitFor(); await awake(page);
+    expect([await refuse(timers), await page.locator('.stage').getAttribute('data-moment')]).toEqual([timers, 'last']);
+  });
+
   it('whoever leaves the game during a turn keeps the focus, and whoever stays gets it back', async ({ visit }) => {
     const page = await visit({ width: 1360, height: 768, seed: 7, still: false }), theme = page.locator('#theme-select');
     await page.locator('.controls button').click(); await settled(page);
@@ -498,9 +569,13 @@ describe.concurrent('small things', { timeout: 110_000 }, () => {
     // Its name stays the same. Only its state changes.
     expect(await page.getByRole('button', { name: en.bar.sound, exact: true }).count()).toBe(1);
     expect([await sound.innerText(), await sound.getAttribute('aria-pressed')]).toEqual(['Sound on', 'true']);
+    await page.addInitScript(() => { const made: AudioContext[] = [], Real = AudioContext; Object.assign(window, { made, AudioContext: class extends Real { constructor() { super(); made.push(this); } } }); });
+    const sounds = () => page.evaluate(() => (window as unknown as { made: AudioContext[] }).made.filter(({ state }) => state === 'running').length);
     await sound.click();
     await page.reload();
     expect([await sound.innerText(), await sound.getAttribute('aria-pressed')]).toEqual(['Sound off', 'false']);
+    await page.locator('.controls button').click(); await settled(page); expect(await sounds()).toBe(0);
+    for (const on of [1, 0]) { await sound.click(); await expect.poll(sounds).toBe(on); }
     expect(await page.getByRole('button', { name: en.bar.sound, exact: true }).count()).toBe(1);
   });
 
@@ -509,16 +584,21 @@ describe.concurrent('small things', { timeout: 110_000 }, () => {
     await bracelet(page);
     expect(await canvas.evaluate((c: HTMLCanvasElement) => [c.width / c.getBoundingClientRect().width, getComputedStyle(c).imageRendering])).toEqual([expect.closeTo(3, 1), 'auto']);
     await page.locator('.controls button').click();
-    const last = await page.evaluate(() => new Promise<number>((done) => {
+    /** Inspects, and says when the bracelet was drawn for the last time. More presses can follow, each at its own moment. */
+    const turns = (...more: number[]) => page.evaluate((more) => new Promise<number>((done) => {
       const gl = WebGL2RenderingContext.prototype, start = performance.now();
       let last = 0;
       // Without the triangles, software is as fast as a graphics chip.
       gl.drawElements = gl.drawElementsInstanced = () => { last = performance.now() - start; };
-      document.querySelector<HTMLElement>('.controls .inspect')!.click();
+      for (const ms of [0, ...more]) setTimeout(() => document.querySelector<HTMLElement>('.controls .inspect')!.click(), ms);
       setTimeout(() => done(last), 2500);
-    }));
+    }), more);
     // The loupe comes after 450 ms, and the bracelet turns for 1100. The move is over before that, because her price stays.
-    expect(last).toBeGreaterThan(1500);
+    expect(await turns()).toBeGreaterThan(1500);
+    // The second press ends the show, and the third is a move that needs the loupe again. The first turn goes on to its end.
+    expect(await turns(500, 900)).toBeLessThan(2000);
+    await settled(page); await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(await turns()).toBe(0);
     await canvas.evaluate((c: HTMLCanvasElement) => c.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
     await stillPicture(page);
     expect(await canvas.isVisible()).toBe(false);

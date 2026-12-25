@@ -27,6 +27,12 @@ test('the ledger of the haggle in the plan', () => {
   expect(lines.map(fits)).toEqual([false, true, true, false, true, false, true, true]);
 });
 
+test('in the first haggle of the day the reader of the ledger knows that she starts warm, with the cat or without him', () => {
+  const starts = Array.from({ length: 50 }, (_, seed) => review(piece, usta, seed, [{ verb: 'refuse' }], true).lines[0]!);
+  for (const { mood, odds } of starts) expect([mood, ...odds.map((p) => +p.toFixed(9))]).toEqual(['warm', 1, 0, 0, 0]);
+  expect(new Set(starts.map(({ cat }) => cat))).toEqual(new Set(['warm', null]));
+});
+
 test('the chance that her claim is stretched: two of the four always are', () => {
   const h = visible(begin(piece, usta, 1690));
   const odds = (notes: Visible['notes'], called: readonly Topic[] = []): number => stretchedOdds({ ...h, claim: 'age', notes, called });

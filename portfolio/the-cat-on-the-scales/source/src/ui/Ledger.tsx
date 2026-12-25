@@ -146,6 +146,7 @@ export function LedgerView({ ledger, faces, name, first, lucky }: { ledger: Ledg
         <h2 id="ledger-title" className="section-title" tabIndex={-1}>{w.title}</h2>
         <p className="lead">{fill(w.lead, { name })}</p>
         <dl className="ledger-figures">{figures.map(([what, figure]) => <div key={what} className="fact"><dt>{what}</dt><dd>{figure}</dd></div>)}</dl>
+        <p className="text">{fill(w.roomNote, { room: coins(lines[0]!.ask - floor) })}</p>
       </div>
       <div className="ledger-part">
         <h3 id="ledger-moves" className="subsection-title">{w.moves}</h3>

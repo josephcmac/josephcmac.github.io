@@ -3,7 +3,8 @@ import { expect, test } from 'vitest';
 import { usta } from '../content/usta.ts';
 import { woven } from '../content/woven.ts';
 import type { Move } from '../engine/types.ts';
-import { messages } from './i18n.ts';
+import { fill, messages } from './i18n.ts';
+import { beadsFor } from './ledger.ts';
 import { openSession } from './session.ts';
 import { picker, teller } from './tell.ts';
 import { tip, type Step } from './tips.ts';
@@ -19,6 +20,9 @@ test.each(Object.entries(messages))('%s: a haggle never says a word with a gap i
   await fc.assert(fc.property(fc.integer({ min: 0, max: 2 ** 32 - 1 }), fc.boolean(), fc.array(move, { minLength: 8, maxLength: 8 }), (seed, lucky, moves) => {
     const session = openSession(woven, usta, seed, lucky), past: Step[] = [];
     const said = [say.greeting(lucky), ...Object.values(say.opening(session.view(), lucky))];
+    /** Whoever only listens gets all that the eye sees. */
+    const sees = () => { const h = session.view(); return [say.coins(h.ask), say.look(h), say.sips(h), ...(h.sips > 0 ? [t.claims[h.claim], t.marks[say.mark(h, h.claim)]] : [])]; };
+    for (const part of sees()) expect(said.at(-1)).toContain(part);
     for (const m of moves) {
       const h = session.view();
       if (h.result) break;
@@ -27,11 +31,15 @@ test.each(Object.entries(messages))('%s: a haggle never says a word with a gap i
       said.push(say.look(h), say.sips(h));
       // The tips are for the first haggle, which always starts warm.
       if (lucky) said.push(say.tip(tip(h, past)));
-      past.push({ before: h, how: events.find((e) => e.type === 'answer')?.how ?? null });
-      const told = ledger ? say.ending(h, events, ledger) : say.turn(m, events, session.view());
+      const how = events.find((e) => e.type === 'answer')?.how ?? null, after = session.view(), result = after.result, deal = result?.kind === 'deal' ? result : null;
+      past.push({ before: h, how });
+      const told = ledger ? say.ending(h, events, ledger) : say.turn(m, events, after);
       said.push(...Object.values(told));
-      expect(told.line).not.toBe('');
-      expect(told.heard).toContain(`${t.hagglers.usta}: ${told.line}`);
+      // Her line belongs to what has happened.
+      const lines = deal ? [t.fullPrice, ...t.deals[beadsFor(ledger!.won) - 1]!] : result ? t.noDeal[h.sips > 0 ? 'putAway' : 'left'] : after.sips > 0 ? t.lines[how!][after.face] : t.lastPrice;
+      expect(lines.map((line) => fill(t.quote, { line: fill(line, { offer: say.coins(after.offered), price: say.coins(after.ask), floor: say.coins(ledger?.floor ?? 0) }) }))).toContain(told.line);
+      const end = ledger && [say.coins(ledger.floor), t.heard.ledger, ...(deal ? [say.coins(deal.price), fill(t.percent, { n: Math.round(100 * ledger.won) }), fill(t.beads, { n: beadsFor(ledger.won) })] : [])];
+      for (const part of [told.label, told.finding, `${t.hagglers.usta}: ${told.line}`, ...(end ?? sees())]) expect(told.heard).toContain(part);
     }
     for (const text of said) expect(text).not.toMatch(/[{}]|undefined|NaN|null|\s\s/);
   }), { numRuns: 500 });

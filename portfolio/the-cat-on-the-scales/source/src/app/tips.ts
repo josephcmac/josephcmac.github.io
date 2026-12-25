@@ -3,7 +3,7 @@ import { woven } from '../content/woven.ts';
 import { floorBetween, likeliest, moodOdds, open, update, type Belief } from '../engine/belief.ts';
 import type { Landing, Mood, Move, Visible } from '../engine/types.ts';
 import type { Messages } from './i18n.ts';
-import { stretchedOdds, thumb } from './ledger.ts';
+import { narrow, stretchedOdds, thumb } from './ledger.ts';
 
 /** The first haggle of a new player. From this seed, whoever follows the tips meets all four moods and presses all four
  *  buttons in the first four moves, and each button does its work. The cat exposes two bluffs: she looks calm and is
@@ -31,12 +31,13 @@ export function tip(h: Visible, past: readonly Step[]): Tip {
   const read = h.cat ? (h.cat !== h.face ? 'catDiffers' : again ? 'catAgrees' : 'catFirst')
     : mood !== h.face ? 'faceDoubtful' : again ? 'noCatAgain' : 'noCat';
   if (verb === 'refuse') return { read, act: 'warm', mood, move: { verb } };
-  if (verb === 'renegotiate') return { read, act: stretchedOdds(h) === 1 ? 'known' : 'unknown', mood, move: { verb } };
+  if (verb === 'renegotiate') return { read, act: stretchedOdds(h) === 1 ? 'known' : Object.values(h.notes).includes('stretched') ? 'oneLeft' : 'unknown', mood, move: { verb } };
   if (verb === 'inspect') return { read, act: mood === 'offended' ? 'offended' : mood === 'stubborn' ? 'howMuch' : 'careful', mood, move: { verb } };
-  // The offer goes to the top of the range that holds her floor, so that it is not too low. One that was fair need not go up.
-  const last = past.findLast(({ how }) => how === 'fair' || how === 'low' || how === 'insult')?.how;
+  // The offer goes to the top of the range that holds her floor, so that it is not too low. While that range is wide and
+  // some tea is left, its top would give too much away, so the offer goes to the middle. One that was fair need not go up.
+  const last = past.findLast(({ how }) => how === 'fair' || how === 'low' || how === 'insult')?.how, [low, high] = floor;
   return {
     read, mood, act: last && last !== 'fair' ? 'higher' : mood === 'stubborn' ? 'stubborn' : odds[3] > 0.05 ? 'polite' : 'nothingToCatch',
-    move: { verb, amount: last === 'fair' ? h.offered : Math.max(floor[1], h.offered) },
+    move: { verb, amount: last === 'fair' ? h.offered : h.sips > 2 && !narrow(floor, h.list) ? Math.round((low + high) / 20) * 10 : high },
   };
 }

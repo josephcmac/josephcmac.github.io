@@ -181,8 +181,10 @@ export function Game() {
   // “Leave” comes in the place of “Refuse”, and both have the key 2. So it takes no key either until the pause is over.
   const leave = () => { if (!controls.current!.getAnimations().length) void press({ verb: 'refuse' }); };
   function choose(verb: Move['verb']) {
-    if (clock.current) clock.current.hurry();
-    else if (verb === 'offer') setOffering(true);
+    if (clock.current) return clock.current.hurry();
+    // The new position is drawn a moment after the turn has ended. A press before that was meant for the old one.
+    if (round.session.view().sips !== h.sips) return;
+    if (verb === 'offer') setOffering(true);
     else void press({ verb });
   }
   function back() { setOffering(false); requestAnimationFrame(() => controls.current!.querySelector('button')!.focus()); }
@@ -211,14 +213,15 @@ export function Game() {
           <div className={`stage ${fit.layout}${fit.framed ? '' : ' small'}${round.first && !over ? ' teaches' : ''}`} ref={stage} style={{ '--u': `${fit.u}px`, '--icon': `${fit.icon}px`, '--picture': `${fit.w * fit.u}px` } as React.CSSProperties} data-moment={moment} data-pose={shown.pose} data-busy={busy || undefined}>
             <Picture fit={fit} shout={shown.shout} meaning={shown.shout ? t.shouts[shown.shout] : ''} turning={shown.turning}
               shot={seated ? { pose: shown.pose, cat: shown.cat, sips: h.sips } : { pose: 'warm', cat: 'businesslike', sips: SIPS }} />
-            {fit.framed && <p className="k english">{t.title}</p>}
+            {/* The name on the sign is Turkish. Only the wide picture shows the sign. */}
+            {fit.layout === 'wide' && <p className="k english">{t.title}</p>}
             <p className="visually-hidden" lang="tr">{TURKISH.logo.join(' ')}</p>
 
             <div className={ledger ? 'plaques ends' : 'plaques'}>
               {ledger ? <>
                 <Plaque name="paid" label={t.youPaid}><p className="price">{won ? <>{coins(h.result!.kind === 'deal' ? h.result!.price : 0)} <small>{t.akce}</small></> : t.noDealShort}</p></Plaque>
                 <Plaque name="floor" label={t.herFloor}><p className="price">{coins(ledger.floor)} <small>{t.akce}</small></p></Plaque>
-                <Plaque name="won" label={`${t.roomWon} ${percent(ledger.won)}`}>
+                <Plaque name="won" label={t.roomWon}><p className="price">{percent(ledger.won)}</p>
                   <Pixels layer={BEADS[won ? beadsFor(won.won) : 0]!} /><p className="visually-hidden">{fill(t.beads, { n: won ? beadsFor(won.won) : 0 })}</p>
                 </Plaque>
               </> : <>
