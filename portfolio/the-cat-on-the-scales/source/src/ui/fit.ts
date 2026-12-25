@@ -15,14 +15,15 @@ export interface Fit {
 
 /** The wide stage may be this much wider than its column. The two or three game pixels that are cut off are wall. */
 const SPARE = 1.006;
-/** The height of the wide stage in the first haggle, which has a tip below the text. */
-const TAUGHT = 284;
+/** The height of the wide stage in the first haggle, which has a tip below the text. Its buttons take 22 of it, but never less
+ *  than 44 CSS pixels. */
+const TAUGHT = 284, BUTTON = 22;
 
 /** The stage for a column of this width, in a window that has this height left for it. */
 export function fitStage(column: number, height: number, dpr: number): Fit {
   const whole = (u: number): number => Math.max(1, Math.floor(u * dpr + 1e-9)) / dpr;
   // With smaller game pixels the words on the wide stage would be too small.
-  const wide = whole(Math.min((column * SPARE) / W, height / TAUGHT));
+  const wide = whole(Math.min((column * SPARE) / W, height / TAUGHT, (height - 44) / (TAUGHT - BUTTON)));
   if (wide >= 1.6) return { layout: 'wide', u: wide, icon: wide, x: 0, y: 0, w: W, h: H, jewel: JEWEL, framed: true };
   // The picture is 160 game pixels high. Usta, the glass and the cat need 240 of its width, and with 350 there is room for the
   // big frame too. Beside or below it, the words and the buttons need `rest` of the window's height. Beside it they need 340

@@ -6,9 +6,10 @@ import type { Messages } from './i18n.ts';
 import { stretchedOdds, thumb } from './ledger.ts';
 
 /** The first haggle of a new player. From this seed, whoever follows the tips meets all four moods and presses all four
- *  buttons in the first four moves, sees the cat expose a bluff in the second, catches both stretched claims, wins five
- *  beads, and plays every move by the rule of thumb in the ledger. `tips.test.ts` checks it. */
-export const FIRST_SEED = 112016;
+ *  buttons in the first four moves, and each button does its work. The cat exposes two bluffs: she looks calm and is
+ *  offended, and later the other way round. It ends with five beads and with every move played by the rule of thumb in the
+ *  ledger. `tips.test.ts` checks it. */
+export const FIRST_SEED = 101810692;
 
 /** A move of the haggle so far: what the player saw before it, and how it landed. */
 export interface Step { before: Visible; how: Landing | null }
@@ -32,10 +33,10 @@ export function tip(h: Visible, past: readonly Step[]): Tip {
   if (verb === 'refuse') return { read, act: 'warm', mood, move: { verb } };
   if (verb === 'renegotiate') return { read, act: stretchedOdds(h) === 1 ? 'known' : 'unknown', mood, move: { verb } };
   if (verb === 'inspect') return { read, act: mood === 'offended' ? 'offended' : mood === 'stubborn' ? 'howMuch' : 'careful', mood, move: { verb } };
-  // An offer that was fair need not go up. One that was too low goes as high as her floor may be.
-  const last = past.findLast(({ how }) => how === 'fair' || how === 'low' || how === 'insult')?.how, most = Math.max(floor[1], h.offered);
+  // The offer goes to the top of the range that holds her floor, so that it is not too low. One that was fair need not go up.
+  const last = past.findLast(({ how }) => how === 'fair' || how === 'low' || how === 'insult')?.how;
   return {
     read, mood, act: last && last !== 'fair' ? 'higher' : mood === 'stubborn' ? 'stubborn' : odds[3] > 0.05 ? 'polite' : 'nothingToCatch',
-    move: { verb, amount: last === 'fair' ? h.offered : last ? most : Math.min(most, Math.round(h.ask * 0.085) * 10) },
+    move: { verb, amount: last === 'fair' ? h.offered : Math.max(floor[1], h.offered) },
   };
 }

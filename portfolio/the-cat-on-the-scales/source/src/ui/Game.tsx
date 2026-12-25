@@ -104,11 +104,13 @@ export function Game() {
   // The second tap of a double tap must not press a button that has just come in the place of another.
   useLayoutEffect(() => { controls.current?.animate({ pointerEvents: ['none', 'none'] }, 600); }, [moment, offering]);
 
-  // Some buttons go away when they are pressed. Whoever plays with the keyboard then goes on from the new ones.
+  // Some buttons go away when they are pressed. Whoever plays with the keyboard then goes on from the new ones, unless they
+  // have left the game in the meantime.
   const focused = useRef<Element | null>(null);
   useEffect(() => {
     if (!focused.current || focused.current.isConnected) return;
-    focused.current = null; controls.current!.focus({ preventScroll: true });
+    focused.current = null;
+    if (document.activeElement === document.body) controls.current!.focus({ preventScroll: true });
   });
 
   function sit() {
@@ -118,7 +120,7 @@ export function Game() {
     sound.start(); sound.cue('sit'); sound.purr(view.cat === 'warm');
     setRound(next); setSeated(true); setShown(settled(view, opening, hint)); setHeard([spoken(opening.heard, hint)]); setNotes([]); setBooks(null);
     // When the stage has its new height, all of it comes into the window.
-    requestAnimationFrame(() => stage.current!.scrollIntoView({ block: fit!.layout === 'tall' ? 'start' : 'nearest', behavior: stillness() ? 'auto' : 'smooth' }));
+    requestAnimationFrame(() => stage.current!.scrollIntoView({ block: fit!.layout === 'wide' ? 'nearest' : 'start', behavior: stillness() ? 'auto' : 'smooth' }));
   }
 
   async function press(move: Move) {
@@ -175,7 +177,9 @@ export function Game() {
     if (!move || e.repeat || e.ctrlKey || e.altKey || e.metaKey || offering) return;
     e.preventDefault(); void move();
   }
-  const take = () => press({ verb: 'offer', amount: h.ask }), leave = () => press({ verb: 'refuse' });
+  const take = () => press({ verb: 'offer', amount: h.ask });
+  // “Leave” comes in the place of “Refuse”, and both have the key 2. So it takes no key either until the pause is over.
+  const leave = () => { if (!controls.current!.getAnimations().length) void press({ verb: 'refuse' }); };
   function choose(verb: Move['verb']) {
     if (clock.current) clock.current.hurry();
     else if (verb === 'offer') setOffering(true);

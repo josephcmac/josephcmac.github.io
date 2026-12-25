@@ -29,12 +29,17 @@
 
 .game-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1.5rem;
   border-block-start: 3px solid var(--ink);
   font-weight: 700;
   line-height: 1.25;
+}
+
+.game-bar p {
+  flex: 1 1 8em;
 }
 
 .game-bar .button-plain {
@@ -139,12 +144,18 @@
   box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--c-ink);
 }
 
-.jewel > * {
-  display: block;
+.stage .jewel > * {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   image-rendering: auto;
   transition: opacity 0.4s;
+}
+
+/* As long as the still picture is there, the canvas is empty, or even white if a phone has taken its graphics chip away. */
+.jewel > canvas:has(+ img) {
+  visibility: hidden;
 }
 
 .jewel.put-away > * {
@@ -165,10 +176,13 @@
   position: absolute;
   inset-block-start: calc(64 * var(--u));
   translate: -50%;
-  padding: 0.125em 0.5em;
+  /* It hangs above the cat, whose ears show his mood. So two lines never come down to them, however small the picture or
+   * large the letters are. */
+  padding: min(0.125em, calc(1.6 * var(--u))) 0.5em;
   border: 2px solid var(--c-gold-deep);
   background-color: var(--c-ink);
-  font-size: var(--s-label);
+  font-size: min(var(--s-label), calc(17 * var(--u)));
+  line-height: min(1.15em, calc(15.5 * var(--u)));
   inline-size: max-content;
   max-inline-size: calc(122 * var(--u));
   text-align: center;
@@ -413,6 +427,17 @@
   .controls {
     --across: 1;
   }
+
+  .claim {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* In the narrowest windows a word may come close to the edge of its button, but it does not break. */
+@container game (max-width: 263px) {
+  .big {
+    overflow-wrap: normal;
+  }
 }
 
 .offering {
@@ -509,7 +534,7 @@
 }
 
 :is(.tall, .side) .ends .price {
-  font-size: 1.625rem;
+  font-size: min(1.625rem, 11cqi);
 }
 
 :is(.tall, .side) .ends canvas {
@@ -618,6 +643,13 @@
   padding-block: 0.5rem;
 }
 
+/* With much larger letters there is no room for three plaques in a row. */
+@container game (max-width: 20rem) {
+  .tall:not(.small) .ends {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @container game (min-width: 40rem) {
   .tall[data-moment="haggle"] .controls:not(:has(.offering)) {
     --across: 4;
@@ -692,12 +724,12 @@
   --s-text: calc(10 * var(--u));
   --s-line: calc(12 * var(--u));
   --s-price: calc(26 * var(--u));
-  --high: calc(22 * var(--u));
+  --high: max(44px, calc(22 * var(--u)));
   --shine: calc(1 * var(--u));
   --edge: calc(3 * var(--u));
   --down: calc(2 * var(--u));
   display: grid;
-  grid-template: minmax(calc(185 * var(--u)), auto) minmax(calc(61 * var(--u)), auto) minmax(calc(24 * var(--u)), auto) / minmax(0, 1fr);
+  grid-template: minmax(calc(185 * var(--u)), auto) minmax(calc(61 * var(--u)), auto) minmax(calc(var(--high) + 2 * var(--u)), auto) / minmax(0, 1fr);
   width: calc(480 * var(--u));
   max-width: 100%;
   overflow-x: clip;
@@ -752,7 +784,11 @@
   grid-area: 2 / 1;
   z-index: 1;
   margin: 0 calc(5 * var(--u)) calc(3 * var(--u));
-  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  padding: calc(3 * var(--u)) calc(8 * var(--u));
+}
+
+.wide .box .line {
+  margin-block: calc(0.5 * var(--u)) var(--u);
 }
 
 .wide .controls {
@@ -768,12 +804,13 @@
 /* The first thing to press stands under the logo, as on the title of a game. */
 .wide[data-moment="door"] .controls {
   grid-area: 1 / 1;
+  justify-self: start;
   margin-block-start: calc(76 * var(--u));
   grid-template-columns: calc(106 * var(--u));
 }
 
 .wide[data-moment="door"] .plaques {
-  margin-block-start: calc(103 * var(--u));
+  margin-block-start: calc(81 * var(--u) + var(--high));
   grid-template-rows: minmax(calc(26 * var(--u)), auto) minmax(calc(38 * var(--u)), auto);
 }
 
@@ -867,7 +904,7 @@
 /* In the first haggle there is a place for the tip between the text and the buttons, so that nothing moves when it comes
  * and goes. It needs 14 game pixels more, which are kept free from the start. */
 .wide.teaches:not([data-moment="door"]) {
-  grid-template-rows: minmax(calc(185 * var(--u)), auto) minmax(calc(49 * var(--u)), auto) minmax(calc(26 * var(--u)), auto) minmax(calc(24 * var(--u)), auto);
+  grid-template-rows: minmax(calc(185 * var(--u)), auto) minmax(calc(49 * var(--u)), auto) minmax(calc(26 * var(--u)), auto) minmax(calc(var(--high) + 2 * var(--u)), auto);
 }
 
 .wide.teaches:not([data-moment="door"]) > .picture {
@@ -896,7 +933,7 @@
 }
 
 .wide .offering input {
-  --tall: calc(22 * var(--u));
+  --tall: var(--high);
 }
 
 .wide .offering .note {
@@ -1056,7 +1093,7 @@
     animation: none;
   }
 
-  .jewel > * {
+  .stage .jewel > * {
     transition: none;
   }
 }

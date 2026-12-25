@@ -19,7 +19,7 @@ test('on every screen the game pixels are whole, and Usta, the tea, the cat and 
     expect(x + Math.min(w, column / u)).toBeGreaterThanOrEqual(477);
     expect([jewel.x >= 0, jewel.y >= 0, jewel.x + jewel.w <= w, jewel.y + jewel.h <= h]).toEqual([true, true, true, true]);
     // The stage never takes more height than the window has, except on small phones and in the lowest windows.
-    if (layout === 'wide') expect(284 * u).toBeLessThanOrEqual(height);
+    if (layout === 'wide') expect(262 * u + Math.max(44, 22 * u)).toBeLessThanOrEqual(height + 1e-9);
     if (layout === 'side') expect([w * u <= 0.52 * column + u, h * u <= Math.max(1.34 * h, height - 190)]).toEqual([true, true]);
     if (layout === 'tall' && column >= 580) expect(h * u).toBeLessThanOrEqual(height - 360);
   }), { numRuns: 5000 });

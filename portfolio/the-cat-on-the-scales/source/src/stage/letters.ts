@@ -37,7 +37,7 @@ const NARROW: Record<string, readonly string[]> = {
   Z: ['#####', '...##', '..##.', '.##..', '##...', '##...', '#####'],
 };
 
-/** Whether every letter of a text has a drawing. If not, the page shows the text in a font. */
+/** Whether every letter of a text has a drawing. A test checks it for the logo and the four shouts, the only lettered texts. */
 export const letterable = (text: string, narrow = false): boolean =>
   [...text].every((ch) => ch in (narrow ? NARROW : GLYPHS));
 

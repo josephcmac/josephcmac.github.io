@@ -28,6 +28,6 @@ test('every word is a string, and the stage can letter the Turkish ones', async 
     expect(shoutLayer(line, shoutRows(line))!.px.some((c) => c >= 0)).toBe(true);
     expect(messages.en.shouts[line]).not.toBe('');
   }
-  // A word with a letter that has no drawing is not lettered: the page shows it as text.
+  // A word with a letter that has no drawing is not lettered.
   expect(shoutLayer('insaf', ['QUOI!'])).toBeNull();
 });

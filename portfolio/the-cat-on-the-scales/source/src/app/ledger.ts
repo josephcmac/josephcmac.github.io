@@ -77,7 +77,7 @@ export const beadsFor = (won: number): number => Math.min(5, 1 + Math.floor(Math
 
 /** Her floor is known roughly when the range that holds it is not wider than this share of her first price. */
 const NARROW = 0.06;
-/** Whether her price gave her floor away in the end. */
+/** Whether she gave her floor away in the end, by her prices or by her answers to offers. */
 export const gaveAway = ({ lines }: Pick<Ledger, 'lines'>): boolean => { const [low, high] = lines.at(-1)!.floor; return high - low <= NARROW * lines[0]!.ask; };
 
 /** Her true mood (row) against her face (column), counted over every moment you have seen. */

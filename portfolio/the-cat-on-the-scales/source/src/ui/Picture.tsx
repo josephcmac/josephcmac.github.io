@@ -16,46 +16,50 @@ export function Pixels({ layer }: { layer: Layer }) {
 /** How the bracelet stands on its cushion. */
 const REST = -0.34;
 
-/** The bracelet, in 3D where the browser can. It turns once under the loupe. Elsewhere, or without its script, a still picture
- *  is shown. */
+/** The bracelet. A still picture stands in its place until it is drawn in 3D, and stays where that cannot be done. In 3D it
+ *  turns once under the loupe. */
 function Bracelet({ turning }: { turning: boolean }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [still, setStill] = useState(() => !drawsIn3D());
-  const view = useRef<{ draw(turn?: number, shift?: number): void; dispose(): void } | null>(null);
+  const canvas = useRef<HTMLCanvasElement>(null), view = useRef<{ draw(turn: number): void; dispose(): void } | null>(null);
+  const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    if (still) return;
+    const place = canvas.current!, rest = () => view.current?.draw(REST), seen = new ResizeObserver(rest);
     let gone = false;
-    const draw = () => view.current?.draw(REST, 0.33);
-    const seen = new ResizeObserver(draw);
-    loadJewel().then((j) => {
-      if (gone) return;
-      view.current = j.jewelView(canvas.current!, j.wovenBracelet());
-      seen.observe(canvas.current!);
-    }).catch(() => setStill(true));
-    return () => { gone = true; seen.disconnect(); view.current?.dispose(); view.current = null; };
-  }, [still]);
+    const end = () => { gone = true; seen.disconnect(); view.current?.dispose(); view.current = null; };
+    const begin = async () => {
+      const { jewelView, wovenBracelet } = await loadJewel(), made = await jewelView(place, wovenBracelet());
+      if (gone) return made.dispose();
+      view.current = made; rest(); seen.observe(place); setSolid(true);
+    };
+    // The shop is painted first. If the script does not come, the still picture stays.
+    requestAnimationFrame(() => setTimeout(() => { if (!gone && drawsIn3D()) begin().catch(() => {}); }));
+    // A phone may take the graphics chip away from a page in the background.
+    place.addEventListener('webglcontextlost', () => { end(); setSolid(false); });
+    return end;
+  }, []);
 
+  // Once it turns, it goes all the way back to its rest, even if the next move can be made before that.
+  const frame = useRef(0);
   useEffect(() => {
     if (!turning || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let frame = 0;
+    cancelAnimationFrame(frame.current);
     const from = performance.now();
     const step = (now: number) => {
       const part = Math.min(1, (now - from) / 1100);
-      view.current?.draw(REST + 0.7 * Math.sin(part * Math.PI), 0.33);
-      if (part < 1) frame = requestAnimationFrame(step);
+      view.current?.draw(REST + 0.7 * Math.sin(part * Math.PI));
+      if (part < 1) frame.current = requestAnimationFrame(step);
     };
-    frame = requestAnimationFrame(step);
-    return () => { cancelAnimationFrame(frame); view.current?.draw(REST, 0.33); };
+    frame.current = requestAnimationFrame(step);
   }, [turning]);
 
-  return still ? <img src="woven.webp" alt="" /> : <canvas ref={canvas} aria-hidden="true" />;
+  return <><canvas ref={canvas} aria-hidden="true" />{!solid && <img src="woven.webp" alt="" />}</>;
 }
 
 const at = ({ x, y, w, h }: Fit['jewel']) =>
   ({ left: `calc(${x} * var(--u))`, top: `calc(${y} * var(--u))`, inlineSize: `calc(${w} * var(--u))`, blockSize: `calc(${h} * var(--u))` });
 
-/** The shop: the painted scene, the bracelet, and above both the logo and the shout, lettered from their strings. */
+/** The shop: the painted scene with the logo, the bracelet on it, and above both the shout. Logo and shout are lettered from
+ *  their strings. */
 export function Picture({ fit, shot, shout, meaning, turning }: { fit: Fit; shot: Shot; shout: ShoutLine | null; meaning: string; turning: boolean }) {
   const art = useRef<HTMLCanvasElement>(null), letters = useRef<HTMLCanvasElement>(null);
   const { x, y, w, h, framed } = fit, { pose, cat, sips } = shot;

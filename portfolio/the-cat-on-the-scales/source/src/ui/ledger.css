@@ -12,6 +12,8 @@
 .ledger :is(.ledger-moves tr, .ledger-part:nth-child(n + 3)) { break-inside: avoid; }
 .ledger small { color: var(--ink-soft); font-size: var(--size-small); white-space: nowrap; }
 .ledger-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem var(--gap); margin-block-start: 0.75rem; }
+/* With very large letters two of these numbers do not fit beside each other. */
+@container ledger (width < 12rem) { .ledger-figures { grid-template-columns: minmax(0, 1fr); } }
 
 /* --- Move by move --- */
 
@@ -61,7 +63,8 @@
 .ledger-chart {
   --plot: clamp(11rem, 40cqi, 17rem);
   display: grid; grid-template: auto var(--plot) minmax(3em, auto) auto auto / max-content repeat(8, minmax(0, 1fr)) max-content;
-  font-size: var(--size-small); line-height: 1.25; direction: ltr; text-align: left;
+  /* Much larger letters would leave no room for the drawing. The tables have the same numbers. */
+  font-size: min(var(--size-small), 5.5cqi); line-height: 1.25; direction: ltr; text-align: left;
 }
 .ledger-chart > * { position: relative; unicode-bidi: plaintext; }
 .ledger-chart b { font-weight: 600; }
@@ -100,6 +103,11 @@
 /* On the smallest phones the last name ends where the table ends. */
 @container ledger (width < 20rem) {
   .ledger-matrix th:last-child span { justify-content: end; margin-inline-end: 0; }
+}
+/* With much larger letters the names stand upright, each over its column. */
+@container ledger (width < 15rem) {
+  .ledger-matrix thead span { display: inline-block; inline-size: auto; writing-mode: vertical-rl; rotate: 180deg; }
+  .ledger-matrix th:nth-child(2n + 3) span::after { content: none; }
 }
 
 @container ledger (width >= 56rem) {

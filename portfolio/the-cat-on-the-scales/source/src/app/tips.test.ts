@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { usta } from '../content/usta.ts';
 import { woven } from '../content/woven.ts';
 import { MOODS, type GameEvent, type Move } from '../engine/types.ts';
-import { beadsFor, fits } from './ledger.ts';
+import { beadsFor, fits, SUITS } from './ledger.ts';
 import { openSession } from './session.ts';
 import { FIRST_SEED, tip, type Step, type Tip } from './tips.ts';
 
@@ -26,18 +26,27 @@ test('whoever follows the tips of the first haggle meets everything once', () =>
   // The first four moves have all four moods and all four buttons.
   expect(new Set(moods.slice(0, 4))).toEqual(new Set(MOODS));
   expect(new Set(tips.slice(0, 4).map(({ move }) => move.verb))).toEqual(new Set(['offer', 'refuse', 'renegotiate', 'inspect']));
-  // The cat confirms her face first, and on the second move he exposes a bluff.
-  expect(tips.slice(0, 4).map(({ read, act }) => `${read}, ${act}`)).toEqual(['catFirst, warm', 'catDiffers, stubborn', 'catAgrees, offended', 'noCat, known']);
-  expect([past[1]!.before.face, past[1]!.before.cat, moods[1]]).toEqual(['warm', 'stubborn', 'stubborn']);
-  // Not one tip is wrong about her, and none is a surprise in the end.
+  // The cat confirms her face first, and on the second move he exposes a bluff. Later he does it again, the other way round.
+  expect(tips.slice(0, 4).map(({ read, act }) => `${read}, ${act}`)).toEqual(['catFirst, warm', 'catDiffers, offended', 'noCat, known', 'catAgrees, stubborn']);
+  expect([1, 5].map((i) => [past[i]!.before.face, past[i]!.before.cat, moods[i]])).toEqual([['businesslike', 'offended', 'offended'], ['offended', 'warm', 'warm']]);
+  // Her face shows all four moods, and so does the cat. Each move lands as it should, and is the button beside that mood.
+  for (const who of ['face', 'cat'] as const) expect(new Set(past.map(({ before }) => before[who]).filter(Boolean))).toEqual(new Set(MOODS));
+  expect(past.map(({ how }) => how)).toEqual(['walkaway', 'admired', 'caught', 'fair', 'caught', 'walkaway', 'walkaway', null]);
+  expect(ledger.lines.slice(0, 7).map(({ pressed }) => pressed)).toEqual(moods.slice(0, 7).map((mood) => SUITS[mood]));
+  // Not one tip is wrong about her, or only a guess.
   expect(tips.map(({ mood }) => mood)).toEqual(moods);
+  for (const { odds, mood } of ledger.lines) expect(odds[MOODS.indexOf(mood)]).toBeGreaterThan(0.8);
   expect([tips.at(-1)!.read, tips.at(-1)!.act]).toEqual([null, 'last']);
   expect(happened.filter((e) => e.type === 'shout').map((e) => e.line)).toEqual(['insaf', 'insaf', 'son-fiyat', 'hayirli-olsun']);
-  expect([ledger.end.result, beadsFor(ledger.won)]).toEqual([{ kind: 'deal', price: 2990 }, 5]);
+  expect([ledger.end.result, beadsFor(ledger.won)]).toEqual([{ kind: 'deal', price: 2550 }, 5]);
 });
 
-test('a tip is always a move that she answers, with any dice', () => {
-  for (let seed = 0; seed < 2000; seed++) expect(follow(seed).ledger.end.result).not.toBeNull();
+test('a tip is always a move that she answers, with any dice, and no offer of a tip is too low', () => {
+  for (let seed = 0; seed < 2000; seed++) {
+    const { past, ledger } = follow(seed);
+    expect(ledger.end.result).not.toBeNull();
+    expect(past.map(({ how }) => how)).not.toContain('low');
+  }
 });
 
 test('a tip still makes sense to a player who does something else at times, and the ledger never contradicts it', async () => {
