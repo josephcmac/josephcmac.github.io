@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>The detection of a quantum particle | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="What the figure on the homepage shows: a quantum particle in a disc whose edge is an idealised detector, and Bayesian inference from its clicks. With the model and its tests.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/detection/">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="The detection of a quantum particle | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="What the figure on the homepage shows: a quantum particle in a disc whose edge is an idealised detector, and Bayesian inference from its clicks. With the model and its tests.">
+    <meta property="og:url" content="https://josephcmac.github.io/detection/">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Freelance statistical consulting: design and analysis of experiments and observational studies.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The detection of a quantum particle | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="What the figure on the homepage shows: a quantum particle in a disc whose edge is an idealised detector, and Bayesian inference from its clicks. With the model and its tests.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Freelance statistical consulting: design and analysis of experiments and observational studies.">
+    <meta name="theme-color" content="#ffffff">
+    <script src="../assets/js/theme.js?v=f52265a2c4"></script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/headline-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=5278a9c9e4">
+    <noscript><style>.detection { display: none; }</style></noscript>
+    <script src="../assets/js/detection.js?v=7db25e43f2" defer></script>
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/detection/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/detection/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/detection/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/detection/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/detection/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/detection/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/detection/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/detection/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/detection/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/detection/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/detection/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Primary navigation">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../#services">Services</a></li>
+                        <li><a href="../#experience">Experience</a></li>
+                        <li><a href="../#portfolio">Software</a></li>
+                        <li><a href="../#blog">Blog</a></li>
+                        <li><a href="../#publications">Publications</a></li>
+                        <li><a href="../#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Site settings">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Theme</label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system" selected>System</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Language</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../#detection">&larr; Back to the homepage</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>The detection of a quantum particle</h1>
+                    <p class="lead">A quantum particle is prepared in a wave packet at the centre of a disc, and the edge of the disc is an idealised detector. On the computer, the experiment is run 500 times. The figure shows the wave function of the particle, the clicks of the detector, and what the clicks say about the probability distribution of the time of the click.</p>
+                    <noscript><p class="text">The figure needs JavaScript. Without JavaScript, this page shows only its text.</p></noscript>
+                </header>
+
+                <!-- Drawn by ../assets/js/detection.js. Screen readers get its description, not the canvas. -->
+                <figure class="detection" id="detection">
+                    <figcaption class="detection-caption">
+                        Detection time of a quantum particle in a disc whose edge is an idealised detector. Dirichlet-process posterior, n = 500.
+                    </figcaption>
+                    <p class="visually-hidden">
+                        A disc and curves. A quantum particle is prepared in a wave packet at the centre of the disc, and the edge of the disc is an idealised detector. Grey shows the wave function of the particle, which spreads and fades. On the computer, the experiment is run 500 times, and each click of the detector leaves a mark on the edge. The curves show the probability that the detector has not clicked yet at a given time, estimated from these clicks. As the clicks come, the estimate approaches the exact curve.
+                    </p>
+                    <div class="detection-controls">
+                        <button type="button" class="button-plain detection-pause" id="detection-pause" hidden>
+                            <span>Pause</span>
+                            <span>Play</span>
+                        </button>
+                        <button type="button" class="button-plain" id="detection-repeat" hidden>Repeat</button>
+                    </div>
+                    <canvas class="detection-canvas" id="detection-canvas" aria-hidden="true"></canvas>
+                </figure>
+
+                <section class="section" id="experiment" aria-labelledby="experiment-heading">
+                    <h2 id="experiment-heading" class="section-title">The experiment</h2>
+                    <div class="section-body prose">
+                        <p>A <a href="https://ncatlab.org/nlab/show/quantum+system" rel="noreferrer">quantum system</a> is <a href="https://ncatlab.org/nlab/show/quantum+state+preparation" rel="noreferrer">prepared</a> and <a href="https://ncatlab.org/nlab/show/quantum+measurement" rel="noreferrer">measured</a>, 500 times. The system is a non-relativistic particle of mass <math><mi>m</mi></math> in the open unit disc <span class="keep"><math><mrow><mi mathvariant="normal">Ω</mi><mo>≔</mo><mo stretchy="false">{</mo><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo lspace="0.28em" rspace="0.28em">:</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>&lt;</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math>.</span> The edge of the disc, the circle <span class="keep"><math><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow></math>,</span> is a detector. In each run of the experiment the detector clicks once. The time <math><mi>T</mi></math> of the click and its point <math><mi>X</mi></math> on the circle are <a href="https://ncatlab.org/nlab/show/random+variable" rel="noreferrer">random variables</a>. Each run gives one pair of them, and the 500 pairs are <a href="https://ncatlab.org/nlab/show/iid+random+variables" rel="noreferrer">independent and identically distributed</a>. The disc of the figure shows the wave function and the clicks. The curves show what the clicks say about the <a href="https://ncatlab.org/nlab/show/probability+distribution" rel="noreferrer">probability distribution</a> of <span class="keep"><math><mi>T</mi></math>.</span></p>
+                    </div>
+                </section>
+
+                <section class="section" id="disc" aria-labelledby="disc-heading">
+                    <h2 id="disc-heading" class="section-title">The disc</h2>
+                    <div class="section-body prose">
+                        <p>The grey is the wave function of the particle. At the point <math><mi>x</mi></math> and the time <span class="keep"><math><mi>t</mi></math>,</span> the grey lies between the colour of the page and the colour of the ink, in proportion to the <a href="https://ncatlab.org/nlab/show/absolute+value" rel="noreferrer">absolute value</a> <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math> of the wave function: it has the colour of the page where the absolute value is 0, and the colour of the ink where the absolute value is largest, at the centre at the time 0. The grey is the same in every run. Nothing in it is random, and it is calculated, not simulated. The wave function is a <a href="https://ncatlab.org/nlab/show/probability+amplitude" rel="noreferrer">probability amplitude</a>: <math><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup></math> is the <a href="https://ncatlab.org/nlab/show/probability+density" rel="noreferrer">probability density</a> that the detector has not clicked yet at the time <math><mi>t</mi></math> and that a measurement of the position at this time would find the particle at <span class="keep"><math><mi>x</mi></math>.</span> So the integral of this density over the disc is <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>,</span> the probability that the detector has not clicked yet. This probability falls with time, and the grey fades.</p>
+                        <p>The grey is not a cloud of 500 particles. Each run has one particle. Before the click, the model gives this particle a wave function, and no position. At the centre, the grey first fades, until the clock under the curves shows 0.53. Then it becomes stronger again, until 0.72. This is <a href="https://ncatlab.org/nlab/show/quantum+interference" rel="noreferrer">interference</a>: the wave meets the part of itself that the detector has reflected. In a plane without an edge, the grey at the centre would only fade.</p>
+                        <p>A mark on the circle is the click of one run, at its point <span class="keep"><math><mi>X</mi></math>.</span> A rotation about the centre changes neither the disc nor the state, so <math><mi>X</mi></math> is uniform on the circle and <a href="https://ncatlab.org/nlab/show/stochastic+dependence+and+independence" rel="noreferrer">independent</a> of <span class="keep"><math><mi>T</mi></math>.</span> Above the disc, the first number counts the runs that still wait for their click. At the end of the time axis, a few runs may still wait: they click later.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="curves" aria-labelledby="curves-heading">
+                    <h2 id="curves-heading" class="section-title">The curves</h2>
+                    <div class="section-body prose">
+                        <p>The horizontal axis is the time <span class="keep"><math><mi>t</mi></math>.</span> Its unit is the <a href="https://ncatlab.org/nlab/show/expectation+value" rel="noreferrer">expectation value</a> <math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math> of the time of the click. For an electron in a disc with a radius of 1 micrometre, this unit is about 3.3 nanoseconds. The vertical axis is the probability that the detector has not clicked yet at the time <span class="keep"><math><mi>t</mi></math>.</span> The thin line is the truth: <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>,</span> calculated from the wave function. A mark under the axis is the time <math><mi>T</mi></math> of one click. The vertical line is the present: the time that the clock under the curves shows.</p>
+                        <p>The thick red line and the band are <a href="https://ncatlab.org/nlab/show/Bayesian+reasoning" rel="noreferrer">Bayesian inference</a> from the clicks. The unknown is the probability distribution of <span class="keep"><math><mi>T</mi></math>.</span> So the prior is a probability distribution on a space of probability distributions. The <a href="https://ncatlab.org/nlab/show/Giry+monad" rel="noreferrer">Giry monad</a> builds this space. Here the prior is a Dirichlet process (Ferguson 1973), and it weighs as much as 8 runs. Its mean is the exponential distribution with the expectation value <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math>,</span> which the dotted line shows. Apart from the number <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math>,</span> the inference does not use the wave function. At a past time <span class="keep"><math><mi>s</mi></math>,</span> the posterior distribution of <math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math> is the beta distribution</p>
+                        <p class="formula"><math display="block"><mrow><mi>Beta</mi><mo stretchy="false">(</mo><mi>α</mi><mspace width="0.17em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>s</mi></mrow></msup><mo>+</mo><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>,</mo><mi>α</mi><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>s</mi></mrow></msup><mo stretchy="false">)</mo><mo>+</mo><mi>n</mi><mo>−</mo><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mtext>.</mtext></mrow></math></p>
+                        <p>Here <math><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math> of the <math><mrow><mi>n</mi><mo>=</mo><mn>500</mn></mrow></math> runs still wait at the time <span class="keep"><math><mi>s</mi></math>,</span> and <span class="keep"><math><mrow><mi>α</mi><mo>=</mo><mn>8</mn></mrow></math>.</span> The red line is the mean of this distribution. It is close to the share <math><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo lspace="0" rspace="0">/</mo><mi>n</mi></mrow></math> of the runs that still wait, which comes from the <a href="https://ncatlab.org/nlab/show/empirical+distribution" rel="noreferrer">empirical distribution</a> of the times. The band holds <math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math> with a posterior probability of 95%, at each time <math><mi>s</mi></math> separately. To the right of the present, no click has been seen yet. There the red line falls as the dotted line does, by the same factor in the same time, and the band is wide.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="system" aria-labelledby="system-heading">
+                    <h2 id="system-heading" class="section-title">The quantum system</h2>
+                    <div class="section-body prose">
+                        <p>The <a href="https://ncatlab.org/nlab/show/Hilbert+space" rel="noreferrer">Hilbert space</a> of the particle is the <a href="https://ncatlab.org/nlab/show/Lebesgue+space" rel="noreferrer">Lebesgue space</a> <math><mrow><mi>ℋ</mi><mo>≔</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mrow></math> of the square-integrable functions on the disc. Its inner product is <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>φ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>≔</mo><msub><mo>∫</mo><mi mathvariant="normal">Ω</mi></msub><mover accent="true"><mi>φ</mi><mo>‾</mo></mover><mspace width="0.17em"></mspace><mi>ψ</mi></mrow></math>,</span> conjugate-linear in the first argument, and its norm is given by <span class="keep"><math><mrow><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup><mo>≔</mo><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo></mrow></math>.</span> A <a href="https://ncatlab.org/nlab/show/pure+state" rel="noreferrer">pure state</a> is a ray in <span class="keep"><math><mi>ℋ</mi></math>,</span> and it is given by a wave function <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>∈</mo><mi>ℋ</mi></mrow></math> with <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>=</mo><mn>1</mn></mrow></math>.</span> Until the detector clicks, the wave function obeys the <a href="https://ncatlab.org/nlab/show/Schrödinger+equation" rel="noreferrer">Schrödinger equation</a> of a free particle:</p>
+                        <p class="formula"><math display="block"><mrow><mi>i</mi><mi>ℏ</mi><mspace width="0.17em"></mspace><mfrac><mo lspace="0" rspace="0">∂</mo><mrow><mo lspace="0" rspace="0">∂</mo><mi>t</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>x</mi><mo>∈</mo><mi mathvariant="normal">Ω</mi><mtext>.</mtext></mrow></math></p>
+                        <p>Here <math><mi>ℏ</mi></math> is the reduced <a href="https://ncatlab.org/nlab/show/Planck's+constant" rel="noreferrer">Planck constant</a>, and <math><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup></math> is the <a href="https://ncatlab.org/nlab/show/Laplace+operator" rel="noreferrer">Laplace operator</a>, the sum of the second partial derivatives. At the time 0, the state is a wave packet at rest at the centre of the disc. It is very nearly a Gaussian:</p>
+                        <p class="formula"><math display="block"><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mrow><mn>4</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow><mo>,</mo><mspace width="1.2em"></mspace><mi>σ</mi><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mtext>.</mtext></mrow></math></p>
+                        <p>To be exact, it is <math><mrow><mi>exp</mi><mo stretchy="false">(</mo><msup><mi>σ</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msub><mi>δ</mi><mn>0</mn></msub></mrow></math> divided by its norm. Here <math><msub><mi>δ</mi><mn>0</mn></msub></math> is the <a href="https://ncatlab.org/nlab/show/Dirac+distribution" rel="noreferrer">Dirac distribution</a> at the centre, and <math><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup></math> has the boundary condition of the next section: this is the <a href="https://ncatlab.org/nlab/show/heat+kernel" rel="noreferrer">heat kernel</a> of the disc with the detector. It differs from the Gaussian by at most 0.21% of its height.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="detector" aria-labelledby="detector-heading">
+                    <h2 id="detector-heading" class="section-title">The detector</h2>
+                    <div class="section-body prose">
+                        <p>The detector is idealised. It is a boundary condition for the wave function:</p>
+                        <p class="formula"><math display="block"><mrow><mfrac><mo lspace="0" rspace="0">∂</mo><mrow><mo lspace="0" rspace="0">∂</mo><mi>n</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>i</mi><mi>κ</mi><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>x</mi><mo>∈</mo><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>Here <math><mrow><mo lspace="0" rspace="0">∂</mo><mo lspace="0" rspace="0">/</mo><mo lspace="0" rspace="0">∂</mo><mi>n</mi></mrow></math> is the derivative along the outward normal, and the positive <a href="https://ncatlab.org/nlab/show/wavelength" rel="noreferrer">wave number</a> <math><mi>κ</mi></math> is the only constant of the detector. Werner considered boundary conditions of this kind in 1987. Tumulka proposed this one as the rule for an ideal detector, and called it the absorbing boundary rule (Tumulka 2022). A flat detector absorbs a plane wave completely if the wave has the wave number <math><mi>κ</mi></math> and meets the detector at a right angle. The circle reflects a part of every wave: of a circular wave it absorbs about 99.5% at most. In the figure, <span class="keep"><math><mrow><msup><mi>κ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mo stretchy="false">(</mo><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math>:</span> the wave number of the detector is the root-mean-square wave number of the packet. With this packet and this detector, the unit of time of the curves is the expectation value <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math>,</span> which is 0.384 times <math><mrow><mi>m</mi><mspace width="0.17em"></mspace><msup><mi>R</mi><mn>2</mn></msup><mo lspace="0" rspace="0">/</mo><mi>ℏ</mi></mrow></math> for a disc of radius <span class="keep"><math><mi>R</mi></math>.</span></p>
+                        <p>With this boundary condition, the <a href="https://ncatlab.org/nlab/show/Hamiltonian" rel="noreferrer">Hamiltonian</a> <math><mrow><mi>H</mi><mo>≔</mo><mo form="prefix">−</mo><mo stretchy="false">(</mo><msup><mi>ℏ</mi><mn>2</mn></msup><mo lspace="0" rspace="0">/</mo><mn>2</mn><mi>m</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup></mrow></math> is not a <a href="https://ncatlab.org/nlab/show/self-adjoint+operator" rel="noreferrer">self-adjoint operator</a>. The time evolution is</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo>=</mo><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>≔</mo><mi>exp</mi><mrow><mo>(</mo><mfrac><mi>t</mi><mrow><mi>i</mi><mi>ℏ</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>H</mi><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>The operators <span class="keep"><math><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>,</span> for <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span> do not form a one-parameter group of <a href="https://ncatlab.org/nlab/show/unitary+operator" rel="noreferrer">unitary operators</a>. They form a <a href="https://ncatlab.org/nlab/show/one-parameter+semigroup" rel="noreferrer">one-parameter semigroup</a> of <a href="https://ncatlab.org/nlab/show/short+linear+map" rel="noreferrer">short linear maps</a>, which are also called contractions: the norm <math><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow></math> never grows, and here it falls. What the wave function loses is what the detector has found:</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup><mo>=</mo><msub><mo>∫</mo><mi mathvariant="normal">Ω</mi></msub><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mtext>.</mtext></mrow></math></p>
+                        <p>For a set <math><mi>B</mi></math> of pairs of a time and a point of the circle, the click has the probability</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>T</mi><mo>,</mo><mi>X</mi><mo stretchy="false">)</mo><mo>∈</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>ℏ</mi><mi>κ</mi></mrow><mi>m</mi></mfrac><mspace width="0.17em"></mspace><msub><mo>∫</mo><mi>B</mi></msub><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>t</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mtext>.</mtext></mrow></math></p>
+                        <p>The integral runs over the time and along the circle. The formula is the <a href="https://ncatlab.org/nlab/show/Born+rule" rel="noreferrer">Born rule</a> <span dir="ltr"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>T</mi><mo>,</mo><mi>X</mi><mo stretchy="false">)</mo><mo>∈</mo><mi>B</mi><mo stretchy="false">)</mo><mo form="infix" rspace="0">=</mo></mrow></math> <math><mrow><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>E</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math></span> for a <a href="https://ncatlab.org/nlab/show/positive-operator-valued+measure" rel="noreferrer">positive-operator-valued measure</a> <span class="keep"><math><mi>E</mi></math>.</span> Its operators are <a href="https://ncatlab.org/nlab/show/positive+operator" rel="noreferrer">positive</a>, but they are not <a href="https://ncatlab.org/nlab/show/projector" rel="noreferrer">projection operators</a>: the time <math><mi>T</mi></math> is not an <a href="https://ncatlab.org/nlab/show/observable" rel="noreferrer">observable</a>, in the sense of a self-adjoint operator on <span class="keep"><math><mi>ℋ</mi></math>.</span> The wave function <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math> belongs to the runs in which the detector has not clicked yet at the time <span class="keep"><math><mi>t</mi></math>:</span> to select them is <a href="https://ncatlab.org/nlab/show/postselection" rel="noreferrer">postselection</a>. Their state is the ray through <span class="keep"><math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math>,</span> which is given by <span class="keep"><math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo lspace="0.1em" rspace="0.1em">/</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow></math>.</span></p>
+                    </div>
+                </section>
+
+                <section class="section" id="sense" aria-labelledby="sense-heading">
+                    <h2 id="sense-heading" class="section-title">In what sense this is quantum mechanics</h2>
+                    <div class="section-body prose">
+                        <p>The Hamiltonian is not self-adjoint, and the norm of the wave function falls. Still, this is quantum mechanics, in three senses. First, the model has the form of quantum mechanics: a Hilbert space, linear operators and the Born rule. This is proved (Frolov, Teufel and Tumulka 2025): the Schrödinger equation with the boundary condition of the detector has exactly one solution for each state at the time 0, the operators <math><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> form a one-parameter semigroup of contractions, and the probabilities of the clicks come from a positive-operator-valued measure.</p>
+                        <p>Second, for the state of the figure, the same probability that the detector has not clicked yet comes, in a limit, from <a href="https://ncatlab.org/nlab/show/quantum+mechanics" rel="noreferrer">quantum mechanics</a> of the usual kind, in which the Hamiltonian is self-adjoint, the time evolution is unitary and a measurement projects the state. The state has the symmetry of the disc, so it is enough to cut the disc into thin rings. Give the detector one level, and couple it to the outermost ring. After every short interval of time, measure whether the particle is in the detector. If it is, the detector has clicked. If it is not, the measurement projects the state: this is the <a href="https://ncatlab.org/nlab/show/wave+function+collapse" rel="noreferrer">collapse of the wave function</a>. Let the intervals become shorter and the coupling to the detector stronger, so that the square of the coupling times the length of an interval stays the same: this product, times the width of a ring, fixes the constant <span class="keep"><math><mi>κ</mi></math>.</span> Then, as the rings become thinner, the probability that the detector is still empty at the time <math><mi>t</mi></math> approaches <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>.</span> Dubey, Bernardin and Dhar derived this for a line (2021). The program that tests this figure calculates it for the disc, cut into 200 rings: the difference is less than 0.0001, and it falls with the square of the width of a ring. For this, the program also shifts the energy of the outermost ring: without the shift, the difference falls only with the width of a ring. If the coupling does not become stronger, the detector clicks less and less as the intervals become shorter: this is the quantum Zeno effect.</p>
+                        <p>Third, a semigroup of contractions is what a group of unitary operators looks like from a part of a larger Hilbert space. Here the larger system can be written down. Attach a line to each point of the circle, and let a wave on a line run in one direction only, at a constant speed: towards the circle on one half of the line, and away from it on the other half. The disc and the lines together have a self-adjoint Hamiltonian, and their time evolution is unitary. If the lines are empty at the time 0, nothing comes in, and what the wave function loses in the disc goes out along the lines. A measurement of the position of the particle on the lines, with a <a href="https://ncatlab.org/nlab/show/projection+measure" rel="noreferrer">projection-valued measure</a>, then tells when and where the detector clicked: the formulas above are the Born rule for it. But every semigroup of contractions has such a larger system, and for this model the energy of every such system has no lower bound. So the larger system shows only that the model does not contradict quantum mechanics. The lines are not a model of a real detector.</p>
+                        <p>What is not known is how well this describes a real detector. With a real detector, the particle is an <a href="https://ncatlab.org/nlab/show/open+quantum+system" rel="noreferrer">open quantum system</a>, and the detector is its environment: quantum mechanics gives the probability distribution of the click through the Schrödinger equation of the particle and the whole detector together, and the Born rule for what the detector has recorded. A rule for the particle alone, such as this one, is a model of an idealised detector. No such rule is generally accepted: several have been proposed, and they do not agree (Jozani and Tumulka 2026). In another such rule, a layer absorbs the wave with an imaginary potential. That rule leads to the boundary condition of this page if the layer lies in front of a wall at which the derivative of the wave function along the normal is zero, and if the layer becomes thinner and its potential stronger, so that the thickness times the potential stays the same: Tumulka argued this for a line, without a rigorous proof (2023). A search in December 2026 found no experiment made to test the rule of this page. One study compares it with the theory of scattering experiments, finds predictions of the rule that contradict existing data, and concludes that the usual detectors do not behave like this (Cavendish and Das 2025).</p>
+                    </div>
+                </section>
+
+                <section class="section" id="method" aria-labelledby="method-heading">
+                    <h2 id="method-heading" class="section-title">How it is calculated</h2>
+                    <div class="section-body prose">
+                        <p>The wave function is a series over the <a href="https://ncatlab.org/nlab/show/eigenvector" rel="noreferrer">eigenfunctions</a> of <math><mi>H</mi></math> that have the symmetry of the disc:</p>
+                        <p class="formula"><math display="block"><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>c</mi><mi>k</mi></msub><mspace width="0.17em"></mspace><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mrow><mi>k</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><mi>i</mi><mi>ℏ</mi><msup><mi>k</mi><mn>2</mn></msup><mi>t</mi></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>Here <math><msub><mi>J</mi><mn>0</mn></msub></math> and <math><msub><mi>J</mi><mn>1</mn></msub></math> are <a href="https://ncatlab.org/nlab/show/Bessel+function" rel="noreferrer">Bessel functions</a>, the state at the time 0 fixes the numbers <span class="keep"><math><msub><mi>c</mi><mi>k</mi></msub></math>,</span> and <math><mi>k</mi></math> runs over the solutions with a positive real part of the equation</p>
+                        <p class="formula"><math display="block"><mrow><mi>k</mi><mspace width="0.17em"></mspace><msub><mi>J</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>+</mo><mi>i</mi><mi>κ</mi><mspace width="0.17em"></mspace><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mtext>.</mtext></mrow></math></p>
+                        <p>These solutions are not real numbers, because every eigenfunction loses norm at the detector. This is possible because <math><mi>H</mi></math> is not self-adjoint. With 10 terms, the series is exact up to the rounding of the computer. No time steps are taken: each time <math><mi>T</mi></math> solves <math><mrow><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>u</mi></mrow></math> for a number <math><mi>u</mi></math> that is drawn uniformly between 0 and 1. The program that tests the figure calculates the wave function again without the series. It solves the <a href="https://ncatlab.org/nlab/show/heat+equation" rel="noreferrer">heat equation</a> for the state at the time 0, and then the Schrödinger equation, by finite volumes on two grids, with Richardson's extrapolation from the two. It finds the same state and the same <math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> to 8 decimal places.</p>
+                        <p>The numbers <math><mi>u</mi></math> and the points <math><mi>X</mi></math> are pseudo-random, and they start from the clock of the computer. So each repetition shows a new sample of 500 runs, and no sample was chosen by hand.</p>
+                        <p>The program of the figure and the program that tests it are in the repository of this site: <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/detection.js" rel="noreferrer">detection.js</a> and <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/detection.verify.js" rel="noreferrer">detection.verify.js</a>.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reading" aria-labelledby="reading-heading">
+                    <h2 id="reading-heading" class="section-title">Further reading</h2>
+                    <div class="section-body prose">
+                        <p>The linked terms, and the notation where the nLab has one, follow the <a href="https://ncatlab.org/nlab/show/HomePage" rel="noreferrer">nLab</a>. In December 2026, the nLab had no entry on the absorbing boundary rule, on detection times or on the Dirichlet process: for these, the sources are the papers below.</p>
+                        <ul class="reading">
+                            <li><span lang="en" dir="ltr">Reinhard Werner, <a href="https://www.numdam.org/item/AIHPA_1987__47_4_429_0/" rel="noreferrer">“Arrival time observables in quantum mechanics”</a>, <i>Annales de l’Institut Henri Poincaré, Physique théorique</i> 47 (1987), 429–449.</span></li>
+                            <li><span lang="en" dir="ltr">Roderich Tumulka, <a href="https://arxiv.org/abs/1601.03715" rel="noreferrer">“Distribution of the time at which an ideal detector clicks”</a>, <i>Annals of Physics</i> 442 (2022), 168910.</span></li>
+                            <li><span lang="en" dir="ltr">Lawrence Frolov, Stefan Teufel, Roderich Tumulka, <a href="https://arxiv.org/abs/1912.12057" rel="noreferrer">“Existence of Schrödinger evolution with absorbing boundary condition”</a>, <i>Mathematical Physics, Analysis and Geometry</i> 28 (2025), 27.</span></li>
+                            <li><span lang="en" dir="ltr">Varun Dubey, Cédric Bernardin, Abhishek Dhar, <a href="https://arxiv.org/abs/2012.01196" rel="noreferrer">“Quantum dynamics under continuous projective measurements: non-Hermitian description and the continuum-space limit”</a>, <i>Physical Review A</i> 103 (2021), 032221.</span></li>
+                            <li><span lang="en" dir="ltr">Roderich Tumulka, <a href="https://arxiv.org/abs/1911.12730" rel="noreferrer">“Absorbing boundary condition as limiting case of imaginary potentials”</a>, <i>Communications in Theoretical Physics</i> 75 (2023), 015103.</span></li>
+                            <li><span lang="en" dir="ltr">Alireza Jozani, Roderich Tumulka, <a href="https://arxiv.org/abs/2603.22044" rel="noreferrer">“Detection time distribution predicted using absorbing boundary conditions and imaginary potentials”</a>, <i>Physical Review Research</i> 8 (2026), 033072.</span></li>
+                            <li><span lang="en" dir="ltr">Will Cavendish, Siddhant Das, <a href="https://arxiv.org/abs/2509.07518" rel="noreferrer">“Absorbing detectors versus scattering theory”</a>, <i>Physical Review A</i> 112 (2025), 062217.</span></li>
+                            <li><span lang="en" dir="ltr">Thomas S. Ferguson, <a href="https://doi.org/10.1214/aos/1176342360" rel="noreferrer">“A Bayesian analysis of some nonparametric problems”</a>, <i>The Annals of Statistics</i> 1 (1973), 209–230.</span></li>
+                        </ul>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Freelance statistical consulting: design and analysis of experiments and observational studies.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../#contact">Contact</a></li>
+                <li><a href="../terms/">Terms and conditions</a></li>
+                <li><a href="#top">Back to top &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
+</body>
+</html>

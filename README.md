@@ -15,7 +15,7 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `assets/js/messages.js` | The translations of the homepage |
 | `assets/js/sections.js` | Sections that open and close |
 | `assets/js/blog.js` | On the three entries of the blog: the filters of the directories. It also shows the top of a long table when the Tab key reaches it |
-| `assets/js/walks.js` | The figure "First exit" on the homepage: a simulation of Brownian motion, and exact Bayesian inference from it. Test its mathematics with `node assets/js/walks.verify.js` |
+| `assets/js/detection.js` | The figure "Detection", on the homepage and on `detection/`: a quantum particle in a disc whose edge is an idealised detector, and exact Bayesian inference from the clicks of the detector. Test it with `node assets/js/detection.verify.js`, which also calculates again the numbers that its page takes from the model, and compares the ten versions of the page with each other and with the homepage |
 | `assets/fonts/`, `assets/images/` | Fonts with their licences, icon, portrait and the picture for social sharing |
 | `blog/` | Scientific blog entries and their detail pages |
 | `portfolio/` | Software development portfolio: one folder for each project |
@@ -23,6 +23,7 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `portfolio/sperners-curse/` | Sperner's Curse, a browser game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/sperners-curse/verify.js` |
 | `portfolio/tuckers-curse/` | Tucker's Curse, the companion of that game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/tuckers-curse/verify.js`. With `--balance` it counts instead how often the first player wins small boards with perfect play |
 | `portfolio/bus-stop-game/` | Bus Stop Game, a guessing game about crowds; the model is in `engine.js`, the drawing in `scene.js` and the texts that its program shows in `strings.js`. Test it with `node portfolio/bus-stop-game/verify.js`, which also checks every number on its pages |
+| `detection/` | The page that explains the figure of the homepage, in every language: the model, in what sense it is quantum mechanics, and how it is calculated. The homepage has the figure and a link to this page. When you change a number or a formula here, change it in all versions: the test of the figure compares them |
 | `services/` | The full text of the freelance services, in every language. The homepage has the short version: when you change one, check the other, and the structured data in `index.html` |
 | `terms/` | Terms and conditions of the site and its programs, in every language. When you change them, change all versions and the date at the top |
 | `sitemap.xml`, `robots.txt` | Search engine files |
@@ -49,6 +50,7 @@ The site follows the Swiss (International Typographic) Style: a grid, large type
 - **Typefaces.** `--font-display` is for titles and `--font-text` for everything else.
 - **No** shadows, gradients or round corners, unless a shape has a meaning.
 - **Tables in the blog.** On a wide window a directory is a table. On a narrower one each row becomes an entry, with the name of the column in front of each value. Those names come from the `--label-…` variables in the `style` attribute of the table, so when you rename a column, change its label too. The `role` attributes keep it a table for screen readers in both forms. In DOIs and web addresses, put `<wbr>` after each slash, so that they break there.
+- **Formulas** are MathML, which browsers show without a script. A formula of its own stands in a paragraph with the class `formula`, and ends its sentence. The rules are in `style.css`.
 - **Accessibility.** Keep it when you change something: visible focus, targets of at least 44 pixels, contrast of at least 4.5 to 1, no information by colour alone, and no motion for visitors who ask their system for less of it. Motion that starts by itself ends within five seconds or has a control to pause it, as the figure on the homepage has.
 
 ## Languages
@@ -69,7 +71,7 @@ Visitors can choose from ten languages in the header. The choice is remembered i
 | 日本語 | `ja-JP` | `page.ja.html` |
 
 - **Homepage.** There is one `index.html`, with the English text in it, so that it works without JavaScript. Translatable elements carry `data-i18n="key"` (or `data-i18n-html` for text with markup, and `data-i18n-attr="aria-label:key"` for attributes). The translations are in `assets/js/messages.js`. To translate a new element, add `data-i18n` with a new key and add that key to every language.
-- **All other pages** (blog, portfolio, services, terms) are one file for each language. Each file lists its versions with `<link rel="alternate" hreflang="…">`, which the switcher follows. When you change a page, change all of its versions. When you add a page, add its versions to `sitemap.xml` too.
+- **All other pages** (blog, portfolio, services, terms, and the page of the figure) are one file for each language. Each file lists its versions with `<link rel="alternate" hreflang="…">`, which the switcher follows. When you change a page, change all of its versions. When you add a page, add its versions to `sitemap.xml` too.
 - **Rainproof's program** has its words in `portfolio/rainproof/source/interface/text.*.json` and `statements.*.json`. Build it after changing them.
 - **Styles** use `margin-inline-start`, `text-align: start` and the like instead of left and right, so that Hebrew and Arabic pages are mirrored.
 - Titles of cited papers, names of journals and names of programs stay in their original language.

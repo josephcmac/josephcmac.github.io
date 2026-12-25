@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>量子粒子的探测 | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="首页上的图显示了什么：边缘为理想化探测器的圆盘中的一个量子粒子，以及根据探测器的响应作出的贝叶斯推断。附有模型及其检验。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/detection/index.zh.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="量子粒子的探测 | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="首页上的图显示了什么：边缘为理想化探测器的圆盘中的一个量子粒子，以及根据探测器的响应作出的贝叶斯推断。附有模型及其检验。">
+    <meta property="og:url" content="https://josephcmac.github.io/detection/index.zh.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. 自由职业统计咨询：试验与观察性研究的设计和分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="量子粒子的探测 | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="首页上的图显示了什么：边缘为理想化探测器的圆盘中的一个量子粒子，以及根据探测器的响应作出的贝叶斯推断。附有模型及其检验。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. 自由职业统计咨询：试验与观察性研究的设计和分析。">
+    <meta name="theme-color" content="#ffffff">
+    <script src="../assets/js/theme.js?v=f52265a2c4"></script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/headline-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=5278a9c9e4">
+    <noscript><style>.detection { display: none; }</style></noscript>
+    <script src="../assets/js/detection.js?v=7db25e43f2" defer></script>
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/detection/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/detection/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/detection/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/detection/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/detection/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/detection/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/detection/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/detection/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/detection/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/detection/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/detection/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳至主要内容</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=zh" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="主导航">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=zh#services">服务</a></li>
+                        <li><a href="../?lang=zh#experience">经历</a></li>
+                        <li><a href="../?lang=zh#portfolio">软件</a></li>
+                        <li><a href="../?lang=zh#blog">博客</a></li>
+                        <li><a href="../?lang=zh#publications">出版物</a></li>
+                        <li><a href="../?lang=zh#contact">联系</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="网站设置">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">主题</label>
+                        <select id="theme-select">
+                            <option value="light">浅色</option>
+                            <option value="dark">深色</option>
+                            <option value="system" selected>跟随系统</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">语言</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="面包屑导航">
+                    <a href="../?lang=zh#detection">&larr; 返回首页</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>量子粒子的探测</h1>
+                    <p class="lead">一个量子粒子被制备为位于一个圆盘中心的波包，圆盘的边缘是一个理想化的探测器。在计算机上，实验运行 500 次。这幅图显示粒子的波函数、探测器的各次响应，以及这些响应就响应时刻的概率分布说明了什么。</p>
+                    <noscript><p class="text">这幅图需要 JavaScript。没有 JavaScript 时，本页只显示其文字。</p></noscript>
+                </header>
+
+                <!-- Drawn by ../assets/js/detection.js. Screen readers get its description, not the canvas. -->
+                <figure class="detection" id="detection">
+                    <figcaption class="detection-caption">
+                        边缘为理想化探测器的圆盘中量子粒子的探测时刻。狄利克雷过程的后验分布，n = 500。
+                    </figcaption>
+                    <p class="visually-hidden">
+                        一个圆盘和若干条曲线。一个量子粒子被制备为位于圆盘中心的波包，圆盘的边缘是一个理想化的探测器。灰色显示粒子的波函数，波函数扩展并变淡。在计算机上，实验运行 500 次，探测器的每一次响应都在边缘上留下一个标记。曲线显示探测器在给定时刻尚未响应的概率，这一概率由这些响应估计得出。随着响应的到来，估计逐渐接近精确曲线。
+                    </p>
+                    <div class="detection-controls">
+                        <button type="button" class="button-plain detection-pause" id="detection-pause" hidden>
+                            <span>暂停</span>
+                            <span>继续</span>
+                        </button>
+                        <button type="button" class="button-plain" id="detection-repeat" hidden>重复</button>
+                    </div>
+                    <canvas class="detection-canvas" id="detection-canvas" aria-hidden="true"></canvas>
+                </figure>
+
+                <section class="section" id="experiment" aria-labelledby="experiment-heading">
+                    <h2 id="experiment-heading" class="section-title">实验</h2>
+                    <div class="section-body prose">
+                        <p>对一个<a href="https://ncatlab.org/nlab/show/quantum+system" rel="noreferrer">量子系统</a>进行<a href="https://ncatlab.org/nlab/show/quantum+state+preparation" rel="noreferrer">制备</a>和<a href="https://ncatlab.org/nlab/show/quantum+measurement" rel="noreferrer">测量</a>，共 500 次。这个系统是开单位圆盘 <math><mrow><mi mathvariant="normal">Ω</mi><mo>≔</mo><mo stretchy="false">{</mo><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo lspace="0.28em" rspace="0.28em">:</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>&lt;</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> 中一个质量为 <math><mi>m</mi></math> 的非相对论性粒子。圆盘的边缘，即圆周 <span class="keep"><math><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow></math>，</span>是一个探测器。在实验的每一次运行中，探测器响应一次。响应的时刻 <math><mi>T</mi></math> 和响应在圆周上的点 <math><mi>X</mi></math> 是<a href="https://ncatlab.org/nlab/show/random+variable" rel="noreferrer">随机变量</a>。每一次运行给出由它们组成的一个有序对，这 500 个有序对是<a href="https://ncatlab.org/nlab/show/iid+random+variables" rel="noreferrer">独立同分布</a>的。图中的圆盘显示波函数和各次响应。曲线显示这些响应就 <math><mi>T</mi></math> 的<a href="https://ncatlab.org/nlab/show/probability+distribution" rel="noreferrer">概率分布</a>说明了什么。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="disc" aria-labelledby="disc-heading">
+                    <h2 id="disc-heading" class="section-title">圆盘</h2>
+                    <div class="section-body prose">
+                        <p>灰色是粒子的波函数。在点 <math><mi>x</mi></math> 和时刻 <span class="keep"><math><mi>t</mi></math>，</span>灰色介于页面的颜色和墨水的颜色之间，与波函数的<a href="https://ncatlab.org/nlab/show/absolute+value" rel="noreferrer">绝对值</a> <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math> 成正比：在绝对值为 0 的地方，它呈页面的颜色；在绝对值最大的地方，即时刻 0 的中心处，它呈墨水的颜色。灰色在每一次运行中都相同。其中没有任何东西是随机的；它是计算出来的，不是模拟出来的。波函数是<a href="https://ncatlab.org/nlab/show/probability+amplitude" rel="noreferrer">概率幅</a>：<math><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup></math> 是“探测器在时刻 <math><mi>t</mi></math> 尚未响应，并且在这一时刻对位置的测量会发现粒子在 <math><mi>x</mi></math> 处”的<a href="https://ncatlab.org/nlab/show/probability+density" rel="noreferrer">概率密度</a>。所以这个密度在圆盘上的积分是 <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>，</span>即探测器尚未响应的概率。这个概率随时间下降，灰色变淡。</p>
+                        <p>灰色不是由 500 个粒子组成的云。每一次运行有一个粒子。在响应之前，模型赋予这个粒子一个波函数，而没有赋予它位置。在中心处，灰色先变淡，直到曲线下方的时钟显示 0.53。然后它又变浓，直到 0.72。这就是<a href="https://ncatlab.org/nlab/show/quantum+interference" rel="noreferrer">干涉</a>：波与它自身被探测器反射的那一部分相遇。如果是在没有边缘的平面上，中心处的灰色只会变淡。</p>
+                        <p>圆周上的一个标记是一次运行的响应，位于这次响应的点 <math><mi>X</mi></math> 处。绕中心的旋转既不改变圆盘，也不改变态，所以 <math><mi>X</mi></math> 在圆周上均匀分布，并且与 <math><mi>T</mi></math> <a href="https://ncatlab.org/nlab/show/stochastic+dependence+and+independence" rel="noreferrer">独立</a>。在圆盘上方，第一个数是仍在等待响应的运行的数目。在时间轴的末端，可能仍有几次运行在等待：它们在更晚的时刻响应。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="curves" aria-labelledby="curves-heading">
+                    <h2 id="curves-heading" class="section-title">曲线</h2>
+                    <div class="section-body prose">
+                        <p>横轴是时间 <span class="keep"><math><mi>t</mi></math>。</span>它的单位是响应时刻的<a href="https://ncatlab.org/nlab/show/expectation+value" rel="noreferrer">期望值</a> <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math>。</span>对于半径为 1 微米的圆盘中的一个电子，这个单位约为 3.3 纳秒。纵轴是探测器在时刻 <math><mi>t</mi></math> 尚未响应的概率。细线是真相：<span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>，</span>由波函数计算得出。轴下方的一个标记是一次响应的时刻 <span class="keep"><math><mi>T</mi></math>。</span>竖线是当前时刻：曲线下方的时钟所显示的时刻。</p>
+                        <p>粗红线和条带是根据各次响应作出的<a href="https://ncatlab.org/nlab/show/Bayesian+reasoning" rel="noreferrer">贝叶斯推断</a>。未知量是 <math><mi>T</mi></math> 的概率分布。所以先验是一个由概率分布构成的空间上的概率分布。<a href="https://ncatlab.org/nlab/show/Giry+monad" rel="noreferrer">Giry 单子</a>构造这个空间。这里，先验是一个狄利克雷过程（Ferguson 1973），它的权重相当于 8 次运行。它的均值是期望值为 <math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math> 的指数分布，点线显示这个分布。除了数 <math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math> 以外，这一推断不使用波函数。在过去的时刻 <span class="keep"><math><mi>s</mi></math>，</span><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math> 的后验分布是贝塔分布</p>
+                        <p class="formula"><math display="block"><mrow><mi>Beta</mi><mo stretchy="false">(</mo><mi>α</mi><mspace width="0.17em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>s</mi></mrow></msup><mo>+</mo><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>,</mo><mi>α</mi><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>s</mi></mrow></msup><mo stretchy="false">)</mo><mo>+</mo><mi>n</mi><mo>−</mo><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mtext>.</mtext></mrow></math></p>
+                        <p>这里，在 <math><mrow><mi>n</mi><mo>=</mo><mn>500</mn></mrow></math> 次运行中，有 <math><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math> 次在时刻 <math><mi>s</mi></math> 仍在等待，并且 <span class="keep"><math><mrow><mi>α</mi><mo>=</mo><mn>8</mn></mrow></math>。</span>红线是这个分布的均值。它接近仍在等待的运行所占的比例 <span class="keep"><math><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo lspace="0" rspace="0">/</mo><mi>n</mi></mrow></math>，</span>这个比例来自这些时刻的<a href="https://ncatlab.org/nlab/show/empirical+distribution" rel="noreferrer">经验分布</a>。条带以 95% 的后验概率包含 <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math>，</span>这是对每一个时刻 <math><mi>s</mi></math> 单独而言的。在当前时刻的右侧，还没有看到任何响应。在那里，红线和点线一样，在相同的时间内按相同的因子下降，条带很宽。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="system" aria-labelledby="system-heading">
+                    <h2 id="system-heading" class="section-title">量子系统</h2>
+                    <div class="section-body prose">
+                        <p>粒子的<a href="https://ncatlab.org/nlab/show/Hilbert+space" rel="noreferrer">希尔伯特空间</a>是由圆盘上的平方可积函数构成的<a href="https://ncatlab.org/nlab/show/Lebesgue+space" rel="noreferrer">勒贝格空间</a> <span class="keep"><math><mrow><mi>ℋ</mi><mo>≔</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mrow></math>。</span>它的内积是 <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>φ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>≔</mo><msub><mo>∫</mo><mi mathvariant="normal">Ω</mi></msub><mover accent="true"><mi>φ</mi><mo>‾</mo></mover><mspace width="0.17em"></mspace><mi>ψ</mi></mrow></math>，</span>关于第一个变元共轭线性；它的范数由 <math><mrow><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup><mo>≔</mo><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo></mrow></math> 给出。一个<a href="https://ncatlab.org/nlab/show/pure+state" rel="noreferrer">纯态</a>是 <math><mi>ℋ</mi></math> 中的一条射线，它由一个满足 <math><mrow><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>=</mo><mn>1</mn></mrow></math> 的波函数 <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>∈</mo><mi>ℋ</mi></mrow></math> 给出。在探测器响应之前，波函数服从自由粒子的<a href="https://ncatlab.org/nlab/show/Schrödinger+equation" rel="noreferrer">薛定谔方程</a>：</p>
+                        <p class="formula"><math display="block"><mrow><mi>i</mi><mi>ℏ</mi><mspace width="0.17em"></mspace><mfrac><mo lspace="0" rspace="0">∂</mo><mrow><mo lspace="0" rspace="0">∂</mo><mi>t</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>x</mi><mo>∈</mo><mi mathvariant="normal">Ω</mi><mtext>.</mtext></mrow></math></p>
+                        <p>这里 <math><mi>ℏ</mi></math> 是约化<a href="https://ncatlab.org/nlab/show/Planck's+constant" rel="noreferrer">普朗克常量</a>，<math><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup></math> 是<a href="https://ncatlab.org/nlab/show/Laplace+operator" rel="noreferrer">拉普拉斯算子</a>，即各二阶偏导数之和。在时刻 0，态是一个静止在圆盘中心的波包。它非常接近一个高斯函数：</p>
+                        <p class="formula"><math display="block"><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mrow><mn>4</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow><mo>,</mo><mspace width="1.2em"></mspace><mi>σ</mi><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mtext>.</mtext></mrow></math></p>
+                        <p>精确地说，它是 <math><mrow><mi>exp</mi><mo stretchy="false">(</mo><msup><mi>σ</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msub><mi>δ</mi><mn>0</mn></msub></mrow></math> 除以其范数。这里 <math><msub><mi>δ</mi><mn>0</mn></msub></math> 是位于中心的<a href="https://ncatlab.org/nlab/show/Dirac+distribution" rel="noreferrer">狄拉克分布</a>，<math><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup></math> 带有下一节的边界条件：这是带探测器的圆盘的<a href="https://ncatlab.org/nlab/show/heat+kernel" rel="noreferrer">热核</a>。它与这个高斯函数之差至多为其高度的 0.21%。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="detector" aria-labelledby="detector-heading">
+                    <h2 id="detector-heading" class="section-title">探测器</h2>
+                    <div class="section-body prose">
+                        <p>探测器是理想化的。它是波函数的一个边界条件：</p>
+                        <p class="formula"><math display="block"><mrow><mfrac><mo lspace="0" rspace="0">∂</mo><mrow><mo lspace="0" rspace="0">∂</mo><mi>n</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>i</mi><mi>κ</mi><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>x</mi><mo>∈</mo><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>这里 <math><mrow><mo lspace="0" rspace="0">∂</mo><mo lspace="0" rspace="0">/</mo><mo lspace="0" rspace="0">∂</mo><mi>n</mi></mrow></math> 是沿外法线方向的导数，正的<a href="https://ncatlab.org/nlab/show/wavelength" rel="noreferrer">波数</a> <math><mi>κ</mi></math> 是探测器唯一的常数。Werner 在 1987 年考虑过这一类边界条件。Tumulka 提出把这一个边界条件作为理想探测器的规则，并称之为吸收边界规则（Tumulka 2022）。如果一个平面波的波数是 <span class="keep"><math><mi>κ</mi></math>，</span>并且以直角与探测器相遇，那么平直的探测器会把它完全吸收。圆周反射每一个波的一部分：对于圆形波，它至多吸收约 99.5%。在图中，<span class="keep"><math><mrow><msup><mi>κ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mo stretchy="false">(</mo><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math>：</span>探测器的波数是波包的均方根波数。对于这个波包和这个探测器，曲线的时间单位是期望值 <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math>；</span>对于半径为 <math><mi>R</mi></math> 的圆盘，这个期望值是 <math><mrow><mi>m</mi><mspace width="0.17em"></mspace><msup><mi>R</mi><mn>2</mn></msup><mo lspace="0" rspace="0">/</mo><mi>ℏ</mi></mrow></math> 的 0.384 倍。</p>
+                        <p>在这个边界条件下，<a href="https://ncatlab.org/nlab/show/Hamiltonian" rel="noreferrer">哈密顿量</a> <math><mrow><mi>H</mi><mo>≔</mo><mo form="prefix">−</mo><mo stretchy="false">(</mo><msup><mi>ℏ</mi><mn>2</mn></msup><mo lspace="0" rspace="0">/</mo><mn>2</mn><mi>m</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup></mrow></math> 不是<a href="https://ncatlab.org/nlab/show/self-adjoint+operator" rel="noreferrer">自伴算子</a>。时间演化是</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo>=</mo><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>≔</mo><mi>exp</mi><mrow><mo>(</mo><mfrac><mi>t</mi><mrow><mi>i</mi><mi>ℏ</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>H</mi><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>对于 <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>，</span>算子 <math><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> 不构成一个单参数<a href="https://ncatlab.org/nlab/show/unitary+operator" rel="noreferrer">酉算子</a>群。它们构成一个由<a href="https://ncatlab.org/nlab/show/short+linear+map" rel="noreferrer">短线性映射</a>组成的<a href="https://ncatlab.org/nlab/show/one-parameter+semigroup" rel="noreferrer">单参数半群</a>，这样的映射也称为压缩算子：范数 <math><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow></math> 从不增大，而在这里它下降。波函数失去的，就是探测器已经找到的：</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup><mo>=</mo><msub><mo>∫</mo><mi mathvariant="normal">Ω</mi></msub><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mtext>.</mtext></mrow></math></p>
+                        <p>对于由一个时刻和圆周上的一个点组成的有序对的集合 <span class="keep"><math><mi>B</mi></math>，</span>响应的概率是</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>T</mi><mo>,</mo><mi>X</mi><mo stretchy="false">)</mo><mo>∈</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>ℏ</mi><mi>κ</mi></mrow><mi>m</mi></mfrac><mspace width="0.17em"></mspace><msub><mo>∫</mo><mi>B</mi></msub><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>t</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mtext>.</mtext></mrow></math></p>
+                        <p>这个积分对时间并沿圆周进行。这个公式是关于一个<a href="https://ncatlab.org/nlab/show/positive-operator-valued+measure" rel="noreferrer">正算子值测度</a> <math><mi>E</mi></math> 的<a href="https://ncatlab.org/nlab/show/Born+rule" rel="noreferrer">玻恩规则</a> <span dir="ltr"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>T</mi><mo>,</mo><mi>X</mi><mo stretchy="false">)</mo><mo>∈</mo><mi>B</mi><mo stretchy="false">)</mo><mo form="infix" rspace="0">=</mo></mrow></math> <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>E</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math>。</span></span>它的算子是<a href="https://ncatlab.org/nlab/show/positive+operator" rel="noreferrer">正的</a>，但它们不是<a href="https://ncatlab.org/nlab/show/projector" rel="noreferrer">投影算子</a>：在 <math><mi>ℋ</mi></math> 上的自伴算子这一意义上，时刻 <math><mi>T</mi></math> 不是<a href="https://ncatlab.org/nlab/show/observable" rel="noreferrer">可观测量</a>。波函数 <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math> 属于探测器在时刻 <math><mi>t</mi></math> 尚未响应的那些运行：把它们选出来，就是<a href="https://ncatlab.org/nlab/show/postselection" rel="noreferrer">后选择</a>。它们的态是经过 <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math> 的射线，这条射线由 <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo lspace="0.1em" rspace="0.1em">/</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow></math> 给出。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sense" aria-labelledby="sense-heading">
+                    <h2 id="sense-heading" class="section-title">这在何种意义上是量子力学</h2>
+                    <div class="section-body prose">
+                        <p>哈密顿量不是自伴的，波函数的范数下降。尽管如此，在三种意义上，这仍是量子力学。第一，这个模型具有量子力学的形式：一个希尔伯特空间、线性算子和玻恩规则。这一点已得到证明（Frolov、Teufel 与 Tumulka 2025）：对于时刻 0 的每一个态，带有探测器边界条件的薛定谔方程恰有一个解；算子 <math><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> 构成一个单参数压缩算子半群；响应的概率来自一个正算子值测度。</p>
+                        <p>第二，对于图中的态，探测器尚未响应的同一概率，在一个极限下来自通常的那种<a href="https://ncatlab.org/nlab/show/quantum+mechanics" rel="noreferrer">量子力学</a>，其中哈密顿量是自伴的，时间演化是酉的，测量对态作投影。这个态具有圆盘的对称性，所以把圆盘切成细圆环就足够了。给探测器一个能级，并把它耦合到最外层的圆环。每经过一个短的时间间隔，就测量粒子是否在探测器中。如果在，探测器就已响应。如果不在，测量就对态作投影：这就是<a href="https://ncatlab.org/nlab/show/wave+function+collapse" rel="noreferrer">波函数坍缩</a>。让间隔变短、与探测器的耦合变强，使耦合的平方乘以一个间隔的长度保持不变：这个乘积再乘以一个圆环的宽度，确定常数 <span class="keep"><math><mi>κ</mi></math>。</span>这时，随着圆环变细，探测器在时刻 <math><mi>t</mi></math> 仍然是空的概率趋近于 <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>。</span>Dubey、Bernardin 与 Dhar 对一条直线推导出了这一点（2021）。检验这幅图的程序把圆盘切成 200 个圆环，对圆盘进行这一计算：差值小于 0.0001，并且随圆环宽度的平方下降。为此，程序还对最外层圆环的能量作平移：如果没有这一平移，差值只随圆环宽度下降。如果耦合不变强，那么随着间隔变短，探测器响应得越来越少：这就是量子芝诺效应。</p>
+                        <p>第三，压缩算子半群就是酉算子群从一个更大的希尔伯特空间的一部分看上去的样子。在这里，这个更大的系统可以写出来。在圆周的每一点上接一条直线，并让直线上的波只沿一个方向、以恒定的速度传播：在直线的一半上朝向圆周，在另一半上背离圆周。圆盘和这些直线合在一起有一个自伴的哈密顿量，它们的时间演化是酉的。如果这些直线在时刻 0 是空的，就没有任何东西进来，而波函数在圆盘中失去的东西沿这些直线出去。这时，用一个<a href="https://ncatlab.org/nlab/show/projection+measure" rel="noreferrer">投影值测度</a>对粒子在这些直线上的位置所作的测量，就说明探测器是在何时何处响应的：上面的公式就是这一测量的玻恩规则。但是，每一个压缩算子半群都有这样一个更大的系统，而对于这个模型，每一个这样的系统的能量都没有下界。所以这个更大的系统只表明这个模型与量子力学不矛盾。这些直线不是真实探测器的模型。</p>
+                        <p>未知的是，这对真实探测器的描述有多好。对于真实的探测器，粒子是一个<a href="https://ncatlab.org/nlab/show/open+quantum+system" rel="noreferrer">开放量子系统</a>，探测器是它的环境：量子力学通过粒子和整个探测器合在一起的薛定谔方程，以及关于探测器已记录内容的玻恩规则，给出响应的概率分布。只针对粒子的规则，例如这一条，是理想化探测器的模型。这样的规则没有一条得到普遍接受：已经提出了若干条，它们互不一致（Jozani 与 Tumulka 2026）。在另一条这样的规则中，有一个层用虚势吸收波。如果这个层位于一堵墙的前面，而在这堵墙上波函数沿法线方向的导数为零，并且如果这个层变薄、其势变强，使厚度乘以势保持不变，那条规则就导致本页的边界条件：Tumulka 对一条直线论证了这一点，但没有严格的证明（2023）。2026 年 12 月的一次检索没有找到任何为检验本页的规则而做的实验。有一项研究把它与散射实验的理论相比较，发现这条规则有与现有数据相矛盾的预言，并得出结论：通常的探测器的行为不是这样的（Cavendish 与 Das 2025）。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="method" aria-labelledby="method-heading">
+                    <h2 id="method-heading" class="section-title">这是怎样计算的</h2>
+                    <div class="section-body prose">
+                        <p>波函数是按 <math><mi>H</mi></math> 的具有圆盘对称性的<a href="https://ncatlab.org/nlab/show/eigenvector" rel="noreferrer">本征函数</a>展开的级数：</p>
+                        <p class="formula"><math display="block"><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>c</mi><mi>k</mi></msub><mspace width="0.17em"></mspace><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mrow><mi>k</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><mi>i</mi><mi>ℏ</mi><msup><mi>k</mi><mn>2</mn></msup><mi>t</mi></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>这里 <math><msub><mi>J</mi><mn>0</mn></msub></math> 和 <math><msub><mi>J</mi><mn>1</mn></msub></math> 是<a href="https://ncatlab.org/nlab/show/Bessel+function" rel="noreferrer">贝塞尔函数</a>，时刻 0 的态确定各个数 <span class="keep"><math><msub><mi>c</mi><mi>k</mi></msub></math>，</span>而 <math><mi>k</mi></math> 取遍实部为正的解，这些解满足方程</p>
+                        <p class="formula"><math display="block"><mrow><mi>k</mi><mspace width="0.17em"></mspace><msub><mi>J</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>+</mo><mi>i</mi><mi>κ</mi><mspace width="0.17em"></mspace><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mtext>.</mtext></mrow></math></p>
+                        <p>这些解不是实数，因为每一个本征函数都在探测器处失去范数。这之所以可能，是因为 <math><mi>H</mi></math> 不是自伴的。取 10 项时，这个级数精确到计算机的舍入误差。没有使用时间步：每一个时刻 <math><mi>T</mi></math> 都是 <math><mrow><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>u</mi></mrow></math> 的解，其中的数 <math><mi>u</mi></math> 是在 0 和 1 之间均匀抽取的。检验这幅图的程序不使用这个级数，重新计算波函数。它在两套网格上用有限体积法，先为时刻 0 的态求解<a href="https://ncatlab.org/nlab/show/heat+equation" rel="noreferrer">热方程</a>，再求解薛定谔方程，并由这两套网格作理查森外推。它得到同样的态和同样的 <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>，</span>精确到小数点后 8 位。</p>
+                        <p>数 <math><mi>u</mi></math> 和点 <math><mi>X</mi></math> 是伪随机的，它们以计算机的时钟为起点。所以每次重复都显示由 500 次运行组成的一个新样本，没有任何样本是人工挑选的。</p>
+                        <p>这幅图的程序和检验它的程序都在本网站的仓库中：<a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/detection.js" rel="noreferrer">detection.js</a> 和 <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/detection.verify.js" rel="noreferrer">detection.verify.js</a>。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reading" aria-labelledby="reading-heading">
+                    <h2 id="reading-heading" class="section-title">延伸阅读</h2>
+                    <div class="section-body prose">
+                        <p>带链接的术语遵循 <a href="https://ncatlab.org/nlab/show/HomePage" rel="noreferrer">nLab</a>；在 nLab 有记号的地方，记号也遵循它。2026 年 12 月时，nLab 没有关于吸收边界规则、探测时刻或狄利克雷过程的条目：对于这些，来源是下面的论文。</p>
+                        <ul class="reading">
+                            <li><span lang="en" dir="ltr">Reinhard Werner, <a href="https://www.numdam.org/item/AIHPA_1987__47_4_429_0/" rel="noreferrer">“Arrival time observables in quantum mechanics”</a>, <i>Annales de l’Institut Henri Poincaré, Physique théorique</i> 47 (1987), 429–449.</span></li>
+                            <li><span lang="en" dir="ltr">Roderich Tumulka, <a href="https://arxiv.org/abs/1601.03715" rel="noreferrer">“Distribution of the time at which an ideal detector clicks”</a>, <i>Annals of Physics</i> 442 (2022), 168910.</span></li>
+                            <li><span lang="en" dir="ltr">Lawrence Frolov, Stefan Teufel, Roderich Tumulka, <a href="https://arxiv.org/abs/1912.12057" rel="noreferrer">“Existence of Schrödinger evolution with absorbing boundary condition”</a>, <i>Mathematical Physics, Analysis and Geometry</i> 28 (2025), 27.</span></li>
+                            <li><span lang="en" dir="ltr">Varun Dubey, Cédric Bernardin, Abhishek Dhar, <a href="https://arxiv.org/abs/2012.01196" rel="noreferrer">“Quantum dynamics under continuous projective measurements: non-Hermitian description and the continuum-space limit”</a>, <i>Physical Review A</i> 103 (2021), 032221.</span></li>
+                            <li><span lang="en" dir="ltr">Roderich Tumulka, <a href="https://arxiv.org/abs/1911.12730" rel="noreferrer">“Absorbing boundary condition as limiting case of imaginary potentials”</a>, <i>Communications in Theoretical Physics</i> 75 (2023), 015103.</span></li>
+                            <li><span lang="en" dir="ltr">Alireza Jozani, Roderich Tumulka, <a href="https://arxiv.org/abs/2603.22044" rel="noreferrer">“Detection time distribution predicted using absorbing boundary conditions and imaginary potentials”</a>, <i>Physical Review Research</i> 8 (2026), 033072.</span></li>
+                            <li><span lang="en" dir="ltr">Will Cavendish, Siddhant Das, <a href="https://arxiv.org/abs/2509.07518" rel="noreferrer">“Absorbing detectors versus scattering theory”</a>, <i>Physical Review A</i> 112 (2025), 062217.</span></li>
+                            <li><span lang="en" dir="ltr">Thomas S. Ferguson, <a href="https://doi.org/10.1214/aos/1176342360" rel="noreferrer">“A Bayesian analysis of some nonparametric problems”</a>, <i>The Annals of Statistics</i> 1 (1973), 209–230.</span></li>
+                        </ul>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>托管于</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">自由职业统计咨询：试验与观察性研究的设计和分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=zh#contact">联系</a></li>
+                <li><a href="../terms/index.zh.html">条款与条件</a></li>
+                <li><a href="#top">返回顶部 &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
+</body>
+</html>

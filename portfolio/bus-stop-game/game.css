@@ -867,29 +867,7 @@ input[type="range"]:disabled {
     accent-color: var(--ink);
 }
 
-/* --- Formulas and drawings in the theory --- */
-
-math {
-    font-size: 1.08em;
-}
-
-.prose > .formula {
-    max-width: 100%;
-    padding-inline-start: 1.25rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-}
-
-.formula math[display="block"] {
-    margin-block: 0.25rem;
-    text-align: start;
-    width: max-content;
-}
-
-/* A formula and the mark after it */
-.keep {
-    white-space: nowrap;
-}
+/* --- Drawings in the theory. The rules for its formulas are in style.css. --- */
 
 .diagram {
     display: block;
@@ -1007,20 +985,8 @@ math {
         order: -1;
     }
 
-    .prose > .formula {
-        padding-inline-start: 0;
-        font-size: 0.9em;
-    }
-
     .round-facts {
         gap: 0.5rem 1.5rem;
-    }
-}
-
-/* The longest formula still fits on the smallest phones. */
-@media (max-width: 22rem) {
-    .prose > .formula {
-        font-size: 0.78em;
     }
 }
 

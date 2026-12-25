@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>量子粒子の検出 | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="ホームページの図が示すもの：理想化された検出器を縁とする円板の中の量子粒子と、検出器のクリックからのベイズ推論。モデルとそのテストも付いています。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/detection/index.ja.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="量子粒子の検出 | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="ホームページの図が示すもの：理想化された検出器を縁とする円板の中の量子粒子と、検出器のクリックからのベイズ推論。モデルとそのテストも付いています。">
+    <meta property="og:url" content="https://josephcmac.github.io/detection/index.ja.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="量子粒子の検出 | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="ホームページの図が示すもの：理想化された検出器を縁とする円板の中の量子粒子と、検出器のクリックからのベイズ推論。モデルとそのテストも付いています。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="theme-color" content="#ffffff">
+    <script src="../assets/js/theme.js?v=f52265a2c4"></script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/headline-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=5278a9c9e4">
+    <noscript><style>.detection { display: none; }</style></noscript>
+    <script src="../assets/js/detection.js?v=7db25e43f2" defer></script>
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/detection/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/detection/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/detection/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/detection/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/detection/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/detection/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/detection/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/detection/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/detection/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/detection/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/detection/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=ja" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="メインナビゲーション">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=ja#services">サービス</a></li>
+                        <li><a href="../?lang=ja#experience">経歴</a></li>
+                        <li><a href="../?lang=ja#portfolio">ソフトウェア</a></li>
+                        <li><a href="../?lang=ja#blog">ブログ</a></li>
+                        <li><a href="../?lang=ja#publications">論文</a></li>
+                        <li><a href="../?lang=ja#contact">連絡先</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="サイトの設定">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">テーマ</label>
+                        <select id="theme-select">
+                            <option value="light">ライト</option>
+                            <option value="dark">ダーク</option>
+                            <option value="system" selected>システム</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">言語</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="パンくずリスト">
+                    <a href="../?lang=ja#detection">&larr; ホームページに戻る</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>量子粒子の検出</h1>
+                    <p class="lead">量子粒子を、円板の中心にある波束として準備します。円板の縁は理想化された検出器です。実験は、コンピュータ上で 500 回行います。図は、粒子の波動関数、検出器のクリック、そしてクリックの時刻の確率分布についてクリックが語ることを示します。</p>
+                    <noscript><p class="text">図には JavaScript が必要です。JavaScript がなければ、このページは文章だけを表示します。</p></noscript>
+                </header>
+
+                <!-- Drawn by ../assets/js/detection.js. Screen readers get its description, not the canvas. -->
+                <figure class="detection" id="detection">
+                    <figcaption class="detection-caption">
+                        理想化された検出器を縁とする円板の中の量子粒子の検出時刻。ディリクレ過程の事後分布、n = 500。
+                    </figcaption>
+                    <p class="visually-hidden">
+                        円板と曲線。量子粒子を、円板の中心にある波束として準備します。円板の縁は理想化された検出器です。灰色は粒子の波動関数を示します。波動関数は広がり、薄れていきます。実験は、コンピュータ上で 500 回行い、検出器のクリックはそれぞれ縁に印を残します。曲線は、与えられた時刻に検出器がまだクリックしていない確率を、これらのクリックから推定して示します。クリックが増えるにつれて、推定は正確な曲線に近づいていきます。
+                    </p>
+                    <div class="detection-controls">
+                        <button type="button" class="button-plain detection-pause" id="detection-pause" hidden>
+                            <span>一時停止</span>
+                            <span>再開</span>
+                        </button>
+                        <button type="button" class="button-plain" id="detection-repeat" hidden>繰り返す</button>
+                    </div>
+                    <canvas class="detection-canvas" id="detection-canvas" aria-hidden="true"></canvas>
+                </figure>
+
+                <section class="section" id="experiment" aria-labelledby="experiment-heading">
+                    <h2 id="experiment-heading" class="section-title">実験</h2>
+                    <div class="section-body prose">
+                        <p><a href="https://ncatlab.org/nlab/show/quantum+system" rel="noreferrer">量子系</a>の<a href="https://ncatlab.org/nlab/show/quantum+state+preparation" rel="noreferrer">準備</a>と<a href="https://ncatlab.org/nlab/show/quantum+measurement" rel="noreferrer">測定</a>を、500 回行います。この系は、開単位円板 <math><mrow><mi mathvariant="normal">Ω</mi><mo>≔</mo><mo stretchy="false">{</mo><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo lspace="0.28em" rspace="0.28em">:</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mo>&lt;</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></math> の中の、質量 <math><mi>m</mi></math> の非相対論的粒子です。円板の縁、つまり円周 <math><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow></math> は検出器です。実験の各試行で、検出器は一度クリックします。クリックの時刻 <math><mi>T</mi></math> と、円周上のクリックの点 <math><mi>X</mi></math> は<a href="https://ncatlab.org/nlab/show/random+variable" rel="noreferrer">確率変数</a>です。各試行は両者の組を一つ与え、500 個の組は<a href="https://ncatlab.org/nlab/show/iid+random+variables" rel="noreferrer">独立同分布</a>です。図の円板は、波動関数とクリックを示します。曲線は、クリックが <math><mi>T</mi></math> の<a href="https://ncatlab.org/nlab/show/probability+distribution" rel="noreferrer">確率分布</a>について語ることを示します。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="disc" aria-labelledby="disc-heading">
+                    <h2 id="disc-heading" class="section-title">円板</h2>
+                    <div class="section-body prose">
+                        <p>灰色は粒子の波動関数です。点 <span class="keep"><math><mi>x</mi></math>、</span>時刻 <math><mi>t</mi></math> での灰色は、ページの色とインクの色の間の、波動関数の<a href="https://ncatlab.org/nlab/show/absolute+value" rel="noreferrer">絶対値</a> <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow></math> に比例したところにあります。絶対値が 0 である場所ではページの色を、絶対値が最大になる場所、つまり時刻 0 の中心では、インクの色をしています。灰色はどの試行でも同じです。その中にランダムなものは何もなく、灰色は計算したものであって、シミュレーションしたものではありません。波動関数は<a href="https://ncatlab.org/nlab/show/probability+amplitude" rel="noreferrer">確率振幅</a>です。<math><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup></math> は、検出器が時刻 <math><mi>t</mi></math> にまだクリックしておらず、かつ、この時刻に位置を測定すれば粒子が <math><mi>x</mi></math> に見いだされる<a href="https://ncatlab.org/nlab/show/probability+density" rel="noreferrer">確率密度</a>です。したがって、円板上でのこの密度の積分は <span class="keep"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>、</span>つまり検出器がまだクリックしていない確率です。この確率は時間とともに減少し、灰色は薄れていきます。</p>
+                        <p>灰色は 500 個の粒子の雲ではありません。各試行には粒子が一つあります。クリックの前には、モデルはこの粒子に波動関数を与え、位置は与えません。中心では、曲線の下の時計が 0.53 を示すまで、灰色はまず薄れていきます。その後、0.72 まで再び強くなります。これは<a href="https://ncatlab.org/nlab/show/quantum+interference" rel="noreferrer">干渉</a>です。波は、検出器が反射した自分自身の一部と出会います。縁のない平面であれば、中心の灰色は薄れていくだけです。</p>
+                        <p>円周上の印は、一つの試行のクリックであり、そのクリックの点 <math><mi>X</mi></math> にあります。中心のまわりの回転は円板も状態も変えないので、<math><mi>X</mi></math> は円周上で一様に分布し、<math><mi>T</mi></math> と<a href="https://ncatlab.org/nlab/show/stochastic+dependence+and+independence" rel="noreferrer">独立</a>です。円板の上の最初の数は、まだクリックを待っている試行の数です。時間軸の終わりでは、少数の試行がまだ待っていることがあります。これらの試行は、後でクリックします。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="curves" aria-labelledby="curves-heading">
+                    <h2 id="curves-heading" class="section-title">曲線</h2>
+                    <div class="section-body prose">
+                        <p>横軸は時刻 <math><mi>t</mi></math> です。その単位は、クリックの時刻の<a href="https://ncatlab.org/nlab/show/expectation+value" rel="noreferrer">期待値</a> <math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math> です。半径 1 マイクロメートルの円板の中の電子では、この単位は約 3.3 ナノ秒です。縦軸は、時刻 <math><mi>t</mi></math> に検出器がまだクリックしていない確率です。細い線は真実、つまり波動関数から計算した <math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> です。軸の下の印は、一つのクリックの時刻 <math><mi>T</mi></math> です。縦の線は現在、つまり曲線の下の時計が示す時刻です。</p>
+                        <p>太い赤い線と帯は、クリックからの<a href="https://ncatlab.org/nlab/show/Bayesian+reasoning" rel="noreferrer">ベイズ推論</a>です。未知なのは <math><mi>T</mi></math> の確率分布です。したがって、事前分布は、確率分布の空間の上の確率分布です。<a href="https://ncatlab.org/nlab/show/Giry+monad" rel="noreferrer">Giry モナド</a>がこの空間を構成します。ここでは、事前分布はディリクレ過程（Ferguson 1973）であり、その重みは 8 回の試行と同じです。その平均は期待値 <math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math> の指数分布で、これを点線が示します。数 <math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math> を除いて、推論は波動関数を使いません。過去の時刻 <math><mi>s</mi></math> では、<math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math> の事後分布は次のベータ分布です：</p>
+                        <p class="formula"><math display="block"><mrow><mi>Beta</mi><mo stretchy="false">(</mo><mi>α</mi><mspace width="0.17em"></mspace><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>s</mi></mrow></msup><mo>+</mo><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>,</mo><mi>α</mi><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix">−</mo><mi>s</mi></mrow></msup><mo stretchy="false">)</mo><mo>+</mo><mi>n</mi><mo>−</mo><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mtext>.</mtext></mrow></math></p>
+                        <p>ここで、<math><mrow><mi>n</mi><mo>=</mo><mn>500</mn></mrow></math> 回の試行のうち <math><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math> 回が時刻 <math><mi>s</mi></math> にはまだ待っており、<math><mrow><mi>α</mi><mo>=</mo><mn>8</mn></mrow></math> です。赤い線はこの分布の平均です。これは、まだ待っている試行の割合 <math><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo lspace="0" rspace="0">/</mo><mi>n</mi></mrow></math> に近く、この割合は時刻の<a href="https://ncatlab.org/nlab/show/empirical+distribution" rel="noreferrer">経験分布</a>から得られます。帯は、それぞれの時刻 <math><mi>s</mi></math> について個別に、95% の事後確率で <math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math> を含みます。現在より右では、クリックはまだ一つも観測されていません。そこでは、赤い線は点線と同じように、同じ時間で同じ比率だけ下がり、帯は広くなっています。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="system" aria-labelledby="system-heading">
+                    <h2 id="system-heading" class="section-title">量子系</h2>
+                    <div class="section-body prose">
+                        <p>粒子の<a href="https://ncatlab.org/nlab/show/Hilbert+space" rel="noreferrer">ヒルベルト空間</a>は、円板上の二乗可積分関数の<a href="https://ncatlab.org/nlab/show/Lebesgue+space" rel="noreferrer">ルベーグ空間</a> <math><mrow><mi>ℋ</mi><mo>≔</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mrow></math> です。その内積は <math><mrow><mo stretchy="false">⟨</mo><mi>φ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>≔</mo><msub><mo>∫</mo><mi mathvariant="normal">Ω</mi></msub><mover accent="true"><mi>φ</mi><mo>‾</mo></mover><mspace width="0.17em"></mspace><mi>ψ</mi></mrow></math> で、第一引数について共役線形です。そのノルムは <math><mrow><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup><mo>≔</mo><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo></mrow></math> によって与えられます。<a href="https://ncatlab.org/nlab/show/pure+state" rel="noreferrer">純粋状態</a>は <math><mi>ℋ</mi></math> の中の射線であり、<math><mrow><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>=</mo><mn>1</mn></mrow></math> を満たす波動関数 <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo><mo>∈</mo><mi>ℋ</mi></mrow></math> によって与えられます。検出器がクリックするまで、波動関数は自由粒子の<a href="https://ncatlab.org/nlab/show/Schrödinger+equation" rel="noreferrer">シュレーディンガー方程式</a>に従います：</p>
+                        <p class="formula"><math display="block"><mrow><mi>i</mi><mi>ℏ</mi><mspace width="0.17em"></mspace><mfrac><mo lspace="0" rspace="0">∂</mo><mrow><mo lspace="0" rspace="0">∂</mo><mi>t</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>x</mi><mo>∈</mo><mi mathvariant="normal">Ω</mi><mtext>.</mtext></mrow></math></p>
+                        <p>ここで <math><mi>ℏ</mi></math> は換算<a href="https://ncatlab.org/nlab/show/Planck's+constant" rel="noreferrer">プランク定数</a>であり、<math><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup></math> は<a href="https://ncatlab.org/nlab/show/Laplace+operator" rel="noreferrer">ラプラス作用素</a>、つまり二階偏導関数の和です。時刻 0 では、状態は円板の中心に静止している波束です。これは、ガウス関数にきわめて近いものです：</p>
+                        <p class="formula"><math display="block"><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mrow><mn>4</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow><mo>,</mo><mspace width="1.2em"></mspace><mi>σ</mi><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mtext>.</mtext></mrow></math></p>
+                        <p>正確には、これは <math><mrow><mi>exp</mi><mo stretchy="false">(</mo><msup><mi>σ</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msub><mi>δ</mi><mn>0</mn></msub></mrow></math> をそのノルムで割ったものです。ここで <math><msub><mi>δ</mi><mn>0</mn></msub></math> は中心における<a href="https://ncatlab.org/nlab/show/Dirac+distribution" rel="noreferrer">ディラックのデルタ超関数</a>であり、<math><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup></math> は次の節の境界条件を持ちます。これは、検出器のある円板の<a href="https://ncatlab.org/nlab/show/heat+kernel" rel="noreferrer">熱核</a>です。ガウス関数との差は、最大でもその高さの 0.21% です。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="detector" aria-labelledby="detector-heading">
+                    <h2 id="detector-heading" class="section-title">検出器</h2>
+                    <div class="section-body prose">
+                        <p>検出器は理想化されています。検出器は、波動関数に対する境界条件です：</p>
+                        <p class="formula"><math display="block"><mrow><mfrac><mo lspace="0" rspace="0">∂</mo><mrow><mo lspace="0" rspace="0">∂</mo><mi>n</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>i</mi><mi>κ</mi><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>x</mi><mo>∈</mo><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>ここで <math><mrow><mo lspace="0" rspace="0">∂</mo><mo lspace="0" rspace="0">/</mo><mo lspace="0" rspace="0">∂</mo><mi>n</mi></mrow></math> は外向き法線方向の微分であり、正の<a href="https://ncatlab.org/nlab/show/wavelength" rel="noreferrer">波数</a> <math><mi>κ</mi></math> は検出器のただ一つの定数です。Werner は 1987年に、この種の境界条件を考察しました。Tumulka は、この境界条件を理想的な検出器に対する規則として提案し、吸収境界規則と呼びました（Tumulka 2022）。平らな検出器は、平面波が波数 <math><mi>κ</mi></math> を持ち、検出器に垂直に入射するなら、その平面波を完全に吸収します。円周は、どの波についてもその一部を反射します。円形波については、円周が吸収するのは多くても約 99.5% です。図では <math><mrow><msup><mi>κ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mo stretchy="false">(</mo><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math> です。つまり、検出器の波数は、波束の波数の二乗平均平方根です。この波束とこの検出器では、曲線の時間の単位は期待値 <math><mrow><mo stretchy="false">⟨</mo><mi>T</mi><mo stretchy="false">⟩</mo></mrow></math> であり、これは半径 <math><mi>R</mi></math> の円板では <math><mrow><mi>m</mi><mspace width="0.17em"></mspace><msup><mi>R</mi><mn>2</mn></msup><mo lspace="0" rspace="0">/</mo><mi>ℏ</mi></mrow></math> の 0.384 倍です。</p>
+                        <p>この境界条件のもとでは、<a href="https://ncatlab.org/nlab/show/Hamiltonian" rel="noreferrer">ハミルトニアン</a> <math><mrow><mi>H</mi><mo>≔</mo><mo form="prefix">−</mo><mo stretchy="false">(</mo><msup><mi>ℏ</mi><mn>2</mn></msup><mo lspace="0" rspace="0">/</mo><mn>2</mn><mi>m</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup></mrow></math> は<a href="https://ncatlab.org/nlab/show/self-adjoint+operator" rel="noreferrer">自己共役作用素</a>ではありません。時間発展は次のとおりです：</p>
+                        <p class="formula"><math display="block"><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo>=</mo><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>≔</mo><mi>exp</mi><mrow><mo>(</mo><mfrac><mi>t</mi><mrow><mi>i</mi><mi>ℏ</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>H</mi><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math> に対する作用素 <math><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> は、<a href="https://ncatlab.org/nlab/show/unitary+operator" rel="noreferrer">ユニタリ作用素</a>の一パラメータ群をなしません。これらは、<a href="https://ncatlab.org/nlab/show/short+linear+map" rel="noreferrer">短い線形写像</a>の<a href="https://ncatlab.org/nlab/show/one-parameter+semigroup" rel="noreferrer">一パラメータ半群</a>をなします。短い線形写像は、縮小作用素とも呼ばれます。ノルム <math><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow></math> は決して増加せず、ここでは減少します。波動関数が失うものは、検出器が見いだしたものです：</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup><mo>=</mo><msub><mo>∫</mo><mi mathvariant="normal">Ω</mi></msub><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mtext>.</mtext></mrow></math></p>
+                        <p>時刻と円周上の点との組からなる集合 <math><mi>B</mi></math> に対して、クリックの確率は次のとおりです：</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>T</mi><mo>,</mo><mi>X</mi><mo stretchy="false">)</mo><mo>∈</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>ℏ</mi><mi>κ</mi></mrow><mi>m</mi></mfrac><mspace width="0.17em"></mspace><msub><mo>∫</mo><mi>B</mi></msub><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>t</mi><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mtext>.</mtext></mrow></math></p>
+                        <p>積分は、時刻について、また円周に沿って行います。この式は、<a href="https://ncatlab.org/nlab/show/positive-operator-valued+measure" rel="noreferrer">正作用素値測度</a> <math><mi>E</mi></math> に対する<a href="https://ncatlab.org/nlab/show/Born+rule" rel="noreferrer">ボルンの規則</a> <span dir="ltr"><math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>T</mi><mo>,</mo><mi>X</mi><mo stretchy="false">)</mo><mo>∈</mo><mi>B</mi><mo stretchy="false">)</mo><mo form="infix" rspace="0">=</mo></mrow></math> <math><mrow><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>E</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math></span> です。この測度の作用素は<a href="https://ncatlab.org/nlab/show/positive+operator" rel="noreferrer">正</a>ですが、<a href="https://ncatlab.org/nlab/show/projector" rel="noreferrer">射影作用素</a>ではありません。時刻 <math><mi>T</mi></math> は、<math><mi>ℋ</mi></math> 上の自己共役作用素という意味での<a href="https://ncatlab.org/nlab/show/observable" rel="noreferrer">オブザーバブル</a>ではありません。波動関数 <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math> は、時刻 <math><mi>t</mi></math> に検出器がまだクリックしていない試行に属します。これらの試行を選び出すことが、<a href="https://ncatlab.org/nlab/show/postselection" rel="noreferrer">事後選択</a>です。これらの試行の状態は <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math> を通る射線であり、この射線は <math><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo lspace="0.1em" rspace="0.1em">/</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow></math> によって与えられます。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sense" aria-labelledby="sense-heading">
+                    <h2 id="sense-heading" class="section-title">これはどのような意味で量子力学なのか</h2>
+                    <div class="section-body prose">
+                        <p>ハミルトニアンは自己共役ではなく、波動関数のノルムは減少します。それでも、これは三つの意味で量子力学です。第一に、このモデルは量子力学の形式を持っています。つまり、ヒルベルト空間、線形作用素、ボルンの規則です。これは証明されています（Frolov、Teufel、Tumulka 2025）。検出器の境界条件を課したシュレーディンガー方程式は、時刻 0 の各状態に対してちょうど一つの解を持ち、作用素 <math><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> は縮小作用素の一パラメータ半群をなし、クリックの確率は正作用素値測度から得られます。</p>
+                        <p>第二に、図の状態については、検出器がまだクリックしていない確率と同じものが、ある極限で、通常の種類の<a href="https://ncatlab.org/nlab/show/quantum+mechanics" rel="noreferrer">量子力学</a>から得られます。そこでは、ハミルトニアンは自己共役で、時間発展はユニタリであり、測定は状態を射影します。図の状態は円板の対称性を持つので、円板を細い円環に分ければ十分です。検出器に準位を一つ与え、それを最も外側の円環に結合させます。短い時間間隔がたつごとに、粒子が検出器の中にあるかどうかを測定します。中にあれば、検出器はクリックしたことになります。中になければ、測定は状態を射影します。これが<a href="https://ncatlab.org/nlab/show/wave+function+collapse" rel="noreferrer">波動関数の収縮</a>です。結合の二乗に間隔の長さを掛けたものが変わらないようにしながら、間隔を短くし、検出器との結合を強くしていきます。この積に円環の幅を掛けたものが、定数 <math><mi>κ</mi></math> を決めます。すると、円環が細くなるにつれて、時刻 <math><mi>t</mi></math> に検出器がまだ空である確率は、<math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> に近づきます。Dubey、Bernardin、Dhar は、直線の場合にこれを導きました（2021）。この図をテストするプログラムは、200 個の円環に分けた円板について、これを計算します。差は 0.0001 未満で、円環の幅の二乗に比例して減少します。そのために、プログラムは最も外側の円環のエネルギーもシフトさせます。このシフトがなければ、差は円環の幅に比例して減少するだけです。結合が強くならなければ、間隔が短くなるにつれて、検出器のクリックはますます少なくなります。これが量子ゼノン効果です。</p>
+                        <p>第三に、縮小作用素の半群は、ユニタリ作用素の群を、より大きなヒルベルト空間の一部から見たときの姿です。ここでは、そのより大きな系を書き下すことができます。円周の各点に直線を一本取り付け、直線上の波は、一定の速さで一方向にだけ進むものとします。直線の一方の半分では円周に向かい、もう一方の半分では円周から遠ざかります。円板と直線を合わせたものは自己共役なハミルトニアンを持ち、その時間発展はユニタリです。時刻 0 に直線が空であれば、何も入ってこず、波動関数が円板の中で失うものは、直線に沿って出ていきます。そのとき、<a href="https://ncatlab.org/nlab/show/projection+measure" rel="noreferrer">射影値測度</a>による、直線上での粒子の位置の測定は、検出器がいつ、どこでクリックしたかを教えます。上の式は、この測定に対するボルンの規則です。しかし、縮小作用素の半群はどれもこのようなより大きな系を持ち、このモデルでは、そのような系はどれも、エネルギーが下に有界ではありません。したがって、より大きな系が示すのは、このモデルが量子力学と矛盾しないということだけです。直線は現実の検出器のモデルではありません。</p>
+                        <p>分かっていないのは、これが現実の検出器をどれだけよく記述するかです。現実の検出器では、粒子は<a href="https://ncatlab.org/nlab/show/open+quantum+system" rel="noreferrer">開放量子系</a>であり、検出器はその環境です。量子力学は、粒子と検出器全体を合わせたもののシュレーディンガー方程式と、検出器が記録したものに対するボルンの規則を通じて、クリックの確率分布を与えます。この規則のように粒子だけに対する規則は、理想化された検出器のモデルです。そのような規則で、一般に受け入れられているものはありません。いくつかが提案されており、それらは一致しません（Jozani と Tumulka 2026）。そのような別の規則では、ある層が虚数ポテンシャルで波を吸収します。この層が、波動関数の法線方向の微分がゼロである壁の前にあり、かつ、厚さにポテンシャルを掛けたものが変わらないように薄くなり、そのポテンシャルが強くなるなら、その規則はこのページの境界条件に至ります。Tumulka は、直線の場合に、厳密な証明なしにこれを論じました（2023）。2026年12月の検索では、このページの規則をテストするために行われた実験は見つかりませんでした。ある研究は、この規則を散乱実験の理論と比較し、既存のデータと矛盾するこの規則の予測を見いだし、通常の検出器はこのようには振る舞わないと結論しています（Cavendish と Das 2025）。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="method" aria-labelledby="method-heading">
+                    <h2 id="method-heading" class="section-title">計算のしかた</h2>
+                    <div class="section-body prose">
+                        <p>波動関数は、<math><mi>H</mi></math> の<a href="https://ncatlab.org/nlab/show/eigenvector" rel="noreferrer">固有関数</a>のうち円板の対称性を持つものにわたる級数です：</p>
+                        <p class="formula"><math display="block"><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>c</mi><mi>k</mi></msub><mspace width="0.17em"></mspace><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mrow><mi>k</mi><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><mi>i</mi><mi>ℏ</mi><msup><mi>k</mi><mn>2</mn></msup><mi>t</mi></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>ここで <math><msub><mi>J</mi><mn>0</mn></msub></math> と <math><msub><mi>J</mi><mn>1</mn></msub></math> は<a href="https://ncatlab.org/nlab/show/Bessel+function" rel="noreferrer">ベッセル関数</a>であり、時刻 0 の状態が数 <math><msub><mi>c</mi><mi>k</mi></msub></math> を決めます。<math><mi>k</mi></math> は、次の方程式の解のうち実部が正のものを動きます：</p>
+                        <p class="formula"><math display="block"><mrow><mi>k</mi><mspace width="0.17em"></mspace><msub><mi>J</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>+</mo><mi>i</mi><mi>κ</mi><mspace width="0.17em"></mspace><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mtext>.</mtext></mrow></math></p>
+                        <p>どの固有関数も検出器でノルムを失うので、これらの解は実数ではありません。これが可能なのは、<math><mi>H</mi></math> が自己共役ではないからです。10 項をとると、この級数はコンピュータの丸めを除いて正確です。時間ステップは使いません。それぞれの時刻 <math><mi>T</mi></math> は、0 と 1 の間で一様に選んだ数 <math><mi>u</mi></math> に対する <math><mrow><msup><mrow><mo stretchy="false" lspace="0" rspace="0">‖</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">‖</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>u</mi></mrow></math> の解です。図をテストするプログラムは、級数を使わずに波動関数をもう一度計算します。このプログラムは、二つの格子の上での有限体積法と、その二つからのリチャードソンの補外によって、時刻 0 の状態を得るために<a href="https://ncatlab.org/nlab/show/heat+equation" rel="noreferrer">熱方程式</a>を解き、次にシュレーディンガー方程式を解きます。そして、小数点以下 8 桁まで同じ状態と同じ <math><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>T</mi><mo>&gt;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> を得ます。</p>
+                        <p>数 <math><mi>u</mi></math> と点 <math><mi>X</mi></math> は擬似ランダムであり、コンピュータの時計を出発点にしています。そのため、繰り返すたびに、500 回の試行からなる新しい標本が示され、人の手で選んだ標本はありません。</p>
+                        <p>図のプログラムと、それをテストするプログラムは、このサイトのリポジトリにあります。<a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/detection.js" rel="noreferrer">detection.js</a> と <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/detection.verify.js" rel="noreferrer">detection.verify.js</a> です。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reading" aria-labelledby="reading-heading">
+                    <h2 id="reading-heading" class="section-title">参考文献</h2>
+                    <div class="section-body prose">
+                        <p>リンクを付けた用語と、nLab に記法がある場合の記法は、<a href="https://ncatlab.org/nlab/show/HomePage" rel="noreferrer">nLab</a> に従っています。2026年12月の時点で、nLab には、吸収境界規則、検出時刻、ディリクレ過程のいずれについても項目がありませんでした。これらについては、下の論文が出典です。</p>
+                        <ul class="reading">
+                            <li><span lang="en" dir="ltr">Reinhard Werner, <a href="https://www.numdam.org/item/AIHPA_1987__47_4_429_0/" rel="noreferrer">“Arrival time observables in quantum mechanics”</a>, <i>Annales de l’Institut Henri Poincaré, Physique théorique</i> 47 (1987), 429–449.</span></li>
+                            <li><span lang="en" dir="ltr">Roderich Tumulka, <a href="https://arxiv.org/abs/1601.03715" rel="noreferrer">“Distribution of the time at which an ideal detector clicks”</a>, <i>Annals of Physics</i> 442 (2022), 168910.</span></li>
+                            <li><span lang="en" dir="ltr">Lawrence Frolov, Stefan Teufel, Roderich Tumulka, <a href="https://arxiv.org/abs/1912.12057" rel="noreferrer">“Existence of Schrödinger evolution with absorbing boundary condition”</a>, <i>Mathematical Physics, Analysis and Geometry</i> 28 (2025), 27.</span></li>
+                            <li><span lang="en" dir="ltr">Varun Dubey, Cédric Bernardin, Abhishek Dhar, <a href="https://arxiv.org/abs/2012.01196" rel="noreferrer">“Quantum dynamics under continuous projective measurements: non-Hermitian description and the continuum-space limit”</a>, <i>Physical Review A</i> 103 (2021), 032221.</span></li>
+                            <li><span lang="en" dir="ltr">Roderich Tumulka, <a href="https://arxiv.org/abs/1911.12730" rel="noreferrer">“Absorbing boundary condition as limiting case of imaginary potentials”</a>, <i>Communications in Theoretical Physics</i> 75 (2023), 015103.</span></li>
+                            <li><span lang="en" dir="ltr">Alireza Jozani, Roderich Tumulka, <a href="https://arxiv.org/abs/2603.22044" rel="noreferrer">“Detection time distribution predicted using absorbing boundary conditions and imaginary potentials”</a>, <i>Physical Review Research</i> 8 (2026), 033072.</span></li>
+                            <li><span lang="en" dir="ltr">Will Cavendish, Siddhant Das, <a href="https://arxiv.org/abs/2509.07518" rel="noreferrer">“Absorbing detectors versus scattering theory”</a>, <i>Physical Review A</i> 112 (2025), 062217.</span></li>
+                            <li><span lang="en" dir="ltr">Thomas S. Ferguson, <a href="https://doi.org/10.1214/aos/1176342360" rel="noreferrer">“A Bayesian analysis of some nonparametric problems”</a>, <i>The Annals of Statistics</i> 1 (1973), 209–230.</span></li>
+                        </ul>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>ホスティング先：</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">フリーランスの統計コンサルティング：実験と観察研究の計画および分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=ja#contact">連絡先</a></li>
+                <li><a href="../terms/index.ja.html">利用規約</a></li>
+                <li><a href="#top">ページの先頭へ &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
+</body>
+</html>

@@ -499,6 +499,14 @@ option {
     cursor: default;
 }
 
+/* A link among such buttons, which leads to another page */
+a.button-plain {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -561,6 +569,44 @@ option {
 
 .prose pre code {
     font-size: inherit;
+}
+
+/* Formulas in running text. A formula of its own stands in a paragraph with the class "formula". */
+math {
+    font-size: 1.08em;
+}
+
+.prose > .formula {
+    max-width: 100%;
+    padding-inline-start: 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.formula math[display="block"] {
+    margin-block: 0.25rem;
+    text-align: start;
+    width: max-content;
+}
+
+/* A formula and the mark after it */
+.keep {
+    white-space: nowrap;
+}
+
+/* On a phone, a formula of its own begins at the edge of the text and is a little smaller, so that it fits. */
+@media (max-width: 40rem) {
+    .prose > .formula {
+        padding-inline-start: 0;
+        font-size: 0.9em;
+    }
+}
+
+/* The longest formula still fits on the smallest phones. */
+@media (max-width: 22rem) {
+    .prose > .formula {
+        font-size: 0.78em;
+    }
 }
 
 /* Links that stand alone, not inside a sentence */
@@ -880,7 +926,7 @@ option {
     }
 }
 
-/* --- Homepage: the first exit of Brownian motion --- */
+/* --- The figure "Detection", on the homepage and on the page that explains it --- */
 
 /*
  * One canvas holds two equal squares. They stand one below the other on small screens, and beside each other from 40rem
@@ -888,7 +934,7 @@ option {
  * The script takes the colours and the type from here. It needs 6em for type above and below the squares, or 9.5em if
  * they stand one below the other.
  */
-.walks {
+.detection {
     container-type: inline-size;
     display: flex;
     flex-wrap: wrap;
@@ -897,32 +943,42 @@ option {
     padding-block-end: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
 }
 
-.walks-caption {
+/* The script hides the figure where it cannot draw it. */
+.detection[hidden] {
+    display: none;
+}
+
+/* It takes the room that the buttons leave. So they stand at the far end of its line, or at the start of the next one. */
+.detection-caption {
     flex: 1 1 11rem;
-    max-width: var(--measure);
     text-wrap: balance;
     color: var(--ink-soft);
     font-size: var(--size-note);
 }
 
-/* Its two words take the same place, so that its width stays the same. It shows the word for what it will do. */
-.walks-pause:not([hidden]) {
-    display: inline-grid;
-    place-items: center;
-    margin-inline-start: auto;
+.detection-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
-.walks-pause > span {
+/* Its two words take the same place, so that its width stays the same. It shows the word for what it will do. */
+.detection-pause:not([hidden]) {
+    display: inline-grid;
+    place-items: center;
+}
+
+.detection-pause > span {
     grid-area: 1 / 1;
 }
 
-.walks-pause:not([data-paused]) > :last-child,
-.walks-pause[data-paused] > :first-child {
+.detection-pause:not([data-paused]) > :last-child,
+.detection-pause[data-paused] > :first-child {
     visibility: hidden;
 }
 
 /* In every language, time runs to the right, and the labels of the probability axis stand in the left margin. */
-.walks-canvas {
+.detection-canvas {
     display: block;
     flex: none;
     width: calc(100% + var(--gutter));
@@ -935,7 +991,7 @@ option {
 }
 
 @media (min-width: 40rem) {
-    .walks-canvas {
+    .detection-canvas {
         width: 100%;
         height: calc(50vw - var(--gutter) - var(--gap) / 2 + 6em);
         height: calc((100cqi - var(--gap)) / 2 + 6em);
@@ -944,24 +1000,24 @@ option {
 }
 
 @media (min-width: 64rem) {
-    .walks {
+    .detection {
         display: grid;
         grid-template: auto 1fr / repeat(12, minmax(0, 1fr));
     }
 
-    .walks-caption,
-    .walks-pause {
+    .detection-caption,
+    .detection-controls {
         grid-column: 1 / span 4;
     }
 
-    /* It stands on the line on which the squares stand. */
-    .walks-pause:not([hidden]) {
+    /* They stand on the line on which the squares stand. */
+    .detection-controls {
         grid-row: 2;
         place-self: end start;
         margin: 0 0 calc(4 * var(--size-small));
     }
 
-    .walks-canvas {
+    .detection-canvas {
         grid-area: 1 / 5 / span 2 / -1;
         height: calc(33vw - var(--gutter) + 6em);
         height: calc((100cqi - 2 * var(--gap)) / 3 + 6em);
@@ -1747,7 +1803,7 @@ option {
     .site-footer,
     .hero-actions,
     .invitation,
-    .walks,
+    .detection,
     .project-drawing,
     .section-indicator,
     .article-breadcrumb,
