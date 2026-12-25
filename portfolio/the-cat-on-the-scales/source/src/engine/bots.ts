@@ -105,3 +105,9 @@ export function planner(who: Persona, piece: Piece, watch: 'face' | 'both', d: D
     return best;
   };
 }
+
+/** The careful player without the cat. It still knows how often she bluffs, and what her prices give away. */
+export function withoutCat(who: Persona, piece: Piece, d: Dice): Bot {
+  const bot = planner({ ...who, catVisits: 0 }, piece, 'both', d);
+  return (h, heard) => bot({ ...h, cat: null }, heard);
+}

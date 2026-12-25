@@ -59,6 +59,8 @@ export function play(
 ): { next: Haggle; events: GameEvent[] } {
   if (h.result) return { next: h, events: [] };
   if (move.verb === 'offer') {
+    // A slider or a link may send something that is not a number. Such an offer was never made.
+    if (!Number.isFinite(move.amount)) return { next: h, events: [] };
     move = { ...move, amount: Math.max(tidy(move.amount), h.offered) };
   }
 

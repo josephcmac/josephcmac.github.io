@@ -12,8 +12,8 @@ const hagglers: Persona[] = [
   { ...usta, id: 'komsu', bluff: 45, catVisits: 40 }, { ...usta, id: 'buyukhanim', bluff: 75, catVisits: 30 },
 ];
 
-/** Plays random games and hands every moment of them to `look`, with the reader's belief and the truth. */
-function watch(who: Persona, games: number, look: (b: Belief, mood: number, floor: number) => void): void {
+/** Plays random games and hands every moment of them to `look`, with the reader's belief and the truth. `done` follows each game. */
+function watch(who: Persona, games: number, look: (b: Belief, mood: number, floor: number) => void, done = () => {}): void {
   for (let seed = 1; seed <= games; seed++) {
     const siftah = seed % 5 === 0;
     const bot = randomBot(dice(seed * 104729));
@@ -26,6 +26,7 @@ function watch(who: Persona, games: number, look: (b: Belief, mood: number, floo
       if (answer?.type === 'answer') b = update(b, who, visible(h), answer.how, visible(turn.next));
       h = turn.next;
     }
+    done();
   }
 }
 
@@ -80,3 +81,29 @@ test('the odds are calibrated: what gets 80% happens 80% of the time', () => {
     expect(coverage).toBeLessThan(0.97);
   }
 }, 60_000);
+
+test('the odds are calibrated game by game, and so is the range for her floor', () => {
+  for (const who of hagglers) {
+    // The four chances of one moment depend on each other, and so do the moments of one game. Games do not. So one draw
+    // is one game: `game` adds up `hit - chance` over it, and the squares of these sums say how far the total may stray.
+    const bins = Array.from({ length: 10 }, () => ({ game: 0, total: 0, squares: 0 }));
+    const games: { moments: number; held: number }[] = [];
+    let moments = 0, held = 0;
+    watch(who, 5000, (b, mood, floor) => {
+      moodOdds(b).forEach((p, m) => { bins[Math.min(9, Math.floor(p * 10))]!.game += +(m === mood) - p; });
+      const [low, high] = floorBetween(b, 0.9);
+      moments++; held += +(low <= floor && floor <= high);
+    }, () => {
+      for (const bin of bins) { bin.total += bin.game; bin.squares += bin.game ** 2; bin.game = 0; }
+      games.push({ moments, held });
+      moments = held = 0;
+    });
+    for (const bin of bins) expect(Math.abs(bin.total)).toBeLessThan(5 * Math.sqrt(bin.squares) + 1e-6);
+
+    const all = games.reduce((sum, g) => sum + g.moments, 0), coverage = games.reduce((sum, g) => sum + g.held, 0) / all;
+    const half = (1.96 * Math.sqrt(games.reduce((sum, g) => sum + (g.held - coverage * g.moments) ** 2, 0))) / all;
+    console.log(`${who.id}: random buttons, and the range holds her floor in ${(100 * coverage).toFixed(1)} ± ${(100 * half).toFixed(1)}% of moments (95%, by game)`);
+    expect(coverage - half).toBeGreaterThan(0.9);
+    expect(coverage + half).toBeLessThan(0.97);
+  }
+});

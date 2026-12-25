@@ -1,263 +1,267 @@
 /**
- * The game as a decision problem, solved by backward induction: node tools/optimal.ts [games]
+ * How well can this game be played? `npm run optimal` prints two kinds of numbers.
  *
- * 1. The open game. A player who sees her mood, her floor and her stretched claims faces a Markov
- *    decision process. Its best play is computed exactly, from the last sip back to the first.
- *    No player of the real game can do better, so this is an upper bound on every policy.
- * 2. The real game is partially observable. The same tables give a policy for it: weigh the open
- *    game's values by the exact odds of `belief.ts` and press the best button. Its score is
- *    estimated by playing, and is a lower bound on the best possible score.
+ * EXACT, computed from the rules. First the game with nothing hidden: its best play is found from the last sip back to the
+ * first. Then a ceiling for each haggler, from an easier game. After the first move, the player is told her floor and which
+ * claims are stretched, and from then on also each mood, one move late. Only her mood of the moment is left to read from her
+ * face and the cat. (This is the "fast informed bound" of Hauskrecht, 2000.) Every way to play the real game is also a way to
+ * play the easier one, so nobody can win more on average.
  *
- * The tool checks itself: the open game's computed value must agree with games played through `play()`.
+ * SIMULATED, with 95% intervals. A strong player of the real game takes the costs of the game with nothing hidden, and weighs
+ * them by the exact odds. The best possible score is not known. It lies between this player's score and the ceiling.
  */
+import { isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { stretchedOdds } from '../src/app/ledger.ts';
 import { usta } from '../src/content/usta.ts';
-import { open, update, type Belief } from '../src/engine/belief.ts';
-import { begin, INSULT, play, roomWon, SIPS, tidy, visible } from '../src/engine/haggle.ts';
-import { MOODS, TOPICS, type Haggle, type Landing, type Move, type Persona, type Piece, type Topic, type Visible } from '../src/engine/types.ts';
+import { woven } from '../src/content/woven.ts';
+import { floorOdds, likelihood, open, update, type Belief } from '../src/engine/belief.ts';
+import type { Bot } from '../src/engine/bots.ts';
+import { begin, INSULT, SIPS, tidy, visible } from '../src/engine/haggle.ts';
+import { MOODS, TOPICS, type Landing, type Move, type Persona, type Visible } from '../src/engine/types.ts';
+import { average, careful, HAGGLERS, inThread, paired, playGames, points, table } from './games.ts';
 
-const piece: Piece = { id: 'woven', list: 3500, room: [15, 35] };
-const GAMES = Number(process.argv[2] ?? 2000);
-const LIST = piece.list;
+const GAMES = 20000;
+const sum = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, 0);
 
-/** What is left of her claims: stretched and true ones not yet called, and the kind of the claim on the table. */
-type Kind = 'S' | 'T' | 'C'; // stretched and fresh, true and fresh, already called
-const CLAIMS: { s: number; t: number; kind: Kind }[] = [];
+/** How a move can land, and the button that leads there. */
+const LANDINGS: readonly Landing[] = ['fair', 'low', 'insult', 'walkaway', 'caught', 'wrong', 'admired'];
+const BUTTON: readonly Move['verb'][] = ['offer', 'offer', 'offer', 'refuse', 'renegotiate', 'renegotiate', 'inspect'];
+const [FAIR, LOW, INSULTED, WALKED, CAUGHT, WRONG, ADMIRED] = [0, 1, 2, 3, 4, 5, 6] as const;
+const push = (how: number): boolean => how === INSULTED || how === WALKED || how === WRONG;
+
+/** Her claims: `s` stretched and `t` true ones are not called yet, and `now` is the one on the table. */
+const [STRETCHED, TRUE, CALLED] = [0, 1, 2] as const;
+const CLAIMS: { s: number; t: number; now: number }[] = [];
 for (let s = 0; s <= 2; s++) for (let t = 0; t <= 2; t++) {
-  if (s > 0) CLAIMS.push({ s, t, kind: 'S' });
-  if (t > 0) CLAIMS.push({ s, t, kind: 'T' });
-  if (s + t === 0) CLAIMS.push({ s, t, kind: 'C' });
+  if (s > 0) CLAIMS.push({ s, t, now: STRETCHED });
+  if (t > 0) CLAIMS.push({ s, t, now: TRUE });
+  if (s + t === 0) CLAIMS.push({ s, t, now: CALLED });
 }
-const NC = CLAIMS.length;
-const claimAt = (s: number, t: number, kind: Kind): number => CLAIMS.findIndex((c) => c.s === s && c.t === t && c.kind === kind);
-/** The claims she can make next, with their chances, when `s` stretched and `t` true ones are uncalled. */
-const nextClaims = (s: number, t: number): [index: number, chance: number][] =>
-  s + t === 0 ? [[claimAt(0, 0, 'C'), 1]]
-    : [[claimAt(s, t, 'S'), s / (s + t)] as [number, number], [claimAt(s, t, 'T'), t / (s + t)] as [number, number]].filter(([, p]) => p > 0);
-const NEXT = Array.from({ length: 9 }, (_, i) => nextClaims(Math.floor(i / 3), i % 3));
-
-const HOWS: Landing[] = ['fair', 'low', 'insult', 'walkaway', 'caught', 'wrong', 'admired'];
-const temper = (how: Landing, m: number): readonly number[] => usta.temper[how][MOODS[m]!];
-const gives = (how: Landing, m: number): number => usta.gives[how][m]!;
+const claims = (s: number, t: number, now: number): number => CLAIMS.findIndex((c) => c.s === s && c.t === t && c.now === now);
+/** Her claims after each landing: two cases, each with its chance. */
+const NEXT = LANDINGS.map((how) => CLAIMS.map(({ s, t, now }, c) => {
+  if (how === 'admired') return [c, 1, c, 0] as const;
+  if (how === 'caught') s--;
+  if (how === 'wrong' && now === TRUE) t--;
+  if (s + t <= 0) return [claims(0, 0, CALLED), 1, 0, 0] as const;
+  return [Math.max(0, claims(s, t, STRETCHED)), s / (s + t), Math.max(0, claims(s, t, TRUE)), t / (s + t)] as const;
+}));
 
 /**
- * The open game for one floor. Prices count in tens above her floor: index 0 is her floor.
- * The limit `l` says where her price stops: 0, nothing offered yet; 1, an offer under her floor;
- * 2 and up, your best offer, which is index l - 2. The last two cases rule out an insult, and only
- * the first two allow an offer under her floor.
+ * What it costs to play on as well as one can. Prices count in tens above her floor, so one table serves every floor.
+ * `a` is her price. `l` is 0 while no offer has reached her floor, and after that your best offer plus 1. `row` is how your
+ * last move landed, and the mood that it met. Her new mood is drawn after that, and the next thing you do is look at her.
  */
-interface Table { f: number; n: number; tri: Int32Array; pairs: number; reward: Float64Array; V: Float32Array[] }
-const price = (T: Table, i: number): number => T.f + 10 * i;
-const at = (T: Table, sips: number, m: number, c: number, a: number, l: number): number =>
-  T.V[sips]![(m * NC + c) * T.pairs + T.tri[a]! + l]!;
-/** Her next price, as the rules compute it. */
-const drop = (T: Table, a: number, limit: number, share: number): number =>
-  (tidy(price(T, a) - ((price(T, a) - price(T, limit)) * share) / 100) - T.f) / 10;
-const limitOf = (l: number): number => Math.max(0, l - 2);
+interface Table {
+  size: number;
+  /** The moves that are allowed. You can always take her price. */
+  may: (how: number, l: number) => boolean;
+  /** For each row, the next pair of `a` and `l`. For each mood, the chance that she takes a fair offer. */
+  to: Int32Array[]; taken: Float64Array[];
+  /** With 0 to 6 sips left: the price that you will pay on average. */
+  sips: Float32Array[];
+}
+const ROWS = 4 * LANDINGS.length, NEVER = 1e9;
+const pair = (a: number, l: number): number => (a * (a + 3)) / 2 + l;
 
-function solve(f: number): Table {
-  const n = (LIST - f) / 10 + 1;
-  const tri = Int32Array.from({ length: n }, (_, a) => (a * (a - 1)) / 2 + 3 * a);
-  const pairs = tri[n - 1]! + n + 2;
-  const reward = Float64Array.from({ length: n }, (_, i) => (LIST - f - 10 * i) / (LIST - f));
-  const T: Table = { f, n, tri, pairs, reward, V: [] };
+/** What a move costs if it lands like this. Mirrors play(). No deal costs `lost`, her first price, because both win nothing. */
+function landed(T: Table, sips: number, how: number, m: number, c: number, a: number, l: number, lost: number): number {
+  if (how === FAIR && l > a) return a;
+  if ((how === FAIR && l === 0) || !T.may(how, l)) return NEVER;
+  if (m === 3 && push(how)) return lost;
+  const row = 4 * how + m, i = pair(a, l), j = T.to[row]![i]!, next = NEXT[how]![c]!, level = T.sips[sips]!;
+  const rest = next[1] * level[(next[0] * T.size + j) * ROWS + row]! + next[3] * level[(next[2] * T.size + j) * ROWS + row]!;
+  return how === FAIR ? T.taken[m]![i]! * (l - 1) + (1 - T.taken[m]![i]!) * rest : rest;
+}
 
-  // With the glass empty, you take her last price.
-  const last = new Float32Array(4 * NC * pairs);
-  for (let mc = 0; mc < 4 * NC; mc++) for (let a = 0; a < n; a++) for (let l = 0; l <= a + 2; l++) last[mc * pairs + tri[a]! + l] = reward[a]!;
-  T.V.push(last);
+/** The eight things you can see, each as its chance in every mood: the cat in one of four moods, or one of four faces without him. */
+const looks = (who: Persona): number[][] => [true, false].flatMap((cat) => MOODS.map((seen) =>
+  likelihood(who, seen, cat ? seen : null).map((p) => (p * (cat ? who.catVisits : 100 - who.catVisits)) / 100)));
 
-  // A fair offer of index x at price index a: the chance she takes it, and her next price if she does not.
-  const taken = MOODS.map((_, m) => Float64Array.from({ length: n * n }, (_, i) => {
-    const a = Math.floor(i / n), x = i % n;
-    return x < a ? Math.min(1, (x / a) ** usta.closing[m]!) : 0;
-  }));
-  const countered = MOODS.map((_, m) => Int32Array.from({ length: n * n }, (_, i) => {
-    const a = Math.floor(i / n), x = i % n;
-    return x < a ? drop(T, a, x, gives('fair', m)) : 0;
-  }));
+/** Fills the table from the last sip back to the first. No price is above `top`. */
+function solve(who: Persona, top: number, may: Table['may'] = () => true): Table {
+  const pairs = Array.from({ length: top + 1 }, (_, a) => Array.from({ length: a + 2 }, (_, l) => [a, l] as const)).flat(), size = pairs.length;
+  const T: Table = {
+    size, may, sips: [new Float32Array(CLAIMS.length * size * ROWS)],
+    to: Array.from({ length: ROWS }, (_, row) => Int32Array.from(pairs, ([a, l]) => pair(tidy(10 * a - (10 * (a - Math.max(0, l - 1)) * who.gives[LANDINGS[row >> 2]!][row % 4]!) / 100) / 10, l))),
+    taken: MOODS.map((_, m) => Float64Array.from(pairs, ([a, l]) => (Math.max(0, l - 1) / a) ** who.closing[m]!)),
+  };
+  // The tea is finished, and you take her last price.
+  CLAIMS.forEach((_, c) => pairs.forEach(([a], i) => T.sips[0]!.fill(a, (c * size + i) * ROWS, (c * size + i + 1) * ROWS)));
 
-  for (let sips = 1; sips <= SIPS; sips++) {
-    const prev = T.V[sips - 1]!, now = new Float32Array(4 * NC * pairs);
-    // G: the value after her next claim is drawn. H: also after her next mood is drawn. I: after an inspection.
-    const G = NEXT.map((options) => MOODS.map((_, m) => {
-      const g = new Float64Array(pairs);
-      for (const [c, p] of options) { const from = (m * NC + c) * pairs; for (let i = 0; i < pairs; i++) g[i]! += p * prev[from + i]!; }
-      return g;
-    }));
-    const H = HOWS.map((how) => MOODS.map((_, m) => G.map((byMood) => {
-      const h = new Float64Array(pairs);
-      temper(how, m).forEach((w, to) => { if (w) { const g = byMood[to]!; for (let i = 0; i < pairs; i++) h[i]! += (w / 100) * g[i]!; } });
-      return h;
-    })));
-    const [FAIR, LOW, INS, WALK, CAUGHT, WRONG] = [0, 1, 2, 3, 4, 5].map((i) => H[i]!);
-    for (let m = 0; m < 4; m++) for (let c = 0; c < NC; c++) {
-      const { s, t, kind } = CLAIMS[c]!, count = s * 3 + t, offended = m === 3;
-      const inspected = new Float64Array(pairs);
-      temper('admired', m).forEach((w, to) => { if (w) { const from = (to * NC + c) * pairs; for (let i = 0; i < pairs; i++) inspected[i]! += (w / 100) * prev[from + i]!; } });
-      const fair = FAIR![m]![count]!, chance = taken[m]!, counter = countered[m]!;
-      for (let a = 0; a < n; a++) for (let l = 0; l <= a + 2; l++) {
-        const limit = limitOf(l);
-        let best = reward[a]!; // take her price
-        if (!offended) best = Math.max(best, WALK![m]![count]![tri[drop(T, a, limit, gives('walkaway', m))]! + l]!);
-        best = Math.max(best, inspected[tri[drop(T, a, limit, gives('admired', m))]! + l]!);
-        if (kind === 'S') best = Math.max(best, CAUGHT![m]![(s - 1) * 3 + t]![tri[drop(T, a, limit, gives('caught', m))]! + l]!);
-        else if (!offended) best = Math.max(best, WRONG![m]![kind === 'T' ? s * 3 + t - 1 : 0]![tri[drop(T, a, limit, gives('wrong', m))]! + l]!);
-        if (l === 0 && !offended) best = Math.max(best, INS![m]![count]![tri[drop(T, a, 0, gives('insult', m))]!]!);
-        if (l <= 1) best = Math.max(best, LOW![m]![count]![tri[drop(T, a, 0, gives('low', m))]! + 1]!);
-        for (let x = limit; x < a; x++) {
-          const p = chance[a * n + x]!;
-          const v = p * reward[x]! + (1 - p) * fair[tri[counter[a * n + x]!]! + x + 2]!;
-          if (v > best) best = v;
+  // What you believe about her mood after each look. Looks that lead to the same belief are worked out only once.
+  const beliefs: number[][] = [], seen: { row: number; b: number; chance: number }[] = [];
+  for (let row = 0; row < ROWS; row++) if (row % 4 < 3 || !push(row >> 2)) for (const look of looks(who)) {
+    const joint = who.temper[LANDINGS[row >> 2]!][MOODS[row % 4]!].map((p, m) => (p / 100) * look[m]!), chance = sum(joint);
+    if (chance === 0) continue;
+    const belief = joint.map((x) => x / chance), same = beliefs.findIndex((other) => other.every((x, m) => x === belief[m]));
+    seen.push({ row, chance, b: same < 0 ? beliefs.push(belief) - 1 : same });
+  }
+  const n = beliefs.length, odds = Float64Array.from(beliefs.flat()), offer = new Float64Array(n), least = new Float64Array(n);
+  const rows = Int32Array.from(seen, (x) => x.row), which = Int32Array.from(seen, (x) => x.b), chances = Float64Array.from(seen, (x) => x.chance);
+  for (let sips = 1; sips < SIPS; sips++) {
+    const level = new Float32Array(T.sips[0]!.length);
+    CLAIMS.forEach(({ s, t, now }, c) => {
+      if (s + t < sips - 3) return; // Each move calls one claim at most, so not so many can be gone yet.
+      const others = [WALKED, ADMIRED, now === STRETCHED ? CAUGHT : WRONG, LOW, INSULTED];
+      /** Keeps what a move costs under each belief, where that is less than the best so far. */
+      const weigh = (best: Float64Array, how: number, a: number, l: number): void => {
+        const q0 = landed(T, sips - 1, how, 0, c, a, l, top), q1 = landed(T, sips - 1, how, 1, c, a, l, top), q2 = landed(T, sips - 1, how, 2, c, a, l, top), q3 = landed(T, sips - 1, how, 3, c, a, l, top);
+        for (let b = 0, i = 0; b < n; b++, i += 4) {
+          const x = odds[i]! * q0 + odds[i + 1]! * q1 + odds[i + 2]! * q2 + odds[i + 3]! * q3;
+          if (x < best[b]!) best[b] = x;
         }
-        now[(m * NC + c) * pairs + tri[a]! + l] = best;
+      };
+      for (let a = 0; a <= top; a++) {
+        offer.fill(NEVER);
+        for (let l = a + 1; l >= 0; l--) {
+          weigh(offer, FAIR, a, l); // `offer` holds the best of this offer and all higher ones.
+          least.set(offer);
+          for (let k = 0; k < (l === 0 ? 5 : 3); k++) weigh(least, others[k]!, a, l); // Offers only go up, so after a fair one there is no low one.
+          const at = (c * size + pair(a, l)) * ROWS;
+          for (let i = 0; i < rows.length; i++) level[at + rows[i]!]! += chances[i]! * least[which[i]!]!;
+        }
       }
-    }
-    T.V.push(now);
+    });
+    T.sips.push(level);
   }
   return T;
 }
 
-/** The value of one move in the open game, from the table of the sip after it. Mirrors `play()` line by line. */
-function worth(T: Table, sips: number, m: number, c: number, a: number, l: number, move: Move): number {
-  if (move.verb === 'offer' && move.amount >= price(T, a)) return T.reward[a]!;
-  if (sips === 0) return 0;
-  const { s, t, kind } = CLAIMS[c]!, limit = limitOf(l), offended = m === 3;
-  const then = (how: Landing, count: number, a2: number, l2: number): number =>
-    temper(how, m).reduce((sum, w, to) => sum + (w / 100) * NEXT[count]!.reduce((g, [c2, p]) => g + p * at(T, sips - 1, to, c2, a2, l2), 0), 0);
-  switch (move.verb) {
-    case 'refuse': return offended ? 0 : then('walkaway', s * 3 + t, drop(T, a, limit, gives('walkaway', m)), l);
-    case 'inspect': return temper('admired', m).reduce((sum, w, to) => sum + (w / 100) * at(T, sips - 1, to, c, drop(T, a, limit, gives('admired', m)), l), 0);
-    case 'renegotiate':
-      if (kind === 'S') return then('caught', (s - 1) * 3 + t, drop(T, a, limit, gives('caught', m)), l);
-      return offended ? 0 : then('wrong', kind === 'T' ? s * 3 + t - 1 : 0, drop(T, a, limit, gives('wrong', m)), l);
-    case 'offer': {
-      if (move.amount < price(T, a) * INSULT) return offended ? 0 : then('insult', s * 3 + t, drop(T, a, 0, gives('insult', m)), l);
-      if (move.amount < T.f) return then('low', s * 3 + t, drop(T, a, 0, gives('low', m)), 1);
-      const x = (move.amount - T.f) / 10, p = Math.min(1, (x / a) ** usta.closing[m]!);
-      return p * T.reward[x]! + (1 - p) * then('fair', s * 3 + t, drop(T, a, x, gives('fair', m)), x + 2);
-    }
+/** Her mood and her floor, as they may be. */
+interface Guess { mood: number; floor: number; chance: number }
+
+/** The share of the room that each of `moves` costs on average, if the claim on the table is stretched with chance `p`. */
+function costs(T: Table, h: Visible, guesses: readonly Guess[], p: number, moves: readonly Move[]): number[] {
+  // A called claim always has a note. You can call one twice, but it is gone only once.
+  const left = (truth: string): number => 2 - TOPICS.filter((topic) => h.called.includes(topic) && h.notes[topic] === truth).length, s = left('stretched'), t = left('true');
+  const cases = s + t === 0 ? [{ c: claims(0, 0, CALLED), p: 1 }] : [{ c: claims(s, t, STRETCHED), p }, { c: claims(s, t, TRUE), p: 1 - p }].filter((x) => x.p > 0);
+  const total = moves.map(() => 0);
+  for (const { mood, floor, chance } of guesses) {
+    const a = (h.ask - floor) / 10, lost = (h.list - floor) / 10;
+    const cost = (how: number, best = h.offered, c = cases[0]!.c): number => (chance * landed(T, h.sips - 1, how, mood, c, a, Math.max(0, (best - floor) / 10 + 1), lost)) / lost;
+    moves.forEach((move, k) => {
+      total[k]! += move.verb === 'refuse' ? cost(WALKED)
+        : move.verb === 'inspect' ? sum(cases.map(({ c, p }) => p * cost(ADMIRED, h.offered, c)))
+        : move.verb === 'renegotiate' ? sum(cases.map(({ c, p }) => p * cost(CLAIMS[c]!.now === STRETCHED ? CAUGHT : WRONG, h.offered, c)))
+        : move.amount < h.ask * INSULT ? cost(INSULTED) : move.amount < floor ? cost(LOW) : cost(FAIR, move.amount);
+    });
   }
+  return total;
 }
 
-/** One thing she may be hiding, with its chance. */
-interface Guess { floor: number; mood: number; stretched: readonly Topic[]; chance: number }
-
-/** Where a guess puts the game in the table of its floor. */
-function place(h: Visible, g: Guess): { c: number; a: number; l: number } {
-  const fresh = (topic: Topic): boolean => !h.called.includes(topic);
-  const s = g.stretched.filter(fresh).length, t = TOPICS.filter(fresh).length - s;
-  const kind: Kind = !fresh(h.claim) ? 'C' : g.stretched.includes(h.claim) ? 'S' : 'T';
-  const l = h.offered > g.floor ? (h.offered - g.floor) / 10 + 2 : h.offered === g.floor ? 2 : h.offered >= h.ask * INSULT ? 1 : 0;
-  return { c: claimAt(s, t, kind), a: (h.ask - g.floor) / 10, l };
+/** All moves that can differ. Her price comes first. Offers under every floor that she may have land alike, so one stands for all. */
+function options(h: Visible, lowest: number): Move[] {
+  const first = Math.max(tidy(h.ask * INSULT), h.offered), amounts = [h.ask];
+  if (h.offered < h.ask * INSULT) amounts.push(Math.max(10, h.offered));
+  if (first < lowest) amounts.push(first);
+  for (let amount = Math.max(first, lowest); amount < h.ask; amount += 10) amounts.push(amount);
+  const [take, ...offers] = amounts.map((amount): Move => ({ verb: 'offer', amount }));
+  return [take!, { verb: 'refuse' }, { verb: 'renegotiate' }, { verb: 'inspect' }, ...offers];
 }
 
-/** The move with the best expected value in the open game, over everything she may be hiding. */
-function choose(tables: ReadonlyMap<number, Table>, h: Visible, guesses: readonly Guess[]): Move {
-  const take: Move = { verb: 'offer', amount: h.ask };
-  if (h.sips === 0) return take;
-  const lowest = Math.min(...guesses.map((g) => g.floor));
-  const first = Math.max(tidy(h.ask * INSULT), h.offered);
-  const moves: Move[] = [take, { verb: 'refuse' }, { verb: 'renegotiate' }, { verb: 'inspect' }];
-  if (h.offered < h.ask * INSULT) moves.push({ verb: 'offer', amount: Math.max(10, h.offered) });
-  if (first < lowest) moves.push({ verb: 'offer', amount: first }); // under every floor she may have: one such offer stands for all
-  for (let amount = Math.max(first, lowest); amount < h.ask; amount += 10) moves.push({ verb: 'offer', amount });
-  const placed = guesses.map((g) => ({ g, T: tables.get(g.floor)!, ...place(h, g) }));
-  let best: Move = take, top = -1;
-  for (const move of moves) {
-    let value = 0;
-    for (const { g, T, c, a, l } of placed) value += g.chance * worth(T, h.sips, g.mood, c, a, l, move);
-    if (value > top + 1e-12) { top = value; best = move; }
-  }
-  return best;
+function choose(T: Table, h: Visible, guesses: readonly Guess[], p: number): Move {
+  const moves = options(h, Math.min(...guesses.map((g) => g.floor)));
+  if (h.sips === 0) return moves[0]!;
+  let best = 0;
+  const cost = costs(T, h, guesses, p, moves);
+  cost.forEach((x, k) => { if (x < cost[best]! - 1e-12) best = k; });
+  return moves[best]!;
 }
 
-/** Every pair of stretched claims that fits your notes. They are equally likely. */
-function pairsThatFit(h: Visible): Topic[][] {
-  const all: Topic[][] = [];
-  TOPICS.forEach((one, i) => TOPICS.slice(i + 1).forEach((other) => all.push([one, other])));
-  return all.filter((pair) => TOPICS.every((topic) => !h.notes[topic] || (h.notes[topic] === 'stretched') === pair.includes(topic)));
-}
-
-function guessesFrom(b: Belief, h: Visible): Guess[] {
-  const fit = pairsThatFit(h), guesses: Guess[] = [];
-  b.odds.forEach((row, mood) => row.forEach((p, i) => {
-    if (p > 0) for (const stretched of fit) guesses.push({ floor: b.floors[i]!, mood, stretched, chance: p / fit.length });
-  }));
-  return guesses;
-}
-
-function summary(xs: readonly number[]): { mean: number; half: number } {
-  const n = xs.length, mean = xs.reduce((a, b) => a + b, 0) / n;
-  const variance = xs.reduce((a, x) => a + (x - mean) ** 2, 0) / (n - 1);
-  return { mean: 100 * mean, half: 196 * Math.sqrt(variance / n) };
-}
-
-/** Plays games through the real rules. `open` lets the player see her secrets. */
-function playGames(tables: ReadonlyMap<number, Table>, who: Persona, games: number, seesAll: boolean): number[] {
-  const shares: number[] = [];
-  for (let seed = 1; seed <= games; seed++) {
-    let h: Haggle = begin(piece, who, seed * 7919);
-    let b = open(who, piece, visible(h));
-    while (!h.result) {
-      const seen = visible(h);
-      const guesses = seesAll
-        ? [{ floor: h.secret.floor, mood: MOODS.indexOf(h.secret.mood), stretched: h.secret.stretched, chance: 1 }]
-        : guessesFrom(b, seen);
-      const turn = play(h, choose(tables, seen, guesses), who);
-      const answer = turn.events.find((e) => e.type === 'answer');
-      if (answer?.type === 'answer') b = update(b, who, seen, answer.how, visible(turn.next));
-      h = turn.next;
-    }
-    shares.push(roomWon(h));
-  }
-  return shares;
-}
-
-const started = Date.now();
-const prior = open(usta, piece, { ...visible(begin(piece, usta, 1)), cat: null });
-const floorChance = prior.floors.map((_, i) => prior.odds.reduce((sum, row) => sum + row[i]!, 0));
-const tables = new Map<number, Table>();
-let exact = 0;
-prior.floors.forEach((f, i) => {
-  const T = solve(f);
-  tables.set(f, T);
-  const start = (m: number, kind: Kind): number => at(T, SIPS, m, claimAt(2, 2, kind), T.n - 1, 0);
-  exact += floorChance[i]! * usta.opening.reduce((sum, w, m) => sum + (w / 100) * (start(m, 'S') + start(m, 'T')) / 2, 0);
-});
-console.log(`Backward induction over ${tables.size} floors took ${((Date.now() - started) / 1000).toFixed(0)} s.`);
-console.log(`\nThe open game, where nothing is hidden: best play wins ${(100 * exact).toFixed(2)}% of the room. This is exact.`);
-
-{
-  // What best play looks like at the first sip, for a floor in the middle of the range.
-  const T = tables.get(2630)!, opening: Record<string, object> = {};
-  MOODS.forEach((mood, m) => {
-    const first = (kind: Kind): string => {
-      const stretched: Topic[] = kind === 'S' ? ['weight', 'age'] : ['stamp', 'age'];
-      const h: Visible = { ...visible(begin(piece, usta, 1)), claim: 'weight' };
-      const move = choose(tables, h, [{ floor: T.f, mood: m, stretched, chance: 1 }]);
-      return move.verb === 'offer' ? `offer ${move.amount}` : move.verb;
+/** The strong player uses all that it has seen. But it never makes a move only for what the move would show. */
+function strong(who: Persona, T: Table): () => Bot {
+  const firsts = new Map<string, Move>(); // There are only eight first looks.
+  return () => {
+    let b: Belief, before: Visible;
+    return (h, heard) => {
+      const answer = heard.find((e) => e.type === 'answer');
+      b = answer ? update(b, who, before, answer.how, h) : open(who, woven, h);
+      before = h;
+      const look = `${h.sips} ${h.face} ${h.cat}`;
+      const move = firsts.get(look) ?? choose(T, h, b.odds.flatMap((row, mood) => row.map((chance, i) => ({ mood, floor: b.floors[i]!, chance }))).filter((g) => g.chance > 0), stretchedOdds(h));
+      if (h.sips === SIPS) firsts.set(look, move);
+      return move;
     };
-    opening[mood] = {
-      'value %': +(100 * (at(T, SIPS, m, claimAt(2, 2, 'S'), T.n - 1, 0) + at(T, SIPS, m, claimAt(2, 2, 'T'), T.n - 1, 0)) / 2).toFixed(1),
-      'first move, claim stretched': first('S'), 'first move, claim true': first('T'),
-    };
+  };
+}
+
+/** With the cat always there, her mood is never hidden. */
+const inFullView: Persona = { ...usta, catVisits: 100 };
+/** Best play with nothing hidden. This player also knows the floor and the claims of each game. */
+const told = (T: Table) => (seed: number): Bot => {
+  const { floor, stretched } = begin(woven, inFullView, seed * 7919).secret;
+  return (h) => choose(T, h, [{ mood: MOODS.indexOf(h.cat!), floor, chance: 1 }], +stretched.includes(h.claim));
+};
+
+const START = visible(begin(woven, usta, 1)), PRIOR = open(usta, woven, START), FLOORS = PRIOR.floors, CHANCES = floorOdds(PRIOR), FIRST = options(START, FLOORS[0]!);
+const TOP = (START.list - FLOORS[0]!) / 10, WARM = [100, 0, 0, 0];
+
+/**
+ * What each first move costs in each mood, over a quarter of her floors. Here each floor needs a table of its own: a push can
+ * cost the deal, and that is the whole room, which is more tens if her floor is low. (With nothing hidden, nobody pushes an offended Usta.)
+ */
+function firstCosts(who: Persona, part: number): number[][] {
+  const total = MOODS.map(() => FIRST.map(() => 0));
+  FLOORS.forEach((floor, i) => {
+    if (i % 4 !== part) return;
+    const T = solve(who, (START.list - floor) / 10);
+    total.forEach((row, mood) => costs(T, START, [{ mood, floor, chance: CHANCES[i]! }], 0.5, FIRST).forEach((x, k) => { row[k]! += x; }));
   });
-  console.log('Best first move in the open game, floor 2,630:');
-  console.table(opening);
+  return total;
 }
-const check = summary(playGames(tables, usta, GAMES * 5, true));
-const agrees = Math.abs(check.mean - 100 * exact) <= 1.5 * check.half;
-console.log(`Check: the same policy over ${GAMES * 5} games of the real rules wins ${check.mean.toFixed(2)} ± ${check.half.toFixed(2)}% (95%). ${agrees ? 'They agree.' : 'THEY DISAGREE.'}`);
+/** The first move is one choice for all floors and claims, after one look at her. */
+const ceiling = (who: Persona, opening: readonly number[], first: number[][]): number =>
+  1 - sum(looks(who).map((look) => Math.min(...FIRST.map((_, k) => sum(look.map((p, m) => (p * opening[m]! * first[m]![k]!) / 100))))));
 
-console.log(`\nThe real game, where her mood, her floor and her claims are hidden. The policy weighs the open game by the exact odds.`);
-const hagglers: Persona[] = [
-  { ...usta, id: 'cirak', bluff: 0, catVisits: 70 }, usta,
-  { ...usta, id: 'komsu', bluff: 45, catVisits: 40 }, { ...usta, id: 'buyukhanim', bluff: 75, catVisits: 30 },
-];
-const rows: Record<string, object> = {};
-for (const who of hagglers) {
-  const got = summary(playGames(tables, who, GAMES, false));
-  rows[who.id] = { games: GAMES, 'room won %': +got.mean.toFixed(1), '± (95%)': +got.half.toFixed(1), 'open game %, exact': +(100 * exact).toFixed(1) };
+type Job = { do: 'careful' | 'strong'; who: number; without?: Move['verb'] } | { do: 'ceiling'; who: number; part: number } | { do: 'told' };
+function work(job: Job): Float64Array | number[][] {
+  if (job.do === 'told') return playGames(inFullView, GAMES, told(solve(inFullView, TOP))).won;
+  const who = HAGGLERS[job.who]!;
+  if (job.do === 'ceiling') return firstCosts(who, job.part);
+  return playGames(who, GAMES, job.do === 'careful' ? careful(who) : strong(who, solve(inFullView, TOP, (how) => BUTTON[how] !== job.without))).won;
 }
-console.table(rows);
-process.exitCode = agrees ? 0 : 1;
+
+if (!isMainThread) parentPort!.postMessage(work(workerData as Job));
+else {
+  const started = performance.now(), run = <R>(job: Job): Promise<R> => inThread<R>(import.meta.url, job), all = [0, 1, 2, 3], verbs = ['offer', 'refuse', 'renegotiate', 'inspect'] as const;
+  // The longest jobs come first, so that no thread is left alone with one at the end.
+  const carefuls = all.map((who) => run<Float64Array>({ do: 'careful', who })), strongs = all.map((who) => run<Float64Array>({ do: 'strong', who }));
+  const lacking = verbs.map((without) => run<Float64Array>({ do: 'strong', who: 1, without })), check = run<Float64Array>({ do: 'told' });
+  const quarters = all.map((who) => Promise.all(all.map((part) => run<number[][]>({ do: 'ceiling', who, part }))));
+
+  const T = solve(inFullView, TOP), percent = (share: number): string => (100 * share).toFixed(2), roundedUp = (share: number): string => (Math.ceil(1e4 * share) / 100).toFixed(2);
+  /** What best play wins with nothing hidden, over all opening moods, floors and claims. */
+  const known = (T: Table, opening: readonly number[]): number =>
+    1 - sum(FLOORS.flatMap((floor, i) => opening.flatMap((w, mood) => [0, 1].map((p) => Math.min(...costs(T, START, [{ mood, floor, chance: (CHANCES[i]! * w) / 200 }], p, FIRST))))));
+  const best = known(T, usta.opening), noHigher = known(solve(inFullView, TOP, (how, l) => how !== FAIR || l === 1), usta.opening), offersOnly = known(solve(inFullView, TOP, (how) => BUTTON[how] === 'offer'), usta.opening);
+  console.log(`EXACT, computed from the rules. Shares of the room on average, in %.
+
+With nothing hidden, best play wins ${percent(best)} in an ordinary game, and ${percent(known(T, WARM))} in the first game of the day.
+Without offers above her floor, it wins ${percent(noHigher)} in an ordinary game. With offers alone, nobody wins more than ${roundedUp(offersOnly)}.
+
+What it wins, and its first move, if her floor is 2,630:`);
+  table(['her mood', 'wins', 'her claim is stretched', 'her claim is true'], ...MOODS.map((name, mood) => {
+    const guess = [{ mood, floor: 2630, chance: 1 }], first = (p: number): string => { const move = choose(T, START, guess, p); return move.verb === 'offer' ? `offer ${move.amount}` : move.verb; };
+    return [name, (100 - 50 * sum([0, 1].map((p) => Math.min(...costs(T, START, guess, p, FIRST))))).toFixed(1), first(1), first(0)];
+  }));
+  console.log('\nNobody wins more than this on average, against each haggler (rounded up). This and the rest take some minutes.');
+  table(['', 'ordinary game', 'first game of the day'], ...await Promise.all(quarters.map(async (parts, i) => {
+    const who = HAGGLERS[i]!, first = (await parts).reduce((a, b) => a.map((row, m) => row.map((x, k) => x + b[m]![k]!)));
+    return [who.id, roundedUp(ceiling(who, who.opening, first)), roundedUp(ceiling(who, WARM, first))];
+  })));
+
+  console.log(`\nSIMULATED, ${GAMES} ordinary games for each number, with 95% intervals. Shares of the room, in %.\n`);
+  table(['', 'strong player', 'careful player', 'difference, same games'], ...await Promise.all(all.map(async (i) => {
+    const a = await strongs[i]!, b = await carefuls[i]!;
+    return [HAGGLERS[i]!.id, points(average(a), 2), points(average(b), 2), points(paired(a, b), 2)];
+  })));
+  console.log(`The best possible score is not known. It lies between the strong player's and the ceiling above.
+
+The strong player against Usta, with one button taken away:`);
+  table(['', 'wins', 'loses by that, same games'], ...await Promise.all(verbs.map(async (verb, i) => [verb, points(average(await lacking[i]!), 2), points(paired(await strongs[1]!, await lacking[i]!), 2)])));
+  const played = average(await check), agree = Math.abs(played.mean - best) <= 1.5 * played.half;
+  console.log(`\nCheck: with nothing hidden, best play wins ${points(played, 2)} in these games, and ${percent(best)} by the exact calculation. ${agree ? 'They agree.' : 'THEY DISAGREE.'}`);
+  console.log(`This took ${((performance.now() - started) / 1000).toFixed(0)} s.`);
+  process.exitCode = agree ? 0 : 1;
+}

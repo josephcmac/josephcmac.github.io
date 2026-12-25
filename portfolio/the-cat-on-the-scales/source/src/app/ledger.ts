@@ -1,20 +1,52 @@
 import { floorBetween, likeliest, moodOdds, open, update } from '../engine/belief.ts';
-import { begin, play, roomWon, visible } from '../engine/haggle.ts';
-import { MOODS, type Haggle, type Mood, type Move, type Persona, type Piece, type Row } from '../engine/types.ts';
+import { begin, play, roomWon, tidy, visible } from '../engine/haggle.ts';
+import { MOODS, type Haggle, type Landing, type Mood, type Move, type Persona, type Piece, type Row, type Visible } from '../engine/types.ts';
 
-/** The button that works best in each mood. */
+type Range = readonly [low: number, high: number];
+
+/** The button that suits each mood. */
 export const SUITS = { warm: 'refuse', businesslike: 'renegotiate', stubborn: 'offer', offended: 'inspect' } as const satisfies Record<Mood, Move['verb']>;
+
+/** The chance that her present claim is stretched and not called yet. Two of her four claims always are. */
+export function stretchedOdds(h: Visible): number {
+  if (h.called.includes(h.claim)) return 0;
+  const note = h.notes[h.claim], known = Object.values(h.notes);
+  return note ? +(note === 'stretched') : (2 - known.filter((x) => x === 'stretched').length) / (4 - known.length);
+}
+
+/**
+ * The rule of thumb of the ledger: the button that suits her likeliest mood, unless that would throw the move away. It
+ * is a good rule, not the best play, which would weigh every mood at once.
+ */
+export function thumb(h: Visible, odds: Row, floor: Range): Move['verb'] {
+  const claim = stretchedOdds(h);
+  let verb: Move['verb'] = SUITS[likeliest(odds)];
+  // Do not push her while she may well be offended.
+  if (odds[3] > 0.05 && (verb === 'refuse' || (verb === 'renegotiate' && claim < 1))) verb = 'inspect';
+  // Do not offer before her price has shown roughly where her floor is.
+  if (verb === 'offer' && floor[1] - floor[0] > 0.06 * h.list) verb = 'inspect';
+  // Do not call or inspect a claim that cannot be stretched, and do not spend the last sip on looking.
+  if (claim === 0 ? verb === 'renegotiate' || verb === 'inspect' : h.sips <= 1 && verb === 'inspect') verb = 'offer';
+  return verb;
+}
 
 /** One line of the ledger: what you saw, what a perfect reader made of it, and what was true. */
 export interface Line {
   sips: number; ask: number; face: Mood; cat: Mood | null;
   /** The chance of each mood, from everything you had seen up to then. */
   odds: Row;
-  /** A range that held her floor with a chance of 90%. */
-  floor: readonly [low: number, high: number];
+  /** A range that held her floor with a chance of at least 90%. */
+  floor: Range;
   mood: Mood; pressed: Move['verb']; suited: Move['verb'];
+  /** How the move landed. At her last price there is nothing left to land. */
+  how: Landing | null;
+  /** Your offer, and the most that an offer could sensibly be. */
+  amount: number | null; most: number;
 }
 export interface Ledger { lines: Line[]; end: Haggle; floor: number; won: number }
+
+/** Whether a move followed the rule of thumb. An insult never does, and neither does an offer above her likely floor. */
+export const fits = (l: Line): boolean => l.pressed === l.suited && l.how !== 'insult' && (l.amount ?? 0) <= l.most;
 
 /** The haggle again from its seed and its moves, this time with her secrets and the odds side by side. */
 export function review(piece: Piece, who: Persona, seed: number, moves: readonly Move[], firstOfTheDay = false): Ledger {
@@ -23,19 +55,24 @@ export function review(piece: Piece, who: Persona, seed: number, moves: readonly
   const lines: Line[] = [];
   for (const move of moves) {
     if (h.result) break;
-    const odds = moodOdds(b);
-    lines.push({
-      sips: h.sips, ask: h.ask, face: h.face, cat: h.cat, odds, floor: floorBetween(b),
-      // With the glass empty, the only move left is to take her last price or leave it.
-      mood: h.secret.mood, pressed: move.verb, suited: h.sips === 0 ? 'offer' : SUITS[likeliest(odds)],
-    });
-    const turn = play(h, move, who);
+    const odds = moodOdds(b), floor = floorBetween(b), turn = play(h, move, who);
     const answer = turn.events.find((e) => e.type === 'answer');
-    if (answer?.type === 'answer') b = update(b, who, visible(h), answer.how, visible(turn.next));
+    lines.push({
+      sips: h.sips, ask: h.ask, face: h.face, cat: h.cat, odds, floor,
+      // With the glass empty, the only move left is to take her last price or leave it.
+      mood: h.secret.mood, pressed: move.verb, suited: h.sips === 0 ? 'offer' : thumb(visible(h), odds, floor),
+      how: answer?.how ?? null,
+      amount: move.verb === 'offer' ? Math.min(h.ask, Math.max(tidy(move.amount), h.offered)) : null,
+      most: h.sips === 0 ? h.ask : Math.max(floor[1], h.offered),
+    });
+    if (answer) b = update(b, who, visible(h), answer.how, visible(turn.next));
     h = turn.next;
   }
   return { lines, end: h, floor: h.secret.floor, won: roomWon(h) };
 }
+
+/** The glass beads for a deal: one for the deal itself, and one more at 20, 40, 60 and 80% of the room. */
+export const beadsFor = (won: number): number => Math.min(5, 1 + Math.floor(5 * won + 1e-9));
 
 /** Her true mood (row) against her face (column), counted over every moment you have seen. */
 export type Faces = number[][];

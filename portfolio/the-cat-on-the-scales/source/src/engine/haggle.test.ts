@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { usta } from '../content/usta.ts';
 import { dice } from './dice.ts';
 import { begin, play, replay, SIPS } from './haggle.ts';
-import { MOODS, type Haggle, type Move, type Piece } from './types.ts';
+import { MOODS, TOPICS, type Haggle, type Landing, type Move, type Piece, type Topic } from './types.ts';
 
 const piece: Piece = { id: 'woven', list: 3500, room: [15, 35] };
 const move: fc.Arbitrary<Move> = fc.oneof(
@@ -19,9 +19,10 @@ function states(seed: number, moves: readonly Move[]): Haggle[] {
   return all;
 }
 
+// fast-check answers with a promise. Without `await`, a test counts as passed even when its property fails.
 describe('whatever the player does', () => {
-  test('her price never rises and never drops below her floor', () => {
-    fc.assert(fc.property(game, ([seed, moves]) => {
+  test('her price never rises and never drops below her floor', async () => {
+    await fc.assert(fc.property(game, ([seed, moves]) => {
       const all = states(seed, moves);
       all.forEach((h, i) => {
         expect(h.ask).toBeGreaterThanOrEqual(h.secret.floor);
@@ -31,21 +32,31 @@ describe('whatever the player does', () => {
     }), { numRuns: 5000 });
   });
 
-  test('the cat never lies', () => {
-    fc.assert(fc.property(game, ([seed, moves]) => {
+  test('the cat never lies', async () => {
+    await fc.assert(fc.property(game, ([seed, moves]) => {
       for (const h of states(seed, moves)) if (h.cat) expect(h.cat).toBe(h.secret.mood);
     }), { numRuns: 5000 });
   });
 
-  test('the talk ends when the tea does', () => {
-    fc.assert(fc.property(fc.integer(), fc.array(move, { minLength: SIPS + 1, maxLength: SIPS + 1 }),
+  test('the talk ends when the tea does', async () => {
+    await fc.assert(fc.property(fc.integer(), fc.array(move, { minLength: SIPS + 1, maxLength: SIPS + 1 }),
       (seed, moves) => { expect(states(seed, moves).at(-1)!.result).not.toBeNull(); }), { numRuns: 5000 });
   });
 
-  test('the same seed and moves give the same game', () => {
-    fc.assert(fc.property(game, ([seed, moves]) => {
+  test('the same seed and moves give the same game', async () => {
+    await fc.assert(fc.property(game, ([seed, moves]) => {
       expect(replay(piece, usta, seed, moves)).toEqual(replay(piece, usta, seed, moves));
     }), { numRuns: 2000 });
+  });
+
+  test('an offer that is not a number was never made', async () => {
+    await fc.assert(fc.property(game, fc.constantFrom(NaN, Infinity, -Infinity), ([seed, moves], amount) => {
+      for (const h of states(seed, moves)) {
+        const { next, events } = play(h, { verb: 'offer', amount }, usta);
+        expect(next).toBe(h);
+        expect(events).toEqual([]);
+      }
+    }), { numRuns: 1000, seed: 2026 });
   });
 });
 
@@ -72,4 +83,41 @@ test('the dice follow the mood tables', () => {
   }
   console.log({ expected, simulated: total / games });
   expect(total / games).toBeCloseTo(expected, 1);
+});
+
+test('the dice follow all seven mood tables, counted through play()', () => {
+  const h = begin(piece, usta, 1), { floor, stretched } = h.secret;
+  const told = TOPICS.find((topic) => !stretched.includes(topic))!;
+  /** A move for each way of landing, with the claim that is on the table. */
+  const lands: Record<Landing, [Move, Topic]> = {
+    fair: [{ verb: 'offer', amount: floor + 300 }, told], low: [{ verb: 'offer', amount: floor - 10 }, told],
+    insult: [{ verb: 'offer', amount: 10 }, told], walkaway: [{ verb: 'refuse' }, told],
+    caught: [{ verb: 'renegotiate' }, stretched[0]!], wrong: [{ verb: 'renegotiate' }, told], admired: [{ verb: 'inspect' }, told],
+  };
+  // Each row of a table gets `turns` turns, each from its own seed. If the dice are right, a count is a sum of that many
+  // independent draws of 0 or 1. By Hoeffding's inequality it is off by `limit` or more with a chance of at most
+  // 2 exp(-2 limit² / turns), whatever the chance in the table is. There are 7 x 4 x 4 = 112 counts, so with this limit
+  // the chance that a correct program fails anywhere is at most 112 x 2 exp(-2 limit² / turns) = 1 in 10,000.
+  // The limit is 1.9% of the turns, and all chances in the tables are whole steps of 5%.
+  const turns = 20_000, limit = Math.sqrt((turns / 2) * Math.log(112 * 2 * 10_000));
+  for (const [how, [move, claim]] of Object.entries(lands) as [Landing, [Move, Topic]][]) for (const mood of MOODS) {
+    const before = { ...h, claim, secret: { ...h.secret, mood } }, first = play(before, move, usta);
+    expect(first.events[0]).toEqual({ type: 'answer', how });
+    // A push while she is offended ends the talk, whatever the dice say. There is no next mood.
+    if (mood === 'offended' && (how === 'walkaway' || how === 'insult' || how === 'wrong')) {
+      expect(first.next.result).toEqual({ kind: 'no-deal' });
+      continue;
+    }
+    const counts = MOODS.map(() => 0);
+    for (let turn = 0, seed = 1; turn < turns; seed++) {
+      const { next } = play({ ...before, rng: seed * 7919 }, move, usta);
+      if (next.result) continue; // she took the fair offer
+      counts[MOODS.indexOf(next.secret.mood)]!++; turn++;
+    }
+    counts.forEach((count, to) => {
+      const chance = usta.temper[how][mood][to]!;
+      if (chance === 0) expect(count).toBe(0);
+      expect(Math.abs(count - (turns * chance) / 100), `${how}, ${mood} to ${MOODS[to]}`).toBeLessThan(limit);
+    });
+  }
 });

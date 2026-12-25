@@ -8,8 +8,8 @@
     "check": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
     "build": "npm run check && node tools/build.mjs",
     "test": "vitest run",
-    "balance": "node --experimental-strip-types --no-warnings tools/simulate.ts 20000 600",
-    "optimal": "node --experimental-strip-types --no-warnings --max-old-space-size=4096 tools/optimal.ts 500",
+    "balance": "node --experimental-strip-types --no-warnings tools/simulate.ts",
+    "optimal": "node --experimental-strip-types --no-warnings tools/optimal.ts",
     "example": "node --experimental-strip-types --no-warnings tools/example.ts"
   },
   "dependencies": {

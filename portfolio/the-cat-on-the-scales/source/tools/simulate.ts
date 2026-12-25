@@ -1,95 +1,89 @@
+/**
+ * Is the game balanced, and what is the cat worth? `npm run balance` lets practice players haggle, prints how they do, and
+ * ends with an error if a limit of the plan is broken.
+ *
+ * The numbers of games are fixed here, before anything is played. If a limit lies inside an interval, these games cannot
+ * decide it, and that is an error too. To play on until the interval leaves the limit would make a wrong verdict more likely.
+ */
+import { isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { wilson } from '../src/app/ledger.ts';
+import { woven } from '../src/content/woven.ts';
+import { planner, randomBot, withoutCat, type Bot } from '../src/engine/bots.ts';
 import { dice } from '../src/engine/dice.ts';
-import { begin, play, roomWon, visible } from '../src/engine/haggle.ts';
-import { planner, randomBot, type Bot } from '../src/engine/bots.ts';
-import { usta } from '../src/content/usta.ts';
-import type { GameEvent, Persona, Piece } from '../src/engine/types.ts';
+import type { Move, Persona, Visible } from '../src/engine/types.ts';
+import { average, careful, HAGGLERS, inThread, paired, playGames, points, table, type Games } from './games.ts';
 
-const piece: Piece = { id: 'woven', list: 3500, room: [15, 35] };
-const QUICK = Number(process.argv[2] ?? 20000);
-const SLOW = Number(process.argv[3] ?? 600);
-const only = process.argv[4]?.split(',');
-const SIFTAH = process.argv[5] === 'siftah';
+const QUICK = 20000, SLOW = 5000;
 
-/** Mean and standard error of a sample, both in points out of 100. */
-function summary(xs: readonly number[]): { mean: number; se: number } {
-  const n = xs.length, mean = xs.reduce((a, b) => a + b, 0) / n;
-  const variance = xs.reduce((a, x) => a + (x - mean) ** 2, 0) / (n - 1);
-  return { mean: 100 * mean, se: 100 * Math.sqrt(variance / n) };
+/** Makes the same kind of move at every sip, and then takes her last price. */
+const always = (move: (h: Visible) => Move) => () => (): Bot => (h) => (h.sips > 0 ? move(h) : { verb: 'offer', amount: h.ask });
+const PLAYERS: Record<string, { games: number; player: (who: Persona) => (seed: number) => Bot }> = {
+  'random buttons': { games: QUICK, player: () => (seed) => randomBot(dice(seed * 104729)) },
+  'only offers': { games: QUICK, player: always((h) => ({ verb: 'offer', amount: h.ask * 0.85 })) },
+  'only walks': { games: QUICK, player: always(() => ({ verb: 'refuse' })) },
+  'only calls': { games: QUICK, player: always(() => ({ verb: 'renegotiate' })) },
+  'inspect then call': { games: QUICK, player: always((h) => ({ verb: h.notes[h.claim] === 'stretched' && !h.called.includes(h.claim) ? 'renegotiate' : 'inspect' })) },
+  'low offers': { games: QUICK, player: always(() => ({ verb: 'offer', amount: 2280 })) },
+  // These three plan ahead, which takes a thousand times longer. The first believes every face. The other two know how often she bluffs, and what her prices give away.
+  'trusts her face': { games: SLOW, player: (who) => (seed) => planner(who, woven, 'face', dice(seed * 15485863)) },
+  'never sees the cat': { games: SLOW, player: (who) => (seed) => withoutCat(who, woven, dice(seed * 15485863)) },
+  'watches the cat too': { games: SLOW, player: careful },
+};
+/** The limits of the plan: how much of the room a player may win in an ordinary game, in %. Reading her must pay, and no button may be enough on its own. */
+const LIMITS: Record<string, readonly ['at least' | 'less than' | 'at most', number]> = {
+  'random buttons': ['less than', 40], 'only offers': ['at most', 55], 'only walks': ['at most', 55], 'only calls': ['at most', 55], 'watches the cat too': ['at least', 70],
+};
+
+/** `first` is for the first game of the day. She starts warm, and the player is told so. */
+interface Job { who: number; name: string; first: boolean }
+function work({ who: i, name, first }: Job): Games {
+  const who = HAGGLERS[i]!, { games, player } = PLAYERS[name]!;
+  return playGames(who, games, player(first ? { ...who, opening: [100, 0, 0, 0] } : who), first);
 }
-/** Half the width of a 95% confidence interval. */
-const Z = 1.96;
 
-function run(who: Persona, make: (seed: number) => Bot, games: number) {
-  let deals = 0, dealShare = 0, moves = 0;
-  const shares: number[] = [];
-  const verbs: Record<string, number> = { offer: 0, refuse: 0, renegotiate: 0, inspect: 0 };
-  // Game number `seed` is the same game for every player: same floor, same opening mood, same stretched claims.
-  for (let seed = 1; seed <= games; seed++) {
-    const bot = make(seed);
-    let h = begin(piece, who, seed * 7919, SIFTAH);
-    let heard: GameEvent[] = [];
-    while (!h.result) {
-      const move = bot(visible(h), heard);
-      const buying = move.verb === 'offer' && move.amount >= h.ask;
-      if (h.sips > 0 && !buying) verbs[move.verb]!++;
-      const turn = play(h, move, who);
-      h = turn.next; heard = turn.events; moves++;
+if (!isMainThread) parentPort!.postMessage(work(workerData as Job));
+else {
+  const started = performance.now(), key = (who: number, name: string, first = false): string => [who, name, first].join();
+  const jobs = [false, true].flatMap((first) => Object.keys(first ? LIMITS : PLAYERS).flatMap((name) => HAGGLERS.map((_, who): Job => ({ who, name, first }))));
+  // The slow players come first, so that no thread is left alone with one at the end.
+  jobs.sort((a, b) => PLAYERS[a.name]!.games - PLAYERS[b.name]!.games);
+  const played = new Map(jobs.map((job) => [key(job.who, job.name, job.first), inThread<Games>(import.meta.url, job)]));
+  console.log(`${jobs.reduce((sum, job) => sum + PLAYERS[job.name]!.games, 0)} games against four hagglers. This takes a few minutes.`);
+
+  const failed: string[] = [], worth = [['', 'both together', 'if not paired', 'her bluff rate and exact prices', 'the cat alone']];
+  for (const [i, who] of HAGGLERS.entries()) {
+    const row = async (name: string, first = false): Promise<string[]> => {
+      const g = await played.get(key(i, name, first))!, games = g.won.length, presses = g.offer.map((x, k) => x + g.refuse[k]! + g.renegotiate[k]! + g.inspect[k]!), moves = average(g.moves);
+      // Some players always close the deal, or nearly always. Wilson's interval stays honest there.
+      const deals = wilson(games * average(g.deal).mean, games).map((x) => (100 * x).toFixed(1)).join(' to ');
+      return [`${first ? '  ' : ''}${name}`, String(games), points(average(g.won)), deals, points(average(g.won, g.deal)), `${moves.mean.toFixed(2)} ± ${moves.half.toFixed(2)}`,
+        ...(['offer', 'refuse', 'renegotiate', 'inspect'] as const).map((verb) => points(average(g[verb], presses)))];
+    };
+    const head = ['', 'games', 'room won %', 'deals %', 'won if a deal %', 'moves', 'offer %', 'refuse %', 'renegotiate %', 'inspect %'];
+    const ordinary = await Promise.all(Object.keys(PLAYERS).map((name) => row(name))), firsts = await Promise.all(Object.keys(LIMITS).map((name) => row(name, true)));
+    console.log(`\n${who.id}: the face bluffs ${who.bluff} times in 100, and the cat is there ${who.catVisits} times in 100`);
+    table(head, ...ordinary, head.map((_, k) => (k ? '' : 'first game of the day:')), ...firsts);
+
+    for (const [name, [word, limit]] of Object.entries(LIMITS)) {
+      const won = average((await played.get(key(i, name))!).won), over = 100 * won.mean - limit, says = `${who.id}: "${name}" wins ${points(won, 2)}%`;
+      if (Math.abs(over) <= 100 * won.half) failed.push(`${says}. The limit of ${limit}% lies inside this interval, so these games cannot decide it.`);
+      else if (word === 'at least' ? over < 0 : over > 0) failed.push(`${says}. It should be ${word} ${limit}%.`);
     }
-    const s = roomWon(h);
-    shares.push(s);
-    if (h.result.kind === 'deal') { deals++; dealShare += s; }
+    const [face, rate, both] = await Promise.all(['trusts her face', 'never sees the cat', 'watches the cat too'].map(async (name) => (await played.get(key(i, name))!).won)) as [Float64Array, Float64Array, Float64Array];
+    if (who.bluff === 0 && both.some((x, k) => x !== rate[k])) failed.push(`${who.id}: the cat changes a game, although the face already tells the mood.`);
+    worth.push([who.id, points(paired(both, face)), `± ${(100 * Math.hypot(average(both).half, average(face).half)).toFixed(1)}`, points(paired(rate, face)), who.bluff === 0 ? 'exactly 0' : points(paired(both, rate))]);
   }
-  const total = Object.values(verbs).reduce((a, b) => a + b, 0) || 1;
-  const { mean, se } = summary(shares);
-  return {
-    shares,
-    row: {
-      games, 'deals %': +(100 * deals / games).toFixed(1),
-      'room won %': +mean.toFixed(1), '± (95%)': +(Z * se).toFixed(1),
-      'when it closes %': +(100 * dealShare / (deals || 1)).toFixed(1),
-      moves: +(moves / games).toFixed(1),
-      'offer/refuse/renegotiate/inspect %': Object.values(verbs).map((n) => (100 * n / total).toFixed(0)).join(' / '),
-    },
-  };
-}
 
-const personas: Persona[] = [
-  { ...usta, id: 'cirak', bluff: 0, catVisits: 70 },
-  usta,
-  { ...usta, id: 'komsu', bluff: 45, catVisits: 40 },
-  { ...usta, id: 'buyukhanim', bluff: 75, catVisits: 30 },
-].filter((p) => !only || only.includes(p.id));
-/** The limits on the balance. Reading her must pay, and no button may be enough on its own. */
-const broken: string[] = [];
-/** A limit that lies inside a player's interval: more games are needed before the verdict can be trusted. */
-const close: string[] = [];
-for (const who of personas) {
-  console.log(`\n${who.id}: bluff ${who.bluff}, cat ${who.catVisits}`);
-  const all = {
-    'random buttons': run(who, (s) => randomBot(dice(s * 104729)), QUICK),
-    'only offers': run(who, () => (h) => ({ verb: 'offer', amount: h.sips ? h.ask * 0.85 : h.ask }), QUICK),
-    'only walks': run(who, () => (h) => (h.sips ? { verb: 'refuse' } : { verb: 'offer', amount: h.ask }), QUICK),
-    'only calls': run(who, () => (h) => (h.sips ? { verb: 'renegotiate' } : { verb: 'offer', amount: h.ask }), QUICK),
-    'inspect then call': run(who, () => (h) => h.sips === 0 ? { verb: 'offer', amount: h.ask } : h.notes[h.claim] === 'stretched' && !h.called.includes(h.claim) ? { verb: 'renegotiate' } : { verb: 'inspect' }, QUICK),
-    'low offers': run(who, () => (h) => ({ verb: 'offer', amount: h.sips ? 2280 : h.ask }), QUICK),
-    'trusts her face': run(who, (s) => planner(who, piece, 'face', dice(s * 15485863)), SLOW),
-    'watches the cat too': run(who, (s) => planner(who, piece, 'both', dice(s * 15485863)), SLOW),
-  };
-  console.table(Object.fromEntries(Object.entries(all).map(([player, r]) => [player, r.row])));
-  const won = (player: keyof typeof all) => all[player].row['room won %'];
-  // What the cat is worth. Both careful players met the same games, so the difference is taken
-  // game by game: the luck of the draw cancels, and the interval is narrower than for two separate samples.
-  const face = all['trusts her face'].shares;
-  const cat = summary(all['watches the cat too'].shares.map((s, i) => s - face[i]!));
-  console.log(`The cat is worth ${cat.mean.toFixed(1)} ± ${(Z * cat.se).toFixed(1)} points (95%, paired over ${face.length} games).`);
-  for (const [player, r] of Object.entries(all)) {
-    const limit = player === 'watches the cat too' ? 70 : player === 'random buttons' ? 40 : player.startsWith('only') ? 55 : null;
-    if (limit !== null && Math.abs(r.row['room won %'] - limit) <= r.row['± (95%)']) close.push(`${who.id}: ${player}, ${r.row['room won %']} ± ${r.row['± (95%)']}%, limit ${limit}%`);
-  }
-  if (won('watches the cat too') < 70) broken.push(`${who.id}: a careful player wins only ${won('watches the cat too')}%`);
-  if (won('random buttons') >= 40) broken.push(`${who.id}: random buttons win ${won('random buttons')}%`);
-  for (const one of ['only offers', 'only walks', 'only calls'] as const) if (won(one) > 55) broken.push(`${who.id}: ${one} win ${won(one)}%`);
+  console.log(`\nWhat reading her is worth, in points of the room, over the same ${SLOW} ordinary games for the three players who plan ahead:`);
+  table(...worth);
+  console.log(`cirak never bluffs. His face already tells his mood, so the cat adds exactly nothing: every game ends the same without the cat.
+In the same game, two players meet the same floor, the same opening mood and the same stretched claims. After their first
+different move the dice go separate ways, so they share only a part of the luck. "If not paired" is the interval without that.
+
+All intervals are for 95%, and one game is one draw. In the first game of the day she starts warm, the player knows it, and no limit applies.
+The limit for "only offers" tests offers of 85% of her price at every sip. Offers that follow her answers win more, and "npm run optimal"
+prints a ceiling for them.`);
+  console.log(failed.length > 0 ? `\nNOT ALL LIMITS HOLD:\n${failed.join('\n')}` : `\nEvery limit holds: ${Object.entries(LIMITS).map(([name, limit]) => `"${name}" ${limit.join(' ')}%`).join(', ')}.`);
+  console.log(`This took ${((performance.now() - started) / 1000).toFixed(0)} s.`);
+  process.exitCode = failed.length > 0 ? 1 : 0;
 }
-if (close.length) console.log(`\nToo close to call with this many games:\n${close.join('\n')}`);
-console.log(broken.length ? `\nLimits broken:\n${broken.join('\n')}` : '\nEvery limit holds.');
-process.exitCode = broken.length ? 1 : 0;

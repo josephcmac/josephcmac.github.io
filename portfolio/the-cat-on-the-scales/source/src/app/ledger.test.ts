@@ -1,8 +1,9 @@
 import { expect, test } from 'vitest';
 import { usta } from '../content/usta.ts';
 import { dice } from '../engine/dice.ts';
-import { MOODS, type Move, type Piece } from '../engine/types.ts';
-import { bluffs, noFaces, review, tally, wilson } from './ledger.ts';
+import { begin, play, visible } from '../engine/haggle.ts';
+import { MOODS, type Move, type Piece, type Topic, type Visible } from '../engine/types.ts';
+import { bluffs, fits, noFaces, review, stretchedOdds, tally, wilson } from './ledger.ts';
 
 const piece: Piece = { id: 'woven', list: 3500, room: [15, 35] };
 /** The haggle that PLAN.md follows move by move. */
@@ -21,7 +22,42 @@ test('the ledger of the haggle in the plan', () => {
   expect(lines.map((l) => Math.round(100 * l.odds[MOODS.indexOf(l.mood)]!))).toEqual([100, 100, 86, 4, 88, 25, 100, 100]);
   // Her first drop leaves two floors possible, and her second leaves one.
   expect(lines.map((l) => l.floor)).toEqual([[2290, 2910], [2290, 2910], [2290, 2910], [2360, 2370], [2360, 2370], [2370, 2370], [2370, 2370], [2370, 2370]]);
-  expect(lines.map((l) => l.suited)).toEqual(['offer', 'inspect', 'renegotiate', 'renegotiate', 'refuse', 'inspect', 'refuse', 'offer']);
+  expect(lines.map((l) => l.suited)).toEqual(['inspect', 'inspect', 'renegotiate', 'renegotiate', 'refuse', 'offer', 'refuse', 'offer']);
+  // The insult at 7 sips, and the two inspections at 4 and 2 sips, did not follow the rule of thumb.
+  expect(lines.map(fits)).toEqual([false, true, true, false, true, false, true, true]);
+});
+
+test('the chance that her claim is stretched: two of the four always are', () => {
+  const h = visible(begin(piece, usta, 1690));
+  const odds = (notes: Visible['notes'], called: readonly Topic[] = []): number => stretchedOdds({ ...h, claim: 'age', notes, called });
+  expect([odds({}), odds({ weight: 'true' }), odds({ weight: 'stretched' })]).toEqual([1 / 2, 2 / 3, 1 / 3]);
+  // Both stretched ones are found, or both true ones.
+  expect([odds({ weight: 'stretched', stamp: 'stretched' }), odds({ weight: 'true', stamp: 'true' })]).toEqual([0, 1]);
+  // This one is known. Once it is called, she can't be caught with it again.
+  expect([odds({ age: 'true' }), odds({ age: 'stretched' }), odds({ age: 'stretched' }, ['age'])]).toEqual([0, 1, 0]);
+});
+
+test('the rule of thumb never throws a move away', () => {
+  // How often each danger came up. The test must not pass because nothing happened.
+  const met = { spentClaim: 0, offended: 0, lastSip: 0, insult: 0, highOffer: 0 };
+  for (let seed = 1; seed <= 300; seed++) {
+    const d = dice(seed * 104729), siftah = seed % 5 === 0;
+    const presses = Array.from({ length: 8 }, (): Move => {
+      const verb = d.one(['offer', 'refuse', 'renegotiate', 'inspect'] as const);
+      return verb === 'offer' ? { verb, amount: 1500 + 1500 * d.next() } : { verb };
+    });
+    let h = begin(piece, usta, seed * 7919, siftah);
+    review(piece, usta, seed * 7919, presses, siftah).lines.forEach((line, i) => {
+      const claim = stretchedOdds(visible(h)), { suited, how, sips } = line;
+      if (claim === 0) { met.spentClaim++; expect(suited).not.toBe('renegotiate'); }
+      if (line.odds[3] > 0.05) { met.offended++; expect(suited === 'refuse' || (suited === 'renegotiate' && claim < 1)).toBe(false); }
+      if (sips === 1) { met.lastSip++; expect(suited).not.toBe('inspect'); }
+      if (how === 'insult') { met.insult += +(suited === 'offer'); expect(fits(line)).toBe(false); }
+      if (how === 'fair' && line.amount! > Math.max(line.floor[1], h.offered)) { met.highOffer += +(suited === 'offer'); expect(fits(line)).toBe(false); }
+      h = play(h, presses[i]!, usta).next;
+    });
+  }
+  for (const times of Object.values(met)) expect(times).toBeGreaterThan(20);
 });
 
 test('counting her faces', () => {
