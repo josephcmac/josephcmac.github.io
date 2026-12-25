@@ -1,0 +1,54 @@
+.stage { --u: 2px; position: relative; width: calc(480 * var(--u)); height: calc(270 * var(--u)); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.stage .jewel {
+  inset: auto; left: calc(142 * var(--u)); top: calc(24 * var(--u));
+  width: calc(98 * var(--u)); height: calc(102 * var(--u)); image-rendering: auto;
+}
+.hud { position: absolute; inset: 0; } /* real HTML text and buttons, above both canvases */
+.shout { text-transform: uppercase; animation: slam 240ms steps(4) both; } /* one hit, no blinking */
+@keyframes slam { from { transform: scale(2.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .shout { animation: none; } }
+
+/* The ledger stands outside the painted stage, so it follows the site: black, white and one red,
+   no rounded corners, and a line only where it separates rows. The site's own tokens win when they exist. */
+.ledger {
+  --l-ink: var(--ink, #0a0a0a); --l-soft: var(--ink-soft, #4d4d4d); --l-tint: var(--tint-strong, #e2e2e2);
+  --l-line: var(--hairline, #cfcfcf); --l-red: var(--red, #d9001b);
+  background: var(--paper, #fff); color: var(--l-ink); padding: 2.5rem clamp(1.25rem, 3.4vw, 3rem);
+  font: 400 1.0625rem/1.5 var(--font-text, Inter, 'Helvetica Neue', Arial, sans-serif); font-variant-numeric: tabular-nums;
+}
+.ledger h2 { font: 700 2rem/1.15 var(--font-display, 'Helvetica Neue', Helvetica, Arial, sans-serif); letter-spacing: -0.018em; margin: 0; }
+.ledger h3 { font-size: 1.0625rem; margin: 2.5rem 0 0.25rem; }
+.ledger p { margin: 0 0 1rem; max-inline-size: 42rem; color: var(--l-soft); }
+.ledger .lead { font-size: 1.25rem; color: var(--l-ink); margin-block: 0.5rem 2rem; }
+.ledger .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.5rem; margin: 0; border-block-start: 2px solid var(--l-ink); padding-block-start: 0.75rem; }
+.ledger dt { font-size: 0.8125rem; color: var(--l-soft); }
+.ledger dd { margin: 0; font: 700 2.25rem/1.1 var(--font-display, 'Helvetica Neue', Helvetica, Arial, sans-serif); letter-spacing: -0.03em; }
+.ledger .scroll { overflow-x: auto; }
+.ledger table { border-collapse: collapse; inline-size: 100%; font-size: 0.9375rem; }
+.ledger th, .ledger td { text-align: start; padding: 0.5rem 0.75rem 0.5rem 0; border-block-end: 1px solid var(--l-line); vertical-align: top; font-weight: 400; }
+.ledger thead th { font-size: 0.8125rem; color: var(--l-soft); border-block-end-color: var(--l-ink); vertical-align: bottom; }
+.ledger tbody th { font-weight: 700; }
+.ledger .num { text-align: end; }
+.ledger small { color: var(--l-soft); font-size: 0.8125rem; }
+.ledger .odds { min-inline-size: 5.5rem; }
+.ledger .odds i { display: block; block-size: 6px; margin-block-start: 4px; margin-inline-start: auto; background: var(--l-ink); min-inline-size: 1px; }
+.ledger .odds.true { font-weight: 700; }
+.ledger .odds.true i { background: var(--l-red); }
+.ledger .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 0 3rem; }
+.ledger .matrix { inline-size: auto; }
+.ledger .matrix td, .ledger .matrix th { padding-inline: 0.75rem; }
+.ledger .matrix .honest { background: var(--l-tint); font-weight: 700; }
+.ledger .verdict { margin-block-start: 1rem; color: var(--l-ink); }
+.funnel { inline-size: 100%; max-inline-size: 40rem; block-size: auto; display: block; }
+.funnel .grid { stroke: var(--l-line); stroke-width: 1; }
+.funnel .band { fill: var(--l-tint); }
+.funnel .price { fill: none; stroke: var(--l-ink); stroke-width: 2; }
+.funnel .truth { stroke: var(--l-red); stroke-width: 2; stroke-dasharray: 6 4; }
+.funnel text { font-size: 13px; fill: var(--l-soft); }
+.funnel .name { fill: var(--l-ink); font-weight: 700; }
+.funnel .name.soft { font-weight: 400; fill: var(--l-soft); }
+.funnel .red { fill: var(--l-red); }
+
+/* Words that the stage has lettered stay in the page for screen readers, out of sight. */
+.unseen { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }

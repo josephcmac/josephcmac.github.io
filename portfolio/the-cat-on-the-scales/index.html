@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>The Cat on the Scales | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Play The Cat on the Scales, a short browser game: haggle with an Istanbul goldsmith whose face can bluff and whose cat can’t. A ledger then shows the statistics of your haggle.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/portfolio/the-cat-on-the-scales/">
+    <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="The Cat on the Scales | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Haggle with an Istanbul goldsmith whose face can bluff and whose cat can’t.">
+    <meta property="og:url" content="https://josephcmac.github.io/portfolio/the-cat-on-the-scales/">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Freelance statistical consulting: design and analysis of experiments and observational studies.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Cat on the Scales | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Haggle with an Istanbul goldsmith whose face can bluff and whose cat can’t.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Freelance statistical consulting: design and analysis of experiments and observational studies.">
+    <meta name="theme-color" content="#ffffff">
+    <script src="../../assets/js/theme.js?v=f52265a2c4"></script>
+
+    <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=e672058b58">
+    <link rel="stylesheet" href="../../assets/css/project.css?v=3ab3f1818b">
+    <link rel="stylesheet" href="fonts.css?v=2d998ad692">
+    <link rel="stylesheet" href="app.css?v=4e5b67ef36">
+    <link rel="prefetch" href="jewel.js?v=73ba0b750a" as="script">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../../" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Primary navigation">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../../#services">Services</a></li>
+                        <li><a href="../../#experience">Experience</a></li>
+                        <li><a href="../../#portfolio" aria-current="true">Software</a></li>
+                        <li><a href="../../#blog">Blog</a></li>
+                        <li><a href="../../#publications">Publications</a></li>
+                        <li><a href="../../#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Site settings">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Theme</label>
+                        <select id="theme-select">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="system" selected>System</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Breadcrumb">
+                    <a href="../../#portfolio">&larr; Back to the portfolio</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>The Cat on the Scales</h1>
+                    <p class="article-meta">Haggling game about hidden moods and odds</p>
+                    <p class="lead">
+                        Haggle with a goldsmith in Istanbul before your tea is finished. Her face can bluff. Her cat can’t.
+                    </p>
+                </header>
+
+                <noscript>
+                    <p class="text">
+                        The game needs JavaScript to paint the shop and to run the haggle. Please enable JavaScript, or return to the <a href="../../">homepage</a>.
+                    </p>
+                </noscript>
+
+                <div id="the-cat-on-the-scales"></div>
+
+                <div class="project-about">
+                    <details id="rules" class="content-section">
+                        <summary class="section-toggle">
+                            <h2 class="section-title">Rules</h2>
+                            <span class="section-summary">Her moods, the four buttons, her claims, and the end of a haggle</span>
+                            <span class="section-indicator" aria-hidden="true"></span>
+                        </summary>
+                        <div class="section-content prose">
+                            <p>
+                                Usta sells a woven gold bracelet. Her first price is 3,500 akçe, and she has a floor: the lowest price that she can accept. You do not know it. The gap between her price and her floor is called the room, and you want as much of it as you can get.
+                            </p>
+                            <h3>The tea is the clock</h3>
+                            <p>
+                                Your glass has seven sips. Every move costs one, and there is no other time limit. When the glass is empty, she names her last price. Take it, or leave without the bracelet.
+                            </p>
+                            <h3>Her four moods</h3>
+                            <p>
+                                She is warm, businesslike, stubborn or offended, and each of your moves can change that. Her face shows her mood, but one time in four it bluffs and shows another one. The cat in the scale pan always shows her true mood, but he is there only 45% of the time.
+                            </p>
+                            <h3>The four buttons</h3>
+                            <ul>
+                                <li><strong>Offer</strong> names a price. If it is not under her floor, she may take it at once, and otherwise she comes down a little. This works best when she is stubborn. Under 60% of her price, it is an insult. Offers only go up, and she never asks for less than your best one.</li>
+                                <li><strong>Refuse</strong> means that you get up to leave. When she is warm, she comes down a lot to keep you.</li>
+                                <li><strong>Renegotiate</strong> says that her present claim is stretched. If it is, she comes down, most of all when she is businesslike. If it is not, her mood sours.</li>
+                                <li><strong>Inspect</strong> puts her present claim under the loupe. You learn whether it is true, and she likes being asked. This calms her when she is offended.</li>
+                            </ul>
+                            <h3>Her claims</h3>
+                            <p>
+                                She makes claims about the weight, the handwork, the stamp and the age of the bracelet. In every haggle, two of the four are stretched. She says the same words either way, so only the loupe can tell.
+                            </p>
+                            <h3>The end</h3>
+                            <p>
+                                If you refuse, insult her or call a true claim while she is offended, she puts the bracelet away and the haggle is over. After a deal you get one glass bead, and one more at 20%, 40%, 60% and 80% of the room. Then the ledger opens. It shows her floor, her true moods, and what you could have known.
+                            </p>
+                            <p>
+                                The first customer who buys brings luck to the whole day, so she is always warm when you walk in, until you have made a deal that day. The bazaar’s day turns at midnight in Istanbul.
+                            </p>
+                            <h3>With a keyboard</h3>
+                            <p>
+                                The Tab key goes from button to button. While the focus is in the game, the keys 1 to 4 press Offer, Refuse, Renegotiate and Inspect.
+                            </p>
+                        </div>
+                    </details>
+                    <details id="making" class="content-section">
+                        <summary class="section-toggle">
+                            <h2 class="section-title">How it was made</h2>
+                            <span class="section-summary">Source code and licences</span>
+                            <span class="section-indicator" aria-hidden="true"></span>
+                        </summary>
+                        <div class="section-content prose">
+                            <p>
+                                The shop, Usta and the cat are painted pixel by pixel by the program itself, without any image file. The bracelet is a 3D model. The rules are one small function, and the ledger uses the same function to work out its odds. Everything runs in your browser, and nothing is sent anywhere.
+                            </p>
+                            <ul class="inline-list" role="list" aria-label="What it is made of">
+                                <li>TypeScript</li>
+                                <li>React</li>
+                                <li>Three.js</li>
+                                <li>Hidden Markov model</li>
+                                <li>Runs in your browser, without a server</li>
+                            </ul>
+                            <div class="links">
+                                <a href="https://github.com/josephcmac/josephcmac.github.io/tree/main/portfolio/the-cat-on-the-scales/source" rel="noreferrer">Source code</a>
+                                <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/LICENSE" rel="noreferrer">Licence: MIT</a>
+                                <a href="THIRD-PARTY.txt">Licences of the libraries and fonts</a>
+                            </div>
+                        </div>
+                    </details>
+                    <aside class="disclaimer-box" role="note" aria-label="AI declaration">
+                        <p>
+                            <strong>AI declaration:</strong> Anthropic&rsquo;s AI assistant Claude was used to make the pictures, much of the code and many of the words of this game, and to check its numbers. AI-assisted work can still have errors. The idea, the selection and responsibility for the content remain the author&rsquo;s.
+                        </p>
+                    </aside>
+                </div>
+
+                <nav class="article-footer-nav" aria-label="Project navigation">
+                    <a href="../../#portfolio">Back to the portfolio &rarr;</a>
+                </nav>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Hosted at</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Freelance statistical consulting: design and analysis of experiments and observational studies.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../../#contact">Contact</a></li>
+                <li><a href="../../terms/">Terms and conditions</a></li>
+                <li><a href="#top">Back to top &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="words.en.js?v=fc3a818965" defer></script>
+    <script src="app.js?v=524866c992" defer></script>
+    <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
+</body>
+</html>

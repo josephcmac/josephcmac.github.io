@@ -1,0 +1,38 @@
+{
+  "name": "the-cat-on-the-scales",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "build": "npm run check && node tools/build.mjs",
+    "test": "vitest run",
+    "balance": "node --experimental-strip-types --no-warnings tools/simulate.ts 20000 600",
+    "optimal": "node --experimental-strip-types --no-warnings --max-old-space-size=4096 tools/optimal.ts 500",
+    "example": "node --experimental-strip-types --no-warnings tools/example.ts"
+  },
+  "dependencies": {
+    "@fontsource/dotgothic16": "5.3.2",
+    "@fontsource/fusion-pixel-12px-proportional-sc": "5.3.1",
+    "@fontsource/handjet": "5.3.2",
+    "@fontsource/jersey-10": "5.3.1",
+    "@fontsource/jersey-15": "5.3.1",
+    "@fontsource/jersey-20": "5.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "fast-check": "5.0.1",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
