@@ -9,6 +9,8 @@
 
     const SVG = 'http://www.w3.org/2000/svg';
     const COLOUR_HEX = ['#d55e00', '#009e73', '#0072b2'];
+    /** The ready-made fogs: the chances of a cloud beside an own vertex and farther away, in percent */
+    const FOGS = { light: [0, 50], classic: [0, 100], dense: [50, 100] };
     const HOTKEYS = { r: 0, g: 1, b: 2 };
     /** The radius of a vertex, and of the area around it that shows the hand, for each size of the board */
     const RADIUS = {
@@ -31,7 +33,8 @@
         'thinking-indicator', 'colour-popover', 'colour-popover-title', 'colour-options', 'colour-cancel', 'result-banner',
         'result-title', 'result-text', 'game-announcer', 'mode-select', 'difficulty-select', 'size-select', 'order-select',
         'setup-note', 'new-game', 'new-board', 'reset-board', 'undo-button', 'show-letters', 'board-info',
-        'sound-button', 'sound-state', 'fog-select', 'fog-legend', 'show-risk', 'handover', 'handover-title', 'handover-button',
+        'sound-button', 'sound-state', 'fog-select', 'fog-legend', 'secret-legend', 'show-risk', 'handover', 'handover-title', 'handover-button',
+        'fog-sliders', 'fog-note', 'fog-near', 'fog-far', 'fog-near-value', 'fog-far-value',
     ]) {
         page[id] = document.getElementById(id);
     }
@@ -88,10 +91,17 @@
         return say('desc.interior', { n: id + 1 });
     }
 
+    /** The vertices of the one before the screen that the other player sees as clouds */
+    const secrets = new Set();
+
     /** Brings `view` up to date. It is needed after every change of the position, and when the device changes hands. */
     function look() {
         const viewer = !match.isForTwo ? match.visitor : isHandedOver ? null : state.currentPlayer;
         view = match.isFoggy && state.status === 'playing' ? Fog.view(state, viewer) : state;
+        secrets.clear();
+        if (match.isFoggy && state.status === 'playing' && viewer !== null) {
+            Fog.secrets(state, viewer).forEach((id) => secrets.add(id));
+        }
     }
 
     /** What a screen reader says for a vertex */
@@ -105,6 +115,7 @@
                 : colour === Engine.HIDDEN
                   ? say('state.hidden')
                   : say('state.coloured', { colour: colourMid(colour) }),
+            secrets.has(id) && say('state.secret'),
             legal.length > 0 && say('state.legal', { colours: legal.map(colourMid).join(', ') }),
             state.status === 'finished' && say('state.gameOver'),
         ].filter(Boolean).join('. ');
@@ -192,7 +203,9 @@
             circle(dot + 7, 'vertex-selection-ring'),
             ...(kind === 'corner' ? [circle(dot + 8, 'vertex-fixed-ring')] : []),
             circle(dot, 'vertex-dot'),
-            ...(kind === 'corner' ? [] : [draw('path', { d: CLOUD, transform: `translate(${x} ${y}) scale(${dot / 18})`, class: 'vertex-cloud' })]),
+            ...(kind === 'corner' ? [] : [draw('path', { d: CLOUD, transform: `translate(${x} ${y}) scale(${dot / 18})`, class: 'vertex-cloud' }),
+                // A small one: the other player does not see this colour.
+                draw('path', { d: CLOUD, transform: `translate(${x + 1.25 * dot} ${y - 1.2 * dot}) scale(${dot / 52})`, class: 'vertex-secret' })]),
             label);
         group.addEventListener('keydown', (event) => {
             if (event.key === 'Enter' || event.key === ' ') {
@@ -236,6 +249,7 @@
             'vertex',
             kind === 'interior' && 'is-interior',
             colour !== null && 'is-coloured is-' + (isHidden ? 'hidden' : Engine.COLOURS[colour].key),
+            secrets.has(id) && 'is-secret',
             selected === id && 'is-selected',
             isFinished && colour === null && 'is-dimmed',
         ].filter(Boolean).join(' '));
@@ -275,8 +289,48 @@
         page['thinking-indicator'].hidden = !isThinking;
         page['undo-button'].disabled = !canUndo();
         page['fog-legend'].hidden = !match.isFoggy;
+        page['secret-legend'].hidden = !match.isFoggy;
         page.handover.hidden = !isHandedOver;
         renderResult();
+    }
+
+    /** The settings of the fog: which one is chosen, and the two sliders if there is any fog */
+    function renderFog() {
+        const percent = new Intl.NumberFormat(document.documentElement.lang + '-u-nu-latn', { style: 'percent' });
+        page['fog-sliders'].hidden = page['fog-select'].value === 'off';
+        for (const id of ['fog-near', 'fog-far']) {
+            const text = percent.format(page[id].value / 100);
+            page[id + '-value'].textContent = text;
+            page[id].setAttribute('aria-valuetext', text);
+        }
+    }
+
+    function chooseFog() {
+        const chances = FOGS[page['fog-select'].value];
+        if (chances) {
+            [page['fog-near'].value, page['fog-far'].value] = chances;
+        }
+        renderFog();
+    }
+
+    /** Clouds beside the own vertices are never likelier than farther away, so one slider takes the other with it. */
+    function slideFog({ target }) {
+        const [near, far] = [page['fog-near'], page['fog-far']];
+        const other = target === near ? far : near;
+        if (Number(near.value) > Number(far.value)) {
+            other.value = target.value;
+        }
+        const known = Object.keys(FOGS).find((name) => FOGS[name].join() === [near.value, far.value].join());
+        page['fog-select'].value = known ?? 'own';
+        renderFog();
+    }
+
+    /** Another fog begins at once if the visitor has not played yet, and otherwise with the next game. */
+    function changeFog() {
+        renderSettings();
+        if (!state.moveHistory.some(({ player }) => match.isForTwo || player === match.visitor)) {
+            newGame();
+        }
     }
 
     function renderSettings() {
@@ -286,14 +340,16 @@
         second.textContent = say(isForTwo ? 'order.p2first' : 'order.second');
         page['difficulty-select'].disabled = isForTwo;
         const level = page['difficulty-select'].value;
-        const isFoggy = page['fog-select'].value === 'on';
+        const isFoggy = page['fog-select'].value !== 'off';
         // Only the novice plays in the fog as without it.
         const hint = say((isFoggy && level !== 'random' ? 'fog.' : 'hint.') + level);
         page['setup-note'].textContent = [
             ...(isForTwo ? [] : [hint]),
-            ...(isFoggy ? [say(isForTwo ? 'fog.two' : 'fog.fair'), say('fog.rule')] : []),
+            ...(isFoggy ? [say(isForTwo ? 'fog.two' : 'fog.fair')] : []),
             say(isForTwo ? 'setup.hh' : 'setup.tail'),
+            say('setup.fog'),
         ].join(' ');
+        page['fog-note'].textContent = say('fog.rule');
     }
 
     // --- The course of a game ---
@@ -316,11 +372,14 @@
         match = {
             isForTwo,
             level: page['difficulty-select'].value,
-            isFoggy: page['fog-select'].value === 'on',
+            isFoggy: page['fog-select'].value !== 'off',
             visitor: place,
         };
         board = nextBoard;
         state = Engine.createGame(board, { startingPlayer: isForTwo ? place : 0 });
+        if (match.isFoggy) {
+            state.fog = Fog.createFog(board, { near: page['fog-near'].value / 100, far: page['fog-far'].value / 100 });
+        }
         look();
         page['size-select'].value = board.size;
         drawBoard();
@@ -631,7 +690,12 @@
 
     page['mode-select'].addEventListener('change', newGame);
     page['difficulty-select'].addEventListener('change', renderSettings);
-    page['fog-select'].addEventListener('change', renderSettings);
+    page['fog-select'].addEventListener('change', chooseFog);
+    page['fog-near'].addEventListener('input', slideFog);
+    page['fog-far'].addEventListener('input', slideFog);
+    for (const id of ['fog-select', 'fog-near', 'fog-far']) {
+        page[id].addEventListener('change', changeFog);
+    }
     page['new-game'].addEventListener('click', newGame);
     page['new-board'].addEventListener('click', () => startGame(randomBoard()));
     page['reset-board'].addEventListener('click', () => startGame(board));
@@ -653,5 +717,11 @@
             draw('path', { d: CLOUD, class: 'vertex-cloud' }),
             draw('text', { class: 'cloud-text' }, '?')),
     );
+    document.querySelector('[data-secret]').replaceChildren(
+        draw('svg', { class: 'secret-icon', viewBox: '2 -3 44 41', 'aria-hidden': 'true', focusable: 'false' },
+            draw('circle', { cx: 16, cy: 24, r: 13, class: 'secret-dot' }),
+            draw('path', { d: CLOUD, transform: 'translate(32 8.5) scale(0.25)', class: 'vertex-secret' })),
+    );
+    chooseFog();
     newGame();
 })();

@@ -188,7 +188,16 @@
     stroke-width: 3;
 }
 
+/* A small one at the side of an own vertex: the other player does not see its colour. */
+.vertex-secret {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 7;
+    pointer-events: none;
+}
+
 .vertex .vertex-cloud,
+.vertex:not(.is-secret) .vertex-secret,
 .vertex.is-hidden .vertex-dot {
     display: none;
 }
@@ -346,6 +355,16 @@
 
 .legend-interior {
     border-style: dashed;
+}
+
+.secret-icon {
+    display: block;
+    width: 1.75rem;
+    height: auto;
+}
+
+.secret-dot {
+    fill: var(--edge);
 }
 
 .cloud-icon {

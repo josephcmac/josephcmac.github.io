@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=41502f2209">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -170,6 +170,7 @@
                             <li><span data-edge="1"></span> <span><bdi dir="ltr">+1</bdi> ליד <bdi dir="ltr">−1</bdi> פירושו הפסד</span></li>
                             <li><span data-edge="2"></span> <span><bdi dir="ltr">+2</bdi> ליד <bdi dir="ltr">−2</bdi> פירושו הפסד</span></li>
                             <li id="fog-legend" hidden><span data-fog></span> <span>תפוס, אבל התווית מוסתרת</span></li>
+                            <li id="secret-legend" hidden><span data-secret></span> <span>שלך, ומוסתר מהשחקן השני</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             בחרו קודקוד ללא תווית, ואז אחת מהתוויות שמותר לו לקבל. במסך מגע אפשר להקיש קרוב לקודקוד.
@@ -222,9 +223,31 @@
                                 <span>ערפל</span>
                                 <select id="fog-select">
                                     <option value="off" selected>ללא — כל התוויות גלויות</option>
-                                    <option value="on">ערפל — תוויות רחוקות מוסתרות</option>
+                                    <option value="light">קל — כמה עננים, רק רחוק</option>
+                                    <option value="classic">קלאסי — כל מה שרחוק מוסתר</option>
+                                    <option value="dense">סמיך — עננים גם קרוב</option>
+                                    <option value="own">מותאם אישית</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">מה הסיכוי לענן? 0% פירושו אף פעם, 100% פירושו תמיד.</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">ליד קודקוד שלך</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">רחוק יותר</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note"></p>
 
@@ -358,7 +381,13 @@
 
                         <h3>ערפל</h3>
                         <p>
-                            בערפל, כמו ב<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">שחמט אפל (dark chess)</a>, לא רואים הכול. תמיד רואים לאילו קודקודים יש תווית. את התווית עצמה רואים רק אם היא שלך, אם היא ליד אחת משלך, או אם היא על הגבול, שם הקודקוד הנגדי היה מסגיר אותה. תווית בערפל יכולה לגרום להפסד כמו כל תווית אחרת.
+                            בערפל, כמו ב<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">שחמט אפל (dark chess)</a>, לא רואים הכול. תמיד רואים לאילו קודקודים יש תווית, את התוויות שלך ואת התוויות שעל הגבול, שם הקודקוד הנגדי היה מסגיר אותן. כל תווית אחרת יכולה להיות מתחת לענן. תווית בערפל יכולה לגרום להפסד כמו כל תווית אחרת.
+                        </p>
+                        <p>
+                            המקרה קובע איפה יהיו העננים, והבחירה מה הסיכוי לענן היא שלך. המחוון הראשון מתייחס לקודקודים שליד אחד משלך, והשני לקודקודים רחוקים יותר. „קל” פירושו 0% ו־50%, „קלאסי” פירושו 0% ו־100%, כמו בשחמט אפל, ו„סמיך” פירושו 50% ו־100%. אפשר גם לכוון את המחוונים באופן חופשי, אבל הסיכוי לענן קרוב אף פעם אינו גדול מהסיכוי לענן רחוק. לכן, אחרי מהלך ליד ענן, הענן עשוי להיעלם, ומה שכבר נראה לא חוזר לערפל. הסיכויים שווים לשני השחקנים, אבל לכל אחד עננים אחרים, ובכל משחק יש עננים חדשים.
+                        </p>
+                        <p>
+                            ענן קטן ליד קודקוד שלך הוא סימן שרק לך רואים אותו: השחקן השני רואה שם ענן ואינו יודע מה מתחתיו. כך אפשר לראות אילו מהמהלכים שלך עדיין סודיים.
                         </p>
                         <p>
                             הלמה של טאקר אינה תלויה במה שהשחקנים רואים, ולכן גם כאן תמיד יש מי שמפסיד. וכל עוד המשחק נמשך, אין שני שכנים שסכומם אפס. לכן יודעים משהו גם על תווית מוסתרת: ליד ⁦+1⁩ היא אינה ⁦−1⁩.
@@ -413,15 +442,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=01a059ad7c"></script>
+    <script src="strings.js?v=d232d97ddb"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=c99a89bb86" defer></script>
-    <script src="fog.js?v=91cbb0390c" defer></script>
+    <script src="fog.js?v=05371f5311" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=9ea047f89b" defer></script>
-    <script src="ui.js?v=67e86a4ac3" defer></script>
+    <script src="ui.js?v=11e93f25e8" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=df8dff41a2">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -163,6 +163,7 @@
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> Randpunkt</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> Innerer Punkt</li>
                                 <li id="fog-legend" hidden><span data-fog></span> Gefärbt, aber im Nebel verborgen</li>
+                                <li id="secret-legend" hidden><span data-secret></span> Von Ihnen, für die andere Seite verborgen</li>
                             </ul>
                         </div>
 
@@ -216,10 +217,32 @@
                             <label class="control-field">
                                 <span>Nebel</span>
                                 <select id="fog-select">
-                                    <option value="off" selected>Keiner — alle Farben sind sichtbar</option>
-                                    <option value="on">Nebel — entfernte Farben sind verborgen</option>
+                                    <option value="off" selected>Kein Nebel</option>
+                                    <option value="light">Leicht — einige Wolken</option>
+                                    <option value="classic">Klassisch — Fernes verborgen</option>
+                                    <option value="dense">Dicht — auch in der Nähe</option>
+                                    <option value="own">Eigene Mischung</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">Wie wahrscheinlich ist eine Wolke? 0&nbsp;% heißt nie, 100&nbsp;% heißt immer.</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">Neben einem Ihrer Eckpunkte</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">Weiter entfernt</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note">
                                 Ein Moduswechsel startet ein neues Spiel; andere Einstellungen gelten für das nächste Spiel.
@@ -299,10 +322,16 @@
 
                         <h3>Nebel</h3>
                         <p>
-                            Mit Nebel sehen Sie nicht alles, wie beim <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">Schach im Nebel (dark chess)</a>. Sie sehen immer, welche Eckpunkte eine Farbe haben. Die Farbe selbst sehen Sie nur, wenn sie von Ihnen ist, wenn sie neben einer von Ihnen steht oder wenn sie in einer der drei Ecken liegt. Eine Farbe im Nebel kann ein Regenbogendreieck vervollständigen wie jede andere.
+                            Mit Nebel sehen Sie nicht alles, wie beim <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">Schach im Nebel (dark chess)</a>. Sie sehen immer, welche Eckpunkte eine Farbe haben, außerdem Ihre eigenen Farben und die in den drei Ecken. Jede andere Farbe kann unter einer Wolke liegen. Eine Farbe im Nebel kann ein Regenbogendreieck vervollständigen wie jede andere.
                         </p>
                         <p>
-                            Das Spernersche Lemma hängt nicht davon ab, was die Spielenden sehen. Also verliert weiterhin immer jemand. Wenn ein Eckpunkt eines Dreiecks von Ihnen ist, sehen Sie alle seine Farben. Gefährlich sind also die Dreiecke, in denen Sie noch keinen Eckpunkt haben. Und solange das Spiel weitergeht, gibt es kein Regenbogendreieck. Sie wissen also selbst über eine verborgene Farbe etwas: In einem Dreieck mit einem roten und einem grünen Eckpunkt ist sie nicht Blau.
+                            Der Zufall entscheidet, wo die Wolken sind, und Sie entscheiden, wie wahrscheinlich sie sind. Der erste Regler gilt für die Eckpunkte neben einem von Ihnen, der zweite für die weiter entfernten. „Leicht“ bedeutet 0&nbsp;% und 50&nbsp;%, „Klassisch“ 0&nbsp;% und 100&nbsp;%, wie beim Schach im Nebel, und „Dicht“ 50&nbsp;% und 100&nbsp;%. Sie können die Regler auch einstellen, wie Sie möchten, aber eine Wolke ist in der Nähe nie wahrscheinlicher als in der Ferne. Wenn Sie neben einer Wolke spielen, kann sie deshalb verschwinden, und was Sie einmal gesehen haben, verschwindet nie wieder im Nebel. Die Wahrscheinlichkeiten sind für beide Seiten gleich, aber jede Seite hat andere Wolken, und jedes Spiel hat neue.
+                        </p>
+                        <p>
+                            Eine kleine Wolke an einem Ihrer Eckpunkte ist ein Zeichen nur für Sie: Die andere Seite sieht dort eine Wolke und weiß nicht, was darunter ist. So sehen Sie, welche Ihrer Züge noch geheim sind.
+                        </p>
+                        <p>
+                            Das Spernersche Lemma hängt nicht davon ab, was die Spielenden sehen. Also verliert weiterhin immer jemand. Wenn der erste Regler auf 0&nbsp;% steht, sehen Sie alle Farben eines Dreiecks, sobald einer seiner Eckpunkte von Ihnen ist. Gefährlich sind dann also die anderen Dreiecke. Und solange das Spiel weitergeht, gibt es kein Regenbogendreieck. Sie wissen also selbst über eine verborgene Farbe etwas: In einem Dreieck mit einem roten und einem grünen Eckpunkt ist sie nicht Blau.
                         </p>
                         <p>
                             Der Computer bekommt nur, was jemand an seiner Stelle sehen würde. Im Nebel kann deshalb jeder Gegner Fehler machen. Wenn Sie die Hilfe einschalten, zeigt sie das Risiko jeder Farbe: den Anteil derjenigen Möglichkeiten, die verborgenen Farben passend zu dem zu ergänzen, was Sie sehen, bei denen diese Farbe sofort verlieren würde. Im Nebel kann kein Zug rückgängig gemacht werden. Zwei Personen geben das Gerät nach jedem Zug weiter. Die Musik verrät keine verborgene Farbe, und am Ende sehen Sie das ganze Spielfeld.
@@ -336,14 +365,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=826eb00aa1"></script>
+    <script src="strings.js?v=65b190fe80"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
     <script src="engine.js?v=e521e64535" defer></script>
-    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="fog.js?v=5c2db75c03" defer></script>
     <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=94572b6b6a" defer></script>
-    <script src="ui.js?v=b12c5a6717" defer></script>
+    <script src="ui.js?v=cfca4c47d5" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

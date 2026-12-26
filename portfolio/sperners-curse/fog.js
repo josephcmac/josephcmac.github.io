@@ -1,7 +1,7 @@
 // The fog of Sperner's Curse, after dark chess.
 //
-// Everybody sees which vertices have a colour. A player sees the colour itself only at the three corners, on the
-// player's own vertices, and beside them.
+// Everybody sees which vertices have a colour. A player always sees the colour itself at the three corners and on the
+// player's own vertices. Elsewhere, chance decides whether it is under a cloud.
 //
 // `view` makes a position out of what one player sees. The board, the help, the music and the computer get this view
 // and never the true position, so none of them can give a hidden colour away.
@@ -16,23 +16,48 @@
 
     const { HIDDEN } = Engine;
 
-    /** For each vertex, whether this player sees what is there. For `null`, it is what both players see. */
-    function sight({ board, moveHistory }, player) {
-        const seen = board.vertices.map(({ fixedColor }) => fixedColor !== null);
-        for (const move of moveHistory) {
-            if (move.player === player) {
-                // The triangles around a vertex contain the vertex itself and all its neighbours.
-                for (const triangle of board.vertexTriangles[move.vertex]) {
-                    board.triangles[triangle].vertices.forEach((id) => (seen[id] = true));
-                }
-            }
-        }
-        return seen;
+    /** Without other settings, the fog is that of dark chess: everything beside the own vertices is visible, and nothing else. */
+    const CLASSIC = Object.freeze({ near: 0, far: 1 });
+
+    /**
+     * The fog of one game, to be kept in `state.fog`. `near` and `far` are the chances of a cloud beside a vertex of the
+     * player and farther away. `draws` has a random number from 0 to 1 for each player and each vertex, and there is a
+     * cloud where it is below the chance. The numbers do not depend on the colour, so a cloud says nothing about it. They stay
+     * the same for the whole game, and `near` is never above `far`, so what a player has seen never goes back into the fog.
+     */
+    function createFog(board, { near, far }, rng = Math.random) {
+        return { near: Math.min(near, far), far, draws: [0, 1].map(() => board.vertices.map(() => rng())) };
     }
 
-    /** The position as this player sees it. The rules in engine.js work with it as with any other. */
-    function view(state, player) {
-        const seen = sight(state, player);
+    /** For each vertex, whether this player sees what is there. For `null`, it is only what the rules show to everybody. */
+    function sight({ board, moveHistory, fog }, player) {
+        const { near, far, draws } = fog ?? CLASSIC;
+        const own = new Set(moveHistory.filter((move) => move.player === player).map(({ vertex }) => vertex));
+        const isBesideOwn = (id) =>
+            board.vertexTriangles[id].some((triangle) => board.triangles[triangle].vertices.some((other) => own.has(other)));
+        return board.vertices.map(({ id, fixedColor }) => {
+            if (fixedColor !== null || own.has(id)) {
+                return true;
+            }
+            if (player === null) {
+                return false;
+            }
+            return (draws?.[player][id] ?? 0) >= (isBesideOwn(id) ? near : far);
+        });
+    }
+
+    /** The player's own vertices that the other player sees as clouds */
+    function secrets(state, player) {
+        const seen = sight(state, 1 - player);
+        return state.moveHistory.filter((move) => move.player === player && !seen[move.vertex]).map(({ vertex }) => vertex);
+    }
+
+    /**
+     * The position as this player sees it. The rules in engine.js work with it as with any other. It does not contain the
+     * fog, because that would tell what the other player sees.
+     */
+    function view({ fog, ...state }, player) {
+        const seen = sight({ ...state, fog }, player);
         return {
             ...state,
             vertexColors: state.vertexColors.map((colour, id) => (colour === null || seen[id] ? colour : HIDDEN)),
@@ -145,5 +170,5 @@
         });
     }
 
-    return { sight, view, count, risk, guesses };
+    return { CLASSIC, createFog, sight, secrets, view, count, risk, guesses };
 });

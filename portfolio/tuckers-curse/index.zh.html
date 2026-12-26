@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=41502f2209">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -166,6 +166,7 @@
                             <li><span data-edge="1"></span> <span>+1 与 −1 相邻就输</span></li>
                             <li><span data-edge="2"></span> <span>+2 与 −2 相邻就输</span></li>
                             <li id="fog-legend" hidden><span data-fog></span> <span>已占用，但标号被隐藏</span></li>
+                            <li id="secret-legend" hidden><span data-secret></span> <span>您的，对方看不到</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             先选择一个没有标号的顶点，再从它可以使用的标号中选择一个。在触屏上，可以点击顶点附近。使用键盘时，Tab 键会到达没有标号的顶点，方向键沿着边移动，Enter
@@ -217,9 +218,31 @@
                                 <span>迷雾</span>
                                 <select id="fog-select">
                                     <option value="off" selected>无 — 所有标号可见</option>
-                                    <option value="on">迷雾 — 远处的标号被隐藏</option>
+                                    <option value="light">薄雾 — 只有远处有一些云</option>
+                                    <option value="classic">经典 — 远处全部隐藏</option>
+                                    <option value="dense">浓雾 — 近处也有云</option>
+                                    <option value="own">自定义</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">出现云的概率有多大？0% 表示从不，100% 表示总是。</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">与您的顶点相邻</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">更远的地方</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note"></p>
 
@@ -330,7 +353,13 @@
 
                         <h3>迷雾</h3>
                         <p>
-                            有迷雾时，就像<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">暗棋（dark chess）</a>一样，您看不到全部。您始终能看到哪些顶点已有标号。但标号本身，只有在它是您自己的、与您的标号相邻，或位于边界上时才看得到，因为边界上的标号会被对面的顶点泄露。迷雾中的标号和其他标号一样，可以让您输掉。
+                            有迷雾时，就像<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">暗棋（dark chess）</a>一样，您看不到全部。您始终能看到哪些顶点已有标号，也能看到您自己的标号和边界上的标号，因为边界上的标号会被对面的顶点泄露。其他标号都可能在云的下面。迷雾中的标号和其他标号一样，可以让您输掉。
+                        </p>
+                        <p>
+                            云的位置由随机决定，而出现云的概率由您决定。第一个滑块用于与您的顶点相邻的顶点，第二个用于更远的顶点。“薄雾”是 0% 和 50%，“经典”是 0% 和 100%，与暗棋相同，“浓雾”是 50% 和 100%。您也可以随意调整滑块，但近处出现云的概率不会高于远处。因此，在云的旁边走棋，云可能会消失；您看到过的内容不会再回到迷雾中。双方的概率相同，但各自的云不同，而且每一局的云都是新的。
+                        </p>
+                        <p>
+                            您的顶点旁的小云是只给您看的标记：对方在那里看到的是一朵云，不知道下面是什么。这样您就能看出自己的哪些走法仍然是秘密。
                         </p>
                         <p>
                             塔克引理与玩家看到什么无关，所以仍然总会有人输。而且只要对局还在继续，就没有两个相邻标号之和为零。因此，即使是隐藏的标号，您也知道一些信息：在 +1 旁边，它不会是 −1。
@@ -374,15 +403,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=01a059ad7c"></script>
+    <script src="strings.js?v=d232d97ddb"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=c99a89bb86" defer></script>
-    <script src="fog.js?v=91cbb0390c" defer></script>
+    <script src="fog.js?v=05371f5311" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=9ea047f89b" defer></script>
-    <script src="ui.js?v=67e86a4ac3" defer></script>
+    <script src="ui.js?v=11e93f25e8" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

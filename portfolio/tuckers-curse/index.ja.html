@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=41502f2209">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -168,6 +168,7 @@
                             <li><span data-edge="1"></span> <span>+1 と −1 が隣り合うと負け</span></li>
                             <li><span data-edge="2"></span> <span>+2 と −2 が隣り合うと負け</span></li>
                             <li id="fog-legend" hidden><span data-fog></span> <span>使用済み、ただしラベルは隠れている</span></li>
+                            <li id="secret-legend" hidden><span data-secret></span> <span>自分のもので、相手には見えない</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             ラベルのない頂点を選び、続けてその頂点に付けられるラベルを一つ選んでください。タッチ画面では、頂点の近くをタップできます。キーボードでは、Tab
@@ -219,9 +220,31 @@
                                 <span>霧</span>
                                 <select id="fog-select">
                                     <option value="off" selected>なし — すべてのラベルが見える</option>
-                                    <option value="on">霧 — 離れたラベルは隠れる</option>
+                                    <option value="light">薄い霧 — 遠くにだけいくつかの雲</option>
+                                    <option value="classic">標準 — 遠くはすべて隠れる</option>
+                                    <option value="dense">濃い霧 — 近くにも雲</option>
+                                    <option value="own">カスタム</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">雲ができる確率は？ 0% は「まったくない」、100% は「いつも」です。</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">自分の頂点の隣</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">それより遠く</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note"></p>
 
@@ -332,7 +355,13 @@
 
                         <h3>霧</h3>
                         <p>
-                            霧があると、<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">ダークチェス（dark chess）</a>のように、すべては見えません。どの頂点にラベルがあるかは、いつも見えます。ラベルそのものが見えるのは、自分のラベル、その隣のラベル、そして外縁のラベルだけです。外縁のラベルは、向かい側の頂点から分かってしまうからです。霧の中のラベルも、ほかのラベルと同じように負けの原因になります。
+                            霧があると、<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">ダークチェス（dark chess）</a>のように、すべては見えません。どの頂点にラベルがあるか、自分のラベル、そして外縁のラベルは、いつも見えます。外縁のラベルは、向かい側の頂点から分かってしまうからです。ほかのラベルは、雲の下に隠れていることがあります。霧の中のラベルも、ほかのラベルと同じように負けの原因になります。
+                        </p>
+                        <p>
+                            雲の場所は偶然で決まり、雲ができる確率はあなたが決めます。一つ目のスライダーは自分の頂点の隣の頂点、二つ目はそれより遠い頂点についてのものです。「薄い霧」は 0% と 50%、「標準」はダークチェスと同じ 0% と 100%、「濃い霧」は 50% と 100% です。スライダーは自由に動かせますが、近くの確率が遠くの確率より高くなることはありません。ですから、雲の隣に打つと雲が消えることがあり、一度見えたものが霧の中に戻ることはありません。確率は二人とも同じですが、雲の場所はそれぞれ違い、ゲームごとに新しくなります。
+                        </p>
+                        <p>
+                            自分の頂点に付いた小さな雲は、自分だけに見える印です。相手にはそこに雲が見え、その下に何があるかは分かりません。自分のどの手がまだ秘密なのかが、これで分かります。
                         </p>
                         <p>
                             タッカーの補題は、プレイヤーに何が見えるかとは関係がないので、やはり必ずどちらかが負けます。そして、ゲームが続いているかぎり、和がゼロになる隣どうしはありません。ですから、隠れたラベルについても分かることがあります。+1 の隣なら、−1 ではありません。
@@ -379,15 +408,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=01a059ad7c"></script>
+    <script src="strings.js?v=d232d97ddb"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=c99a89bb86" defer></script>
-    <script src="fog.js?v=91cbb0390c" defer></script>
+    <script src="fog.js?v=05371f5311" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=9ea047f89b" defer></script>
-    <script src="ui.js?v=67e86a4ac3" defer></script>
+    <script src="ui.js?v=11e93f25e8" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

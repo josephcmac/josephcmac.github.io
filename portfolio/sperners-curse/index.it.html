@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=df8dff41a2">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -163,6 +163,7 @@
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> Vertice di bordo</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> Vertice interno</li>
                                 <li id="fog-legend" hidden><span data-fog></span> Colorato, ma nascosto nella nebbia</li>
+                                <li id="secret-legend" hidden><span data-secret></span> Suo, e nascosto all’altro giocatore</li>
                             </ul>
                         </div>
 
@@ -216,10 +217,32 @@
                             <label class="control-field">
                                 <span>Nebbia</span>
                                 <select id="fog-select">
-                                    <option value="off" selected>Nessuna — tutti i colori sono visibili</option>
-                                    <option value="on">Nebbia — colori lontani nascosti</option>
+                                    <option value="off" selected>Nessuna</option>
+                                    <option value="light">Leggera — alcune nuvole</option>
+                                    <option value="classic">Classica — lontano nascosto</option>
+                                    <option value="dense">Fitta — anche vicino</option>
+                                    <option value="own">Personalizzata — a scelta</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">Quanto è probabile una nuvola? 0% significa mai, 100% sempre.</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">Accanto a un Suo vertice</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">Più lontano</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note">
                                 Cambiare modalità avvia una nuova partita; le altre modifiche alla configurazione hanno effetto all'inizio di una nuova partita.
@@ -299,10 +322,16 @@
 
                         <h3>Nebbia</h3>
                         <p>
-                            Con la nebbia, come negli <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">scacchi al buio (dark chess)</a>, non si vede tutto. Si vede sempre quali vertici hanno un colore. Il colore stesso si vede solo se è Suo, se è accanto a uno dei Suoi o se è in uno dei tre angoli. Un colore nella nebbia può completare un arcobaleno come qualsiasi altro.
+                            Con la nebbia, come negli <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">scacchi al buio (dark chess)</a>, non si vede tutto. Si vedono sempre i vertici che hanno un colore, i Suoi colori e quelli dei tre angoli. Ogni altro colore può essere sotto una nuvola. Un colore nella nebbia può completare un arcobaleno come qualsiasi altro.
                         </p>
                         <p>
-                            Il lemma di Sperner non dipende da ciò che vedono i giocatori, quindi c'è sempre qualcuno che perde. Se un vertice di un triangolo è Suo, vede tutti i colori di quel triangolo; il pericolo sta quindi nei triangoli in cui non ha ancora nessun vertice. E finché la partita continua, non c'è nessun triangolo arcobaleno. Perciò si sa qualcosa anche di un colore nascosto: in un triangolo con un vertice rosso e uno verde, non è blu.
+                            Il caso decide dove sono le nuvole, e Lei decide quanto sono probabili. Il primo cursore vale per i vertici accanto a uno dei Suoi, il secondo per quelli più lontani. «Leggera» significa 0% e 50%, «Classica» 0% e 100%, come negli scacchi al buio, e «Fitta» 50% e 100%. Può anche regolare i cursori come vuole, ma una nuvola non è mai più probabile vicino che lontano. Perciò, se gioca accanto a una nuvola, questa può sparire, e ciò che ha già visto non torna mai nella nebbia. Le probabilità sono uguali per i due giocatori, ma ognuno ha altre nuvole, e ogni partita ne ha di nuove.
+                        </p>
+                        <p>
+                            Una piccola nuvola su uno dei Suoi vertici è un segno solo per Lei: l’altro giocatore vede lì una nuvola e non sa che cosa c’è sotto. Così può vedere quali delle Sue mosse sono ancora un segreto.
+                        </p>
+                        <p>
+                            Il lemma di Sperner non dipende da ciò che vedono i giocatori, quindi c'è sempre qualcuno che perde. Se il primo cursore è a 0%, vede tutti i colori di un triangolo appena uno dei suoi vertici è Suo; il pericolo sta quindi negli altri triangoli. E finché la partita continua, non c'è nessun triangolo arcobaleno. Perciò si sa qualcosa anche di un colore nascosto: in un triangolo con un vertice rosso e uno verde, non è blu.
                         </p>
                         <p>
                             Il computer riceve solo ciò che vedrebbe un giocatore al suo posto. Perciò nella nebbia ogni avversario può sbagliare. Se attiva l'aiuto, viene mostrato il rischio di ogni colore: fra tutti i modi di completare i colori nascosti che concordano con ciò che vede, la quota di quelli in cui quel colore farebbe perdere subito. Nella nebbia nessuna mossa può essere annullata. Due persone si passano il dispositivo dopo ogni mossa. La musica non tradisce nessun colore nascosto, e alla fine si vede tutto il tabellone.
@@ -336,14 +365,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=826eb00aa1"></script>
+    <script src="strings.js?v=65b190fe80"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
     <script src="engine.js?v=e521e64535" defer></script>
-    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="fog.js?v=5c2db75c03" defer></script>
     <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=94572b6b6a" defer></script>
-    <script src="ui.js?v=b12c5a6717" defer></script>
+    <script src="ui.js?v=cfca4c47d5" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

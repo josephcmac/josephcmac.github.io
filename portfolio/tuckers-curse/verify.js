@@ -498,12 +498,20 @@ function everyGuess(view) {
     return all.filter((labels) => view.board.edges.every(({ a, b }) => labels[a] === 0 || labels[a] + labels[b] !== 0));
 }
 
+/** Fogs of all kinds: the ready-made ones, the thickest one and one in between */
+const FOGS = [
+    { near: 0, far: 0.5 }, { near: 0, far: 1 }, { near: 0.5, far: 1 }, { near: 1, far: 1 }, { near: 0.2, far: 0.7 },
+];
+
 /** Positions in the middle of games, each with what both players see */
-function foggyPositions(count, seed) {
+function foggyPositions(count, seed, fogs = null) {
     const rng = mulberry32(seed);
     return Array.from({ length: count }, (_, index) => {
         const board = boards[index % boards.length];
         const state = playSafely(board, rng, Math.floor(rng() * board.vertices.length));
+        if (fogs) {
+            state.fog = Fog.createFog(board, fogs[index % fogs.length], rng);
+        }
         return { state, views: [0, 1].map((player) => Fog.view(state, player)), rng };
     });
 }
@@ -529,10 +537,82 @@ test('in the fog, a player sees the own labels, those beside them and those on t
     assert.ok(hidden > 500, hidden + ' hidden labels');
 });
 
+test('the fog of dark chess is the one without clouds beside the own vertices and with all clouds farther away', () => {
+    for (const { state, views, rng } of foggyPositions(100, 31)) {
+        const fog = Fog.createFog(state.board, Fog.CLASSIC, rng);
+        assert.deepEqual([0, 1].map((player) => Fog.view({ ...state, fog }, player)), views);
+    }
+});
+
+test('clouds are as likely as the two sliders say, for both players alike and whatever is under them', () => {
+    const rng = mulberry32(32);
+    for (const fog of FOGS) {
+        // [clouds, vertices] for each kind of place, player and hidden value
+        const found = new Map();
+        for (let game = 0; game < 900; game += 1) {
+            const board = boards[game % boards.length];
+            const state = { ...Engine.createGame(board, 0), fog: Fog.createFog(board, fog, rng) };
+            const moves = Math.floor(rng() * board.vertices.length);
+            for (let safe = Engine.getSafeMoves(state); safe.length && state.history.length < moves; safe = Engine.getSafeMoves(state)) {
+                const { vertex, label } = pick(safe, rng);
+                Engine.applyMove(state, vertex, label);
+            }
+            for (const player of [0, 1]) {
+                const own = new Set(state.history.filter((move) => move.player === player).map(({ vertex }) => vertex));
+                const seen = Fog.view(state, player).labels;
+                for (const { id, opposite } of board.vertices) {
+                    const value = state.labels[id];
+                    if (value === 0 || opposite !== null || own.has(id)) {
+                        assert.equal(seen[id], value);
+                        continue;
+                    }
+                    const isNear = state.board.edges.some(({ a, b }) => (a === id && own.has(b)) || (b === id && own.has(a)));
+                    for (const key of [[isNear], [isNear, 'player', player], [isNear, 'value', value]].map(String)) {
+                        const count = found.get(key) ?? [0, 0];
+                        found.set(key, [count[0] + (seen[id] === Engine.HIDDEN ? 1 : 0), count[1] + 1]);
+                    }
+                }
+            }
+        }
+        assert.equal(found.size, 14);
+        for (const [key, [clouds, all]] of found) {
+            const chance = key.startsWith('true') ? fog.near : fog.far;
+            assert.ok(all > 100, key + ': ' + all);
+            // Five standard deviations; without any chance, exactly none or all.
+            assert.ok(Math.abs(clouds / all - chance) <= 5 * Math.sqrt((chance * (1 - chance)) / all), [key, chance, clouds, all].join(' '));
+        }
+    }
+});
+
+test('a cloud is never likelier beside an own vertex than farther away', () => {
+    const { near, far, draws } = Fog.createFog(boards[0], { near: 0.9, far: 0.3 }, mulberry32(33));
+    assert.deepEqual([near, far], [0.3, 0.3]);
+    assert.deepEqual(draws.map((row) => row.length), [boards[0].vertices.length, boards[0].vertices.length]);
+});
+
+test('the marks are the own vertices that the other player sees as clouds, and nobody else learns of them', () => {
+    let marks = 0;
+    for (const { state, views, rng } of foggyPositions(200, 34, FOGS)) {
+        for (const player of [0, 1]) {
+            const own = state.history.filter((move) => move.player === player).map(({ vertex }) => vertex);
+            const secrets = Fog.secrets(state, player);
+            assert.deepEqual(secrets, own.filter((id) => views[1 - player].labels[id] === Engine.HIDDEN));
+            marks += secrets.length;
+            // With other clouds for the other player, the marks change, but not what this player gets as a view.
+            const draws = state.fog.draws.map((row, index) => (index === player ? row : row.map(() => rng())));
+            const view = Fog.view({ ...state, fog: { ...state.fog, draws } }, player);
+            assert.deepEqual(view, views[player]);
+            assert.ok(!('fog' in view));
+        }
+    }
+    assert.ok(marks > 300, marks + ' marks');
+});
+
 test('what a player has seen never goes back into the fog', () => {
     for (const [index, board] of boards.entries()) {
         const state = Engine.createGame(board, 0);
         const rng = mulberry32(index + 40);
+        state.fog = Fog.createFog(board, FOGS[index % FOGS.length], rng);
         let before = [0, 1].map((player) => Fog.sight(state, player));
         for (let safe = Engine.getSafeMoves(state); safe.length; safe = Engine.getSafeMoves(state)) {
             const { vertex, label } = pick(safe, rng);
@@ -547,7 +627,7 @@ test('what a player has seen never goes back into the fog', () => {
 test('the risk of a label is the share of all ways to fill in the hidden labels in which it loses', () => {
     let compared = 0;
     let between = 0;
-    for (const { state, views } of foggyPositions(300, 12)) {
+    for (const { state, views } of foggyPositions(300, 12, FOGS)) {
         for (const view of views) {
             if (view.labels.filter((label) => label === Engine.HIDDEN).length > 5) {
                 continue;
@@ -570,7 +650,7 @@ test('the risk of a label is the share of all ways to fill in the hidden labels 
 
 test('the boards that a player imagines agree with the view, are all different, and are drawn evenly', () => {
     const rng = mulberry32(5);
-    for (const { views } of foggyPositions(120, 13)) {
+    for (const { views } of foggyPositions(120, 13, FOGS)) {
         for (const view of views) {
             const guesses = Fog.guesses(view, 20, rng);
             const total = Fog.count(view.board, Fog.openQuestions(view));
@@ -598,7 +678,7 @@ test('the boards that a player imagines agree with the view, are all different, 
 
 test('in the fog, the computer decides the same whatever the hidden labels are', () => {
     let changed = 0;
-    for (const { state, views, rng } of foggyPositions(200, 15)) {
+    for (const { state, views, rng } of foggyPositions(200, 15, FOGS)) {
         const others = Fog.guesses(views[1], 3, rng);
         for (const { labels } of others) {
             const history = state.history.map((move) => ({ ...move, label: labels[move.vertex] }));
@@ -617,7 +697,7 @@ test('in the fog, the computer decides the same whatever the hidden labels are',
 });
 
 test('in the fog, the tactical opponent takes the least risk, and the strategic one never a sure loss if there is another move', () => {
-    for (const { views, rng } of foggyPositions(120, 16)) {
+    for (const { views, rng } of foggyPositions(120, 16, FOGS)) {
         for (const view of views) {
             const moves = Engine.getLegalMoves(view);
             if (!moves.length) {
@@ -681,6 +761,22 @@ test('every text of the program exists in every language, with the same places f
     assert.deepEqual([...asked].sort(), Object.keys(ROWS).sort());
     assert.equal(translate('fr-CA', 'said.taken', { n: 3 }), 'Le sommet 3 a déjà une étiquette.');
     assert.equal(translate('nl', 'said.taken', { n: 3 }), 'Vertex 3 already has a label.');
+});
+
+test('the ready-made fogs of the program are those that the pages explain, and the sliders can show them', () => {
+    const chances = [...read('ui.js').match(/const FOGS = \{(.+)\};/)[1].matchAll(/(\w+): \[(\d+), (\d+)\]/g)];
+    assert.deepEqual(chances.map(([, name]) => name), ['light', 'classic', 'dense']);
+    const said = chances.flatMap(([, , near, far]) => [near, far]);
+    for (const language of LANGUAGES) {
+        const file = language === 'en-GB' ? 'index.html' : 'index.' + language.slice(0, 2) + '.html';
+        const html = read(file);
+        const paragraphs = html.split('<p>').map((text) => [...text.split('</p>')[0].matchAll(/(\d+)(?:&nbsp;)?%/g)].map((match) => match[1]));
+        assert.equal(paragraphs.filter((percents) => percents.join() === said.join()).length, 1, file);
+        const options = [...html.match(/<select id="fog-select">([^]*?)<\/select>/)[1].matchAll(/value="(\w+)"/g)].map((match) => match[1]);
+        assert.deepEqual(options, ['off', 'light', 'classic', 'dense', 'own'], file);
+        assert.equal(html.split('min="0" max="100" step="5"').length - 1, 2, file);
+    }
+    assert.ok(said.every((percent) => percent % 5 === 0));
 });
 
 test('every page has all that the program looks for', () => {

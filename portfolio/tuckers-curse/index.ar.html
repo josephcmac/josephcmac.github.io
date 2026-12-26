@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=41502f2209">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -170,6 +170,7 @@
                             <li><span data-edge="1"></span> <span><bdi dir="ltr">+1</bdi> بجوار <bdi dir="ltr">−1</bdi> يعني الخسارة</span></li>
                             <li><span data-edge="2"></span> <span><bdi dir="ltr">+2</bdi> بجوار <bdi dir="ltr">−2</bdi> يعني الخسارة</span></li>
                             <li id="fog-legend" hidden><span data-fog></span> <span>مشغول، لكن الوسم مخفي</span></li>
+                            <li id="secret-legend" hidden><span data-secret></span> <span>لك، ومخفي عن اللاعب الآخر</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             اختر رأسًا بلا وسم، ثم أحد الوسوم المسموحة له. على الشاشات التي تعمل باللمس يمكنك النقر
@@ -223,9 +224,31 @@
                                 <span>الضباب</span>
                                 <select id="fog-select">
                                     <option value="off" selected>بلا ضباب — كل الوسوم ظاهرة</option>
-                                    <option value="on">ضباب — الوسوم البعيدة مخفية</option>
+                                    <option value="light">خفيف — بعض السحب</option>
+                                    <option value="classic">كلاسيكي — كل ما هو بعيد مخفي</option>
+                                    <option value="dense">كثيف — سحب في القريب أيضًا</option>
+                                    <option value="own">مخصص</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">ما احتمال وجود سحابة؟ 0% تعني أبدًا، و100% تعني دائمًا.</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">بجوار أحد رؤوسك</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">أبعد من ذلك</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note"></p>
 
@@ -360,7 +383,13 @@
 
                         <h3>الضباب</h3>
                         <p>
-                            في الضباب، كما في <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">الشطرنج المظلم (dark chess)</a>، لا ترى كل شيء. ترى دائمًا أي الرؤوس لها وسم. أما الوسم نفسه فلا تراه إلا إذا كان لك، أو كان بجوار أحد وسومك، أو كان على الحد، حيث يكشفه الرأس المقابل. ويمكن لوسم في الضباب أن يجعلك تخسر مثل أي وسم آخر.
+                            في الضباب، كما في <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">الشطرنج المظلم (dark chess)</a>، لا ترى كل شيء. ترى دائمًا أي الرؤوس لها وسم، وترى وسومك والوسوم التي على الحد، حيث يكشفها الرأس المقابل. وقد يكون أي وسم آخر تحت سحابة. ويمكن لوسم في الضباب أن يجعلك تخسر مثل أي وسم آخر.
+                        </p>
+                        <p>
+                            المصادفة هي التي تحدد أماكن السحب، وأنت تحدد مدى احتمالها. شريط التمرير الأول للرؤوس المجاورة لأحد رؤوسك، والثاني للرؤوس الأبعد. «خفيف» يعني 0% و50%، و«كلاسيكي» يعني 0% و100% كما في الشطرنج المظلم، و«كثيف» يعني 50% و100%. ويمكنك أيضًا ضبط الشريطين كما تشاء، لكن احتمال السحابة في القريب لا يزيد أبدًا على احتمالها في البعيد. لذلك إذا لعبت بجوار سحابة فقد تختفي، وما رأيته لا يعود إلى الضباب أبدًا. والاحتمالات واحدة للاعبين، لكن لكل منهما سحبًا أخرى، وفي كل لعبة سحب جديدة.
+                        </p>
+                        <p>
+                            السحابة الصغيرة عند أحد رؤوسك علامة لك وحدك: اللاعب الآخر يرى هناك سحابة ولا يعرف ما تحتها. وهكذا ترى أي حركاتك ما زالت سرًّا.
                         </p>
                         <p>
                             لا تعتمد مبرهنة تاكر على ما يراه اللاعبون، ولذلك يوجد دائمًا خاسر. وما دامت اللعبة مستمرة، فلا يوجد جاران مجموعهما صفر. لذلك تعرف شيئًا حتى عن وسم مخفي: بجوار ⁦+1⁩ لا يكون ⁦−1⁩.
@@ -416,15 +445,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=01a059ad7c"></script>
+    <script src="strings.js?v=d232d97ddb"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=c99a89bb86" defer></script>
-    <script src="fog.js?v=91cbb0390c" defer></script>
+    <script src="fog.js?v=05371f5311" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=9ea047f89b" defer></script>
-    <script src="ui.js?v=67e86a4ac3" defer></script>
+    <script src="ui.js?v=11e93f25e8" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

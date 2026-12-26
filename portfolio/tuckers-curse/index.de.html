@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=41502f2209">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -170,6 +170,7 @@
                             <li><span data-edge="1"></span> <span>+1 neben −1 verliert</span></li>
                             <li><span data-edge="2"></span> <span>+2 neben −2 verliert</span></li>
                             <li id="fog-legend" hidden><span data-fog></span> <span>Besetzt, aber die Zahl ist verborgen</span></li>
+                            <li id="secret-legend" hidden><span data-secret></span> <span>Von Ihnen, für die andere Seite verborgen</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             Wählen Sie einen Eckpunkt ohne Zahl und dann eine der Zahlen, die er haben darf. Auf einem
@@ -223,10 +224,32 @@
                             <label class="control-field">
                                 <span>Nebel</span>
                                 <select id="fog-select">
-                                    <option value="off" selected>Keiner — alle Zahlen sind sichtbar</option>
-                                    <option value="on">Nebel — entfernte Zahlen sind verborgen</option>
+                                    <option value="off" selected>Kein Nebel</option>
+                                    <option value="light">Leicht — einige Wolken</option>
+                                    <option value="classic">Klassisch — Fernes verborgen</option>
+                                    <option value="dense">Dicht — auch in der Nähe</option>
+                                    <option value="own">Eigene Mischung</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">Wie wahrscheinlich ist eine Wolke? 0&nbsp;% heißt nie, 100&nbsp;% heißt immer.</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">Neben einem Ihrer Eckpunkte</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">Weiter entfernt</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note"></p>
 
@@ -369,7 +392,13 @@
 
                         <h3>Nebel</h3>
                         <p>
-                            Mit Nebel sehen Sie nicht alles, wie beim <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">Schach im Nebel (dark chess)</a>. Sie sehen immer, welche Eckpunkte eine Zahl haben. Die Zahl selbst sehen Sie nur, wenn sie von Ihnen ist, wenn sie neben einer von Ihnen steht oder wenn sie am Rand liegt, wo der gegenüberliegende Randpunkt sie verraten würde. Eine Zahl im Nebel kann Sie verlieren lassen wie jede andere.
+                            Mit Nebel sehen Sie nicht alles, wie beim <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">Schach im Nebel (dark chess)</a>. Sie sehen immer, welche Eckpunkte eine Zahl haben, außerdem Ihre eigenen Zahlen und die am Rand, wo der gegenüberliegende Randpunkt sie verraten würde. Jede andere Zahl kann unter einer Wolke liegen. Eine Zahl im Nebel kann Sie verlieren lassen wie jede andere.
+                        </p>
+                        <p>
+                            Der Zufall entscheidet, wo die Wolken sind, und Sie entscheiden, wie wahrscheinlich sie sind. Der erste Regler gilt für die Eckpunkte neben einem von Ihnen, der zweite für die weiter entfernten. „Leicht“ bedeutet 0&nbsp;% und 50&nbsp;%, „Klassisch“ 0&nbsp;% und 100&nbsp;%, wie beim Schach im Nebel, und „Dicht“ 50&nbsp;% und 100&nbsp;%. Sie können die Regler auch einstellen, wie Sie möchten, aber eine Wolke ist in der Nähe nie wahrscheinlicher als in der Ferne. Wenn Sie neben einer Wolke spielen, kann sie deshalb verschwinden, und was Sie einmal gesehen haben, verschwindet nie wieder im Nebel. Die Wahrscheinlichkeiten sind für beide Seiten gleich, aber jede Seite hat andere Wolken, und jedes Spiel hat neue.
+                        </p>
+                        <p>
+                            Eine kleine Wolke an einem Ihrer Eckpunkte ist ein Zeichen nur für Sie: Die andere Seite sieht dort eine Wolke und weiß nicht, was darunter ist. So sehen Sie, welche Ihrer Züge noch geheim sind.
                         </p>
                         <p>
                             Das Lemma von Tucker hängt nicht davon ab, was die Spielenden sehen. Also verliert weiterhin immer jemand. Und solange das Spiel weitergeht, ergeben keine zwei Nachbarn zusammen null. Sie wissen also selbst über eine verborgene Zahl etwas: Neben einer +1 ist sie nicht −1.
@@ -427,15 +456,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=01a059ad7c"></script>
+    <script src="strings.js?v=d232d97ddb"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=c99a89bb86" defer></script>
-    <script src="fog.js?v=91cbb0390c" defer></script>
+    <script src="fog.js?v=05371f5311" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=9ea047f89b" defer></script>
-    <script src="ui.js?v=67e86a4ac3" defer></script>
+    <script src="ui.js?v=11e93f25e8" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

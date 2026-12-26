@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=41502f2209">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -169,6 +169,7 @@
                             <li><span data-edge="1"></span> <span>+1 next to −1 loses</span></li>
                             <li><span data-edge="2"></span> <span>+2 next to −2 loses</span></li>
                             <li id="fog-legend" hidden><span data-fog></span> <span>Taken, but the label is hidden</span></li>
+                            <li id="secret-legend" hidden><span data-secret></span> <span>Yours, and hidden from the other player</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             Choose a vertex without a label, then one of the labels that it may have. On a touch
@@ -222,9 +223,31 @@
                                 <span>Fog</span>
                                 <select id="fog-select">
                                     <option value="off" selected>None — you see every label</option>
-                                    <option value="on">Fog — distant labels are hidden</option>
+                                    <option value="light">Light — some clouds</option>
+                                    <option value="classic">Classic — distant ones hidden</option>
+                                    <option value="dense">Dense — clouds nearby too</option>
+                                    <option value="own">Custom — set the sliders</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">How likely is a cloud? 0% means never, 100% means always.</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">Next to one of your vertices</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">Farther away</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note"></p>
 
@@ -360,7 +383,13 @@
 
                         <h3>Fog</h3>
                         <p>
-                            With fog, as in <a href="https://en.wikipedia.org/wiki/Dark_chess" rel="noreferrer">dark chess</a>, you do not see everything. You always see which vertices have a label. You see the label itself only if it is your own, if it is next to one of yours, or if it is on the boundary, where the opposite vertex would give it away. A label in the fog can make you lose like any other.
+                            With fog, as in <a href="https://en.wikipedia.org/wiki/Dark_chess" rel="noreferrer">dark chess</a>, you do not see everything. You always see which vertices have a label, your own labels, and those on the boundary, where the opposite vertex would give them away. Any other label may be under a cloud. A label in the fog can make you lose like any other.
+                        </p>
+                        <p>
+                            Chance decides where the clouds are, and you decide how likely they are. The first slider is for the vertices next to one of yours, the second for those farther away. “Light” means 0% and 50%, “Classic” 0% and 100%, as in dark chess, and “Dense” 50% and 100%. You can also set the sliders as you like, but a cloud is never likelier nearby than far away. So if you play next to a cloud, it may disappear, and what you have seen never goes back into the fog. The chances are the same for both players, but each has other clouds, and every game has new ones.
+                        </p>
+                        <p>
+                            A small cloud at one of your vertices is a mark for you alone: the other player sees a cloud there and does not know what is under it. So you can see which of your moves are still a secret.
                         </p>
                         <p>
                             Tucker's Lemma does not depend on what the players see, so there is still always a loser. And as long as the game goes on, no two neighbours add up to zero. So you know something even about a hidden label: next to a +1, it is not −1.
@@ -415,15 +444,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=01a059ad7c"></script>
+    <script src="strings.js?v=d232d97ddb"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=c99a89bb86" defer></script>
-    <script src="fog.js?v=91cbb0390c" defer></script>
+    <script src="fog.js?v=05371f5311" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=9ea047f89b" defer></script>
-    <script src="ui.js?v=67e86a4ac3" defer></script>
+    <script src="ui.js?v=11e93f25e8" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

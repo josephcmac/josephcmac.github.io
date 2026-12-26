@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=41502f2209">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -169,6 +169,7 @@
                             <li><span data-edge="1"></span> <span>+1 accanto a −1 fa perdere</span></li>
                             <li><span data-edge="2"></span> <span>+2 accanto a −2 fa perdere</span></li>
                             <li id="fog-legend" hidden><span data-fog></span> <span>Occupato, ma l'etichetta è nascosta</span></li>
+                            <li id="secret-legend" hidden><span data-secret></span> <span>Suo, e nascosto all’altro giocatore</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             Scelga un vertice senza etichetta e poi una delle etichette che può avere. Su uno schermo
@@ -221,10 +222,32 @@
                             <label class="control-field">
                                 <span>Nebbia</span>
                                 <select id="fog-select">
-                                    <option value="off" selected>Nessuna — tutte le etichette sono visibili</option>
-                                    <option value="on">Nebbia — etichette lontane nascoste</option>
+                                    <option value="off" selected>Nessuna</option>
+                                    <option value="light">Leggera — alcune nuvole</option>
+                                    <option value="classic">Classica — lontano nascosto</option>
+                                    <option value="dense">Fitta — anche vicino</option>
+                                    <option value="own">Personalizzata — a scelta</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">Quanto è probabile una nuvola? 0% significa mai, 100% sempre.</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">Accanto a un Suo vertice</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">Più lontano</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note"></p>
 
@@ -364,7 +387,13 @@
 
                         <h3>Nebbia</h3>
                         <p>
-                            Con la nebbia, come negli <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">scacchi al buio (dark chess)</a>, non si vede tutto. Si vede sempre quali vertici hanno un'etichetta. L'etichetta stessa si vede solo se è Sua, se è accanto a una delle Sue o se è sul bordo, dove il vertice opposto la tradirebbe. Un'etichetta nella nebbia può far perdere come qualsiasi altra.
+                            Con la nebbia, come negli <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">scacchi al buio (dark chess)</a>, non si vede tutto. Si vedono sempre i vertici che hanno un'etichetta, le Sue etichette e quelle sul bordo, dove il vertice opposto le tradirebbe. Ogni altra etichetta può essere sotto una nuvola. Un'etichetta nella nebbia può far perdere come qualsiasi altra.
+                        </p>
+                        <p>
+                            Il caso decide dove sono le nuvole, e Lei decide quanto sono probabili. Il primo cursore vale per i vertici accanto a uno dei Suoi, il secondo per quelli più lontani. «Leggera» significa 0% e 50%, «Classica» 0% e 100%, come negli scacchi al buio, e «Fitta» 50% e 100%. Può anche regolare i cursori come vuole, ma una nuvola non è mai più probabile vicino che lontano. Perciò, se gioca accanto a una nuvola, questa può sparire, e ciò che ha già visto non torna mai nella nebbia. Le probabilità sono uguali per i due giocatori, ma ognuno ha altre nuvole, e ogni partita ne ha di nuove.
+                        </p>
+                        <p>
+                            Una piccola nuvola su uno dei Suoi vertici è un segno solo per Lei: l’altro giocatore vede lì una nuvola e non sa che cosa c’è sotto. Così può vedere quali delle Sue mosse sono ancora un segreto.
                         </p>
                         <p>
                             Il lemma di Tucker non dipende da ciò che vedono i giocatori, quindi c'è sempre qualcuno che perde. E finché la partita continua, non ci sono due vicini la cui somma sia zero. Perciò si sa qualcosa anche di un'etichetta nascosta: accanto a +1, non è −1.
@@ -421,15 +450,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=01a059ad7c"></script>
+    <script src="strings.js?v=d232d97ddb"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=c99a89bb86" defer></script>
-    <script src="fog.js?v=91cbb0390c" defer></script>
+    <script src="fog.js?v=05371f5311" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=9ea047f89b" defer></script>
-    <script src="ui.js?v=67e86a4ac3" defer></script>
+    <script src="ui.js?v=11e93f25e8" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

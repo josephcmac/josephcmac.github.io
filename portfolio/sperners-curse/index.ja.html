@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=df8dff41a2">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -163,6 +163,7 @@
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> 外縁の頂点</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> 内部の頂点</li>
                                 <li id="fog-legend" hidden><span data-fog></span> 着色済み、ただし霧の中</li>
+                                <li id="secret-legend" hidden><span data-secret></span> 自分のもので、相手には見えない</li>
                             </ul>
                         </div>
 
@@ -217,9 +218,31 @@
                                 <span>霧</span>
                                 <select id="fog-select">
                                     <option value="off" selected>なし — すべての色が見える</option>
-                                    <option value="on">霧 — 離れた色は隠れる</option>
+                                    <option value="light">薄い霧 — 遠くにだけいくつかの雲</option>
+                                    <option value="classic">標準 — 遠くはすべて隠れる</option>
+                                    <option value="dense">濃い霧 — 近くにも雲</option>
+                                    <option value="own">カスタム</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">雲ができる確率は？ 0% は「まったくない」、100% は「いつも」です。</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">自分の頂点の隣</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">それより遠く</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note">
                                 モードを変えると新しいゲームが始まります。その他の設定変更は、次に新しいゲームを始めたときに反映されます。
@@ -299,10 +322,16 @@
 
                         <h3>霧</h3>
                         <p>
-                            霧があると、<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">ダークチェス（dark chess）</a>のように、すべては見えません。どの頂点に色が付いているかは、いつも見えます。色そのものが見えるのは、自分の色、その隣の色、そして三つの角の色だけです。霧の中の色も、ほかの色と同じように虹色の三角形を完成させることがあります。
+                            霧があると、<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">ダークチェス（dark chess）</a>のように、すべては見えません。どの頂点に色が付いているか、自分の色、そして三つの角の色は、いつも見えます。ほかの色は、雲の下に隠れていることがあります。霧の中の色も、ほかの色と同じように虹色の三角形を完成させることがあります。
                         </p>
                         <p>
-                            スペルナーの補題は、プレイヤーに何が見えるかとは関係がないので、やはり必ずどちらかが負けます。三角形の頂点の一つが自分のものなら、その三角形の色はすべて見えます。ですから危険なのは、まだ自分の頂点がない三角形です。そして、ゲームが続いているかぎり、虹色の三角形はありません。ですから、隠れた色についても分かることがあります。赤と緑の頂点がある三角形なら、青ではありません。
+                            雲の場所は偶然で決まり、雲ができる確率はあなたが決めます。一つ目のスライダーは自分の頂点の隣の頂点、二つ目はそれより遠い頂点についてのものです。「薄い霧」は 0% と 50%、「標準」はダークチェスと同じ 0% と 100%、「濃い霧」は 50% と 100% です。スライダーは自由に動かせますが、近くの確率が遠くの確率より高くなることはありません。ですから、雲の隣に打つと雲が消えることがあり、一度見えたものが霧の中に戻ることはありません。確率は二人とも同じですが、雲の場所はそれぞれ違い、ゲームごとに新しくなります。
+                        </p>
+                        <p>
+                            自分の頂点に付いた小さな雲は、自分だけに見える印です。相手にはそこに雲が見え、その下に何があるかは分かりません。自分のどの手がまだ秘密なのかが、これで分かります。
+                        </p>
+                        <p>
+                            スペルナーの補題は、プレイヤーに何が見えるかとは関係がないので、やはり必ずどちらかが負けます。一つ目のスライダーが 0% なら、頂点の一つが自分のものになった三角形の色はすべて見えます。ですから危険なのは、ほかの三角形です。そして、ゲームが続いているかぎり、虹色の三角形はありません。ですから、隠れた色についても分かることがあります。赤と緑の頂点がある三角形なら、青ではありません。
                         </p>
                         <p>
                             コンピュータが受け取るのは、その立場のプレイヤーに見えるものだけです。ですから霧の中では、どの相手も間違えることがあります。ヘルプをオンにすると、各色の危険が表示されます。これは、見えているものと矛盾しないように隠れた色を埋めるすべての方法のうち、その色ですぐに負けになるものの割合です。霧の中では手を取り消せません。二人で遊ぶときは、一手ごとに端末を渡します。音楽が隠れた色を漏らすことはなく、最後には盤面全体が見えます。
@@ -336,14 +365,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=826eb00aa1"></script>
+    <script src="strings.js?v=65b190fe80"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
     <script src="engine.js?v=e521e64535" defer></script>
-    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="fog.js?v=5c2db75c03" defer></script>
     <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=94572b6b6a" defer></script>
-    <script src="ui.js?v=b12c5a6717" defer></script>
+    <script src="ui.js?v=cfca4c47d5" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

@@ -180,6 +180,13 @@
     fill: var(--ink-soft);
 }
 
+/* A small cloud at the corner of an own label: the other player does not see it. */
+.badge {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 9;
+}
+
 /* Around the last move, and in red around the ends of a complementary edge */
 .mark-outline {
     fill: none;

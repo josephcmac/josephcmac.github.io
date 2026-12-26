@@ -1,7 +1,7 @@
 // The fog of Tucker's Curse, after dark chess.
 //
-// Everybody sees which vertices have a label. A player sees the label itself only on the boundary, where the vertex
-// opposite would give it away, on the player's own vertices, and beside them.
+// Everybody sees which vertices have a label. A player always sees the label itself on the player's own vertices, and on
+// the boundary, where the vertex opposite would give it away. Elsewhere, chance decides whether it is under a cloud.
 //
 // `view` makes a position out of what one player sees. The board, the help, the music and the computer get this view
 // and never the true position, so none of them can give a hidden label away.
@@ -16,17 +16,47 @@
 
     const { LABELS, HIDDEN, areOpposite } = Engine;
 
-    /** For each vertex, whether this player sees what is there. For `null`, it is what both players see. */
-    function sight(state, player) {
-        const own = new Set(state.history.filter((move) => move.player === player).map(({ vertex }) => vertex));
-        return state.board.vertices.map(
-            ({ id, opposite, neighbours }) => opposite !== null || own.has(id) || neighbours.some((other) => own.has(other)),
-        );
+    /** Without other settings, the fog is that of dark chess: everything beside the own vertices is visible, and nothing else. */
+    const CLASSIC = Object.freeze({ near: 0, far: 1 });
+
+    /**
+     * The fog of one game, to be kept in `state.fog`. `near` and `far` are the chances of a cloud beside a vertex of the
+     * player and farther away. `draws` has a random number from 0 to 1 for each player and each vertex, and there is a
+     * cloud where it is below the chance. The numbers do not depend on the label, so a cloud says nothing about it. They stay
+     * the same for the whole game, and `near` is never above `far`, so what a player has seen never goes back into the fog.
+     */
+    function createFog(board, { near, far }, rng = Math.random) {
+        return { near: Math.min(near, far), far, draws: [0, 1].map(() => board.vertices.map(() => rng())) };
     }
 
-    /** The position as this player sees it. The rules in engine.js work with it as with any other. */
-    function view(state, player) {
-        const seen = sight(state, player);
+    /** For each vertex, whether this player sees what is there. For `null`, it is only what the rules show to everybody. */
+    function sight(state, player) {
+        const { near, far, draws } = state.fog ?? CLASSIC;
+        const own = new Set(state.history.filter((move) => move.player === player).map(({ vertex }) => vertex));
+        return state.board.vertices.map(({ id, opposite, neighbours }) => {
+            if (opposite !== null || own.has(id)) {
+                return true;
+            }
+            if (player === null) {
+                return false;
+            }
+            const chance = neighbours.some((other) => own.has(other)) ? near : far;
+            return (draws?.[player][id] ?? 0) >= chance;
+        });
+    }
+
+    /** The player's own vertices that the other player sees as clouds */
+    function secrets(state, player) {
+        const seen = sight(state, 1 - player);
+        return state.history.filter((move) => move.player === player && !seen[move.vertex]).map(({ vertex }) => vertex);
+    }
+
+    /**
+     * The position as this player sees it. The rules in engine.js work with it as with any other. It does not contain the
+     * fog, because that would tell what the other player sees.
+     */
+    function view({ fog, ...state }, player) {
+        const seen = sight({ ...state, fog }, player);
         const shown = (vertex, label) => (label === 0 || seen[vertex] ? label : HIDDEN);
         return {
             ...state,
@@ -137,5 +167,5 @@
         });
     }
 
-    return { sight, view, openQuestions, count, risk, guesses };
+    return { CLASSIC, createFog, sight, secrets, view, openQuestions, count, risk, guesses };
 });

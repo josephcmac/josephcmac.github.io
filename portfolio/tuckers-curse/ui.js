@@ -18,6 +18,8 @@
     const HALF_SIDE = 35.5;
     /** The cloud over a hidden label, about as large as the other shapes */
     const CLOUD = 'M-28 30A20 20 0 0 1-33-9A20 20 0 0 1-12-27A24 24 0 0 1 28-15A23 23 0 0 1 27 30Z';
+    /** The ready-made fogs: the chances of a cloud beside an own vertex and farther away, in percent */
+    const FOGS = { light: [0, 50], classic: [0, 100], dense: [50, 100] };
     const ARROWS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
 
     const page = {};
@@ -26,7 +28,8 @@
         'picker-options', 'picker-note', 'picker-cancel', 'result-banner', 'result-title', 'result-text',
         'result-again', 'game-announcer', 'mode-select', 'difficulty-select', 'size-select', 'order-select',
         'setup-note', 'new-game', 'same-board', 'undo-button', 'show-losing', 'board-info',
-        'sound-button', 'sound-state', 'fog-select', 'fog-legend', 'handover', 'handover-title', 'handover-button',
+        'sound-button', 'sound-state', 'fog-select', 'fog-legend', 'secret-legend', 'handover', 'handover-title', 'handover-button',
+        'fog-sliders', 'fog-note', 'fog-near', 'fog-far', 'fog-near-value', 'fog-far-value',
     ]) {
         page[id] = document.getElementById(id);
     }
@@ -100,11 +103,18 @@
         return { title: say(kind + '.title', values), text: say(kind + '.text', values) };
     }
 
+    /** The vertices of the one before the screen that the other player sees as clouds */
+    const secrets = new Set();
+
     /** Brings `view` up to date. It is needed after every change of the position, and when the device changes hands. */
     function look() {
         const viewer = match.mode !== 'two' ? VISITOR : isHandedOver ? null : state.currentPlayer;
         view = match.isFoggy && state.status === 'playing' ? Fog.view(state, viewer) : state;
         risks.clear();
+        secrets.clear();
+        if (match.isFoggy && state.status === 'playing' && viewer !== null) {
+            Fog.secrets(state, viewer).forEach((id) => secrets.add(id));
+        }
     }
 
     const risks = new Map();
@@ -130,7 +140,9 @@
                 label === Engine.HIDDEN
                     ? say('vertex.hidden')
                     : label
-                      ? written(label)
+                      ? secrets.has(id)
+                          ? say('vertex.secret', { label: written(label) })
+                          : written(label)
                       : reserved
                         ? say('vertex.reserved', { label: written(reserved) })
                         : say('vertex.free'),
@@ -196,6 +208,11 @@
         text.textContent = label === Engine.HIDDEN ? '?' : signed(label);
         const kind = label === Engine.HIDDEN ? 'is-hidden' : label > 0 ? 'is-plus' : 'is-minus';
         return draw('g', { class: 'mark ' + kind }, shapeOf(label, 'mark-shape'), text);
+    }
+
+    /** A small cloud at the corner of a label: the other player does not see it. */
+    function badge() {
+        return draw('path', { class: 'badge', d: CLOUD, transform: 'translate(38 -34) scale(0.5)' });
     }
 
     function iconOf(label) {
@@ -284,7 +301,8 @@
             legal.length > 0 &&
             legal.every((option) => riskOf(id, option) === 1);
 
-        const look = [label, reserved, isLast, isCursed, isDead].join();
+        const isSecret = secrets.has(id);
+        const look = [label, reserved, isLast, isCursed, isDead, isSecret].join();
         if (place.look !== look) {
             place.look = look;
             const mark = label || reserved ? markOf(label || reserved) : draw('circle', { class: 'point', r: 13 });
@@ -300,6 +318,9 @@
                 } else {
                     parts.push(cross);
                 }
+            }
+            if (isSecret) {
+                parts.push(badge());
             }
             place.group.lastElementChild.replaceChildren(...parts);
         }
@@ -354,6 +375,7 @@
         page['remaining-counter'].textContent = Engine.getUnlabelledCount(state);
         page['undo-button'].disabled = !canUndo();
         page['fog-legend'].hidden = !match.isFoggy;
+        page['secret-legend'].hidden = !match.isFoggy;
         page.handover.hidden = !isHandedOver;
 
         const isFinished = state.status === 'finished';
@@ -367,6 +389,37 @@
 
     // --- Settings ---
 
+    /** The settings of the fog: which one is chosen, and the two sliders if there is any fog */
+    function renderFog() {
+        const percent = new Intl.NumberFormat(document.documentElement.lang + '-u-nu-latn', { style: 'percent' });
+        page['fog-sliders'].hidden = page['fog-select'].value === 'off';
+        for (const id of ['fog-near', 'fog-far']) {
+            const text = percent.format(page[id].value / 100);
+            page[id + '-value'].textContent = text;
+            page[id].setAttribute('aria-valuetext', text);
+        }
+    }
+
+    function chooseFog() {
+        const chances = FOGS[page['fog-select'].value];
+        if (chances) {
+            [page['fog-near'].value, page['fog-far'].value] = chances;
+        }
+        renderFog();
+    }
+
+    /** Clouds beside the own vertices are never likelier than farther away, so one slider takes the other with it. */
+    function slideFog({ target }) {
+        const [near, far] = [page['fog-near'], page['fog-far']];
+        const other = target === near ? far : near;
+        if (Number(near.value) > Number(far.value)) {
+            other.value = target.value;
+        }
+        const known = Object.keys(FOGS).find((name) => FOGS[name].join() === [near.value, far.value].join());
+        page['fog-select'].value = known ?? 'own';
+        renderFog();
+    }
+
     function renderSettings() {
         const isForTwo = page['mode-select'].value === 'two';
         page['difficulty-select'].disabled = isForTwo;
@@ -375,14 +428,15 @@
         second.textContent = say(isForTwo ? 'order.player2' : 'order.computer');
         const level = page['difficulty-select'].value;
         const notes = isForTwo ? [say('hint.two')] : [say('hint.' + level)];
-        if (page['fog-select'].value === 'on') {
+        if (page['fog-select'].value !== 'off') {
             // Only the novice plays in the fog as without it.
             if (!isForTwo && level !== 'random') {
                 notes[0] = say('fog.' + level);
             }
-            notes.push(say(isForTwo ? 'fog.two' : 'fog.fair'), say('fog.rule'));
+            notes.push(say(isForTwo ? 'fog.two' : 'fog.fair'));
         }
         page['setup-note'].textContent = [...notes, say('hint.settings')].join(' ');
+        page['fog-note'].textContent = say('fog.rule');
     }
 
     /** Has the visitor begun this game, and is it still open? */
@@ -412,10 +466,13 @@
         match = {
             mode: page['mode-select'].value,
             level: page['difficulty-select'].value,
-            isFoggy: page['fog-select'].value === 'on',
+            isFoggy: page['fog-select'].value !== 'off',
         };
         board = nextBoard;
         state = Engine.createGame(board, starter);
+        if (match.isFoggy) {
+            state.fog = Fog.createFog(board, { near: page['fog-near'].value / 100, far: page['fog-far'].value / 100 });
+        }
         look();
         page['size-select'].value = board.size;
         drawBoard();
@@ -840,7 +897,12 @@
         page['undo-button'].addEventListener('click', undo);
         page['handover-button'].addEventListener('click', endHandover);
         page['show-losing'].addEventListener('change', render);
-        for (const id of ['mode-select', 'difficulty-select', 'size-select', 'order-select', 'fog-select']) {
+        page['fog-select'].addEventListener('change', chooseFog);
+        page['fog-near'].addEventListener('input', slideFog);
+        page['fog-far'].addEventListener('input', slideFog);
+        for (const id of [
+            'mode-select', 'difficulty-select', 'size-select', 'order-select', 'fog-select', 'fog-near', 'fog-far',
+        ]) {
             page[id].addEventListener('change', changeSettings);
         }
     }
@@ -849,6 +911,11 @@
         place.replaceChildren(edgeIconOf(Number(place.dataset.edge)));
     }
     document.querySelector('[data-fog]').replaceChildren(iconOf(Engine.HIDDEN));
+    const secretIcon = iconOf(1);
+    secretIcon.setAttribute('viewBox', '-46 -58 112 104');
+    secretIcon.append(badge());
+    document.querySelector('[data-secret]').replaceChildren(secretIcon);
+    chooseFog();
     listen();
     renderSettings();
     startGame(Triangulation.generateBoard(page['size-select'].value));

@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
-    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=77cb493dd6">
+    <link rel="stylesheet" href="game.css?v=41502f2209">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -169,6 +169,7 @@
                             <li><span data-edge="1"></span> <span>+1 ao lado de −1 perde</span></li>
                             <li><span data-edge="2"></span> <span>+2 ao lado de −2 perde</span></li>
                             <li id="fog-legend" hidden><span data-fog></span> <span>Ocupado, mas com a etiqueta escondida</span></li>
+                            <li id="secret-legend" hidden><span data-secret></span> <span>Seu, e escondido do outro jogador</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             Escolha um vértice sem etiqueta e, em seguida, uma das etiquetas que ele pode ter. Num
@@ -221,10 +222,32 @@
                             <label class="control-field">
                                 <span>Nevoeiro</span>
                                 <select id="fog-select">
-                                    <option value="off" selected>Sem nevoeiro — todas as etiquetas à vista</option>
-                                    <option value="on">Com nevoeiro — etiquetas distantes escondidas</option>
+                                    <option value="off" selected>Sem nevoeiro</option>
+                                    <option value="light">Leve — algumas nuvens</option>
+                                    <option value="classic">Clássico — longe escondido</option>
+                                    <option value="dense">Denso — também ao perto</option>
+                                    <option value="own">Personalizado — à sua escolha</option>
                                 </select>
                             </label>
+
+                            <div class="fog-sliders" id="fog-sliders" role="group" aria-labelledby="fog-question" hidden>
+                                <p class="control-note" id="fog-question">Qual é a probabilidade de uma nuvem? 0% é nunca, 100% é sempre.</p>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-near">Ao lado de um vértice seu</label>
+                                        <span class="slider-value" id="fog-near-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-near" min="0" max="100" step="5">
+                                </div>
+                                <div>
+                                    <div class="slider-head">
+                                        <label for="fog-far">Mais longe</label>
+                                        <span class="slider-value" id="fog-far-value"></span>
+                                    </div>
+                                    <input type="range" id="fog-far" min="0" max="100" step="5">
+                                </div>
+                                <p class="control-note" id="fog-note"></p>
+                            </div>
 
                             <p class="control-note" id="setup-note"></p>
 
@@ -362,7 +385,13 @@
 
                         <h3>Nevoeiro</h3>
                         <p>
-                            Com nevoeiro, como no <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">xadrez às escuras (dark chess)</a>, não se vê tudo. Vê-se sempre quais são os vértices que têm etiqueta. A própria etiqueta só se vê se for sua, se estiver ao lado de uma sua ou se estiver na fronteira, onde o vértice oposto a denunciaria. Uma etiqueta no nevoeiro pode fazer perder como qualquer outra.
+                            Com nevoeiro, como no <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">xadrez às escuras (dark chess)</a>, não se vê tudo. Veem-se sempre os vértices que têm etiqueta, as suas próprias etiquetas e as da fronteira, onde o vértice oposto as denunciaria. Qualquer outra etiqueta pode estar debaixo de uma nuvem. Uma etiqueta no nevoeiro pode fazer perder como qualquer outra.
+                        </p>
+                        <p>
+                            O acaso decide onde estão as nuvens, e a pessoa que joga decide qual é a probabilidade delas. O primeiro controlo vale para os vértices ao lado de um dos seus, o segundo para os que estão mais longe. «Leve» significa 0% e 50%, «Clássico» 0% e 100%, como no xadrez às escuras, e «Denso» 50% e 100%. Também pode ajustar os controlos como quiser, mas uma nuvem nunca é mais provável ao perto do que ao longe. Por isso, se jogar ao lado de uma nuvem, ela pode desaparecer, e o que já se viu nunca volta ao nevoeiro. As probabilidades são iguais para os dois jogadores, mas cada um tem outras nuvens, e em cada jogo há nuvens novas.
+                        </p>
+                        <p>
+                            Uma nuvem pequena num dos seus vértices é um sinal só para si: o outro jogador vê ali uma nuvem e não sabe o que está debaixo dela. Assim, pode ver quais das suas jogadas ainda são segredo.
                         </p>
                         <p>
                             O lema de Tucker não depende do que os jogadores veem, por isso continua a haver sempre quem perca. E, enquanto o jogo continua, não há dois vizinhos cuja soma seja zero. Por isso, sabe-se alguma coisa até sobre uma etiqueta escondida: ao lado de +1, não é −1.
@@ -419,15 +448,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=01a059ad7c"></script>
+    <script src="strings.js?v=d232d97ddb"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=c99a89bb86" defer></script>
-    <script src="fog.js?v=91cbb0390c" defer></script>
+    <script src="fog.js?v=05371f5311" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
     <script src="sound.js?v=9ea047f89b" defer></script>
-    <script src="ui.js?v=67e86a4ac3" defer></script>
+    <script src="ui.js?v=11e93f25e8" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
