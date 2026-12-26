@@ -1,5 +1,6 @@
 /**
- * The figure "Detection": at the top of the homepage, and on the page that explains it to visitors (detection/).
+ * The figure "Detection", on the page that explains it to visitors (detection/). Until December 2026 it was also at the
+ * top of the homepage.
  *
  * One clock t drives two squares.
  *  - The first, the quantum system. A particle is prepared at the centre of the unit disc Ω as a wave packet that is very

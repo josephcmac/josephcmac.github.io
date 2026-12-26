@@ -6,7 +6,7 @@
 // The wave is compared with a solution of the Schrödinger equation that does not use its series, and with a model
 // that has a symmetric Hamiltonian, unitary evolution and repeated measurements. The sample is compared with the law
 // that it should follow. The numbers that the explanation (detection/) takes from the model are calculated again, and
-// its ten languages are compared with each other and with the homepage.
+// its ten languages are compared with each other.
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -626,7 +626,7 @@ test('At t = 4, the band holds the truth at about 95% of the times', () => {
         + `${percent(first)} at the times until 0.2, and ${percent(later)} after them`;
 });
 
-// --- The pages: the explanation in ten languages, and the homepage ---
+// --- The pages: the explanation in ten languages ---
 
 const LANGUAGES = ['en-GB', 'pt-PT', 'fr-FR', 'es-ES', 'it-IT', 'de-DE', 'he-IL', 'ar', 'zh-CN', 'ja-JP'];
 const read = (...names) => fs.readFileSync(path.join(__dirname, '..', '..', ...names), 'utf8');
@@ -785,13 +785,13 @@ test('The pages of all languages have the same parts, formulas, links and number
             assert.ok(words.includes(clockIn(language)(time)), `${file}: ${clockIn(language)(time)}`);
         }
     }
-    // The first link leads back to the figure of the homepage, in the language of the page.
-    assert.equal(linksOf(english.html)[0], '../#detection');
+    // The first link leads back to the homepage, in the language of the page.
+    assert.equal(linksOf(english.html)[0], '../');
     for (const { language, file, html } of others) {
         assert.deepEqual(formulasOf(html).slice().sort(), formulasOf(english.html).slice().sort(), file);
         assert.deepEqual(formulasIn(html), formulasIn(english.html), file);
         assert.equal(partsOf(html), partsOf(english.html), file);
-        assert.equal(linksOf(html)[0], `../?lang=${language.slice(0, 2)}#detection`, file);
+        assert.equal(linksOf(html)[0], `../?lang=${language.slice(0, 2)}`, file);
         // A language may put two links of a sentence in another order.
         assert.deepEqual(linksOf(html).slice(1).sort(), linksOf(english.html).slice(1).sort(), file);
         assert.deepEqual(numbersOf(html), numbersOf(english.html), file);
@@ -820,35 +820,16 @@ test('Every page names its language and all the others, and is in the sitemap', 
     return `${all.length} pages`;
 });
 
-test('The homepage shows the same figure, with the same words, in every language', () => {
-    const home = read('index.html');
-    const keys = ['caption', 'aria', 'pause', 'play', 'repeat', 'explain'];
-    const window = {};
-    new Function('window', read('assets', 'js', 'messages.js'))(window);
-    const messages = window.homepageMessages;
+test('The figure of every page has its texts, and its buttons wait for the script', () => {
     const block = (html) => html.match(/<figure class="detection"[\s\S]*?<\/figure>/)[0];
-    /** The words of the figure of a page, in the order of the keys. The page of the explanation has no link to itself. */
-    const wordsIn = (html) => [...block(html).matchAll(/<(figcaption|p|span|button|a)\b[^>]*>([^<]*)<\/\1>/g)].map(([, , words]) => wordsOf(words));
-    const shown = [...block(home).matchAll(/data-i18n="detection\.(\w+)"/g)].map((match) => match[1]);
-    assert.deepEqual(shown, keys);
-    assert.ok(block(home).includes('<a class="button-plain" href="detection/" data-i18n="detection.explain">'));
-    // The script shows the two buttons: without it they would do nothing. The link works without it.
-    const waits = (html) => [...block(html).matchAll(/<button\b[^>]*>/g)].map(([tag]) => / hidden>$/.test(tag));
-    assert.deepEqual(waits(home), [true, true]);
-    assert.match(home, /<script src="assets\/js\/detection\.js\?v=\w+" defer onerror="document\.documentElement\.dataset\.noFigure = ''"><\/script>/);
     assert.ok(/\[data-no-figure\] \.detection,\s*\.detection\[hidden\] \{\s*display: none;/.test(read('assets', 'css', 'style.css')));
-    for (const { language, file, html, isRightToLeft } of pages()) {
-        const here = language === 'en-GB' ? wordsIn(home) : keys.map((key) => messages[language][`detection.${key}`]);
-        assert.ok(here.every((words) => typeof words === 'string' && words.length > 0), file);
-        // The link to the explanation ends with an arrow in the direction of reading.
-        assert.ok(here[here.length - 1].endsWith(isRightToLeft ? ' ←' : ' →'), file);
-        assert.deepEqual(wordsIn(html), here.slice(0, -1).map(wordsOf), file);
-        assert.deepEqual(waits(html), [true, true], file);
-        if (language !== 'en-GB') {
-            assert.equal(Object.keys(messages[language]).filter((key) => key.startsWith('detection.')).length, keys.length, file);
-        }
+    for (const { file, html } of pages()) {
+        const words = [...block(html).matchAll(/<(figcaption|p|span|button)\b[^>]*>([^<]*)<\/\1>/g)].map(([, , text]) => wordsOf(text));
+        assert.ok(words.length === 5 && words.every((text) => text.length > 0), file);
+        const tags = [...block(html).matchAll(/<button\b[^>]*>/g)].map(([tag]) => / hidden>$/.test(tag));
+        assert.deepEqual(tags, [true, true], file);
     }
-    return `${keys.length} texts in ${LANGUAGES.length} languages`;
+    return `5 texts in ${LANGUAGES.length} languages`;
 });
 
 for (const { name, ok, numbers, error } of results) {

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>スタジアムの中の量子カオス | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="ホームページの図が示すもの：古典的な運動がカオス的になるスタジアム型ビリヤードの中の量子粒子と、粒子が出発した方向についてのベイズ推論。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/quantum-chaos/index.ja.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="スタジアムの中の量子カオス | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="ホームページの図が示すもの：古典的な運動がカオス的になるスタジアム型ビリヤードの中の量子粒子と、粒子が出発した方向についてのベイズ推論。">
+    <meta property="og:url" content="https://josephcmac.github.io/quantum-chaos/index.ja.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="スタジアムの中の量子カオス | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="ホームページの図が示すもの：古典的な運動がカオス的になるスタジアム型ビリヤードの中の量子粒子と、粒子が出発した方向についてのベイズ推論。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. フリーランスの統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="theme-color" content="#ffffff">
+    <script src="../assets/js/theme.js?v=f52265a2c4"></script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=fc352260cb">
+    <noscript><style>.quantum-chaos { display: none; }</style></noscript>
+    <script src="../assets/js/quantum-chaos.states.js?v=0b5483baaf" defer></script>
+    <script src="../assets/js/quantum-chaos.js?v=6fcb5c0084" defer onerror="document.documentElement.dataset.noFigure = ''"></script>
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/quantum-chaos/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/quantum-chaos/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/quantum-chaos/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/quantum-chaos/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/quantum-chaos/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/quantum-chaos/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/quantum-chaos/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/quantum-chaos/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/quantum-chaos/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/quantum-chaos/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/quantum-chaos/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=ja" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="メインナビゲーション">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=ja#services">サービス</a></li>
+                        <li><a href="../?lang=ja#experience">経歴</a></li>
+                        <li><a href="../?lang=ja#portfolio">ソフトウェア</a></li>
+                        <li><a href="../?lang=ja#blog">ブログ</a></li>
+                        <li><a href="../?lang=ja#publications">論文</a></li>
+                        <li><a href="../?lang=ja#contact">連絡先</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="サイトの設定">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">テーマ</label>
+                        <select id="theme-select">
+                            <option value="light">ライト</option>
+                            <option value="dark">ダーク</option>
+                            <option value="system" selected>システム</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">言語</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="パンくずリスト">
+                    <a href="../?lang=ja#quantum-chaos">&larr; ホームページに戻る</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>スタジアムの中の量子カオス</h1>
+                    <p class="lead">硬い壁をもつスタジアムの中心から、量子粒子が出発します。このスタジアムでは、古典的な粒子ならカオス的に運動します。図は、量子粒子がどこで見つかりやすいか、40 回の検出、そしてその検出が出発の方向について何を語るかを示します。</p>
+                    <noscript><p class="text">図には JavaScript が必要です。JavaScript がなければ、このページは文章だけを表示します。</p></noscript>
+                </header>
+
+                <!-- Drawn by ../assets/js/quantum-chaos.js. Screen readers get its description, not the canvas. -->
+                <figure class="quantum-chaos" id="quantum-chaos">
+                    <figcaption class="quantum-chaos-caption">
+                        スタジアム型ビリヤードの量子カオス。赤：試行ごとに一回ずつ、40 回の検出と、粒子が出発した方向の事後分布。
+                    </figcaption>
+                    <p class="visually-hidden">
+                        スタジアム：二つの半円板にはさまれた正方形。灰色は、量子粒子がどこで見つかりやすいかを示します。中心の丸い斑点として始まり、壁に当たって、不規則な粒状の模様に砕けます。実験はコンピュータ上で 40 回行われ、各試行は粒子が検出された場所に赤い点を残します。壁の外側の赤い輪は、粒子が出発した方向の事後分布を示します。点が増えるにつれて、輪は真の方向の近くの小さな山へと縮みます。
+                    </p>
+                    <div class="quantum-chaos-controls">
+                        <button type="button" class="button-plain quantum-chaos-pause" id="quantum-chaos-pause" hidden>
+                            <span>一時停止</span>
+                            <span>再開</span>
+                        </button>
+                        <button type="button" class="button-plain" id="quantum-chaos-repeat" hidden>繰り返す</button>
+                    </div>
+                    <canvas class="quantum-chaos-canvas" id="quantum-chaos-canvas" aria-hidden="true"></canvas>
+                </figure>
+
+                <section class="section" id="idea" aria-labelledby="idea-heading">
+                    <h2 id="idea-heading" class="section-title">考え方</h2>
+                    <div class="section-body prose">
+                        <p><a href="https://ncatlab.org/nlab/show/chaos" rel="noreferrer">カオス</a>は、<a href="https://ncatlab.org/nlab/show/classical+mechanics" rel="noreferrer">古典力学</a>のある種の<a href="https://ncatlab.org/nlab/show/dynamical+system" rel="noreferrer">力学系</a>がもつ性質です。量子カオスとは、<a href="https://ncatlab.org/nlab/show/classical+limit" rel="noreferrer">古典極限</a>がそのような系になる<a href="https://ncatlab.org/nlab/show/quantum+mechanics" rel="noreferrer">量子力学</a>の系の研究です。よく使われる例は、スタジアムの中の粒子です。スタジアムは、半径 1 の二つの半円板にはさまれた、一辺 2 の正方形です。図は、これを使った実験を示します。40 回の試行のそれぞれで、粒子は同じ状態に準備され、その位置が一度だけ測定されます。未知なのは粒子が出発した方向 <math><mi>θ</mi></math> であり、<a href="https://ncatlab.org/nlab/show/Bayesian+reasoning" rel="noreferrer">ベイズ推論</a>は検出された位置からそれを見つけます。</p>
+                        <p>灰色は、位置の<a href="https://ncatlab.org/nlab/show/probability+density" rel="noreferrer">確率密度</a>です。密度が小さいところでは密度に比例し、密度が大きいところではインクの色に近づいて頭打ちになります。赤い点は一回の試行の検出であり、その測定の時刻に現れます。測定によって試行は終わるので、灰色は、まだ測定されていない試行のものです。壁の外側の赤い輪は、<math><mi>θ</mi></math> の事後分布です。その厚さは、中心から見た方向の事後密度に比例し、最も厚いところの厚さはいつも同じです。細い線は真の方向を示します。</p>
+                        <p>動きを減らす設定にした端末では、図は静止しています。そのとき図は、22 回の検出の後の時点を示します。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="billiard" aria-labelledby="billiard-heading">
+                    <h2 id="billiard-heading" class="section-title">古典的なビリヤード</h2>
+                    <div class="section-body prose">
+                        <p><math><mi mathvariant="normal">Ω</mi></math> を開いたスタジアムとします。その中の質量 <math><mi>m</mi></math> の粒子の<a href="https://ncatlab.org/nlab/show/phase+space" rel="noreferrer">相空間</a>は<a href="https://ncatlab.org/nlab/show/cotangent+bundle" rel="noreferrer">余接束</a> <math><mrow><msup><mi>T</mi><mo lspace="0" rspace="0">*</mo></msup><mi mathvariant="normal">Ω</mi></mrow></math> であり、エネルギーは <math><mrow><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>p</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mo lspace="0" rspace="0">/</mo><mn>2</mn><mi>m</mi></mrow></math> です。粒子は直線上を動き、壁 <math><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow></math> は、鏡が光を反射するように粒子を反射します。エネルギーは保存されます。エネルギーが一定の各面の上で、運動は、体積を保つ群 <math><mi>ℝ</mi></math> の作用です。ブニモヴィッチは、この作用が<a href="https://ncatlab.org/nlab/show/ergodic+theory" rel="noreferrer">エルゴード的</a>であり、ほとんどすべての軌道について、隣り合う軌道が指数関数的に離れていくことを証明しました（1979）。円板や長方形には第二の保存量があります。これらのビリヤードは<a href="https://ncatlab.org/nlab/show/integrable+system" rel="noreferrer">可積分系</a>です。</p>
+                        <p>nLab は、この言葉を別の意味でも使います。ローヴェア（1984）にならって、<a href="https://ncatlab.org/nlab/show/forgetful+functor" rel="noreferrer">忘却関手</a>の<a href="https://ncatlab.org/nlab/show/right+adjoint" rel="noreferrer">右随伴</a>の像にある<a href="https://ncatlab.org/nlab/show/codiscrete+object" rel="noreferrer">余離散対象</a>は、カオス的と呼ばれます。このページでは、この言葉を力学系についてだけ使います。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="system" aria-labelledby="system-heading">
+                    <h2 id="system-heading" class="section-title">量子力学の系</h2>
+                    <div class="section-body prose">
+                        <p>量子力学の系とは、複素数体上の<a href="https://ncatlab.org/nlab/show/star-algebra" rel="noreferrer">スター代数</a> <math><mi>𝒜</mi></math> です。<a href="https://ncatlab.org/nlab/show/state" rel="noreferrer">状態</a>とは、正であり <math><mrow><mi>ρ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow></math> を満たす線形関数 <math><mrow><mi>ρ</mi><mo lspace="0.1em" rspace="0.28em">:</mo><mi>𝒜</mi><mo>→</mo><mi>ℂ</mi></mrow></math> です。ここで <math><mrow><mi>𝒜</mi><mo>≔</mo><mi>B</mi><mo stretchy="false">(</mo><mi>ℋ</mi><mo stretchy="false">)</mo></mrow></math> は、<a href="https://ncatlab.org/nlab/show/Hilbert+space" rel="noreferrer">ヒルベルト空間</a> <math><mrow><mi>ℋ</mi><mo>≔</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mrow></math> 上の有界作用素の代数です。ノルム 1 の波動関数 <math><mi>ψ</mi></math> は、<a href="https://ncatlab.org/nlab/show/pure+state" rel="noreferrer">純粋状態</a> <span dir="ltr"><math><mrow><mi>ρ</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo form="infix" rspace="0">=</mo></mrow></math> <math><mrow><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>a</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo></mrow></math></span> を与えます。<a href="https://ncatlab.org/nlab/show/Hamiltonian" rel="noreferrer">ハミルトニアン</a>は次のとおりです：</p>
+                        <p class="formula"><math display="block"><mrow><mi>H</mi><mo>≔</mo><mo form="prefix">−</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup><mo>,</mo><mspace width="1.2em"></mspace><msub><mrow><mi>ψ</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow></msub><mo>=</mo><mn>0</mn><mtext>.</mtext></mrow></math></p>
+                        <p>ここで <math><mi>ℏ</mi></math> は換算<a href="https://ncatlab.org/nlab/show/Planck's+constant" rel="noreferrer">プランク定数</a>です。波動関数は壁の上でゼロです。この<a href="https://ncatlab.org/nlab/show/boundary+condition" rel="noreferrer">境界条件</a>のもとで、<math><mi>H</mi></math> は<a href="https://ncatlab.org/nlab/show/self-adjoint+operator" rel="noreferrer">自己共役作用素</a>であり、その<a href="https://ncatlab.org/nlab/show/spectrum+of+an+operator" rel="noreferrer">スペクトル</a>は、限りなく増大する固有値の列 <math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>E</mi><mn>2</mn></msub><mo>≤</mo><mo>…</mo></mrow></math> です。<a href="https://ncatlab.org/nlab/show/Schrödinger+equation" rel="noreferrer">シュレーディンガー方程式</a>の解は次のとおりです：</p>
+                        <p class="formula"><math display="block"><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>U</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>U</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>≔</mo><mi>exp</mi><mrow><mo>(</mo><mfrac><mi>t</mi><mrow><mi>i</mi><mi>ℏ</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>H</mi><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>これらの作用素は<a href="https://ncatlab.org/nlab/show/unitary+operator" rel="noreferrer">ユニタリ</a>であり、<span dir="ltr"><math><mrow><mi>U</mi><mo stretchy="false">(</mo><mrow><mi>s</mi><mo>+</mo><mi>t</mi></mrow><mo stretchy="false">)</mo><mo form="infix" rspace="0">=</mo></mrow></math> <math><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>U</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math></span> が成り立ちます。言いかえると、時間発展は、実数の群の<a href="https://ncatlab.org/nlab/show/delooping" rel="noreferrer">デルーピング</a> <math><mrow><mi>𝐁</mi><mi>ℝ</mi></mrow></math> から、ヒルベルト空間の圏 <a href="https://ncatlab.org/nlab/show/Hilb" rel="noreferrer">Hilb</a> への<a href="https://ncatlab.org/nlab/show/functor" rel="noreferrer">関手</a>です。これが、1 次元の<a href="https://ncatlab.org/nlab/show/functorial+field+theory" rel="noreferrer">関手的場の理論</a>としての量子力学です。時刻 0 での状態は、平面の単位ベクトルである方向 <math><mrow><mi>θ</mi><mo>∈</mo><msup><mi>S</mi><mn>1</mn></msup></mrow></math> に動く、中心の<a href="https://ncatlab.org/nlab/show/wave+packet" rel="noreferrer">波束</a>です：</p>
+                        <p class="formula"><math display="block"><mrow><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mrow><mn>4</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>i</mi><msub><mi>k</mi><mn>0</mn></msub><mspace width="0.17em"></mspace><mi>θ</mi><mo>⋅</mo><mi>x</mi><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>図では、半径を 1 とする長さの単位で、<span class="keep"><math><mrow><mi>σ</mi><mo>=</mo><mn>3</mn><mo lspace="0" rspace="0">/</mo><mn>20</mn></mrow></math>、</span><math><mrow><msub><mi>k</mi><mn>0</mn></msub><mo>=</mo><mn>20</mn></mrow></math> です。<a href="https://ncatlab.org/nlab/show/Born+rule" rel="noreferrer">ボルンの規則</a>により、時刻 <math><mi>t</mi></math> での位置の<a href="https://ncatlab.org/nlab/show/quantum+measurement" rel="noreferrer">測定</a>が領域 <math><mi>B</mi></math> の中に粒子を見つける確率は、次のとおりです：</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∈</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">⟨</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo>=</mo><msub><mo>∫</mo><mi>B</mi></msub><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mtext>.</mtext></mrow></math></p>
+                        <p>ここで <math><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></math> は、<math><mi>B</mi></math> の上で 1、それ以外で 0 である関数を掛ける作用素であり、<math><mi>P</mi></math> は位置の<a href="https://ncatlab.org/nlab/show/projection+measure" rel="noreferrer">射影値測度</a>です。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="chaos" aria-labelledby="chaos-heading">
+                    <h2 id="chaos-heading" class="section-title">どこがカオス的なのか</h2>
+                    <div class="section-body prose">
+                        <p>時間発展は線形でユニタリなので、<span dir="ltr"><math><mrow><mo stretchy="false">⟨</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo form="infix" rspace="0">=</mo></mrow></math> <math><mrow><mo stretchy="false">⟨</mo><mi>φ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math></span> です。二つの状態は決して離れていきません。この意味で量子系はカオス的ではなく、ベリーは代わりに「quantum chaology」と呼ぶことを提案しました（1989）。しかし、古典的なビリヤードのカオスは、固有値と波動関数に痕跡を残します。</p>
+                        <p>痕跡の一つは、隣り合う固有値が互いに距離を保つことです。独立な準位の間隔なら、22% が平均間隔の四分の一より小さくなり、大きなランダム対称行列では約 5% です。ボヒガス、ジャンノーニ、シュミットは、カオス的な系がランダム行列に従うと予想しました（1984）。この図の状態では、四つの対称性の類のそれぞれの中で、その割合は 6% から 9% の間です。円板では、同じ方法で計算すると 15% です。</p>
+                        <p>もう一つの痕跡は、粒状の模様です。何回か反射した後には、波が非常に多くの方向に交差し、その<a href="https://ncatlab.org/nlab/show/quantum+interference" rel="noreferrer">干渉</a>は不規則に見えます。ベリーは、カオス的なビリヤードの固有関数を、同じ波数をもつ平面波のランダムな重ね合わせとして記述しました（1977）。これは予想であり、スタジアムには例外があります。固有関数のいくつかは不安定な周期軌道に沿って強くなり、ヘラーはこれを傷跡と呼びました（1984）。また、まっすぐな壁のほとんどすべての長さについて、いくらでも高いエネルギーで、スタジアムに一様には広がらない固有関数があります（Hassell 2010）。図の模様にランダムなものは何もありません。<math><mi>θ</mi></math> と <math><mi>t</mi></math> がそれを決めます。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="bayes" aria-labelledby="bayes-heading">
+                    <h2 id="bayes-heading" class="section-title">ベイズ推論</h2>
+                    <div class="section-body prose">
+                        <p>時刻 <math><mi>t</mi></math> を固定すると、実験は各方向を、スタジアム上の<a href="https://ncatlab.org/nlab/show/probability+distribution" rel="noreferrer">確率分布</a>に送ります。これは<a href="https://ncatlab.org/nlab/show/Markov+kernel" rel="noreferrer">マルコフ核</a> <span class="keep"><math><mrow><msub><mi>p</mi><mi>t</mi></msub><mo lspace="0.1em" rspace="0.28em">:</mo><msup><mi>S</mi><mn>1</mn></msup><mo>→</mo><mi>𝒢</mi><mo stretchy="false">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mrow></math>、</span>つまり<a href="https://ncatlab.org/nlab/show/Giry+monad" rel="noreferrer">ジリーモナド</a> <math><mi>𝒢</mi></math> の<a href="https://ncatlab.org/nlab/show/Kleisli+category" rel="noreferrer">クライスリ圏</a>の射です。その密度は <math><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup></math> です。ベイズ推論は逆向きに、証拠 <math><mi>e</mi></math> から仮説 <math><mi>h</mi></math> へと進みます。信念の度合いは、ベイズの規則によって更新されます：</p>
+                        <p class="formula"><math display="block"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>e</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>h</mi><mo stretchy="false">)</mo><mo>⋅</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <p>この段階は条件付けと呼ばれます。ここでは、仮説は方向 <math><mi>θ</mi></math> であり、証拠は、時刻 <math><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub></mrow></math> に検出された位置 <math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow></math> です。時刻は、あらかじめ等間隔に決めてあります。<math><mi>θ</mi></math> が与えられたとき、各試行は独立です。事前分布は、無差別の原理により、円周上の一様分布です。したがって、事後密度は次のとおりです：</p>
+                        <p class="formula"><math display="block"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>∝</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>,</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mtext>.</mtext></mrow></math></p>
+                        <p>新しい検出のたびに、事後密度にその尤度が掛けられ、輪がその結果を示します。近似は、波動関数の近似と、1440 の方向からなる格子だけです。コンピュータ上の 200 回の実験で、事後確率 95% の最小の領域は、188 回、真の方向を含みました。その大きさは、たいてい 8 度から 9 度の間でした。</p>
+                        <p>模様はランダムに見えますが、それでも方向を教えてくれます。波動関数が、どの時刻でも <math><mi>θ</mi></math> に依存するからです。これはカオスのおかげではありません。異なる方向が異なる密度を与えるビリヤードなら、どれでも成り立ちます。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="method" aria-labelledby="method-heading">
+                    <h2 id="method-heading" class="section-title">計算のしかた</h2>
+                    <div class="section-body prose">
+                        <p>波動関数は、<math><mi>H</mi></math> の<a href="https://ncatlab.org/nlab/show/eigenvector" rel="noreferrer">固有関数</a> <math><msub><mi>u</mi><mi>n</mi></msub></math> についての和です：</p>
+                        <p class="formula"><math display="block"><mrow><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mn>592</mn></munderover><mo stretchy="false">⟨</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mfrac><mrow><msub><mi>E</mi><mi>n</mi></msub><mi>t</mi></mrow><mrow><mi>i</mi><mi>ℏ</mi></mrow></mfrac><mo>)</mo></mrow><mspace width="0.17em"></mspace><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext>.</mtext></mrow></math></p>
+                        <p>時間を刻む計算はしていません。スタジアムの固有関数には公式が知られていないので、スペクトル要素法で数値的に計算しています。固有関数は、中心からの距離の<a href="https://ncatlab.org/nlab/show/Bessel+function" rel="noreferrer">ベッセル関数</a>に角度の正弦と余弦を掛けたものの和として保存されています。これらは波数が 33 未満のすべての状態であり、その個数はワイルの法則と合っています。第二の方法は 592 の状態のうち 583 を見つけ、その波数はこれらと 0.0002 以内で一致します。粒子がどこかで見つかる確率は、0.0001 以内の誤差で 1 に保たれ、時刻 0 の状態と上の式との差は、その高さの 0.5% 未満です。</p>
+                        <p>一回の実験は 36 秒かかります。この間に、波束の平均の速さをもつ古典的な粒子なら、まっすぐな壁の間の距離を 14 回横切ります。方向と検出は擬似ランダムであり、コンピュータの時計を出発点にしています。そのため、繰り返すたびに新しい実験になり、人の手で選んだものはありません。検出の後、輪は半秒足らずで新しい事後分布へと滑らかに移ります。</p>
+                        <p>図のプログラムと、それをテストするプログラムは、このサイトのリポジトリにあります。<a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/quantum-chaos.js" rel="noreferrer">quantum-chaos.js</a> と <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/quantum-chaos.verify.js" rel="noreferrer">quantum-chaos.verify.js</a> です。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reading" aria-labelledby="reading-heading">
+                    <h2 id="reading-heading" class="section-title">参考文献</h2>
+                    <div class="section-body prose">
+                        <p>リンクを付けた用語と、nLab に記法がある場合の記法は、<a href="https://ncatlab.org/nlab/show/HomePage" rel="noreferrer">nLab</a> に従っています。2026年12月の時点で、カオスについての項目には力学系のための定義がまだなく、量子カオスについての項目もありませんでした。これらについては、下の論文が出典です。ホームページの以前の図には、専用のページがあります：<a href="https://josephcmac.github.io/detection/" rel="noreferrer">量子粒子の検出</a>。</p>
+                        <ul class="reading">
+                            <li><span lang="en" dir="ltr">Leonid A. Bunimovich, <a href="https://doi.org/10.1007/BF01197884" rel="noreferrer">“On the ergodic properties of nowhere dispersing billiards”</a>, <i>Communications in Mathematical Physics</i> 65 (1979), 295–312.</span></li>
+                            <li><span lang="en" dir="ltr">Michael V. Berry, <a href="https://doi.org/10.1088/0305-4470/10/12/016" rel="noreferrer">“Regular and irregular semiclassical wavefunctions”</a>, <i>Journal of Physics A</i> 10 (1977), 2083–2091.</span></li>
+                            <li><span lang="en" dir="ltr">Oriol Bohigas, Marie-Joya Giannoni, Charles Schmit, <a href="https://doi.org/10.1103/PhysRevLett.52.1" rel="noreferrer">“Characterization of chaotic quantum spectra and universality of level fluctuation laws”</a>, <i>Physical Review Letters</i> 52 (1984), 1–4.</span></li>
+                            <li><span lang="en" dir="ltr">Eric J. Heller, <a href="https://doi.org/10.1103/PhysRevLett.53.1515" rel="noreferrer">“Bound-state eigenfunctions of classically chaotic Hamiltonian systems: scars of periodic orbits”</a>, <i>Physical Review Letters</i> 53 (1984), 1515–1518.</span></li>
+                            <li><span lang="en" dir="ltr">Michael V. Berry, <a href="https://doi.org/10.1088/0031-8949/40/3/013" rel="noreferrer">“Quantum chaology, not quantum chaos”</a>, <i>Physica Scripta</i> 40 (1989), 335–336.</span></li>
+                            <li><span lang="en" dir="ltr">Steven Tomsovic, Eric J. Heller, <a href="https://doi.org/10.1103/PhysRevE.47.282" rel="noreferrer">“Long-time semiclassical dynamics of chaos: the stadium billiard”</a>, <i>Physical Review E</i> 47 (1993), 282–299.</span></li>
+                            <li><span lang="en" dir="ltr">Andrew Hassell, <a href="https://doi.org/10.4007/annals.2010.171.605" rel="noreferrer">“Ergodic billiards that are not quantum unique ergodic”</a>, <i>Annals of Mathematics</i> 171 (2010), 605–618.</span></li>
+                            <li><span lang="en" dir="ltr">F. William Lawvere, <a href="https://ncatlab.org/nlab/show/chaos#Lawvere84" rel="noreferrer">“Functorial remarks on the general concept of chaos”</a>, IMA Preprint 87 (1984).</span></li>
+                        </ul>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>ホスティング先：</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">フリーランスの統計コンサルティング：実験と観察研究の計画および分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=ja#contact">連絡先</a></li>
+                <li><a href="../terms/index.ja.html">利用規約</a></li>
+                <li><a href="#top">ページの先頭へ &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
+</body>
+</html>

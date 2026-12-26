@@ -926,7 +926,67 @@ math {
     }
 }
 
-/* --- The figure "Detection", on the homepage and on the page that explains it --- */
+/* --- The figure "Quantum chaos", on the homepage and on the page that explains it --- */
+
+/*
+ * A line with the caption and the buttons, and the stadium
+ * below them. The wall of the stadium is as wide as the text, and the ring outside it reaches into the margins. So the
+ * canvas is 2.14 times as wide as half the stadium, and 1.14 times as high as half of its height: the script has these
+ * two numbers too. It takes the colours from here.
+ */
+.quantum-chaos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem var(--gap);
+    align-items: start;
+    justify-content: space-between;
+    padding-block-end: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+}
+
+/* The script hides the figure where it cannot draw it. The tag of the script does so where the script does not arrive. */
+[data-no-figure] .quantum-chaos,
+.quantum-chaos[hidden] {
+    display: none;
+}
+
+.quantum-chaos-caption {
+    flex: 1 1 18rem;
+    max-width: var(--measure);
+    text-wrap: balance;
+    color: var(--ink-soft);
+    font-size: var(--size-note);
+}
+
+.quantum-chaos-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.quantum-chaos-canvas {
+    display: block;
+    flex: none;
+    width: 107%;
+    margin-inline: -3.5%;
+    aspect-ratio: 2.14 / 1.14;
+}
+
+/* Its two words take the same place, so that its width stays the same. It shows the word for what it will do. */
+.quantum-chaos-pause:not([hidden]) {
+    display: inline-grid;
+    place-items: center;
+}
+
+.quantum-chaos-pause > span {
+    grid-area: 1 / 1;
+}
+
+.quantum-chaos-pause:not([data-paused]) > :last-child,
+.quantum-chaos-pause[data-paused] > :first-child {
+    visibility: hidden;
+}
+
+/* --- The page of an earlier figure, "Detection" --- */
 
 /*
  * One canvas holds two equal squares. They stand one below the other on small screens, and beside each other from 40rem
@@ -1804,6 +1864,7 @@ math {
     .site-footer,
     .hero-actions,
     .invitation,
+    .quantum-chaos,
     .detection,
     .project-drawing,
     .section-indicator,

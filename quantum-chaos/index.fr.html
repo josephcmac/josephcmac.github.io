@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Chaos quantique dans un stade | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Ce que montre la figure de la page d’accueil : une particule quantique dans un billard en forme de stade, où le mouvement classique est chaotique, et un raisonnement bayésien sur la direction dans laquelle elle est partie.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/quantum-chaos/index.fr.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Chaos quantique dans un stade | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Ce que montre la figure de la page d’accueil : une particule quantique dans un billard en forme de stade, où le mouvement classique est chaotique, et un raisonnement bayésien sur la direction dans laquelle elle est partie.">
+    <meta property="og:url" content="https://josephcmac.github.io/quantum-chaos/index.fr.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Conseil statistique en freelance : planification et analyse d'expériences et d'études observationnelles.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Chaos quantique dans un stade | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Ce que montre la figure de la page d’accueil : une particule quantique dans un billard en forme de stade, où le mouvement classique est chaotique, et un raisonnement bayésien sur la direction dans laquelle elle est partie.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Conseil statistique en freelance : planification et analyse d'expériences et d'études observationnelles.">
+    <meta name="theme-color" content="#ffffff">
+    <script src="../assets/js/theme.js?v=f52265a2c4"></script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=fc352260cb">
+    <noscript><style>.quantum-chaos { display: none; }</style></noscript>
+    <script src="../assets/js/quantum-chaos.states.js?v=0b5483baaf" defer></script>
+    <script src="../assets/js/quantum-chaos.js?v=6fcb5c0084" defer onerror="document.documentElement.dataset.noFigure = ''"></script>
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/quantum-chaos/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/quantum-chaos/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/quantum-chaos/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/quantum-chaos/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/quantum-chaos/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/quantum-chaos/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/quantum-chaos/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/quantum-chaos/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/quantum-chaos/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/quantum-chaos/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/quantum-chaos/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=fr" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navigation principale">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=fr#services">Services</a></li>
+                        <li><a href="../?lang=fr#experience">Expérience</a></li>
+                        <li><a href="../?lang=fr#portfolio">Logiciels</a></li>
+                        <li><a href="../?lang=fr#blog">Blog</a></li>
+                        <li><a href="../?lang=fr#publications">Publications</a></li>
+                        <li><a href="../?lang=fr#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Paramètres du site">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Thème</label>
+                        <select id="theme-select">
+                            <option value="light">Clair</option>
+                            <option value="dark">Sombre</option>
+                            <option value="system" selected>Système</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Langue</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Fil d'Ariane">
+                    <a href="../?lang=fr#quantum-chaos">&larr; Retour à la page d’accueil</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>Chaos quantique dans un stade</h1>
+                    <p class="lead">Une particule quantique part du centre d’un stade aux parois dures, où une particule classique aurait un mouvement chaotique. La figure montre où l’on a des chances de trouver la particule quantique, 40 détections de celle-ci, et ce que ces détections disent de la direction dans laquelle elle est partie.</p>
+                    <noscript><p class="text">La figure a besoin de JavaScript. Sans JavaScript, cette page ne montre que son texte.</p></noscript>
+                </header>
+
+                <!-- Drawn by ../assets/js/quantum-chaos.js. Screen readers get its description, not the canvas. -->
+                <figure class="quantum-chaos" id="quantum-chaos">
+                    <figcaption class="quantum-chaos-caption">
+                        Chaos quantique dans un billard en forme de stade. En rouge : 40 détections, une par réalisation, et la loi a posteriori de la direction dans laquelle la particule est partie.
+                    </figcaption>
+                    <p class="visually-hidden">
+                        Un stade : un carré entre deux demi-disques. Le gris montre où l’on a des chances de trouver une particule quantique. Il commence par une tache ronde au centre, rencontre les parois et se brise en un grain irrégulier. L’expérience est réalisée 40 fois sur l’ordinateur, et chaque réalisation laisse un point rouge là où la particule a été détectée. Un anneau rouge à l’extérieur de la paroi montre la loi a posteriori de la direction dans laquelle la particule est partie. À mesure que les points arrivent, l’anneau se réduit à un petit pic près de la vraie direction.
+                    </p>
+                    <div class="quantum-chaos-controls">
+                        <button type="button" class="button-plain quantum-chaos-pause" id="quantum-chaos-pause" hidden>
+                            <span>Pause</span>
+                            <span>Reprendre</span>
+                        </button>
+                        <button type="button" class="button-plain" id="quantum-chaos-repeat" hidden>Répéter</button>
+                    </div>
+                    <canvas class="quantum-chaos-canvas" id="quantum-chaos-canvas" aria-hidden="true"></canvas>
+                </figure>
+
+                <section class="section" id="idea" aria-labelledby="idea-heading">
+                    <h2 id="idea-heading" class="section-title">Idée</h2>
+                    <div class="section-body prose">
+                        <p>Le <a href="https://ncatlab.org/nlab/show/chaos" rel="noreferrer">chaos</a> est une propriété de certains <a href="https://ncatlab.org/nlab/show/dynamical+system" rel="noreferrer">systèmes dynamiques</a> de la <a href="https://ncatlab.org/nlab/show/classical+mechanics" rel="noreferrer">mécanique classique</a>. Le chaos quantique est l’étude des systèmes de la <a href="https://ncatlab.org/nlab/show/quantum+mechanics" rel="noreferrer">mécanique quantique</a> dont la <a href="https://ncatlab.org/nlab/show/classical+limit" rel="noreferrer">limite classique</a> est un tel système. Un exemple courant est une particule dans un stade : un carré de côté 2 entre deux demi-disques de rayon 1. La figure montre une expérience avec ce stade. Dans chacune des 40 réalisations, la particule est préparée dans le même état, et sa position est mesurée une fois. L’inconnue est la direction <math><mi>θ</mi></math> dans laquelle la particule est partie, et le <a href="https://ncatlab.org/nlab/show/Bayesian+reasoning" rel="noreferrer">raisonnement bayésien</a> la trouve à partir des positions détectées.</p>
+                        <p>Le gris est la <a href="https://ncatlab.org/nlab/show/probability+density" rel="noreferrer">densité de probabilité</a> de la position. Il est proportionnel à la densité là où elle est petite, et il plafonne vers la couleur de l’encre là où elle est grande. Un point rouge est la détection d’une réalisation, et il apparaît à l’instant de sa mesure. La mesure met fin à la réalisation ; le gris appartient donc à une réalisation encore sans mesure. L’anneau rouge à l’extérieur de la paroi est la loi a posteriori de <span class="keep"><math><mi>θ</mi></math>.</span> Son épaisseur est proportionnelle à la densité a posteriori de la direction, vue du centre, et son endroit le plus épais a toujours la même épaisseur. Le trait fin marque la vraie direction.</p>
+                        <p>Sur un appareil réglé pour réduire les animations, la figure reste immobile. Elle montre alors le moment qui suit 22 détections.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="billiard" aria-labelledby="billiard-heading">
+                    <h2 id="billiard-heading" class="section-title">Le billard classique</h2>
+                    <div class="section-body prose">
+                        <p>Soit <math><mi mathvariant="normal">Ω</mi></math> le stade ouvert. L’<a href="https://ncatlab.org/nlab/show/phase+space" rel="noreferrer">espace des phases</a> d’une particule de masse <math><mi>m</mi></math> dans ce stade est le <a href="https://ncatlab.org/nlab/show/cotangent+bundle" rel="noreferrer">fibré cotangent</a> <span class="keep"><math><mrow><msup><mi>T</mi><mo lspace="0" rspace="0">*</mo></msup><mi mathvariant="normal">Ω</mi></mrow></math>,</span> et son énergie est <span class="keep"><math><mrow><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>p</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mo lspace="0" rspace="0">/</mo><mn>2</mn><mi>m</mi></mrow></math>.</span> La particule se déplace en ligne droite, et la paroi <math><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow></math> la réfléchit comme un miroir réfléchit la lumière. L’énergie est conservée. Sur chaque surface d’énergie constante, le mouvement est une action du groupe <math><mi>ℝ</mi></math> qui préserve le volume. Bunimovich a démontré que cette action est <a href="https://ncatlab.org/nlab/show/ergodic+theory" rel="noreferrer">ergodique</a> et que des orbites voisines s’éloignent exponentiellement, pour presque toutes les orbites (1979). Dans un disque ou un rectangle, il y a une deuxième quantité conservée : ces billards sont des <a href="https://ncatlab.org/nlab/show/integrable+system" rel="noreferrer">systèmes intégrables</a>.</p>
+                        <p>Le nLab emploie aussi le mot dans un autre sens. D’après Lawvere (1984), un <a href="https://ncatlab.org/nlab/show/codiscrete+object" rel="noreferrer">objet codiscret</a>, dans l’image d’un <a href="https://ncatlab.org/nlab/show/right+adjoint" rel="noreferrer">adjoint à droite</a> d’un <a href="https://ncatlab.org/nlab/show/forgetful+functor" rel="noreferrer">foncteur d’oubli</a>, est dit chaotique. Cette page n’emploie le mot que pour les systèmes dynamiques.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="system" aria-labelledby="system-heading">
+                    <h2 id="system-heading" class="section-title">Le système de la mécanique quantique</h2>
+                    <div class="section-body prose">
+                        <p>Un système de la mécanique quantique est une <a href="https://ncatlab.org/nlab/show/star-algebra" rel="noreferrer">algèbre étoilée</a> <math><mi>𝒜</mi></math> sur les nombres complexes. Un <a href="https://ncatlab.org/nlab/show/state" rel="noreferrer">état</a> est une fonction linéaire <math><mrow><mi>ρ</mi><mo lspace="0.1em" rspace="0.28em">:</mo><mi>𝒜</mi><mo>→</mo><mi>ℂ</mi></mrow></math> qui est positive et vérifie <span class="keep"><math><mrow><mi>ρ</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow></math>.</span> Ici, <math><mrow><mi>𝒜</mi><mo>≔</mo><mi>B</mi><mo stretchy="false">(</mo><mi>ℋ</mi><mo stretchy="false">)</mo></mrow></math> est l’algèbre des opérateurs bornés sur l’<a href="https://ncatlab.org/nlab/show/Hilbert+space" rel="noreferrer">espace de Hilbert</a> <span class="keep"><math><mrow><mi>ℋ</mi><mo>≔</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mrow></math>.</span> Une fonction d’onde <math><mi>ψ</mi></math> de norme 1 donne l’<a href="https://ncatlab.org/nlab/show/pure+state" rel="noreferrer">état pur</a> <span dir="ltr"><math><mrow><mi>ρ</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo form="infix" rspace="0">=</mo></mrow></math> <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>ψ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>a</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">⟩</mo></mrow></math>.</span></span> Le <a href="https://ncatlab.org/nlab/show/Hamiltonian" rel="noreferrer">hamiltonien</a> est</p>
+                        <p class="formula"><math display="block"><mrow><mi>H</mi><mo>≔</mo><mo form="prefix">−</mo><mfrac><msup><mi>ℏ</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mspace width="0.17em"></mspace><msup><mo lspace="0" rspace="0">∇</mo><mn>2</mn></msup><mo>,</mo><mspace width="1.2em"></mspace><msub><mrow><mi>ψ</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mrow><mo lspace="0" rspace="0">∂</mo><mi mathvariant="normal">Ω</mi></mrow></msub><mo>=</mo><mn>0</mn><mtext>.</mtext></mrow></math></p>
+                        <p>Ici, <math><mi>ℏ</mi></math> est la <a href="https://ncatlab.org/nlab/show/Planck's+constant" rel="noreferrer">constante de Planck</a> réduite. La fonction d’onde est nulle sur la paroi. Avec cette <a href="https://ncatlab.org/nlab/show/boundary+condition" rel="noreferrer">condition aux limites</a>, <math><mi>H</mi></math> est un <a href="https://ncatlab.org/nlab/show/self-adjoint+operator" rel="noreferrer">opérateur auto-adjoint</a>, et son <a href="https://ncatlab.org/nlab/show/spectrum+of+an+operator" rel="noreferrer">spectre</a> est une suite de valeurs propres <math><mrow><msub><mi>E</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>E</mi><mn>2</mn></msub><mo>≤</mo><mo>…</mo></mrow></math> qui croît sans borne. L’<a href="https://ncatlab.org/nlab/show/Schrödinger+equation" rel="noreferrer">équation de Schrödinger</a> a pour solution</p>
+                        <p class="formula"><math display="block"><mrow><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>U</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"></mspace><mi>U</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>≔</mo><mi>exp</mi><mrow><mo>(</mo><mfrac><mi>t</mi><mrow><mi>i</mi><mi>ℏ</mi></mrow></mfrac><mspace width="0.17em"></mspace><mi>H</mi><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>Ces opérateurs sont <a href="https://ncatlab.org/nlab/show/unitary+operator" rel="noreferrer">unitaires</a>, et <span dir="ltr"><math><mrow><mi>U</mi><mo stretchy="false">(</mo><mrow><mi>s</mi><mo>+</mo><mi>t</mi></mrow><mo stretchy="false">)</mo><mo form="infix" rspace="0">=</mo></mrow></math> <span class="keep"><math><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>U</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>.</span></span> En d’autres termes, l’évolution temporelle est un <a href="https://ncatlab.org/nlab/show/functor" rel="noreferrer">foncteur</a> du <a href="https://ncatlab.org/nlab/show/delooping" rel="noreferrer">délaçage</a> <math><mrow><mi>𝐁</mi><mi>ℝ</mi></mrow></math> du groupe des nombres réels vers la catégorie <a href="https://ncatlab.org/nlab/show/Hilb" rel="noreferrer">Hilb</a> des espaces de Hilbert. C’est la mécanique quantique vue comme <a href="https://ncatlab.org/nlab/show/functorial+field+theory" rel="noreferrer">théorie des champs fonctorielle</a> de dimension 1. À l’instant 0, l’état est un <a href="https://ncatlab.org/nlab/show/wave+packet" rel="noreferrer">paquet d’ondes</a> au centre, qui se déplace dans la direction <span class="keep"><math><mrow><mi>θ</mi><mo>∈</mo><msup><mi>S</mi><mn>1</mn></msup></mrow></math>,</span> un vecteur unitaire du plan :</p>
+                        <p class="formula"><math display="block"><mrow><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>x</mi><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mrow><mn>4</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>i</mi><msub><mi>k</mi><mn>0</mn></msub><mspace width="0.17em"></mspace><mi>θ</mi><mo>⋅</mo><mi>x</mi><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>Dans la figure, <math><mrow><mi>σ</mi><mo>=</mo><mn>3</mn><mo lspace="0" rspace="0">/</mo><mn>20</mn></mrow></math> et <span class="keep"><math><mrow><msub><mi>k</mi><mn>0</mn></msub><mo>=</mo><mn>20</mn></mrow></math>,</span> dans l’unité de longueur où le rayon vaut 1. D’après la <a href="https://ncatlab.org/nlab/show/Born+rule" rel="noreferrer">règle de Born</a>, une <a href="https://ncatlab.org/nlab/show/quantum+measurement" rel="noreferrer">mesure</a> de la position à l’instant <math><mi>t</mi></math> trouve la particule dans une région <math><mi>B</mi></math> avec la probabilité</p>
+                        <p class="formula"><math display="block"><mrow><mi>Pr</mi><mo stretchy="false">(</mo><mi>X</mi><mo>∈</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">⟨</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo>=</mo><msub><mo>∫</mo><mi>B</mi></msub><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mtext>.</mtext></mrow></math></p>
+                        <p>Ici, <math><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></math> est la multiplication par la fonction qui vaut 1 sur <math><mi>B</mi></math> et 0 ailleurs, et <math><mi>P</mi></math> est la <a href="https://ncatlab.org/nlab/show/projection+measure" rel="noreferrer">mesure à valeurs projections</a> de la position.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="chaos" aria-labelledby="chaos-heading">
+                    <h2 id="chaos-heading" class="section-title">Ce que cela a de chaotique</h2>
+                    <div class="section-body prose">
+                        <p>L’évolution temporelle est linéaire et unitaire, donc <span dir="ltr"><math><mrow><mo stretchy="false">⟨</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mo form="infix" rspace="0">=</mo></mrow></math> <span class="keep"><math><mrow><mo stretchy="false">⟨</mo><mi>φ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>ψ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo></mrow></math> :</span></span> deux états ne s’éloignent jamais. En ce sens, le système quantique n’est pas chaotique, et Berry a proposé de parler plutôt de « quantum chaology » (1989). Mais le chaos du billard classique laisse des traces dans les valeurs propres et dans les fonctions d’onde.</p>
+                        <p>Une de ces traces est que les valeurs propres voisines restent à distance. Parmi les distances entre niveaux indépendants, 22 % seraient inférieures au quart de la distance moyenne, et pour de grandes matrices symétriques aléatoires environ 5 %. Bohigas, Giannoni et Schmit ont conjecturé que les systèmes chaotiques suivent les matrices aléatoires (1984). Pour les états de cette figure, dans chacune des quatre classes de symétrie, la proportion est comprise entre 6 % et 9 %. Pour un disque, calculée de la même façon, elle est de 15 %.</p>
+                        <p>Une autre trace est le grain. Après quelques réflexions, des ondes se croisent dans de très nombreuses directions, et leur <a href="https://ncatlab.org/nlab/show/quantum+interference" rel="noreferrer">interférence</a> paraît irrégulière. Berry a décrit les fonctions propres d’un billard chaotique comme des superpositions aléatoires d’ondes planes de même nombre d’onde (1977). C’est une conjecture, et le stade a des exceptions : certaines de ses fonctions propres sont fortes le long d’orbites périodiques instables, ce que Heller a appelé des cicatrices (1984). Pour presque toutes les longueurs des parois droites, il y a aussi des fonctions propres d’énergie arbitrairement grande qui ne se répartissent pas uniformément dans le stade (Hassell 2010). Rien dans le grain de la figure n’est aléatoire : <math><mi>θ</mi></math> et <math><mi>t</mi></math> le déterminent.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="bayes" aria-labelledby="bayes-heading">
+                    <h2 id="bayes-heading" class="section-title">Raisonnement bayésien</h2>
+                    <div class="section-body prose">
+                        <p>Pour un instant <math><mi>t</mi></math> fixé, l’expérience envoie chaque direction sur une <a href="https://ncatlab.org/nlab/show/probability+distribution" rel="noreferrer">loi de probabilité</a> sur le stade. C’est un <a href="https://ncatlab.org/nlab/show/Markov+kernel" rel="noreferrer">noyau de Markov</a> <span class="keep"><math><mrow><msub><mi>p</mi><mi>t</mi></msub><mo lspace="0.1em" rspace="0.28em">:</mo><msup><mi>S</mi><mn>1</mn></msup><mo>→</mo><mi>𝒢</mi><mo stretchy="false">(</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mrow></math> :</span> un morphisme de la <a href="https://ncatlab.org/nlab/show/Kleisli+category" rel="noreferrer">catégorie de Kleisli</a> de la <a href="https://ncatlab.org/nlab/show/Giry+monad" rel="noreferrer">monade de Giry</a> <span class="keep"><math><mi>𝒢</mi></math>.</span> Sa densité est <span class="keep"><math><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup></math>.</span> Le raisonnement bayésien va dans l’autre sens, de la donnée observée <math><mi>e</mi></math> à l’hypothèse <span class="keep"><math><mi>h</mi></math>.</span> Les degrés de croyance sont mis à jour par la règle de Bayes :</p>
+                        <p class="formula"><math display="block"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>e</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><mi>h</mi><mo stretchy="false">)</mo><mo>⋅</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <p>Cette étape s’appelle la conditionnalisation. Ici, l’hypothèse est la direction <span class="keep"><math><mi>θ</mi></math>,</span> et les données observées sont les positions <span class="keep"><math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow></math>,</span> détectées aux instants <span class="keep"><math><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub></mrow></math>.</span> Les instants sont fixés à l’avance, à intervalles égaux. Sachant <span class="keep"><math><mi>θ</mi></math>,</span> les réalisations sont indépendantes. La loi a priori est la loi uniforme sur le cercle, d’après le principe d’indifférence. La densité a posteriori est donc</p>
+                        <p class="formula"><math display="block"><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>∝</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo>,</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo stretchy="false" lspace="0" rspace="0">|</mo></mrow><mn>2</mn></msup><mtext>.</mtext></mrow></math></p>
+                        <p>Chaque nouvelle détection multiplie la densité a posteriori par sa vraisemblance, et l’anneau montre le résultat. Les seules approximations sont celles de la fonction d’onde et une grille de 1440 directions. Dans 200 expériences sur l’ordinateur, la plus petite région de probabilité a posteriori 95 % contenait la vraie direction 188 fois. Sa taille était typiquement comprise entre 8 et 9 degrés.</p>
+                        <p>Le grain paraît aléatoire, et pourtant il révèle la direction, car la fonction d’onde dépend de <math><mi>θ</mi></math> à chaque instant. Ce n’est pas un mérite du chaos : cela vaut dans tout billard où des directions différentes donnent des densités différentes.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="method" aria-labelledby="method-heading">
+                    <h2 id="method-heading" class="section-title">Comment c’est calculé</h2>
+                    <div class="section-body prose">
+                        <p>La fonction d’onde est une somme sur des <a href="https://ncatlab.org/nlab/show/eigenvector" rel="noreferrer">fonctions propres</a> <math><msub><mi>u</mi><mi>n</mi></msub></math> de <span class="keep"><math><mi>H</mi></math> :</span></p>
+                        <p class="formula"><math display="block"><mrow><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mn>592</mn></munderover><mo stretchy="false">⟨</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false" lspace="0.1em" rspace="0.1em">|</mo><msub><mi>ψ</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo stretchy="false">⟩</mo><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mfrac><mrow><msub><mi>E</mi><mi>n</mi></msub><mi>t</mi></mrow><mrow><mi>i</mi><mi>ℏ</mi></mrow></mfrac><mo>)</mo></mrow><mspace width="0.17em"></mspace><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext>.</mtext></mrow></math></p>
+                        <p>Le calcul ne procède pas par pas de temps. Pour les fonctions propres d’un stade, on ne connaît pas de formule ; elles sont donc calculées numériquement, par éléments spectraux. Elles sont enregistrées comme sommes de <a href="https://ncatlab.org/nlab/show/Bessel+function" rel="noreferrer">fonctions de Bessel</a> de la distance au centre, multipliées par des sinus et des cosinus de l’angle. Ce sont tous les états de nombre d’onde inférieur à 33 : leur nombre s’accorde avec la loi de Weyl. Une deuxième méthode a trouvé 583 des 592 états, et ses nombres d’onde s’accordent avec ceux-ci à 0,0002 près. La probabilité de trouver la particule quelque part reste 1 à 0,0001 près, et l’état à l’instant 0 diffère de la formule ci-dessus de moins de 0,5 % de sa hauteur.</p>
+                        <p>Une expérience dure 36 secondes. Pendant ce temps, une particule classique ayant la vitesse moyenne du paquet parcourrait 14 fois la distance entre les parois droites. La direction et les détections sont pseudo-aléatoires, et elles partent de l’horloge de l’ordinateur. Chaque répétition est donc une nouvelle expérience, et aucune n’a été choisie à la main. Après une détection, l’anneau glisse vers la nouvelle loi a posteriori en moins d’une demi-seconde.</p>
+                        <p>Le programme de la figure et le programme qui la teste se trouvent dans le dépôt de ce site : <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/quantum-chaos.js" rel="noreferrer">quantum-chaos.js</a> et <a href="https://github.com/josephcmac/josephcmac.github.io/blob/main/assets/js/quantum-chaos.verify.js" rel="noreferrer">quantum-chaos.verify.js</a>.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reading" aria-labelledby="reading-heading">
+                    <h2 id="reading-heading" class="section-title">Pour aller plus loin</h2>
+                    <div class="section-body prose">
+                        <p>Les termes munis d’un lien, et la notation là où le nLab en a une, suivent le <a href="https://ncatlab.org/nlab/show/HomePage" rel="noreferrer">nLab</a>. En décembre 2026, son entrée sur le chaos n’avait pas encore de définition pour les systèmes dynamiques, et il n’avait pas d’entrée sur le chaos quantique : pour ces sujets, les sources sont les articles ci-dessous. Une figure antérieure de la page d’accueil a sa propre page : <a href="https://josephcmac.github.io/detection/" rel="noreferrer">la détection d’une particule quantique</a>.</p>
+                        <ul class="reading">
+                            <li><span lang="en" dir="ltr">Leonid A. Bunimovich, <a href="https://doi.org/10.1007/BF01197884" rel="noreferrer">“On the ergodic properties of nowhere dispersing billiards”</a>, <i>Communications in Mathematical Physics</i> 65 (1979), 295–312.</span></li>
+                            <li><span lang="en" dir="ltr">Michael V. Berry, <a href="https://doi.org/10.1088/0305-4470/10/12/016" rel="noreferrer">“Regular and irregular semiclassical wavefunctions”</a>, <i>Journal of Physics A</i> 10 (1977), 2083–2091.</span></li>
+                            <li><span lang="en" dir="ltr">Oriol Bohigas, Marie-Joya Giannoni, Charles Schmit, <a href="https://doi.org/10.1103/PhysRevLett.52.1" rel="noreferrer">“Characterization of chaotic quantum spectra and universality of level fluctuation laws”</a>, <i>Physical Review Letters</i> 52 (1984), 1–4.</span></li>
+                            <li><span lang="en" dir="ltr">Eric J. Heller, <a href="https://doi.org/10.1103/PhysRevLett.53.1515" rel="noreferrer">“Bound-state eigenfunctions of classically chaotic Hamiltonian systems: scars of periodic orbits”</a>, <i>Physical Review Letters</i> 53 (1984), 1515–1518.</span></li>
+                            <li><span lang="en" dir="ltr">Michael V. Berry, <a href="https://doi.org/10.1088/0031-8949/40/3/013" rel="noreferrer">“Quantum chaology, not quantum chaos”</a>, <i>Physica Scripta</i> 40 (1989), 335–336.</span></li>
+                            <li><span lang="en" dir="ltr">Steven Tomsovic, Eric J. Heller, <a href="https://doi.org/10.1103/PhysRevE.47.282" rel="noreferrer">“Long-time semiclassical dynamics of chaos: the stadium billiard”</a>, <i>Physical Review E</i> 47 (1993), 282–299.</span></li>
+                            <li><span lang="en" dir="ltr">Andrew Hassell, <a href="https://doi.org/10.4007/annals.2010.171.605" rel="noreferrer">“Ergodic billiards that are not quantum unique ergodic”</a>, <i>Annals of Mathematics</i> 171 (2010), 605–618.</span></li>
+                            <li><span lang="en" dir="ltr">F. William Lawvere, <a href="https://ncatlab.org/nlab/show/chaos#Lawvere84" rel="noreferrer">“Functorial remarks on the general concept of chaos”</a>, IMA Preprint 87 (1984).</span></li>
+                        </ul>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Hébergé sur</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Conseil statistique en freelance : planification et analyse d'expériences et d'études observationnelles.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=fr#contact">Contact</a></li>
+                <li><a href="../terms/index.fr.html">Conditions d'utilisation</a></li>
+                <li><a href="#top">Retour en haut &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
+</body>
+</html>
