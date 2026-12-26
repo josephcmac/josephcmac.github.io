@@ -1,8 +1,8 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { fill, plural } from '../app/i18n.ts';
 import { bluffs, fits, gaveAway, wilson, type Faces, type Ledger, type Line } from '../app/ledger.ts';
 import { MOODS } from '../engine/types.ts';
-import { coins, locale, percent, t } from './words.ts';
+import { coins, gap, locale, percent, t } from './words.ts';
 import './ledger.css';
 
 const w = t.ledger;
@@ -66,8 +66,8 @@ const Head = ({ children }: { children: ReactNode }) => <th role="columnheader" 
 /** A cell that knows the name of its column. Where the ledger is narrow, a row becomes a list of names and values. */
 const Cell = ({ name, className, children }: { name: string; className?: string; children: ReactNode }) =>
   <td role="cell" className={className} data-name={name}>{children}</td>;
-/** A remark after a value. It never breaks, but the space before it can. */
-const Remark = ({ children }: { children: string }) => <> <small>{children}</small></>;
+/** A remark after a value. It never breaks, but the line can break before it. */
+const Remark = ({ children }: { children: string }) => <>{gap}<small>{children}</small></>;
 
 /** The roles are there because a table whose rows are drawn as lists is no longer a table for every screen reader. */
 function Moves({ lines }: { lines: readonly Line[] }) {
@@ -121,7 +121,7 @@ function Matrix({ faces }: { faces: Faces }) {
       </tbody>
     </table>
     <p className="text">
-      <strong>{fill(w.verdict, { bluffed: coins(bluffed), seen: coins(seen), share: percent(bluffed / seen) })}</strong>{' '}
+      <strong>{fill(w.verdict, { bluffed: coins(bluffed), seen: coins(seen), share: percent(bluffed / seen) })}</strong>{gap}
       {fill(w.verdictRange, { low: percent(low), high: percent(high) })}
     </p>
   </>);
@@ -145,12 +145,12 @@ export function LedgerView({ ledger, faces, name, first, lucky }: { ledger: Ledg
       <div className="ledger-part">
         <h2 id="ledger-title" className="section-title" tabIndex={-1}>{w.title}</h2>
         <p className="lead">{fill(w.lead, { name })}</p>
-        <dl className="ledger-figures">{figures.map(([what, figure]) => <div key={what} className="fact"><dt>{what}</dt><dd>{figure}</dd></div>)}</dl>
+        <dl className="ledger-figures">{figures.map(([what, figure]) => <div key={what} className="fact"><dt>{what}</dt><dd>{/\d/.test(figure) ? figure : <span className="word" style={{ '--letters': figure.length } as CSSProperties}>{figure}</span>}</dd></div>)}</dl>
         <p className="text">{fill(w.roomNote, { room: coins(lines[0]!.ask - floor) })}</p>
       </div>
       <div className="ledger-part">
         <h3 id="ledger-moves" className="subsection-title">{w.moves}</h3>
-        <p className="text">{w.movesNote}{lucky && ` ${w.movesLucky}`}</p>
+        <p className="text">{w.movesNote}{lucky && gap + w.movesLucky}</p>
         <Moves lines={lines} />
         <p className="ledger-rule"><strong>{w.likeliest}</strong> <span>{w.ruleNote}</span></p>
       </div>

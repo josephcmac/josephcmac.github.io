@@ -10,9 +10,10 @@ export default {
   title: 'The Cat on the Scales', game: 'The haggle',
   offer: 'Offer', refuse: 'Refuse', renegotiate: 'Renegotiate', inspect: 'Inspect',
   piece: 'Piece', herPrice: 'Her price', youPaid: 'You paid', herFloor: 'Her floor', roomWon: 'Room won',
-  akce: 'akçe', percent: '{n}%', quote: '‘{line}’',
-  herPriceIs: 'Her price: {price} akçe',
+  akce: 'akçe', percent: '{n}%', quote: '‘{line}’', stop: '.',
   sipsLeft: { one: '1 sip left', other: '{n} sips left' },
+  /** The same on a phone, where it has to fit on a small plaque. */
+  tea: { one: '1 sip left', other: '{n} sips left' },
   hagglers: { usta: 'Usta' },
   pieces: { woven: 'Woven bracelet' },
   moods: { warm: 'Warm', businesslike: 'Businesslike', stubborn: 'Stubborn', offended: 'Offended' },
@@ -342,7 +343,7 @@ export default {
     bluff: 'The cat is always right, but not always there. Her face shows the same moods, and one time in four it bluffs.',
     soFar: 'The haggle so far',
     nothing: 'Your moves will stand here, with what you saw and what she answered.',
-    noCat: 'no cat', catWas: 'cat: {mood}', firstPrice: 'First price',
+    seen: '{face}, {cat}', noCat: 'no cat', catWas: 'cat: {mood}', firstPrice: 'First price',
   },
 
   /** What a screen reader hears, together with the lines above. */

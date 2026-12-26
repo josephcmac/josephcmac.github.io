@@ -30,7 +30,7 @@ export function Beside({ notes, list }: { notes: readonly Note[] | null; list: n
             <li><span className="sum">{w.firstPrice}</span><span className="price">{coins(list)}</span></li>
             {notes.map(({ before, move, after }, i) => (
               <li key={i}>
-                <span className="seen">{t.moods[before.face]}, {before.cat ? fill(w.catWas, { mood: t.moodWords[before.cat] }) : w.noCat}</span>
+                <span className="seen">{fill(w.seen, { face: t.moods[before.face], cat: before.cat ? fill(w.catWas, { mood: t.moodWords[before.cat] }) : w.noCat })}</span>
                 <span className="sum">{t[move.verb]}{move.verb === 'offer' && ` ${coins(move.amount)}`}</span>
                 <span className="price">{after.result?.kind === 'no-deal' ? t.noDealShort : coins(after.result?.price ?? after.ask)}</span>
               </li>

@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
 
-/** The pages of the site, without hidden folders, installed packages and the sources of Rainproof. */
+/** The pages of the site, without hidden folders, installed packages and the sources of the programs that are built. */
 function pages(folder) {
     return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
         const path = join(folder, entry.name);

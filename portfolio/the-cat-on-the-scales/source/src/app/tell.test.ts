@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { usta } from '../content/usta.ts';
 import { woven } from '../content/woven.ts';
 import type { Move } from '../engine/types.ts';
-import { fill, messages } from './i18n.ts';
+import { fill, messages, type Messages } from './i18n.ts';
 import { beadsFor } from './ledger.ts';
 import { openSession } from './session.ts';
 import { picker, teller } from './tell.ts';
@@ -39,24 +39,61 @@ test.each(Object.entries(messages))('%s: a haggle never says a word with a gap i
       const lines = deal ? [t.fullPrice, ...t.deals[beadsFor(ledger!.won) - 1]!] : result ? t.noDeal[h.sips > 0 ? 'putAway' : 'left'] : after.sips > 0 ? t.lines[how!][after.face] : t.lastPrice;
       expect(lines.map((line) => fill(t.quote, { line: fill(line, { offer: say.coins(after.offered), price: say.coins(after.ask), floor: say.coins(ledger?.floor ?? 0) }) }))).toContain(told.line);
       const end = ledger && [say.coins(ledger.floor), t.heard.ledger, ...(deal ? [say.coins(deal.price), fill(t.percent, { n: Math.round(100 * ledger.won) }), fill(t.beads, { n: beadsFor(ledger.won) })] : [])];
-      for (const part of [told.label, told.finding, `${t.hagglers.usta}: ${told.line}`, ...(end ?? sees())]) expect(told.heard).toContain(part);
+      for (const part of [told.label, told.finding, fill(t.heard.says, { name: t.hagglers.usta, line: told.line }), ...(end ?? sees())]) expect(told.heard).toContain(part);
     }
-    for (const text of said) expect(text).not.toMatch(/[{}]|undefined|NaN|null|\s\s/);
+    for (const text of said) expect(text).not.toMatch(/[{}]|undefined|NaN|\bnull\b|\s\s/);
   }), { numRuns: 500 });
 });
 
-test.each(Object.entries(messages))('%s: no text is missing', (_, t) => {
+/** The braces of every text by its place, such as 'heard.falls': '{price}'. The versions of a line are one place, because a
+ *  language can have more of them or fewer. A place may use only what the program puts in there. */
+const braces = (value: unknown, place = ''): [string, string[]][] =>
+  typeof value === 'string' ? [[place, [...value.matchAll(/\{\w+\}/g)].map(String)]]
+    : Array.isArray(value) && typeof value[0] === 'string' ? [[place, value.flatMap((text) => braces(text)[0]![1])]]
+    : Object.entries(value as object).flatMap(([key, part]) => braces(part, `${place}.${key}`));
+const places = (t: Messages) => Object.fromEntries(braces({ ...t, sipsLeft: t.sipsLeft.other, tea: t.tea.other }).map(([place, found]) => [place, [...new Set(found)].sort()]));
+
+test.each(Object.entries(messages))('%s: no text is missing, and none asks for what it does not get', (_, t) => {
   for (const text of strings(t)) expect(text.trim()).toBe(text);
   expect(strings(t)).not.toContain('');
+  expect(places(t)).toEqual(places(messages['en-GB']));
+  // Whoever buys hears her floor, and the first and the last price are always said.
+  for (const line of [...t.deals.flat(), t.fullPrice]) expect(line.match(/\{floor\}/g)).toHaveLength(1);
+  for (const line of [...t.firstWords, ...t.lastPrice]) expect(line.match(/\{price\}/g)).toHaveLength(1);
 });
 
+/** What the rules of a language ask of a text, with a number in the place of every brace. */
+const WIDE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const spelt: Partial<Record<keyof typeof messages, RegExp>> = {
+  // A thin or no-break space stands before a high mark, and inside the quotation marks.
+  'fr-FR': /[^\u00a0][:;!?%»]|«(?!\u00a0)|\u00a0(?![:;!?%»«\d]|[^\s])/u,
+  // A question and an exclamation have a mark on both sides.
+  'es-ES': /^[^¿]*\?|^[^¡]*!|[^\u00a0]%/u,
+  'de-DE': /[^\u00a0-]%/u,
+  'pt-PT': /\s%/u, 'it-IT': /\s%|\b(?:l|un|c|dell|all|quest)'\p{L}/iu,
+  // The marks of Arabic, and none of Latin.
+  ar: /\p{L},|\?|;/u, 'he-IL': /[?!.,]\p{L}/u,
+  // The marks of Chinese and Japanese have their own space.
+  'zh-CN': /\p{Script=Han}[,.!?:;()]|[，。！？：；（）、]\s/u, 'ja-JP': /[\p{Script=Hiragana}\p{Script=Han}][,.!?:;()]|[、。！？：；（）]\s/u,
+};
+test.each(Object.entries(messages))('%s: the marks are those of the language', (locale, t) => {
+  for (const text of strings(t)) {
+    const seen = text.replace(/\{\w+\}/g, '2370');
+    expect(seen).not.toMatch(/["'`]|\.\.|--|\s\s|\s[,.]/);
+    const wrong = spelt[locale as keyof typeof messages];
+    if (wrong) expect(seen).not.toMatch(wrong);
+    if (WIDE.test(seen)) expect(['zh-CN', 'ja-JP']).toContain(locale);
+  }
+});
+
+const en = messages['en-GB'];
 test('a stretched claim that was called before is not found stretched again, and never called true', () => {
-  const say = teller(messages.en, 'en-GB', (all) => all[0]!), { called: _, ...h } = openSession(woven, usta, 1, true).view();
+  const say = teller(en, 'en-GB', (all) => all[0]!), { called: _, ...h } = openSession(woven, usta, 1, true).view();
   const told = (how: 'caught' | 'wrong', truth: 'stretched' | 'true') => say.turn({ verb: 'renegotiate' }, [{ type: 'answer', how }, { type: 'learnt', topic: 'age', truth }], { ...h, called: ['age'] });
-  expect([told('caught', 'stretched').finding, told('wrong', 'true').finding]).toEqual([messages.en.findings.age.stretched, messages.en.findings.age.true]);
+  expect([told('caught', 'stretched').finding, told('wrong', 'true').finding]).toEqual([en.findings.age.stretched, en.findings.age.true]);
   const again = told('wrong', 'stretched');
-  expect([again.label, again.finding]).toEqual([`${messages.en.landings.again}.`, '']);
-  expect(again.heard).not.toContain(messages.en.findings.age.stretched);
+  expect([again.label, again.finding]).toEqual([`${en.landings.again}.`, '']);
+  expect(again.heard).not.toContain(en.findings.age.stretched);
 });
 
 test.each(Object.entries(messages))('%s: every line of hers is short, and none comes twice', (_, t) => {
@@ -65,13 +102,14 @@ test.each(Object.entries(messages))('%s: every line of hers is short, and none c
   expect(new Set(all).size).toBe(all.length);
   for (const line of all) {
     const text = t.quote.replace('{line}', line.replace(/\{(offer|price|floor)\}/g, '2,370'));
-    expect([...text].length, text).toBeLessThanOrEqual(140);
-    expect(text.split(/[.!?…]+/).filter((part) => /\p{L}|\d/u.test(part)).length, text).toBeLessThanOrEqual(3);
+    // One letter of Chinese or Japanese takes the place of two or three others.
+    expect([...text].length, text).toBeLessThanOrEqual(t.stop === '.' ? 140 : 62);
+    expect(text.split(/[.!?…。！？؟]+/).filter((part) => /\p{L}|\d/u.test(part)).length, text).toBeLessThanOrEqual(3);
   }
 });
 
 test('her lines in English keep away from the words of the courtroom and of the tourist trap', () => {
-  const { lines, lastPrice, deals, noDeal, greeting, firstWords } = messages.en;
+  const { lines, lastPrice, deals, noDeal, greeting, firstWords } = en;
   for (const line of strings({ lines, lastPrice, deals, noDeal, greeting, firstWords })) {
     expect(line).not.toMatch(/objection|evidence|guilty|testimon|court|judge|jury|witness|defen[cs]e|prosecut|verdict|case closed|my friend|special price/i);
   }

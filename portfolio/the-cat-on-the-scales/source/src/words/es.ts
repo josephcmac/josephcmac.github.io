@@ -1,0 +1,375 @@
+import type { Messages } from '../app/i18n.ts';
+
+/** The words of the game on the Spanish page. `en.ts` says what the texts are for, and how Usta speaks. “Su” can be hers or
+ *  the player’s, so sentences call her price and her floor by her name. On the small plaque, “Precio” is enough. */
+export default {
+  title: 'El gato en la balanza', game: 'El regateo',
+  offer: 'Ofrecer', refuse: 'Rechazar', renegotiate: 'Renegociar', inspect: 'Examinar',
+  piece: 'Pieza', herPrice: 'Precio', youPaid: 'Precio pagado', herFloor: 'Mínimo de Usta', roomWon: 'Margen ganado',
+  akce: 'akçe', percent: '{n} %', quote: '“{line}”', stop: '.',
+  sipsLeft: { one: 'Queda 1 sorbo', other: 'Quedan {n} sorbos' },
+  tea: { one: '1 sorbo', other: '{n} sorbos' },
+  hagglers: { usta: 'Usta' },
+  pieces: { woven: 'Pulsera tejida' },
+  moods: { warm: 'Cordial', businesslike: 'Pragmática', stubborn: 'Terca', offended: 'Ofendida' },
+
+  faces: {
+    warm: 'Parece cordial y le ofrece un trozo de lokum.',
+    businesslike: 'Parece pragmática y acerca la mano a la balanza.',
+    stubborn: 'Parece terca: brazos cruzados, barbilla alta, cejas levantadas.',
+    offended: 'Parece ofendida y lustra un anillo con la vista baja.',
+  },
+  cat: {
+    warm: 'El gato ronronea con los ojos cerrados.',
+    businesslike: 'El gato le observa a usted.',
+    stubborn: 'El gato se ha puesto de espaldas.',
+    offended: 'El gato tiene las orejas gachas y la cola en alto.',
+    away: 'El gato no está.',
+  },
+  catTells: { warm: 'ronronea, ojos cerrados', businesslike: 'le observa a usted', stubborn: 'de espaldas', offended: 'orejas gachas, cola en alto' },
+
+  shouts: { 'yok-artik': '¡Venga ya!', insaf: '¡Tenga piedad!', 'son-fiyat': '¡Último precio!', 'hayirli-olsun': '¡Que le traiga suerte!' },
+
+  landings: {
+    fair: 'Oferta justa: no baja del mínimo de Usta',
+    low: 'Oferta baja: no llega al mínimo de Usta',
+    insult: 'Un insulto: menos del 60 % del precio de Usta',
+    walkaway: 'Unos pasos hacia la puerta',
+    caught: '¡Pillada!',
+    wrong: 'Nada que objetar',
+    admired: 'Una mirada con la lupa',
+    again: 'Afirmación ya cuestionada',
+  },
+
+  herClaim: 'Usta afirma',
+  topics: { weight: 'Peso', handwork: 'Hechura', stamp: 'Contraste', age: 'Edad' },
+  marks: { open: 'sin comprobar', true: 'verdad', stretched: 'exagerado', called: 'cuestionado' },
+  claims: {
+    weight: 'Treinta y cuatro gramos.',
+    handwork: 'Tejida a mano, punto a punto.',
+    stamp: 'Veintidós quilates. Léalo usted.',
+    age: 'Ochenta años, y nunca reparada.',
+  },
+  findings: {
+    weight: { true: 'Verdad: la balanza marca treinta y cuatro.', stretched: 'Exagerado: la balanza marca veintinueve.' },
+    handwork: { true: 'Verdad: no hay dos puntos iguales.', stretched: 'Exagerado: la mitad de los puntos salió de una máquina.' },
+    stamp: { true: 'Verdad: el contraste dice 916, es decir, 22 quilates.', stretched: 'Exagerado: el contraste dice 585, es decir, 14 quilates.' },
+    age: { true: 'Verdad: el cierre está tan gastado como el resto.', stretched: 'Exagerado: el cierre es nuevo.' },
+  },
+
+  lines: {
+    fair: {
+      warm: [
+        'Mejor. Mi madre aún echaría esa oferta a la calle, pero con una sonrisa.',
+        'Ese número ya puedo repetírselo a la pulsera sin ponerme colorada.',
+        '{offer}. ¿Lo ve? No ha dolido, y nadie ha llorado.',
+      ],
+      businesslike: [
+        '{offer}. Por fin un número de verdad. ¿Tiene hermanos mayores?',
+        'Esa oferta tiene modales. Solo le falta ambición.',
+        'Hoy he oído cosas peores. También mejores, pero las había dicho yo.',
+      ],
+      stubborn: [
+        'Hum. Ese número ya se tiene en pie. Salir de aquí con mi pulsera es otro cantar.',
+        'Me ha levantado una ceja. La otra es más cara.',
+        'Una oferta honrada. Déjela en el mostrador, que lo consulte con la almohada.',
+      ],
+      offended: [
+        '{offer}. Mis oídos lo han oído. Mi orgullo sigue en la trastienda.',
+        'Eso ha sido casi educado. Le daré brillo a este anillo hasta estar segura.',
+        'Un número decente, dicho con prisas. Deje que se siente un momento.',
+      ],
+    },
+    low: {
+      warm: [
+        'Por {offer} tendría que vender también las lámparas, y luego arrepentirme a oscuras.',
+        'Qué ternura. Ahora otra vez, pero con un poco más de oro dentro.',
+        'Me cae usted bien, así que digamos que el té ha hecho mucho ruido.',
+      ],
+      businesslike: [
+        'He puesto {offer} en la balanza. Ni se ha enterado.',
+        'Con eso queda pagado el cierre. ¿Y por la pulsera, qué propone?',
+        '¿{offer}? Solo el oro me costó más, y el oro ni siquiera regatea.',
+      ],
+      stubborn: [
+        'No. Podría explicárselo, pero es una palabra tan corta y tan completa.',
+        'Ese número va por buen camino. Pero va a pie.',
+        'A ese precio la pulsera se queda conmigo, y cada cual con su dignidad.',
+      ],
+      offended: [
+        '{offer}. Hasta este anillo ha mirado hacia otro lado.',
+        'Voy a frotar hasta olvidar ese número. El anillo es pequeño, y el número más todavía.',
+        'Mi abuela pedía más, y eso que la regalaba.',
+      ],
+    },
+    insult: {
+      warm: [
+        '¡{offer}! Me hace usted reír, y reír es gratis. La pulsera no.',
+        '¿{offer}? Esa la cuento en la cena. Ahora dígame un número por el que pueda vender.',
+        'Ay, qué bueno. Por {offer} puede mirarla dos veces.',
+      ],
+      businesslike: [
+        '¿{offer}? Por ese dinero le vendo la caja. Tómese el té y empiece otra vez.',
+        '{offer}. Déjeme apuntarlo, para un día en que necesite reírme.',
+        'Por {offer} puedo ofrecerle el té. Y una parte ya se la ha bebido.',
+      ],
+      stubborn: [
+        '¿{offer}? Las cejas me han subido solas. Bajarán cuando suba su número.',
+        'No he oído {offer}. Nadie lo ha oído. Ha sido el viento.',
+        '{offer} no es un precio. Es un número de portal.',
+      ],
+      offended: [
+        '{offer}. La pulsera lo ha oído todo. Pídale perdón a ella, no a mí.',
+        'Cuarenta años en este mostrador, y {offer} todavía consigue sorprenderme.',
+        'Por {offer} le estaría pagando yo a usted. Miremos este anillo y respiremos hondo.',
+      ],
+    },
+    walkaway: {
+      warm: [
+        '¿Ya se va? Al té le queda mucho que contar, y a mí también.',
+        'Se levanta usted de maravilla. Ahora enséñeme cómo se sienta.',
+        'La puerta ya se lo sabe. A mucha gente la ve dos veces.',
+        'Vaya hasta la lámpara, si quiere. Junto a la lámpara se piensa mejor.',
+      ],
+      businesslike: [
+        'Ahí está la puerta. Funciona en los dos sentidos.',
+        'Levantarse, sentarse, levantarse. Mis rodillas cobrarían un suplemento por eso.',
+        'Antes de salir, dígaselo usted a la pulsera. Yo no doy recados.',
+        'Puede irse, claro. El té se queda, y lo pasa mal a solas.',
+        'Ese paseo ya lo he visto. La vuelta siempre es más corta.',
+        'Cuidado con el escalón. Quien sale sin la pulsera siempre tropieza en él.',
+      ],
+      stubborn: [
+        'La puerta sigue donde la dejó.',
+        'Vaya usted. Yo quitaré el polvo del sitio donde casi compró algo.',
+        'No corro detrás de los clientes. Lo intenté una vez, y sonaban todas las pulseras.',
+        'Buena salida. El último cliente la hizo con sombrero.',
+        'Camina usted muy bien. El oro ni ha levantado la vista.',
+        'La calle está llena de puertas. Esta es la que tiene la pulsera dentro.',
+      ],
+      offended: [
+        'Váyase, pues. Este anillo y yo tenemos que hablar.',
+        'Ahora hablo con su abrigo. Su abrigo es muy sensato.',
+        'No dé un portazo. El oro está durmiendo.',
+        'Ya hemos llegado a esa parte de la tarde. Sacaré brillo hasta que se pase.',
+      ],
+    },
+    caught: {
+      warm: [
+        '¡Qué ojo! Le ofrecería un taburete a este lado del mostrador, pero tendría que pagarle.',
+        'Me ha pillado. Pero era una buena historia. Reconozca que le ha gustado.',
+        'Así que escucha usted. Casi todo el mundo se limita a asentir mirando el oro.',
+      ],
+      businesslike: [
+        'Redondeé. Hacia el lado generoso, que es el mío.',
+        'De acuerdo. Retiramos esa frase y volvemos a contar.',
+        'Un detalle. Un detalle grande, ahora que lo pone a la luz.',
+        'Bien visto. Desde la primavera no me lo preguntaba nadie.',
+      ],
+      stubborn: [
+        'Dije lo que dije. No dije que todo fuera así.',
+        '¿Exagerado? Yo prefiero la palabra generoso.',
+        'Tiene razón. Lo digo dos veces al año, así que apunte la fecha.',
+      ],
+      offended: [
+        'No hacía falta decirlo tan alto. Las demás pulseras tienen oídos.',
+        'Muy bien, la historia es suya. Cuídela, era la mejor que tenía.',
+        'Con lo bien que la había contado. Al menos podía haberlo dicho en voz baja.',
+      ],
+    },
+    wrong: {
+      warm: [
+        'Ahí no hay nada. Pero me gusta cómo busca.',
+        'Ha llamado, y no había nadie en casa. Pruebe en otra puerta.',
+        'Ha ido a pescar, y solo había agua. El té está mejor.',
+      ],
+      businesslike: [
+        'Debajo de esa piedra no hay nada. Lo sé porque la puse yo.',
+        'Ha tirado del hilo, y al otro lado no había nada. Les pasa a los mejores, y hoy a usted.',
+        'Mis historias están en otro cajón. Ese estaba vacío.',
+      ],
+      stubborn: [
+        'No. Y ahora, después de esto, hay que seguir mirándose a la cara.',
+        'Cajón equivocado. Espero mientras lo cierra.',
+        'Se me han subido las cejas, y para nada.',
+      ],
+      offended: [
+        'Con la de cosas de las que se puede dudar, justo de esa. Este anillo dice que no con la cabeza.',
+        'Me acordaré de esto. Y el anillo también.',
+        'Buscaba una historia y me ha encontrado a mí. Tengo mucha menos gracia.',
+      ],
+    },
+    admired: {
+      warm: [
+        'Mire cuanto quiera. Ella lleva mirándole desde que entró.',
+        'Por fin alguien que mira antes de hablar.',
+        'Bien. Al oro le gusta más una pregunta que un número.',
+        'Eche el aliento al cristal, no al oro. Eso es, ya parece usted de la casa.',
+        'Con calma. La pulsera no va a ninguna parte, y yo tampoco.',
+        'Mi maestro lo miraba todo tres veces. También se tomaba tres tés, así que a saber.',
+        'Sujeta la lupa por el lado bueno. La mitad de los clientes no llega a tanto.',
+      ],
+      businesslike: [
+        'Tenga, use mi lupa buena. Ha visto más de lo que yo he contado.',
+        'Compruébelo. En su lugar yo lo haría, y mire que me conozco.',
+        'Ahí está la balanza, y ahí está la luz. Yo solo sirvo el té.',
+        'Pregúntele al oro. Guarda los secretos aún peor que yo.',
+        'Qué prudencia. Antes se veía una así al año.',
+        'Póngala a la luz. No, a la otra luz. Esa favorece a todo el mundo.',
+      ],
+      stubborn: [
+        'Pues mire. Mirar es gratis hasta el jueves.',
+        'Una lupa hace las cosas más grandes. Más baratas, nunca.',
+        'Encuentre lo que encuentre. Yo sigo aquí, de brazos cruzados.',
+        'Examine cuanto quiera. A mí me examinó mi madre.',
+      ],
+      offended: [
+        'Una pregunta, en vez de un número. Lo mismo hasta levanto la vista.',
+        'Con cuidado. El oro no le ha hecho nada.',
+        'Para usted la lupa, para mí el paño. Es casi una conversación.',
+      ],
+    },
+  },
+  lastPrice: [
+    '{price}. Es mi última palabra, y ya he gastado todas las demás.',
+    'El vaso está vacío, así que ahí va: {price}. Sí o no, y sin rencores.',
+    '{price}, y ya me da vergüenza. Llévesela antes de que me lo piense mejor.',
+  ],
+  deals: [
+    [
+      'Que la disfrute con salud. Podría haber bajado hasta {floor}, pero para esas cosas soy tímida.',
+      '¡Vendida! Por este precio debería llevársela yo a casa. Mi mínimo era {floor}.',
+      'Que brille tanto como va a brillar mi noche. Mi mínimo era {floor}, por cierto.',
+    ],
+    [
+      'Vendida. Mi mínimo era {floor}, así que esta noche voy a dormir muy bien.',
+      'Es suya. Mi mínimo era {floor}, y ni siquiera lo hemos despertado.',
+      'Un buen precio, y un poco mejor para mí que para usted. Mi mínimo era {floor}.',
+    ],
+    [
+      'Nos hemos encontrado a medio camino, como buenos vecinos. Mi mínimo era {floor}, por si quiere algo en lo que pensar.',
+      'La mitad para usted, la mitad para mí, y para el gato nada. Mi mínimo era {floor}.',
+      'Cuentas claras. Ha visto lo que había detrás de la mitad de mis historias, y mi mínimo era {floor}.',
+    ],
+    [
+      'Regatea usted como en mi familia. Mi mínimo era {floor}, y ya se olía desde ahí.',
+      'Nada mal. Mi mínimo era {floor}, y ya oía llamar a su puerta.',
+      'Llévesela rápido, antes de que yo eche cuentas. Mi mínimo era {floor}, y ha faltado poco.',
+    ],
+    [
+      'Que la disfrute con salud. Mi mínimo era {floor}, y lo negaré delante del gato.',
+      'Mi mínimo era {floor}. Un sorbo de té más, y se queda usted con la tienda.',
+      'Me ha leído como una etiqueta. Mi mínimo era {floor}, así que no le enseñe esto a nadie.',
+      'Váyase, antes de que se enteren los demás orfebres. Mi mínimo era {floor}, y estoy bastante orgullosa de usted.',
+    ],
+  ],
+  fullPrice: '¡El primer precio! Mi madre me hablaba de clientes así, y yo nunca la creí. Mi mínimo era {floor}.',
+  noDeal: {
+    putAway: [
+      'Por hoy basta. La pulsera vuelve a su caja. Regrese cuando se me haya olvidado.',
+      'La caja está cerrada. No estoy enfadada, solo he terminado.',
+      'Ha insistido una vez de más. La pulsera ya duerme, y ahora me toca a mí.',
+    ],
+    left: [
+      'Que le vaya bien. El té era gratis, y la pulsera estará aquí cuando la eche de menos.',
+      '¿No? Entonces se queda conmigo. Aquí entre usted y yo, me alivia un poco.',
+      'Entonces vuelve al escaparate. Le gustan las vistas, y ha visto volver a mucha gente.',
+    ],
+  },
+
+  greeting: {
+    firstOfTheDay: '¡Adelante! La primera venta del día trae suerte a quien compra y a quien vende. Siéntese, el té está caliente.',
+    later: 'Siéntese, siéntese. El té está recién hecho, la pulsera es la misma, y se me han ocurrido historias nuevas.',
+  },
+  firstWords: [
+    '{price}. Lo digo despacio, porque es mi parte favorita.',
+    'Cuesta {price}. Mire cómo brilla cuando nadie discute.',
+    'El precio es {price}. Ahora diga algo, que el té se enfría.',
+    '{price}. Mi madre dice que es demasiado barata, y no la ha visto nunca.',
+  ],
+  task: 'Tiene siete sorbos de té para que ella baje el precio. Cada jugada cuesta un sorbo.',
+  sitDown: 'Sentarse',
+
+  tips: {
+    catFirst: 'El gato nunca va de farol: ella está {mood} de verdad.',
+    catAgrees: 'El gato dice lo mismo, así que es verdad.',
+    catDiffers: '¡Esa cara es un farol! El gato nunca va de farol: ella está {mood}.',
+    noCat: 'Sin gato, guíese por la cara de Usta. Cuidado: una de cada cuatro veces es un farol.',
+    noCatAgain: 'Sin gato, guíese por la cara de Usta.',
+    faceDoubtful: 'Sin gato, y por lo ocurrido antes, es más probable que ella esté {mood}.',
+    warm: 'Levántese. Para que se quede, ella suele bajar el precio: Rechazar.',
+    offended: 'Insistir ahora podría acabar con todo. Ella se calma si usted pide ver algo: Examinar.',
+    careful: 'Quizá esté ofendida, y entonces insistir acabaría con todo. Por si acaso: Examinar.',
+    stubborn: 'Ahora solo la mueve el dinero de verdad: Ofrecer.',
+    howMuch: 'Aún no sabe cuánto dinero la movería. Primero, póngala de mejor humor: Examinar.',
+    higher: 'Su última oferta no llegaba al mínimo de Usta, así que suba: Ofrecer.',
+    polite: 'Insistir podría acabar con todo, pero una oferta educada es segura: Ofrecer.',
+    nothingToCatch: 'Nada que objetar a esta afirmación, así que hable de dinero: Ofrecer.',
+    unknown: 'Dos de las cuatro afirmaciones son exageradas. Si pilla una, Usta cede mucho: Renegociar.',
+    oneLeft: 'Dos de las cuatro afirmaciones son exageradas, y ya tiene una. Esta puede ser la otra: Renegociar.',
+    known: 'Ya sabe que esta afirmación es exagerada. Es el momento de decirlo: Renegociar.',
+    last: 'Se acabó el té, y este es el último precio. Acéptelo, o váyase sin la pulsera.',
+  },
+  moodWords: { warm: 'cordial', businesslike: 'pragmática', stubborn: 'terca', offended: 'ofendida' },
+
+  yourOffer: 'Su oferta', less: '10 menos', more: '10 más', back: 'Volver',
+  offerThis: 'Ofrecer {amount}', takeIt: 'Comprar por {price}', leave: 'Irse',
+  insultLine: 'Por debajo de {amount}, ella lo toma como un insulto.',
+  insultNow: '¡Ella tomará {amount} como un insulto!',
+  offerRule: 'Las ofertas solo suben, y ella nunca pide menos de lo que usted ya ha ofrecido.',
+  yourMove: 'Le toca a usted', itIsOver: 'El regateo ha terminado',
+  playAgain: 'Otra vez', ledgerButton: 'El libro',
+  beads: '{n} de 5 cuentas de vidrio',
+  noDealShort: 'Sin trato',
+
+  bar: { first: 'Su primer regateo, con consejos', other: 'Un regateo con Usta', sound: 'Sonido', on: 'activado', off: 'desactivado' },
+  tipLabel: 'Consejo',
+  beside: {
+    reading: 'Cómo leer a Usta',
+    mood: 'Humor', cat: 'El gato', button: 'Botón',
+    bluff: 'El gato siempre acierta, pero no siempre está. La cara de Usta muestra los mismos humores, y una de cada cuatro veces es un farol.',
+    soFar: 'El regateo hasta ahora',
+    nothing: 'Aquí quedarán sus jugadas, con lo que usted vio y lo que ella respondió.',
+    seen: '{face}, {cat}', noCat: 'sin gato', catWas: 'el gato dice: {mood}', firstPrice: 'Primer precio',
+  },
+
+  heard: {
+    start: '{piece}. El primer precio de Usta es de {price} akçe.',
+    stays: 'El precio de Usta sigue en {price} akçe.',
+    falls: 'El precio de Usta baja a {price} akçe.',
+    says: '{name}: {line}',
+    shout: '{shout} {meaning}',
+    claim: 'Afirmación de Usta ({mark}): {claim}',
+    paid: 'Ha pagado {price} akçe. El mínimo de Usta era de {floor} akçe, así que ha ganado el {share} del margen, y {beads}.',
+    noDeal: 'No hay trato. El mínimo de Usta era de {floor} akçe.',
+    tip: 'Consejo: {tip}',
+    ledger: 'El libro de cuentas está abierto más abajo. Muestra lo que ella escondía y lo que un lector perfecto habría sabido.',
+  },
+
+  ledger: {
+    title: 'El libro de cuentas',
+    lead: 'Lo que {name} escondía, junto a lo que un lector perfecto habría sabido con las mismas caras, los mismos gatos y los mismos precios.',
+    suited: 'Jugadas según la regla práctica', countOf: '{k} de {n}',
+    roomNote: 'El mínimo de Usta era el precio más bajo que ella podía aceptar. El margen es la distancia entre ese mínimo y el primer precio: {room} akçe.',
+    moves: 'Jugada a jugada',
+    movesNote: 'La probabilidad de cada humor justo antes de que usted pulsara el botón, según la regla de Bayes y todo lo que había visto. El verdadero humor de Usta lleva un cuadrado y la barra roja. Donde esa barra es corta, hasta un lector perfecto se habría sorprendido.',
+    movesLucky: 'Ese día aún no había comprado nadie, así que era seguro que ella empezaría cordial.',
+    ruleNote: 'Guíese por el humor más probable de Usta: rechace cuando esté cordial, renegocie cuando esté pragmática, ofrezca cuando esté terca y examine cuando esté ofendida. Tres cosas cambian esto, en este orden. Mientras haya más de una probabilidad entre veinte de que esté ofendida, examine en vez de rechazar, o de renegociar una afirmación que puede ser verdad. Hasta que sepa más o menos dónde está el mínimo de Usta, o haya hecho una oferta justa, examine en vez de ofrecer. Cuando en la afirmación de Usta no quede nada que objetar, ofrezca en vez de renegociar o examinar, y con el último sorbo ofrezca en vez de examinar. Es una buena regla, no la mejor manera de jugar.',
+    sipsLeft: 'Sorbos restantes', herFace: 'Cara de Usta', theCat: 'El gato dice', youPressed: 'Su jugada', likeliest: 'Regla práctica',
+    chances: 'Probabilidad de cada humor', under: '<{chance}', over: '>{chance}',
+    floorRange: 'Mínimo de Usta, intervalo al 90 %', range: '{low} a {high}', none: '–',
+    bluff: '(farol)', differs: '(distinta)', insult: '(un insulto)', atMost: ', como máximo {amount}', trueMood: '(el verdadero humor de Usta)',
+    funnel: 'Usta delató su mínimo', funnelStill: 'El precio y el mínimo de Usta',
+    funnelNote: 'La banda contenía el mínimo de Usta con una probabilidad de al menos el 90 %. El precio la estrecha: cada bajada es una parte de lo que queda por encima tanto del mínimo de Usta como de la mejor oferta de usted, y esa parte depende solo del humor de ella y del efecto de la jugada. La respuesta de ella a una oferta también la estrecha, porque dice a qué lado de la oferta está el mínimo. Pero después de una oferta por encima del mínimo, las bajadas siguientes ya no dicen nada más sobre él.',
+    funnelAlt: '{price} Al principio, el intervalo al 90 % para el mínimo de Usta era {before}, y al final {after}. El mínimo era {floor}. Las cifras y la tabla de arriba tienen todos los números.',
+    fell: 'El precio de Usta bajó de {from} a {to} akçe.', stayed: 'El precio de Usta se quedó en {from} akçe.',
+    slotTip: '{left}. Precio de Usta: {price}. Mínimo de Usta, intervalo al 90 %: {range}',
+    sipsAxis: 'Sorbos de té restantes',
+    faces: 'La cara de Usta y su humor',
+    facesNote: 'Cada momento en que usted la ha visto, en todos los regateos sin consejos que ha terminado. La diagonal es la cara sincera.',
+    faceShowed: 'La cara de Usta mostraba', sheWas: 'Ella estaba',
+    verdict: 'Hasta ahora, la tasa de faroles de Usta es del {share}: {bluffed} de {seen}.',
+    verdictRange: 'Cualquier tasa verdadera entre el {low} y el {high} encaja con este recuento (intervalo de confianza de Wilson del 95 %).',
+    firstNote: 'Este regateo se eligió para mostrarle los cuatro humores, así que no cuenta aquí. Los regateos sin consejos sí cuentan.',
+  },
+} satisfies Messages;

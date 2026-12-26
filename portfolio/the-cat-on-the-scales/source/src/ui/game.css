@@ -12,6 +12,11 @@
   }
 }
 
+/* With very large letters the two menus of the header stand below each other, or the page would be wider than a phone. */
+.nav-settings {
+  flex-wrap: wrap;
+}
+
 /* The game comes soon after the title, so that much of it is in the window. */
 .article-header {
   padding-block-end: 1rem;
@@ -42,9 +47,9 @@
   flex: 1 1 8em;
 }
 
+/* On a line of its own it may be as wide as the page, and only then its words break into two lines. */
 .game-bar .button-plain {
-  flex: none;
-  white-space: nowrap;
+  flex: 0 1 auto;
 }
 
 @container game (min-width: 40rem) {
@@ -98,11 +103,31 @@
   position: relative;
   background-color: var(--c-ink);
   color: var(--c-white);
-  font-family: "Jersey 20", sans-serif;
+  font-family: var(--own, "Jersey 20"), "Jersey 20", sans-serif;
   font-size: var(--s-text);
   line-height: 1.15;
   scroll-margin-block-start: -1rem;
   touch-action: manipulation;
+}
+
+/* The letters that Jersey lacks. Each page has only the font of its own language. */
+.stage:is(:lang(he), :lang(ar)) {
+  --own: "Handjet";
+}
+
+.stage:lang(zh) {
+  --own: "Fusion Pixel 12px Proportional SC";
+}
+
+.stage:lang(ja) {
+  --own: "DotGothic16";
+}
+
+/* Japanese letters are as wide as they are high, so they are a little smaller and still easy to read. */
+.stage:where(:lang(ja)) {
+  --s-label: 1rem;
+  --s-text: 1rem;
+  --s-line: 1.125rem;
 }
 
 .stage :focus-visible {
@@ -116,7 +141,7 @@
 }
 
 .stage .k {
-  font: 400 var(--s-label) / 1.1 "Jersey 10", sans-serif;
+  font: 400 var(--s-label) / 1.1 var(--own, "Jersey 10"), "Jersey 10", sans-serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -187,6 +212,8 @@
   max-inline-size: calc(122 * var(--u));
   text-align: center;
   text-wrap: balance;
+  /* The picture runs from left to right in every language, but these words do not. */
+  unicode-bidi: plaintext;
 }
 
 /* --- Plaques, box and claims --- */
@@ -202,17 +229,19 @@
   background-color: var(--c-ink);
   outline: 2px solid var(--c-cobalt-deep);
   outline-offset: -4px;
-  /* A price never breaks into two numbers. */
+  /* A price never breaks into two numbers. Chinese and Japanese could break after every letter. */
   overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .plaque .k,
-.english {
+.title {
   color: var(--c-turquoise-light);
 }
 
 .plaque .price {
   color: var(--c-gold-bright);
+  font-family: "Jersey 20", var(--own, sans-serif), sans-serif;
   font-size: var(--s-price);
   line-height: 0.95;
 }
@@ -224,6 +253,11 @@
 
 .plaque small {
   font-size: var(--s-text);
+}
+
+/* Its letters are as wide as they are high, and this word has four of them. */
+.plaque small:lang(ja) {
+  font-size: 1rem;
 }
 
 /* The score stands beside its name, and the beads are below both. */
@@ -262,11 +296,13 @@
 }
 
 .box canvas:nth-of-type(even) {
-  inset-inline: auto var(--out);
+  right: var(--out);
+  left: auto;
 }
 
 .box canvas:nth-of-type(n + 3) {
-  inset-block: auto var(--out);
+  top: auto;
+  bottom: var(--out);
 }
 
 .box .label {
@@ -318,9 +354,19 @@
   color: var(--c-gold-bright);
 }
 
+/* The flag on the button below comes up to the last line, and not every script ends at the same depth. */
 .tip {
-  padding: 0.375rem 0.75rem;
+  --deep: 0px;
+  padding: 0.375rem 0.75rem calc(0.375rem + var(--deep));
   background-color: var(--c-turquoise-deep);
+}
+
+.tip:is(:lang(pt), :lang(zh), :lang(ja)) {
+  --deep: 0.125rem;
+}
+
+.tip:lang(ar) {
+  --deep: 0.25rem;
 }
 
 /* While she answers, both keep their place, so the buttons below do not jump under a finger. */
@@ -349,7 +395,7 @@
   border-radius: 0;
   box-shadow: inset 0 var(--shine) 0 var(--light);
   color: #ffffff;
-  font: 400 var(--s-button) / 1 "Jersey 20", sans-serif;
+  font: 400 var(--s-button) / 1 var(--own, "Jersey 20"), "Jersey 20", sans-serif;
   text-align: start;
   text-transform: uppercase;
   cursor: pointer;
@@ -368,6 +414,11 @@
 
 .big canvas {
   flex: none;
+}
+
+/* Where words run from right to left, so do the way to the door, the glasses and the beads. */
+.stage:dir(rtl) :is(.refuse, .tea, .won) canvas {
+  scale: -1 1;
 }
 
 /* The keys 1 to 4 press the buttons. Phones have no such keys, so only the wide stage shows them. */
@@ -424,7 +475,7 @@
   border: 2px solid var(--c-gold-bright);
   background-color: var(--c-turquoise-deep);
   color: var(--c-gold-bright);
-  font: 400 calc(0.9 * var(--s-label)) / 1 "Jersey 10", sans-serif;
+  font: 400 calc(0.9 * var(--s-label)) / 1 var(--own, "Jersey 10"), "Jersey 10", sans-serif;
   letter-spacing: 0.06em;
 }
 
@@ -447,15 +498,34 @@
     --across: 1;
   }
 
+  .game-bar .button-plain {
+    padding-inline: 0.25rem;
+  }
+
   .claim {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* A long word on the button that goes back would leave no room for the slider above it. */
+  .offering :is(.back, .big.offer) {
+    grid-column: 1 / -1;
+  }
 }
 
-/* In the narrowest windows a word may come close to the edge of its button, but it does not break. */
+/* In the narrowest windows a word may come close to the edge of its button, but it does not break. The words on the
+ * plaques are as large as the longest of them allows. */
 @container game (max-width: 263px) {
   .big {
     overflow-wrap: normal;
+  }
+
+  .plaque .k {
+    font-size: min(var(--s-label), 10cqi);
+  }
+
+  /* Their letters are as wide as they are high. */
+  .plaque .k:is(:lang(zh), :lang(ja)) {
+    font-size: min(var(--s-label), 8cqi);
   }
 }
 
@@ -580,13 +650,18 @@
   row-gap: 0.25rem;
 }
 
+/* The words of these languages are longer, so their letters are one pixel smaller. */
+.tall.small:is(:lang(de), :lang(es), :lang(fr), :lang(it), :lang(pt)) {
+  --s-text: 1.0625rem;
+  --s-line: 1.1875rem;
+}
+
 .tall.small .box {
   padding-block: 0.375rem;
 }
 
-/* The flag on the button below comes up to here. */
 .tall.small .tip {
-  padding-block-end: 0.5rem;
+  padding-block-end: calc(0.5rem + var(--deep));
 }
 
 .tall.small .controls {
@@ -661,9 +736,30 @@
   gap: 0.25rem 0.75rem;
 }
 
-/* With much larger letters there is no room for three plaques in a row. */
+/* A narrow window has no room for three plaques in a row, even if its picture has room for the big frame. */
+@container game (max-width: 36rem) {
+  .tall .ends {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tall .won {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-flow: wrap;
+    justify-content: start;
+    gap: 0.25rem 0.75rem;
+  }
+}
+
+/* With much larger letters there is no room for two. */
 @container game (max-width: 20rem) {
   .tall:not(.small) .ends {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container game (max-width: 14rem) {
+  .tall.small .ends {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -686,6 +782,11 @@
   --s-price: min(1.625rem, 7cqi);
   grid-template: "picture box" 1fr "plaques claims" auto "tip tip" auto "controls controls" auto / var(--picture) minmax(0, 1fr);
   padding: min(0.5rem, 1.3cqi);
+}
+
+.side:where(:lang(ja)) {
+  --s-text: max(1rem, calc(9 * var(--u)));
+  --s-line: max(1.125rem, calc(11 * var(--u)));
 }
 
 .side .picture {
@@ -730,7 +831,8 @@
 /* --- Wide: everything lies on the picture --- */
 
 /* A window can be a few pixels narrower than the picture. Then a little of the wall is cut off. The rows have a smallest
- * height only, so whoever needs more space between letters and lines gets a higher stage, not hidden words. */
+ * height only, so whoever needs more space between letters and lines gets a higher stage, not hidden words. The picture is
+ * the same in every language, so what has its place on it says left and right, and not start and end. */
 .wide {
   --s-small: max(14px, calc(8 * var(--u)));
   --s-label: calc(9 * var(--u));
@@ -749,16 +851,22 @@
   line-height: 1.1;
 }
 
-.wide > .picture {
-  grid-area: 1 / 1 / span 3;
+.wide:where(:lang(ja)) {
+  --s-line: calc(11 * var(--u));
 }
 
-.wide > :is(.english, .plaques, .claims) {
+.wide > .picture {
+  grid-area: 1 / 1 / span 3;
+  justify-self: left;
+}
+
+.wide > :is(.title, .plaques, .claims) {
   grid-area: 1 / 1;
   z-index: 1;
 }
 
-.wide .english {
+.wide .title {
+  justify-self: left;
   margin-block-start: calc(66 * var(--u));
   inline-size: calc(118 * var(--u));
   font-size: var(--s-small);
@@ -766,7 +874,7 @@
 }
 
 .wide .plaques {
-  place-self: start;
+  place-self: start left;
   margin: calc(76 * var(--u)) 0 calc(6 * var(--u)) calc(6 * var(--u));
   grid-template: minmax(calc(26 * var(--u)), auto) minmax(calc(38 * var(--u)), auto) minmax(calc(33 * var(--u)), auto) / calc(106 * var(--u));
   gap: calc(3 * var(--u));
@@ -793,8 +901,12 @@
   font-size: calc(11 * var(--u));
 }
 
+.wide .plaque small:lang(ja) {
+  font-size: calc(8 * var(--u));
+}
+
 .wide .piece p:last-child {
-  font-size: calc(12 * var(--u));
+  font-size: var(--s-line);
 }
 
 .wide .box {
@@ -821,7 +933,7 @@
 /* The first thing to press stands under the logo, as on the title of a game. */
 .wide[data-moment="door"] .controls {
   grid-area: 1 / 1;
-  justify-self: start;
+  justify-self: left;
   margin-block-start: calc(76 * var(--u));
   grid-template-columns: calc(106 * var(--u));
 }
@@ -845,13 +957,25 @@
   padding: 0 calc(5 * var(--u)) calc(1 * var(--u));
 }
 
+/* Two lines of a tip reach down to here, so the flag is low and close to its words. */
 .wide .flag {
+  inset-block-start: calc(-3.5 * var(--u));
   inset-inline-end: calc(18 * var(--u));
+  padding: 0 calc(2 * var(--u));
+  border-width: var(--u);
+  line-height: 0.75;
+}
+
+/* The other scripts fill the whole height of a line. */
+.wide .flag:is(:lang(he), :lang(ar), :lang(zh), :lang(ja)) {
+  font-size: calc(7 * var(--u));
+  line-height: 1;
 }
 
 .wide .big kbd {
   display: block;
   margin-inline-start: auto;
+  direction: inherit;
   padding: 0 calc(2 * var(--u));
   border: 2px solid;
   font: 400 calc(9 * var(--u)) / 1 "Jersey 10", sans-serif;
@@ -860,7 +984,7 @@
 .wide .claims {
   display: flex;
   gap: calc(3 * var(--u));
-  place-self: end;
+  place-self: end right;
   margin: 0 calc(6 * var(--u)) calc(3 * var(--u)) 0;
   inline-size: calc(347 * var(--u));
   min-block-size: calc(21 * var(--u));
@@ -1073,6 +1197,11 @@
   }
 }
 
+/* The moods and the buttons are single words, also where a line could break after every letter. */
+.beside :is(th, td:last-child) {
+  word-break: keep-all;
+}
+
 .beside thead th {
   color: var(--ink-soft);
   font-weight: 400;
@@ -1089,9 +1218,10 @@
   list-style: none;
 }
 
+/* A price that has no room beside the move goes down to the next line. */
 .notes li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0 0.75rem;
   padding-block: 0.3125rem;
   border-block-end: 1px solid var(--hairline);
@@ -1099,7 +1229,7 @@
 }
 
 .notes .seen {
-  grid-column: 1 / -1;
+  flex: 0 0 100%;
   color: var(--ink-soft);
 }
 
@@ -1108,6 +1238,7 @@
 }
 
 .notes .price {
+  margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
 

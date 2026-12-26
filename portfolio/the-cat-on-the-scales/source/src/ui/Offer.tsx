@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { fill } from '../app/i18n.ts';
 import { INSULT, tidy } from '../engine/haggle.ts';
-import { coins, t } from './words.ts';
+import { coins, gap, t } from './words.ts';
 
 /** The slider of an offer, from half her price, or from your best offer if that is higher, up to her price. */
 export function OfferPanel({ ask, offered, start, onOffer, onBack }: { ask: number; offered: number; start: number; onOffer(amount: number): void; onBack(): void }) {
@@ -15,7 +15,7 @@ export function OfferPanel({ ask, offered, start, onOffer, onBack }: { ask: numb
   return (
     <form className="offering" onSubmit={(e) => { e.preventDefault(); onOffer(amount); }}>
       <p className="note" id="offer-note">
-        {amount < line ? <strong>{fill(t.insultNow, { amount: coins(amount) })}</strong> : least < line && fill(t.insultLine, { amount: coins(line) })}{' '}{t.offerRule}
+        {amount < line ? <strong>{fill(t.insultNow, { amount: coins(amount) })}</strong> : least < line && fill(t.insultLine, { amount: coins(line) })}{gap}{t.offerRule}
       </p>
       <button type="button" className="step" aria-label={t.less} onClick={() => move(-10)}>−</button>
       {/* Enter on the slider sends the offer. Chrome does this by itself, but Firefox does not. */}

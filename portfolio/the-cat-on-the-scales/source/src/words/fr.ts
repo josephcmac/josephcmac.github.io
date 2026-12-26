@@ -1,0 +1,375 @@
+import type { Messages } from '../app/i18n.ts';
+
+/** The words of the game on the French page. `en.ts` says what the texts are for, and how Usta speaks. The spaces before
+ *  : ; ! ? % and inside « » are no-break spaces, and a test checks it. */
+export default {
+  title: 'Le chat sur la balance', game: 'Le marchandage',
+  offer: 'Proposer', refuse: 'Refuser', renegotiate: 'Renégocier', inspect: 'Examiner',
+  piece: 'Bijou', herPrice: 'Son prix', youPaid: 'Prix payé', herFloor: 'Son plancher', roomWon: 'Marge gagnée',
+  akce: 'akçe', percent: '{n} %', quote: '« {line} »', stop: '.',
+  sipsLeft: { one: 'Reste {n} gorgée', other: 'Reste {n} gorgées' },
+  tea: { one: '{n} gorgée', other: '{n} gorgées' },
+  hagglers: { usta: 'Usta' },
+  pieces: { woven: 'Bracelet tressé' },
+  moods: { warm: 'Chaleureuse', businesslike: 'Pragmatique', stubborn: 'Têtue', offended: 'Vexée' },
+
+  faces: {
+    warm: 'Elle a l’air chaleureuse et vous offre un loukoum.',
+    businesslike: 'Elle a l’air pragmatique et tend la main vers la balance.',
+    stubborn: 'Elle a l’air têtue : bras croisés, menton levé, sourcils haussés.',
+    offended: 'Elle a l’air vexée et fait briller une bague, les yeux baissés.',
+  },
+  cat: {
+    warm: 'Le chat ronronne, les yeux fermés.',
+    businesslike: 'Le chat vous observe.',
+    stubborn: 'Le chat a tourné le dos.',
+    offended: 'Le chat a les oreilles couchées et la queue en l’air.',
+    away: 'Le chat n’est pas là.',
+  },
+  catTells: { warm: 'ronronne, yeux fermés', businesslike: 'vous observe', stubborn: 'tourne le dos', offended: 'oreilles couchées, queue en l’air' },
+
+  shouts: { 'yok-artik': 'Vous plaisantez !', insaf: 'Un peu de cœur !', 'son-fiyat': 'Dernier prix !', 'hayirli-olsun': 'Qu’il vous porte bonheur !' },
+
+  landings: {
+    fair: 'Offre honnête : pas au-dessous de son plancher',
+    low: 'Offre basse : au-dessous de son plancher',
+    insult: 'Une insulte : moins de 60 % de son prix',
+    walkaway: 'Vous faites mine de partir',
+    caught: 'Prise sur le fait !',
+    wrong: 'Rien à redire',
+    admired: 'Vous avez regardé à la loupe',
+    again: 'Affirmation déjà contestée',
+  },
+
+  herClaim: 'Elle affirme',
+  topics: { weight: 'Poids', handwork: 'Travail', stamp: 'Poinçon', age: 'Âge' },
+  marks: { open: 'à vérifier', true: 'vrai', stretched: 'exagéré', called: 'contesté' },
+  claims: {
+    weight: 'Trente-quatre grammes.',
+    handwork: 'Tressé à la main, maille par maille.',
+    stamp: 'Vingt-deux carats. Lisez vous-même.',
+    age: 'Quatre-vingts ans, et jamais réparé.',
+  },
+  findings: {
+    weight: { true: 'Vrai : la balance dit trente-quatre.', stretched: 'Exagéré : la balance dit vingt-neuf.' },
+    handwork: { true: 'Vrai : il n’y a pas deux mailles identiques.', stretched: 'Exagéré : la moitié des mailles sort d’une machine.' },
+    stamp: { true: 'Vrai : le poinçon dit 916, soit 22 carats.', stretched: 'Exagéré : le poinçon dit 585, soit 14 carats.' },
+    age: { true: 'Vrai : le fermoir est aussi usé que le reste.', stretched: 'Exagéré : le fermoir est neuf.' },
+  },
+
+  lines: {
+    fair: {
+      warm: [
+        'C’est mieux. Ma mère mettrait encore cette offre à la porte, mais avec un sourire.',
+        'Voilà un chiffre que je peux répéter au bracelet sans rougir.',
+        '{offer}. Vous voyez ? Ça n’a pas fait mal, et personne n’a pleuré.',
+      ],
+      businesslike: [
+        '{offer}. Enfin un vrai chiffre. A-t-il des grands frères ?',
+        'Cette offre a de bonnes manières. Il ne lui manque que l’ambition.',
+        'J’ai entendu pire aujourd’hui. J’ai aussi entendu mieux, mais c’était de moi.',
+      ],
+      stubborn: [
+        'Hum. Ce chiffre tient debout tout seul. Sortir d’ici avec mon bracelet, c’est autre chose.',
+        'Vous m’avez fait lever un sourcil. L’autre est plus cher.',
+        'Une offre honnête. Laissez-la sur le comptoir, la nuit porte conseil.',
+      ],
+      offended: [
+        '{offer}. Mes oreilles ont entendu. Ma fierté est encore dans l’arrière-boutique.',
+        'C’était presque poli. Et polir, croyez-moi, je m’y connais.',
+        'Un chiffre décent, dit à la hâte. Laissez-le s’asseoir un instant.',
+      ],
+    },
+    low: {
+      warm: [
+        'À {offer}, il me faudrait vendre aussi les lampes, et le regretter dans le noir.',
+        'C’est mignon. Maintenant la même chose, avec un peu plus d’or dedans.',
+        'Je vous aime bien, alors disons que le thé a couvert votre voix.',
+      ],
+      businesslike: [
+        'J’ai posé {offer} sur la balance. Elle n’a rien senti.',
+        'Voilà pour le fermoir. Et pour le bracelet, que proposez-vous ?',
+        '{offer} ? L’or seul m’a coûté plus cher, et l’or ne marchande même pas.',
+      ],
+      stubborn: [
+        'Non. Je pourrais expliquer, mais le mot est si court et si complet.',
+        'Ce chiffre va dans la bonne direction. Mais il y va à pied.',
+        'À ce prix-là, je garde le bracelet, et chacun garde sa dignité.',
+      ],
+      offended: [
+        '{offer}. Même cette bague a détourné les yeux.',
+        'Je vais polir jusqu’à oublier ce chiffre. La bague est petite, et lui encore plus.',
+        'Ma grand-mère en demandait davantage, et elle, c’était pour faire un cadeau.',
+      ],
+    },
+    insult: {
+      warm: [
+        '{offer} ! Vous me faites rire, et rire est gratuit. Le bracelet, non.',
+        '{offer} ? Celle-là, je la raconte au dîner. Et maintenant, un chiffre auquel je puisse vendre.',
+        'Ah, elle est bonne. Pour {offer}, vous pouvez le regarder deux fois.',
+      ],
+      businesslike: [
+        '{offer} ? À ce prix, je vous vends l’écrin. Buvez votre thé et reprenons.',
+        '{offer}. Je note, pour un jour où j’aurai besoin de rire.',
+        'Pour {offer}, je peux vous offrir le thé. Et vous en avez déjà bu.',
+      ],
+      stubborn: [
+        '{offer} ? Mes sourcils montent tout seuls. Ils redescendront quand votre chiffre montera.',
+        'Je n’ai pas entendu {offer}. Personne n’a entendu. C’était le vent.',
+        '{offer}, ce n’est pas un prix. C’est un numéro de rue.',
+      ],
+      offended: [
+        '{offer}. Le bracelet a tout entendu. C’est à lui qu’il faut demander pardon, pas à moi.',
+        'Quarante ans derrière ce comptoir, et {offer} arrive encore à me surprendre.',
+        'À {offer}, c’est moi qui vous paierais. Regardons cette bague, et respirons.',
+      ],
+    },
+    walkaway: {
+      warm: [
+        'Vous partez ? Le thé n’a pas dit son dernier mot, et moi non plus.',
+        'Vous vous levez très bien. Montrez-moi maintenant comment vous vous asseyez.',
+        'La porte a l’habitude. Elle voit beaucoup de gens deux fois.',
+        'Allez jusqu’à la lampe, si vous voulez. On réfléchit mieux près de la lampe.',
+      ],
+      businesslike: [
+        'Voilà la porte. Elle marche dans les deux sens.',
+        'Se lever, s’asseoir, se lever. Mes genoux vous factureraient un supplément.',
+        'Avant de sortir, dites-le vous-même au bracelet. Je ne fais pas les commissions.',
+        'Partez, bien sûr. Le thé reste, et il s’ennuie vite.',
+        'Cette promenade, je la connais. Le retour est toujours plus court.',
+        'Attention à la marche. Qui sort sans le bracelet trébuche toujours dessus.',
+      ],
+      stubborn: [
+        'La porte est là où vous l’avez laissée.',
+        'Allez-y. J’époussetterai l’endroit où vous avez failli acheter quelque chose.',
+        'Je ne cours pas après les clients. J’ai essayé une fois, et tous les bracelets ont tinté.',
+        'Belle sortie. Le dernier client la faisait avec un chapeau.',
+        'Vous marchez très bien. L’or n’a pas levé les yeux.',
+        'La rue est pleine de portes. Celle-ci a le bracelet derrière elle.',
+      ],
+      offended: [
+        'Partez, alors. Cette bague et moi, nous avons à parler.',
+        'Maintenant, je parle à votre manteau. Il est très raisonnable, votre manteau.',
+        'Ne claquez pas la porte. L’or dort.',
+        'Nous voilà donc à ce moment de l’après-midi. Je vais polir jusqu’à ce qu’il passe.',
+      ],
+    },
+    caught: {
+      warm: [
+        'Quel œil ! Je vous offrirais un tabouret de ce côté-ci, mais il faudrait vous payer.',
+        'Touchée. C’était quand même une belle histoire. Avouez qu’elle vous a plu.',
+        'Ainsi, vous écoutez. La plupart des gens hochent seulement la tête devant l’or.',
+      ],
+      businesslike: [
+        'J’ai arrondi. Du côté généreux, qui est le mien.',
+        'Soit. On retire cette phrase, et on recompte.',
+        'Un détail. Un gros détail, maintenant que vous le mettez à la lumière.',
+        'Bien trouvé. Personne ne me l’avait demandé depuis le printemps.',
+      ],
+      stubborn: [
+        'J’ai dit ce que j’ai dit. Je n’ai pas dit que tout était ainsi.',
+        'Exagéré ? Je préfère le mot généreux.',
+        'Vous avez raison. Je le dis deux fois par an, alors notez la date.',
+      ],
+      offended: [
+        'Il ne fallait pas le dire si fort. Les autres bracelets ont des oreilles.',
+        'Très bien, l’histoire est à vous. Prenez-en soin, c’était ma plus belle.',
+        'Et je l’avais si bien racontée. Vous auriez au moins pu chuchoter.',
+      ],
+    },
+    wrong: {
+      warm: [
+        'Rien ici. Mais j’aime votre façon de chercher.',
+        'Vous avez frappé, et il n’y avait personne. Essayez une autre porte.',
+        'Belle partie de pêche, mais il n’y avait que de l’eau. Le thé est meilleur.',
+      ],
+      businesslike: [
+        'Il n’y a rien sous cette pierre. Je le sais, c’est moi qui l’ai posée là.',
+        'Vous avez appelé, et rien n’a répondu. Cela arrive aux meilleurs, et aujourd’hui à vous.',
+        'Mes histoires sont dans un autre tiroir. Celui-là était vide.',
+      ],
+      stubborn: [
+        'Non. Et maintenant, il faut continuer à se regarder après ça.',
+        'Mauvais tiroir. J’attends que vous le refermiez.',
+        'Mes sourcils sont montés, et pour rien.',
+      ],
+      offended: [
+        'On peut douter de tant de choses, et c’est tombé sur ça. Cette bague secoue la tête.',
+        'Je m’en souviendrai. Et la bague aussi.',
+        'Vous cherchiez une histoire, et vous m’avez trouvée, moi. Je suis bien moins drôle.',
+      ],
+    },
+    admired: {
+      warm: [
+        'Regardez tant que vous voulez. Lui, il vous regarde depuis votre arrivée.',
+        'Enfin quelqu’un qui regarde avant de parler.',
+        'Bien. L’or préfère une question à un chiffre.',
+        'Soufflez sur le verre, pas sur l’or. Voilà, on dirait quelqu’un de la maison.',
+        'Prenez votre temps. Le bracelet ne va nulle part, et moi non plus.',
+        'Mon maître regardait tout trois fois. Il buvait aussi trois thés, alors allez savoir.',
+        'Vous tenez la loupe dans le bon sens. La moitié des clients n’arrive pas jusque-là.',
+      ],
+      businesslike: [
+        'Tenez, prenez ma bonne loupe. Elle en a vu plus que je n’en ai dit.',
+        'Vérifiez. À votre place, je le ferais, et je me connais.',
+        'La balance est là, la lumière est là. Moi, je ne fais que servir le thé.',
+        'Demandez à l’or. Il garde les secrets encore moins bien que moi.',
+        'Voilà quelqu’un de prudent. Autrefois, il en passait un par an.',
+        'Tournez-le vers la lumière. Non, vers l’autre. Celle-là flatte tout le monde.',
+      ],
+      stubborn: [
+        'Regardez, alors. Regarder est gratuit jusqu’à jeudi.',
+        'Une loupe rend les choses plus grandes. Moins chères, jamais.',
+        'Trouvez ce que vous trouverez. Je reste ici, les bras croisés.',
+        'Examinez tant qu’il vous plaira. Moi, j’ai été examinée par ma mère.',
+      ],
+      offended: [
+        'Une question, au lieu d’un chiffre. Je vais peut-être même lever les yeux.',
+        'Doucement. L’or ne vous a rien fait.',
+        'À vous la loupe, à moi le chiffon. C’est presque une conversation.',
+      ],
+    },
+  },
+  lastPrice: [
+    '{price}. C’est mon dernier mot, et j’ai usé tous les autres.',
+    'Le verre est vide, alors voici : {price}. Oui ou non, et sans rancune.',
+    '{price}, et j’en ai déjà honte. Prenez-le avant que je réfléchisse.',
+  ],
+  deals: [
+    [
+      'Portez-le en bonne santé. J’aurais pu descendre à {floor}, mais ces choses-là m’intimident.',
+      'Vendu ! À ce prix, je devrais vous le livrer moi-même. Mon plancher était à {floor}.',
+      'Qu’il brille autant que ma soirée. Mon plancher était à {floor}, au fait.',
+    ],
+    [
+      'Vendu. Mon plancher était à {floor}, alors je vais très bien dormir.',
+      'Il est à vous. Mon plancher était à {floor}, et nous ne l’avons même pas fait grincer.',
+      'Un bon prix, un peu meilleur pour moi que pour vous. Mon plancher était à {floor}.',
+    ],
+    [
+      'Nous avons fait chacun la moitié du chemin, en bons voisins. Mon plancher était à {floor}, si vous cherchez à quoi penser.',
+      'Moitié pour vous, moitié pour moi, et rien pour le chat. Mon plancher était à {floor}.',
+      'C’est équitable. Vous avez percé la moitié de mes histoires, et mon plancher était à {floor}.',
+    ],
+    [
+      'Vous marchandez comme dans ma famille. Mon plancher était à {floor}, et vous en sentiez déjà la cire.',
+      'Pas mal du tout. Mon plancher était à {floor}, et je l’entendais craquer.',
+      'Prenez-le vite, avant que je fasse le calcul. Mon plancher était à {floor}, et vous étiez tout près.',
+    ],
+    [
+      'Portez-le en bonne santé. Mon plancher était à {floor}, et je le nierai devant le chat.',
+      'Mon plancher était à {floor}. Une gorgée de thé de plus, et la boutique était à vous.',
+      'Vous lisez en moi comme sur une étiquette. Mon plancher était à {floor}, alors n’apprenez ça à personne.',
+      'Filez, avant que les autres orfèvres l’apprennent. Mon plancher était à {floor}, et je suis assez fière de vous.',
+    ],
+  ],
+  fullPrice: 'Le premier prix ! Ma mère me parlait de ces clients-là, et je ne l’ai jamais crue. Mon plancher était à {floor}.',
+  noDeal: {
+    putAway: [
+      'Assez pour aujourd’hui. Le bracelet retourne dans son écrin. Revenez quand j’aurai oublié.',
+      'L’écrin est fermé. Je ne suis pas fâchée, j’ai seulement fini.',
+      'C’était insister une fois de trop. Le bracelet dort maintenant, et c’est bientôt mon tour.',
+    ],
+    left: [
+      'Bonne route. Le thé était offert, et le bracelet sera là quand il vous manquera.',
+      'Non ? Alors il reste avec moi. Entre nous, j’en suis un peu soulagée.',
+      'Alors il retourne en vitrine. Il aime la vue, et il a vu des gens revenir.',
+    ],
+  },
+
+  greeting: {
+    firstOfTheDay: 'Bienvenue ! La première vente du jour porte bonheur à qui achète et à qui vend. Prenez place, le thé est chaud.',
+    later: 'Prenez place, prenez place. Le thé vient d’être fait, le bracelet est le même, et j’ai de nouvelles histoires.',
+  },
+  firstWords: [
+    '{price}. Je le dis lentement, c’est mon passage préféré.',
+    'Il coûte {price}. Voyez comme il brille quand personne ne discute.',
+    'Le prix est de {price}. Maintenant, dites quelque chose, sinon le thé refroidit.',
+    '{price}. Ma mère dit que c’est trop bon marché, et elle ne l’a jamais vu.',
+  ],
+  task: 'Vous avez sept gorgées de thé pour faire baisser son prix. Chaque coup coûte une gorgée.',
+  sitDown: 'Prendre place',
+
+  tips: {
+    catFirst: 'Le chat ne bluffe jamais : elle est vraiment {mood}.',
+    catAgrees: 'Le chat dit la même chose, c’est donc vrai.',
+    catDiffers: 'Son visage bluffe ! Le chat ne bluffe jamais : elle est {mood}.',
+    noCat: 'Pas de chat : fiez-vous à son visage. Attention, il bluffe une fois sur quatre.',
+    noCatAgain: 'Pas de chat : fiez-vous à son visage.',
+    faceDoubtful: 'Pas de chat, et d’après ce qui précède, elle est plutôt {mood}.',
+    warm: 'Faites mine de partir. En général, elle baisse alors son prix : Refuser.',
+    offended: 'Insister pourrait tout arrêter. Demander à voir quelque chose la calme : Examiner.',
+    careful: 'Elle est peut-être vexée, et insister arrêterait tout. Par prudence : Examiner.',
+    stubborn: 'Maintenant, seul l’argent la fait bouger : Proposer.',
+    howMuch: 'Vous ignorez encore quelle somme la ferait bouger. Adoucissez-la d’abord : Examiner.',
+    higher: 'Votre dernière offre était sous son plancher, alors montez : Proposer.',
+    polite: 'Insister pourrait tout arrêter, mais une offre polie est sans danger : Proposer.',
+    nothingToCatch: 'Rien à redire à cette affirmation, alors parlez d’argent : Proposer.',
+    unknown: 'Deux de ses quatre affirmations sont exagérées. Relevez-en une, et elle cède beaucoup : Renégocier.',
+    oneLeft: 'Deux de ses quatre affirmations sont exagérées. Vous en tenez une, voici peut-être l’autre : Renégocier.',
+    known: 'Vous savez que cette affirmation est exagérée. C’est le moment de le dire : Renégocier.',
+    last: 'Le thé est fini, et c’est son dernier prix. Prenez le bracelet, ou partez sans lui.',
+  },
+  moodWords: { warm: 'chaleureuse', businesslike: 'pragmatique', stubborn: 'têtue', offended: 'vexée' },
+
+  yourOffer: 'Votre offre', less: '10 de moins', more: '10 de plus', back: 'Retour',
+  offerThis: 'Proposer {amount}', takeIt: 'Prendre à {price}', leave: 'Partir',
+  insultLine: 'Au-dessous de {amount}, elle le prend comme une insulte.',
+  insultNow: 'Elle prendra {amount} comme une insulte !',
+  offerRule: 'Les offres ne font que monter, et elle ne demande jamais moins que votre meilleure.',
+  yourMove: 'À vous de jouer', itIsOver: 'Le marchandage est terminé',
+  playAgain: 'Rejouer', ledgerButton: 'Les comptes',
+  beads: '{n} des 5 perles de verre',
+  noDealShort: 'Non vendu',
+
+  bar: { first: 'Votre premier marchandage, avec des conseils', other: 'Un marchandage avec Usta', sound: 'Son', on: 'activé', off: 'coupé' },
+  tipLabel: 'Conseil',
+  beside: {
+    reading: 'Comment lire en elle',
+    mood: 'Humeur', cat: 'Le chat', button: 'Bouton',
+    bluff: 'Le chat a toujours raison, mais il n’est pas toujours là. Le visage d’Usta montre les mêmes humeurs, et une fois sur quatre il bluffe.',
+    soFar: 'Le marchandage jusqu’ici',
+    nothing: 'Vos coups s’inscriront ici, avec ce que vous avez vu et ce qu’elle a répondu.',
+    seen: '{face}, {cat}', noCat: 'pas de chat', catWas: 'le chat dit : {mood}', firstPrice: 'Premier prix',
+  },
+
+  heard: {
+    start: '{piece}. Son premier prix est de {price} akçe.',
+    stays: 'Son prix reste à {price} akçe.',
+    falls: 'Son prix descend à {price} akçe.',
+    says: '{name} : {line}',
+    shout: '{shout} {meaning}',
+    claim: 'Son affirmation ({mark}) : {claim}',
+    paid: 'Vous avez payé {price} akçe. Son plancher était à {floor} akçe : vous avez donc gagné {share} de la marge, et {beads}.',
+    noDeal: 'Le bracelet n’a pas été vendu. Son plancher était à {floor} akçe.',
+    tip: 'Conseil : {tip}',
+    ledger: 'Le livre de comptes est ouvert plus bas. Il montre ce qu’elle cachait, et ce qu’un lecteur parfait aurait su.',
+  },
+
+  ledger: {
+    title: 'Le livre de comptes',
+    lead: 'Ce que {name} cachait, à côté de ce qu’un lecteur parfait aurait su avec les mêmes visages, les mêmes chats et les mêmes prix.',
+    suited: 'Coups selon la règle pratique', countOf: '{k} sur {n}',
+    roomNote: 'Son plancher était le prix le plus bas qu’elle pouvait accepter. La marge est l’écart entre ce plancher et son premier prix : {room} akçe.',
+    moves: 'Coup par coup',
+    movesNote: 'La probabilité de chaque humeur juste avant que vous appuyiez, d’après la règle de Bayes et tout ce que vous aviez vu. Sa véritable humeur porte un carré et la barre rouge. Là où cette barre est courte, même un lecteur parfait aurait été surpris.',
+    movesLucky: 'Personne n’avait encore rien acheté ce jour-là : il était donc certain qu’elle serait chaleureuse au début.',
+    ruleNote: 'Suivez son humeur la plus probable : refusez quand elle est chaleureuse, renégociez quand elle est pragmatique, proposez un prix quand elle est têtue, et examinez quand elle est vexée. Trois choses changent cela, dans cet ordre. Tant qu’il y a plus d’une chance sur vingt qu’elle soit vexée, examinez au lieu de refuser, ou de renégocier une affirmation qui peut être vraie. Tant que vous ne savez pas à peu près où est son plancher et que vous n’avez pas fait d’offre honnête, examinez au lieu de proposer. Quand il n’y a plus rien à relever dans son affirmation, proposez au lieu de renégocier ou d’examiner, et à la dernière gorgée, proposez au lieu d’examiner. C’est une bonne règle, pas la meilleure façon de jouer.',
+    sipsLeft: 'Gorgées restantes', herFace: 'Son visage', theCat: 'Le chat dit', youPressed: 'Votre coup', likeliest: 'Règle pratique',
+    chances: 'Probabilité de chaque humeur', under: '< {chance}', over: '> {chance}',
+    floorRange: 'Son plancher, intervalle à 90 %', range: '{low} à {high}', none: '–',
+    bluff: '(bluff)', differs: '(différent)', insult: '(une insulte)', atMost: ', au plus {amount}', trueMood: '(sa véritable humeur)',
+    funnel: 'Elle a trahi son plancher', funnelStill: 'Son prix et son plancher',
+    funnelNote: 'La bande contenait son plancher avec une probabilité d’au moins 90 %. Son prix la resserre : chaque baisse est une part de ce qui reste au-dessus à la fois de son plancher et de votre meilleure offre, et cette part ne dépend que de son humeur et de l’effet de votre coup. Sa réponse à une offre la resserre aussi, car elle dit de quel côté de l’offre se trouve son plancher. Mais après une offre au-dessus de son plancher, les baisses suivantes n’en disent plus rien.',
+    funnelAlt: '{price} Au début, l’intervalle à 90 % pour son plancher était de {before}, et à la fin de {after}. Son plancher était à {floor}. Les chiffres et le tableau ci-dessus donnent toutes les valeurs.',
+    fell: 'Son prix est descendu de {from} à {to} akçe.', stayed: 'Son prix est resté à {from} akçe.',
+    slotTip: '{left}. Son prix : {price}. Son plancher, intervalle à 90 % : {range}',
+    sipsAxis: 'Gorgées de thé restantes',
+    faces: 'Son visage face à son humeur',
+    facesNote: 'Chaque moment où vous l’avez vue, dans tous les marchandages sans conseils que vous avez terminés. La diagonale, c’est un visage honnête.',
+    faceShowed: 'Son visage montrait', sheWas: 'Elle était',
+    verdict: 'Jusqu’ici, son taux de bluff est de {share} : {bluffed} sur {seen}.',
+    verdictRange: 'Tout taux réel de {low} à {high} est compatible avec ce décompte (intervalle de confiance de Wilson à 95 %).',
+    firstNote: 'Ce marchandage a été choisi pour vous montrer les quatre humeurs, il ne compte donc pas ici. Les marchandages sans conseils comptent.',
+  },
+} satisfies Messages;

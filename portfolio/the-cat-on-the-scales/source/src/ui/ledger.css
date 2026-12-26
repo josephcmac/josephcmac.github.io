@@ -3,7 +3,9 @@
  * It asks for its own width, not for that of the window. Where the columns of the moves do not fit, each move becomes an
  * entry with the names of the columns beside the values. Bars and squares are borders, because borders are also there on
  * paper and in the high contrast mode of the system. */
-.ledger { container: ledger / inline-size; margin-block-start: var(--section-space); font-variant-numeric: tabular-nums; }
+.ledger { container: ledger / inline-size; margin-block-start: var(--section-space); }
+/* Digits of one width, only where numbers stand below each other. In a text they would make the hyphens too wide as well. */
+.ledger :is(td, tbody th, dd, .tick) { font-variant-numeric: tabular-nums; }
 /* It takes the focus so that a screen reader goes on from here. It is not a control. */
 .ledger h2:focus-visible { outline: none; }
 .ledger-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem var(--gap); padding-block: 1rem 3rem; border-block-start: 1px solid var(--ink); }
@@ -12,8 +14,12 @@
 .ledger :is(.ledger-moves tr, .ledger-part:nth-child(n + 3)) { break-inside: avoid; }
 .ledger small { color: var(--ink-soft); font-size: var(--size-small); white-space: nowrap; }
 .ledger-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem var(--gap); margin-block-start: 0.75rem; }
-/* With very large letters two of these numbers do not fit beside each other. */
-@container ledger (width < 12rem) { .ledger-figures { grid-template-columns: minmax(0, 1fr); } }
+/* Without a deal the first of them is not a number but one or two words. They stay on one line, and so they are as large as
+ * their column allows. In French, which needs the most room, a letter is 0.56 times as wide as it is high. */
+.ledger-figures .fact { container-type: inline-size; }
+.ledger-figures .word { font-size: min(1em, 179cqi / var(--letters)); }
+/* With very large letters two of these numbers, or the words under them, do not fit beside each other. */
+@container ledger (width < 14rem) { .ledger-figures { grid-template-columns: minmax(0, 1fr); } }
 
 /* --- Move by move --- */
 
@@ -36,7 +42,7 @@
   .ledger-moves thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
   .ledger-moves tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap); padding-block: 0.875rem 1.125rem; border-block-end: 1px solid var(--hairline); }
   .ledger-moves :is(tbody th, td) { display: flow-root; padding-block: 0.0625rem; padding-inline: 8.5rem 0; border: 0; }
-  .ledger-moves :is(tbody th, td)::before { content: attr(data-name); float: inline-start; inline-size: 7.75rem; margin-inline-start: -8.5rem; color: var(--ink); }
+  .ledger-moves :is(tbody th, td)::before { content: attr(data-name); float: inline-start; inline-size: 7.75rem; margin-inline-start: -8.5rem; color: var(--ink); font-variant-numeric: normal; word-break: keep-all; }
   .ledger-moves td.odds { display: flex; align-items: center; }
   .ledger-moves .odds::before { flex: none; margin-inline-end: 0.75rem; }
   .ledger-moves .chance { flex: none; inline-size: 4.25rem; }
@@ -66,6 +72,8 @@
   /* Much larger letters would leave no room for the drawing. The tables have the same numbers. */
   font-size: min(var(--size-small), 5.5cqi); line-height: 1.25; direction: ltr; text-align: left;
 }
+/* German has the longest word for her floor. */
+.ledger-chart:lang(de) { font-size: min(var(--size-small), 5cqi); }
 .ledger-chart > * { position: relative; unicode-bidi: plaintext; }
 .ledger-chart b { font-weight: 600; }
 .ledger-chart > .price { grid-area: 1 / 2 / auto / -1; padding-block-end: 0.75em; }

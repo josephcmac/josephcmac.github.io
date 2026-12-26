@@ -19,7 +19,7 @@ import { fitStage, type Fit } from './fit.ts';
 import { LedgerView } from './Ledger.tsx';
 import { OfferPanel } from './Offer.tsx';
 import { Picture, Pixels } from './Picture.tsx';
-import { coins, percent, say, t } from './words.ts';
+import { coins, gap, percent, say, t } from './words.ts';
 import './game.css';
 
 const VERBS = ['offer', 'refuse', 'renegotiate', 'inspect'] as const;
@@ -97,7 +97,7 @@ export function Game() {
   /** Another tab may have been played in, so a change starts from what is stored now. */
   const keep = (change: (now: Save) => Partial<Save>) => { const now = load(save.current); store((save.current = { ...now, ...change(now) })); };
   /** What a screen reader hears. In the first haggle the tip belongs to it. */
-  const spoken = (heard: string, hint: Tip | null): string => (hint ? `${heard} ${fill(t.heard.tip, { tip: say.tip(hint) })}` : heard);
+  const spoken = (heard: string, hint: Tip | null): string => (hint ? heard + gap + fill(t.heard.tip, { tip: say.tip(hint) }) : heard);
 
   const moment = !seated ? 'door' : over ? 'over' : last ? 'last' : 'haggle';
 
@@ -213,8 +213,8 @@ export function Game() {
           <div className={`stage ${fit.layout}${fit.framed ? '' : ' small'}${round.first && !over ? ' teaches' : ''}`} ref={stage} style={{ '--u': `${fit.u}px`, '--icon': `${fit.icon}px`, '--picture': `${fit.w * fit.u}px` } as React.CSSProperties} data-moment={moment} data-pose={shown.pose} data-busy={busy || undefined}>
             <Picture fit={fit} shout={shown.shout} meaning={shown.shout ? t.shouts[shown.shout] : ''} turning={shown.turning}
               shot={seated ? { pose: shown.pose, cat: shown.cat, sips: h.sips } : { pose: 'warm', cat: 'businesslike', sips: SIPS }} />
-            {/* The name on the sign is Turkish. Only the wide picture shows the sign. */}
-            {fit.layout === 'wide' && <p className="k english">{t.title}</p>}
+            {/* The name on the sign is Turkish, and this is what it means. Only the wide picture has room for it. */}
+            {fit.layout === 'wide' && <p className="k title">{t.title}</p>}
             <p className="visually-hidden" lang="tr">{TURKISH.logo.join(' ')}</p>
 
             <div className={ledger ? 'plaques ends' : 'plaques'}>
@@ -227,14 +227,14 @@ export function Game() {
               </> : <>
                 <Plaque name="piece" label={t.piece}><p>{t.pieces.woven}</p></Plaque>
                 <Plaque name="asks" label={t.herPrice}><p className="price">{coins(shown.price)} <small>{t.akce}</small></p></Plaque>
-                <Plaque name="tea" label={say.sips(h)}><Pixels layer={GLASSES[h.sips]!} /></Plaque>
+                <Plaque name="tea" label={fit.layout === 'tall' && !fit.framed ? say.tea(h) : say.sips(h)}><Pixels layer={GLASSES[h.sips]!} /></Plaque>
               </>}
             </div>
 
             <div className="box">
               {[0, 1, 2, 3].map((corner) => <Pixels key={corner} layer={FLOWER} />)}
               {seated && told ? <>
-                {(told.label || told.finding) && <p className="label">{told.label && <strong>{told.label}</strong>} {told.finding}</p>}
+                {(told.label || told.finding) && <p className="label">{told.label && <strong>{told.label}</strong>}{gap}{told.finding}</p>}
                 <p className="line">{who}{told.line}</p>
                 <p className="look">{shown.look}</p>
               </> : <>

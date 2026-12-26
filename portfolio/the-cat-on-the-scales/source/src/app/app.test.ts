@@ -20,13 +20,16 @@ test('Turkish capitals and numbers', () => {
 test('every word is a string, and the stage can letter the Turkish ones', async () => {
   const { fill, logoRows, messages, plural, shoutRows, TURKISH } = await import('./i18n.ts');
   const { logoLetterable, shoutLayer } = await import('../stage/screens.ts');
-  expect(fill(messages.en.herPriceIs, { price: money(3500, 'en-GB') })).toBe('Her price: 3,500 akçe');
-  expect([plural(messages.en.sipsLeft, 1, 'en'), plural(messages.en.sipsLeft, 6, 'en')]).toEqual(['1 sip left', '6 sips left']);
+  const { 'en-GB': en, ...others } = messages;
+  expect(fill(en.heard.stays, { price: money(3500, 'en-GB') })).toBe('Her price stays at 3,500 akçe.');
+  expect([1, 6].map((n) => plural(en.sipsLeft, n, 'en-GB'))).toEqual(['1 sip left', '6 sips left']);
+  expect([0, 1, 2, 3, 7].map((n) => plural(messages.ar.sipsLeft, n, 'ar'))).toEqual(['لم تبقَ أي رشفة', 'بقيت رشفة واحدة', 'بقيت رشفتان', 'بقيت 3 رشفات', 'بقيت 7 رشفات']);
+  expect([0, 1, 2, 3, 7].map((n) => plural(messages['he-IL'].sipsLeft, n, 'he-IL'))).toEqual(['נותרו 0 לגימות', 'נותרה לגימה אחת', 'נותרו שתי לגימות', 'נותרו 3 לגימות', 'נותרו 7 לגימות']);
   expect(logoRows()).toEqual(['TERAZİDEKİ', 'KEDİ']); expect(logoLetterable(logoRows())).toBe(true);
   expect(shoutRows('hayirli-olsun')).toEqual(['HAYIRLI', 'OLSUN!']);
   for (const line of Object.keys(TURKISH.shouts) as (keyof typeof TURKISH.shouts)[]) {
     expect(shoutLayer(line, shoutRows(line))!.px.some((c) => c >= 0)).toBe(true);
-    expect(messages.en.shouts[line]).not.toBe('');
+    for (const t of Object.values(others)) expect(t.shouts[line]).not.toBe(en.shouts[line]);
   }
   // A word with a letter that has no drawing is not lettered.
   expect(shoutLayer('insaf', ['QUOI!'])).toBeNull();

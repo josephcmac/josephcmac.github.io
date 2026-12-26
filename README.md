@@ -2,7 +2,7 @@
 
 Personal academic website of José Manuel Rodríguez Caballero, served by GitHub Pages at <https://josephcmac.github.io/>.
 
-It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the files as they are, with no build step and no package manager. The one exception is Rainproof, whose built files are committed (see [Portfolio](#portfolio)).
+It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the files as they are, with no build step and no package manager. The two exceptions are Rainproof and The Cat on the Scales, whose built files are committed (see [Portfolio](#portfolio)).
 
 ## Structure
 
@@ -23,17 +23,18 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `portfolio/sperners-curse/` | Sperner's Curse, a browser game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/sperners-curse/verify.js` |
 | `portfolio/tuckers-curse/` | Tucker's Curse, the companion of that game; the texts that its program shows are in `strings.js`. Test it with `node portfolio/tuckers-curse/verify.js`. With `--balance` it counts instead how often the first player wins small boards with perfect play |
 | `portfolio/bus-stop-game/` | Bus Stop Game, a guessing game about crowds; the model is in `engine.js`, the drawing in `scene.js` and the texts that its program shows in `strings.js`. Test it with `node portfolio/bus-stop-game/verify.js`, which also checks every number on its pages |
+| `portfolio/the-cat-on-the-scales/` | The Cat on the Scales, a haggling game about hidden moods, with its sources in `source/`; the texts that its program shows are in `source/src/words/`. To make and test it, see [Portfolio](#portfolio) |
 | `detection/` | The page that explains the figure of the homepage, in every language: the model, in what sense it is quantum mechanics, and how it is calculated. The homepage has the figure and a link to this page. When you change a number or a formula here, change it in all versions: the test of the figure compares them |
 | `services/` | The full text of the freelance services, in every language. The homepage has the short version: when you change one, check the other, and the structured data in `index.html` |
 | `terms/` | Terms and conditions of the site and its programs, in every language. When you change them, change all versions and the date at the top |
 | `sitemap.xml`, `robots.txt` | Search engine files |
 | `tools/version-marks.mjs` | Updates the version marks in the pages (see [Version marks](#version-marks)) |
 
-Outside Rainproof, every script is plain JavaScript, and the pages load it as it is.
+Outside Rainproof and The Cat on the Scales, every script is plain JavaScript, and the pages load it as it is.
 
 ## Version marks
 
-The pages load style sheets and scripts with a version mark, for example `style.css?v=0123456789`. Browsers keep files for some minutes, and without the mark they could combine a new page with an old style sheet. The mark is computed from the content of the file. **After you change any `.css` or `.js` file, or build Rainproof, run this and commit the pages that it updates:**
+The pages load style sheets and scripts with a version mark, for example `style.css?v=0123456789`. Browsers keep files for some minutes, and without the mark they could combine a new page with an old style sheet. The mark is computed from the content of the file. **After you change any `.css` or `.js` file, or build Rainproof or The Cat on the Scales, run this and commit the pages that it updates:**
 
 ```bash
 node tools/version-marks.mjs
@@ -73,6 +74,7 @@ Visitors can choose from ten languages in the header. The choice is remembered i
 - **Homepage.** There is one `index.html`, with the English text in it, so that it works without JavaScript. Translatable elements carry `data-i18n="key"` (or `data-i18n-html` for text with markup, and `data-i18n-attr="aria-label:key"` for attributes). The translations are in `assets/js/messages.js`. To translate a new element, add `data-i18n` with a new key and add that key to every language.
 - **All other pages** (blog, portfolio, services, terms, and the page of the figure) are one file for each language. Each file lists its versions with `<link rel="alternate" hreflang="…">`, which the switcher follows. When you change a page, change all of its versions. When you add a page, add its versions to `sitemap.xml` too.
 - **Rainproof's program** has its words in `portfolio/rainproof/source/interface/text.*.json` and `statements.*.json`. Build it after changing them.
+- **The Cat on the Scales** has the words of its program in `portfolio/the-cat-on-the-scales/source/src/words/`, one file for each language. `en.ts` says what each text is for. Build it after changing them. Its rules, on the page of each language, use the same words for the buttons and the moods.
 - **Styles** use `margin-inline-start`, `text-align: start` and the like instead of left and right, so that Hebrew and Arabic pages are mirrored.
 - Titles of cited papers, names of journals and names of programs stay in their original language.
 
@@ -87,7 +89,7 @@ To add a project:
 5. Add the page to `sitemap.xml`.
 6. Link to `terms/` from its footer, and check that the terms are still true for it (data that it keeps or sends, advice, licences).
 
-Rainproof is the only part of the site with a build step. Its sources are in `portfolio/rainproof/source`, and `ARCHITECTURE.md` there explains them. To make and test it, run in that folder:
+Only Rainproof and The Cat on the Scales have a build step. The sources of Rainproof are in `portfolio/rainproof/source`, and `ARCHITECTURE.md` there explains them. The sources of the game are in `portfolio/the-cat-on-the-scales/source`, and its tests need Chrome. To make and test either of them, run in that folder:
 
 ```bash
 npm ci
