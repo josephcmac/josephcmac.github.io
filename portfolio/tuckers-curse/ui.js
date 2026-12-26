@@ -4,6 +4,7 @@
 
     const Triangulation = window.TuckerTriangulation;
     const Engine = window.TuckerEngine;
+    const Fog = window.TuckerFog;
     const AI = window.TuckerAI;
 
     const SVG = 'http://www.w3.org/2000/svg';
@@ -15,6 +16,8 @@
     const REACH = 75;
     /** The shape of a label, in a drawing where a circle has the radius 40. Circles and squares have the same area. */
     const HALF_SIDE = 35.5;
+    /** The cloud over a hidden label, about as large as the other shapes */
+    const CLOUD = 'M-28 30A20 20 0 0 1-33-9A20 20 0 0 1-12-27A24 24 0 0 1 28-15A23 23 0 0 1 27 30Z';
     const ARROWS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
 
     const page = {};
@@ -23,14 +26,21 @@
         'picker-options', 'picker-note', 'picker-cancel', 'result-banner', 'result-title', 'result-text',
         'result-again', 'game-announcer', 'mode-select', 'difficulty-select', 'size-select', 'order-select',
         'setup-note', 'new-game', 'same-board', 'undo-button', 'show-losing', 'board-info',
-        'sound-button', 'sound-state',
+        'sound-button', 'sound-state', 'fog-select', 'fog-legend', 'handover', 'handover-title', 'handover-button',
     ]) {
         page[id] = document.getElementById(id);
     }
 
     let board = null;
     let state = null;
-    /** What was chosen when this game began: { mode, level } */
+    /**
+     * What the visitor may see of `state`. Without fog, and after the end of a game, it is `state` itself. Everything that
+     * the page shows, says or plays comes from here.
+     */
+    let view = null;
+    /** Two people pass the device between their turns in the fog. Until the next one is ready, the page hides what only one may see. */
+    let isHandedOver = false;
+    /** What was chosen when this game began: { mode, level, isFoggy } */
     let match = null;
     /** Counts the games, so that an answer to an earlier game can be told apart. */
     let gameNumber = 0;
@@ -90,24 +100,47 @@
         return { title: say(kind + '.title', values), text: say(kind + '.text', values) };
     }
 
+    /** Brings `view` up to date. It is needed after every change of the position, and when the device changes hands. */
+    function look() {
+        const viewer = match.mode !== 'two' ? VISITOR : isHandedOver ? null : state.currentPlayer;
+        view = match.isFoggy && state.status === 'playing' ? Fog.view(state, viewer) : state;
+        risks.clear();
+    }
+
+    const risks = new Map();
+
+    /** The chance that a label loses at once, as far as the visitor can know: 0 or 1 without fog */
+    function riskOf(vertex, label) {
+        const key = vertex + ' ' + label;
+        if (!risks.has(key)) {
+            risks.set(key, Fog.risk(view, vertex, label));
+        }
+        return risks.get(key);
+    }
+
     /** What a screen reader says for a vertex: enough to play without seeing the board */
     function vertexText(id) {
         const { opposite, neighbours } = board.vertices[id];
-        const label = state.labels[id];
-        const reserved = Engine.reservedLabel(state, id);
+        const label = view.labels[id];
+        const reserved = Engine.reservedLabel(view, id);
         return say(opposite === null ? 'vertex.inside' : 'vertex.boundary', {
             n: id + 1,
             opposite: opposite + 1,
-            label: label
-                ? written(label)
-                : reserved
-                  ? say('vertex.reserved', { label: written(reserved) })
-                  : say('vertex.free'),
+            label:
+                label === Engine.HIDDEN
+                    ? say('vertex.hidden')
+                    : label
+                      ? written(label)
+                      : reserved
+                        ? say('vertex.reserved', { label: written(reserved) })
+                        : say('vertex.free'),
             neighbours: neighbours
                 .map((other) =>
-                    state.labels[other]
-                        ? say('vertex.neighbour', { n: other + 1, label: written(state.labels[other]) })
-                        : other + 1,
+                    view.labels[other] === Engine.HIDDEN
+                        ? say('vertex.fogged', { n: other + 1 })
+                        : view.labels[other]
+                          ? say('vertex.neighbour', { n: other + 1, label: written(view.labels[other]) })
+                          : other + 1,
                 )
                 .join(say('vertex.comma')),
         });
@@ -126,7 +159,12 @@
         state: page['sound-state'],
         words: { on: say('sound.on'), off: say('sound.off') },
         cues: window.TuckerSound.cues,
-        phrase: (random) => window.TuckerSound.phrase(state, random),
+        // Two people hear the same music, so in the fog it plays only what both of them see.
+        phrase: (random) =>
+            window.TuckerSound.phrase(
+                match.isFoggy && match.mode === 'two' && state.status === 'playing' ? Fog.view(state, null) : view,
+                random,
+            ),
     });
 
     // --- Drawing ---
@@ -140,9 +178,12 @@
         return element;
     }
 
-    /** A circle for 1 and a square for 2, larger by a margin */
+    /** A circle for 1, a square for 2 and a cloud for a hidden label, larger by a margin */
     function shapeOf(label, className, margin = 0) {
         const side = HALF_SIDE + margin;
+        if (label === Engine.HIDDEN) {
+            return draw('path', { class: className, d: CLOUD, transform: 'scale(' + (1 + margin / 40) + ')' });
+        }
         return Math.abs(label) === 1
             ? draw('circle', { class: className, r: 40 + margin })
             : draw('rect', { class: className, x: -side, y: -side, width: 2 * side, height: 2 * side });
@@ -152,8 +193,9 @@
     function markOf(label) {
         const text = draw('text', { class: 'mark-text' });
         // game.css keeps the sign on its side here. With the marks of `written`, Firefox would not draw the text at all.
-        text.textContent = signed(label);
-        return draw('g', { class: label > 0 ? 'mark is-plus' : 'mark is-minus' }, shapeOf(label, 'mark-shape'), text);
+        text.textContent = label === Engine.HIDDEN ? '?' : signed(label);
+        const kind = label === Engine.HIDDEN ? 'is-hidden' : label > 0 ? 'is-plus' : 'is-minus';
+        return draw('g', { class: 'mark ' + kind }, shapeOf(label, 'mark-shape'), text);
     }
 
     function iconOf(label) {
@@ -221,7 +263,7 @@
 
     /** The label that a vertex shows on trial while the visitor chooses, or 0 */
     function trialLabel(id) {
-        if (selected === null || trial === 0 || state.labels[id] !== 0) {
+        if (selected === null || trial === 0 || view.labels[id] !== 0) {
             return 0;
         }
         return id === selected ? trial : board.vertices[selected].opposite === id ? -trial : 0;
@@ -229,17 +271,18 @@
 
     function renderVertex(id) {
         const place = drawing.places[id];
-        const label = state.labels[id];
+        const label = view.labels[id];
         const onTrial = trialLabel(id);
-        const reserved = label ? 0 : onTrial || Engine.reservedLabel(state, id);
-        const last = state.history[state.history.length - 1];
+        const reserved = label ? 0 : onTrial || Engine.reservedLabel(view, id);
+        const last = view.history[view.history.length - 1];
         const isLast = last !== undefined && last.vertex === id;
-        const isCursed = state.cursedEdges.some((edge) => board.edges[edge].a === id || board.edges[edge].b === id);
-        const legal = Engine.getLegalLabels(state, id);
+        const isCursed = view.cursedEdges.some((edge) => board.edges[edge].a === id || board.edges[edge].b === id);
+        const legal = Engine.getLegalLabels(view, id);
         const isDead =
             page['show-losing'].checked &&
+            !isHandedOver &&
             legal.length > 0 &&
-            legal.every((option) => Engine.isLosingMove(state, id, option));
+            legal.every((option) => riskOf(id, option) === 1);
 
         const look = [label, reserved, isLast, isCursed, isDead].join();
         if (place.look !== look) {
@@ -297,7 +340,7 @@
     function render() {
         board.vertices.forEach(({ id }) => renderVertex(id));
         drawing.lines.forEach((line, id) => {
-            const isCursed = state.cursedEdges.includes(id);
+            const isCursed = view.cursedEdges.includes(id);
             line.classList.toggle('is-cursed', isCursed);
             if (isCursed) {
                 line.parentNode.append(line);
@@ -310,6 +353,8 @@
         page['move-counter'].textContent = state.history.length;
         page['remaining-counter'].textContent = Engine.getUnlabelledCount(state);
         page['undo-button'].disabled = !canUndo();
+        page['fog-legend'].hidden = !match.isFoggy;
+        page.handover.hidden = !isHandedOver;
 
         const isFinished = state.status === 'finished';
         page['result-banner'].hidden = !isFinished;
@@ -328,8 +373,16 @@
         const [first, second] = page['order-select'].options;
         first.textContent = say(isForTwo ? 'order.player1' : 'order.you');
         second.textContent = say(isForTwo ? 'order.player2' : 'order.computer');
-        page['setup-note'].textContent =
-            say(isForTwo ? 'hint.two' : 'hint.' + page['difficulty-select'].value) + ' ' + say('hint.settings');
+        const level = page['difficulty-select'].value;
+        const notes = isForTwo ? [say('hint.two')] : [say('hint.' + level)];
+        if (page['fog-select'].value === 'on') {
+            // Only the novice plays in the fog as without it.
+            if (!isForTwo && level !== 'random') {
+                notes[0] = say('fog.' + level);
+            }
+            notes.push(say(isForTwo ? 'fog.two' : 'fog.fair'), say('fog.rule'));
+        }
+        page['setup-note'].textContent = [...notes, say('hint.settings')].join(' ');
     }
 
     /** Has the visitor begun this game, and is it still open? */
@@ -355,9 +408,15 @@
         selected = null;
         pointed = null;
         page['label-picker'].hidden = true;
-        match = { mode: page['mode-select'].value, level: page['difficulty-select'].value };
+        isHandedOver = false;
+        match = {
+            mode: page['mode-select'].value,
+            level: page['difficulty-select'].value,
+            isFoggy: page['fog-select'].value === 'on',
+        };
         board = nextBoard;
         state = Engine.createGame(board, starter);
+        look();
         page['size-select'].value = board.size;
         drawBoard();
         render();
@@ -366,32 +425,71 @@
     }
 
     function isVisitorsTurn() {
-        return state.status === 'playing' && (match.mode === 'two' || state.currentPlayer === VISITOR);
+        return state.status === 'playing' && !isHandedOver && (match.mode === 'two' || state.currentPlayer === VISITOR);
     }
 
     function canBeLabelled(id) {
-        return isVisitorsTurn() && state.labels[id] === 0;
+        return isVisitorsTurn() && view.labels[id] === 0;
     }
 
     function play(vertex, label) {
         const player = state.currentPlayer;
+        const before = view;
         Engine.applyMove(state, vertex, label);
+        isHandedOver = match.isFoggy && match.mode === 'two' && state.status === 'playing';
+        look();
         render();
+        const isHidden = view.labels[vertex] === Engine.HIDDEN;
         if (state.status === 'finished') {
             sound.cue('end', label, match.mode === 'two' ? 'two' : endingKind());
+        } else if (isHidden) {
+            sound.cue('hide');
         } else {
             sound.cue('place', label, board.vertices[vertex].opposite !== null);
         }
 
         const who = match.mode === 'two' ? 'player' : player === VISITOR ? 'you' : 'computer';
-        const said = say('said.' + who, { player: playerName(player), label: written(label), n: vertex + 1 });
+        const values = { player: playerName(player), label: written(label), n: vertex + 1 };
+        const said = isHidden
+            ? say(match.mode === 'two' ? 'fog.player' : 'fog.computer', values)
+            : say('said.' + who, values);
         if (state.status === 'finished') {
             const { title, text } = resultText();
             announce([said, text, title].join(' '));
+        } else if (isHandedOver) {
+            announce(said);
+            askForHandover();
         } else {
-            announce(isVisitorsTurn() ? said + ' ' + turnText() : said);
+            announce([said, uncovered(before), isVisitorsTurn() ? turnText() : ''].filter(Boolean).join(' '));
             letComputerPlay();
         }
+    }
+
+    /** Which labels came out of the fog since an earlier view, for screen readers. Without fog there are none. */
+    function uncovered(before) {
+        const list = board.vertices
+            .filter(({ id }) => before.labels[id] === Engine.HIDDEN && view.labels[id] !== Engine.HIDDEN)
+            .map(({ id }) => say('vertex.neighbour', { n: id + 1, label: written(view.labels[id]) }));
+        return list.length ? say('fog.seen', { list: list.join(say('vertex.comma')) }) : '';
+    }
+
+    function askForHandover() {
+        const player = playerName(state.currentPlayer);
+        page['handover-title'].textContent = say('pass.title', { player });
+        page['handover-button'].textContent = say('pass.button', { player });
+        page['handover-button'].focus({ preventScroll: true });
+    }
+
+    function endHandover() {
+        if (!isHandedOver) {
+            return;
+        }
+        const before = view;
+        isHandedOver = false;
+        look();
+        render();
+        announce([turnText(), uncovered(before)].filter(Boolean).join(' '));
+        drawing.places[state.history[state.history.length - 1].vertex].group.focus({ preventScroll: true });
     }
 
     function letComputerPlay() {
@@ -411,7 +509,8 @@
     }
 
     function canUndo() {
-        return !isThinking && state.history.some(({ player }) => match.mode === 'two' || player === VISITOR);
+        // In the fog, a move that is taken back would still have uncovered something.
+        return !match.isFoggy && !isThinking && state.history.some(({ player }) => match.mode === 'two' || player === VISITOR);
     }
 
     /** Takes back the last move, and against the computer all moves since the visitor's last one */
@@ -424,6 +523,7 @@
         while (match.mode !== 'two' && move.player !== VISITOR) {
             move = Engine.undoMove(state);
         }
+        look();
         render();
         sound.cue('undo');
         announce(say('said.undone') + ' ' + turnText());
@@ -437,7 +537,7 @@
     let forgetQuestion = () => {};
 
     /** Asks the worker for a move. The answer is null if the worker fails or takes far too long. */
-    function askWorker(question, level) {
+    function askWorker(question, options) {
         return new Promise((resolve) => {
             const finish = (move) => {
                 window.clearTimeout(timer);
@@ -460,7 +560,7 @@
                 worker ??= new Worker('ai-worker.js');
                 worker.onmessage = ({ data }) => finish(data);
                 worker.onerror = fail;
-                worker.postMessage({ state: question, level });
+                worker.postMessage({ state: question, ...options });
             } catch {
                 fail();
             }
@@ -468,40 +568,47 @@
     }
 
     async function computerMove() {
-        const { level } = match;
-        const question = Engine.cloneState(state);
+        const { level, isFoggy } = match;
+        // The computer is player 1. In the fog it gets what this player sees, and nothing more.
+        const question = isFoggy ? Fog.view(state, 1) : Engine.cloneState(state);
         if (level === 'strategic' && !isWorkerBroken) {
-            const move = await askWorker(question, level);
+            const move = await askWorker(question, { level, isFoggy });
             if (move && Engine.isLegalMove(question, move.vertex, move.label)) {
                 return move;
             }
         }
         // Without a worker the page waits for the answer, so the time must be short.
-        return AI.chooseMove(question, { level, timeLimit: 250 });
+        return AI.chooseMove(question, { level, isFoggy, timeLimit: 250 });
     }
 
     // --- The choice of a label ---
+
+    /** A whole number of percent, but never 0 or 100 for what is not certain */
+    function percentOf(risk) {
+        return Math.min(99, Math.max(1, Math.round(100 * risk)));
+    }
 
     function openPicker(id) {
         selected = id;
         trial = 0;
         typedSign = 1;
         const { opposite } = board.vertices[id];
-        const reserved = Engine.reservedLabel(state, id);
-        const options = Engine.getLegalLabels(state, id).map((label) => {
+        const reserved = Engine.reservedLabel(view, id);
+        const options = Engine.getLegalLabels(view, id).map((label) => {
             const button = document.createElement('button');
-            const loses = page['show-losing'].checked && Engine.isLosingMove(state, id, label);
+            const risk = page['show-losing'].checked ? riskOf(id, label) : 0;
             button.type = 'button';
             button.className = 'label-option';
             button.dataset.label = label;
             button.append(iconOf(label));
             button.setAttribute('aria-label', written(label));
-            if (loses) {
+            if (risk > 0) {
+                const words = risk === 1 ? say('picker.loses') : say('picker.risk', { percent: percentOf(risk) });
                 const warning = document.createElement('span');
                 warning.className = 'label-warning';
-                warning.textContent = say('picker.loses');
+                warning.textContent = words;
                 button.append(warning);
-                button.setAttribute('aria-label', written(label) + say('vertex.comma') + say('picker.loses'));
+                button.setAttribute('aria-label', written(label) + say('vertex.comma') + words);
             }
             button.addEventListener('click', () => choose(label));
             button.addEventListener('pointerenter', () => tryLabel(label));
@@ -608,7 +715,7 @@
         } else if (canBeLabelled(id)) {
             openPicker(id);
         } else if (state.status === 'playing') {
-            announce(state.labels[id] ? say('said.taken', { n: id + 1 }) : turnText());
+            announce(view.labels[id] ? say('said.taken', { n: id + 1 }) : turnText());
         }
     }
 
@@ -672,10 +779,10 @@
             event.preventDefault();
             const label = typedSign * Number(event.key);
             typedSign = 1;
-            if (Engine.isLegalMove(state, selected, label)) {
+            if (Engine.isLegalMove(view, selected, label)) {
                 choose(label);
             } else {
-                announce(say('said.only', { label: written(Engine.reservedLabel(state, selected)) }));
+                announce(say('said.only', { label: written(Engine.reservedLabel(view, selected)) }));
             }
         }
     }
@@ -731,8 +838,9 @@
             page[id].addEventListener('click', () => sound.cue('begin'));
         }
         page['undo-button'].addEventListener('click', undo);
+        page['handover-button'].addEventListener('click', endHandover);
         page['show-losing'].addEventListener('change', render);
-        for (const id of ['mode-select', 'difficulty-select', 'size-select', 'order-select']) {
+        for (const id of ['mode-select', 'difficulty-select', 'size-select', 'order-select', 'fog-select']) {
             page[id].addEventListener('change', changeSettings);
         }
     }
@@ -740,6 +848,7 @@
     for (const place of document.querySelectorAll('[data-edge]')) {
         place.replaceChildren(edgeIconOf(Number(place.dataset.edge)));
     }
+    document.querySelector('[data-fog]').replaceChildren(iconOf(Engine.HIDDEN));
     listen();
     renderSettings();
     startGame(Triangulation.generateBoard(page['size-select'].value));

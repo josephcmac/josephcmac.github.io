@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=09616d19e8">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -116,6 +116,7 @@
                         <li>إنسان ضد حاسوب</li>
                         <li>شخصان على شاشة واحدة</li>
                         <li>لا تعادل</li>
+                        <li>خيار اللعب في الضباب</li>
                     </ul>
                 </header>
 
@@ -150,6 +151,10 @@
                                     <div class="picker-options" id="picker-options"></div>
                                     <p class="picker-note" id="picker-note"></p>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                         </div>
 
@@ -164,6 +169,7 @@
                         <ul class="board-legend" role="list" aria-label="أضلاع تؤدي إلى الخسارة">
                             <li><span data-edge="1"></span> <span><bdi dir="ltr">+1</bdi> بجوار <bdi dir="ltr">−1</bdi> يعني الخسارة</span></li>
                             <li><span data-edge="2"></span> <span><bdi dir="ltr">+2</bdi> بجوار <bdi dir="ltr">−2</bdi> يعني الخسارة</span></li>
+                            <li id="fog-legend" hidden><span data-fog></span> <span>مشغول، لكن الوسم مخفي</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             اختر رأسًا بلا وسم، ثم أحد الوسوم المسموحة له. على الشاشات التي تعمل باللمس يمكنك النقر
@@ -210,6 +216,14 @@
                                     <option value="first" selected>تبدأ أنت</option>
                                     <option value="second">يبدأ الحاسوب</option>
                                     <option value="random">عشوائي</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>الضباب</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>بلا ضباب — كل الوسوم ظاهرة</option>
+                                    <option value="on">ضباب — الوسوم البعيدة مخفية</option>
                                 </select>
                             </label>
 
@@ -344,6 +358,17 @@
                             الحرارة نفسها وضغط الهواء نفسه.
                         </p>
 
+                        <h3>الضباب</h3>
+                        <p>
+                            في الضباب، كما في <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">الشطرنج المظلم (dark chess)</a>، لا ترى كل شيء. ترى دائمًا أي الرؤوس لها وسم. أما الوسم نفسه فلا تراه إلا إذا كان لك، أو كان بجوار أحد وسومك، أو كان على الحد، حيث يكشفه الرأس المقابل. ويمكن لوسم في الضباب أن يجعلك تخسر مثل أي وسم آخر.
+                        </p>
+                        <p>
+                            لا تعتمد مبرهنة تاكر على ما يراه اللاعبون، ولذلك يوجد دائمًا خاسر. وما دامت اللعبة مستمرة، فلا يوجد جاران مجموعهما صفر. لذلك تعرف شيئًا حتى عن وسم مخفي: بجوار ⁦+1⁩ لا يكون ⁦−1⁩.
+                        </p>
+                        <p>
+                            لا يحصل الحاسوب إلا على ما يراه لاعب في مكانه. ولذلك يمكن لأي خصم أن يخطئ في الضباب. وإذا فعّلت المساعدة، فإنها تعرض خطر كل وسم: من بين كل طرق إكمال الوسوم المخفية المتفقة مع ما تراه، نسبة الطرق التي يخسر فيها هذا الوسم فورًا. وفي الضباب لا يمكن إلغاء أي حركة. ويتبادل الشخصان الجهاز بعد كل حركة. ولا تكشف الموسيقى أي وسم مخفي، وفي النهاية ترى اللوحة كاملة.
+                        </p>
+
                         <h3>ملاحظات استراتيجية</h3>
                         <p>
                             يأخذ كل وسم شيئًا من جيرانه: بجوار <bdi dir="ltr">+1</bdi> يخسر الوسم
@@ -391,14 +416,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=c39292af6e"></script>
+    <script src="strings.js?v=01a059ad7c"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
-    <script src="engine.js?v=379014b637" defer></script>
+    <script src="engine.js?v=c99a89bb86" defer></script>
+    <script src="fog.js?v=91cbb0390c" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
-    <script src="ai.js?v=a816ad15dd" defer></script>
+    <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=f60a9eb704" defer></script>
-    <script src="ui.js?v=c49d5bc106" defer></script>
+    <script src="sound.js?v=9ea047f89b" defer></script>
+    <script src="ui.js?v=67e86a4ac3" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=09616d19e8">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -112,6 +112,7 @@
                         <li>人机对战</li>
                         <li>两人共用一个屏幕</li>
                         <li>无平局</li>
+                        <li>可选迷雾</li>
                     </ul>
                 </header>
 
@@ -146,6 +147,10 @@
                                     <div class="picker-options" id="picker-options"></div>
                                     <p class="picker-note" id="picker-note"></p>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                         </div>
 
@@ -160,6 +165,7 @@
                         <ul class="board-legend" role="list" aria-label="会输的边">
                             <li><span data-edge="1"></span> <span>+1 与 −1 相邻就输</span></li>
                             <li><span data-edge="2"></span> <span>+2 与 −2 相邻就输</span></li>
+                            <li id="fog-legend" hidden><span data-fog></span> <span>已占用，但标号被隐藏</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             先选择一个没有标号的顶点，再从它可以使用的标号中选择一个。在触屏上，可以点击顶点附近。使用键盘时，Tab 键会到达没有标号的顶点，方向键沿着边移动，Enter
@@ -204,6 +210,14 @@
                                     <option value="first" selected>您先手</option>
                                     <option value="second">电脑先手</option>
                                     <option value="random">随机决定</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>迷雾</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>无 — 所有标号可见</option>
+                                    <option value="on">迷雾 — 远处的标号被隐藏</option>
                                 </select>
                             </label>
 
@@ -314,6 +328,17 @@
                             塔克引理是博苏克-乌拉姆定理的组合形式，正如斯佩纳引理是布劳威尔不动点定理的组合形式。博苏克-乌拉姆定理说：对于从球面到平面的任何连续映射，总有两个相对的点具有相同的像。例如，如果地球表面的气温和气压连续变化，那么总有两个相对的地点，气温相同，气压也相同。
                         </p>
 
+                        <h3>迷雾</h3>
+                        <p>
+                            有迷雾时，就像<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">暗棋（dark chess）</a>一样，您看不到全部。您始终能看到哪些顶点已有标号。但标号本身，只有在它是您自己的、与您的标号相邻，或位于边界上时才看得到，因为边界上的标号会被对面的顶点泄露。迷雾中的标号和其他标号一样，可以让您输掉。
+                        </p>
+                        <p>
+                            塔克引理与玩家看到什么无关，所以仍然总会有人输。而且只要对局还在继续，就没有两个相邻标号之和为零。因此，即使是隐藏的标号，您也知道一些信息：在 +1 旁边，它不会是 −1。
+                        </p>
+                        <p>
+                            电脑只得到处在它位置的玩家所能看到的信息。所以在迷雾中，每种对手都可能犯错。如果您打开帮助，它会显示每个标号的风险：在所有与您所见相符的隐藏标号填法中，这个标号会立即输掉的填法所占的比例。在迷雾中不能撤销走法。两人对局时，每走一步就把设备交给对方。音乐不会泄露任何隐藏的标号，对局结束时您会看到整个棋盘。
+                        </p>
+
                         <h3>策略说明</h3>
                         <p>
                             每个标号都会从相邻顶点那里拿走一些东西：在 +1 旁边，标号 −1
@@ -349,14 +374,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=c39292af6e"></script>
+    <script src="strings.js?v=01a059ad7c"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
-    <script src="engine.js?v=379014b637" defer></script>
+    <script src="engine.js?v=c99a89bb86" defer></script>
+    <script src="fog.js?v=91cbb0390c" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
-    <script src="ai.js?v=a816ad15dd" defer></script>
+    <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=f60a9eb704" defer></script>
-    <script src="ui.js?v=c49d5bc106" defer></script>
+    <script src="sound.js?v=9ea047f89b" defer></script>
+    <script src="ui.js?v=67e86a4ac3" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

@@ -169,6 +169,17 @@
     stroke-width: 6;
 }
 
+/* A cloud with a question mark: this vertex has a label, but the player does not see it. */
+.is-hidden .mark-shape {
+    fill: var(--tint);
+    stroke: var(--edge);
+    stroke-width: 4;
+}
+
+.is-hidden .mark-text {
+    fill: var(--ink-soft);
+}
+
 /* Around the last move, and in red around the ends of a complementary edge */
 .mark-outline {
     fill: none;
@@ -224,6 +235,7 @@
 }
 
 .picker-cancel {
+    flex: none;
     min-height: var(--touch-target);
     padding-inline: 0.5rem;
     margin-inline-end: -0.5rem;

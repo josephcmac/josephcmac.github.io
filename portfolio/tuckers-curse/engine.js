@@ -12,6 +12,11 @@
     'use strict';
 
     const LABELS = Object.freeze([1, -1, 2, -2]);
+    /**
+     * In a game with fog, this stands for a label that a player does not see. Its sum with a label is never zero, so the
+     * functions below count its vertex as taken, but not as a danger.
+     */
+    const HIDDEN = 9;
 
     function areOpposite(first, second) {
         return first !== 0 && first + second === 0;
@@ -129,6 +134,7 @@
 
     return {
         LABELS,
+        HIDDEN,
         areOpposite,
         createGame,
         cloneState,

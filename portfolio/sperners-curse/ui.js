@@ -4,6 +4,7 @@
 
     const Triangulation = window.SpernerTriangulation;
     const Engine = window.SpernerEngine;
+    const Fog = window.SpernerFog;
     const AI = window.SpernerAI;
 
     const SVG = 'http://www.w3.org/2000/svg';
@@ -21,6 +22,8 @@
     const PATIENCE = 6000;
     /** How far from a vertex a click or a tap still means that vertex, in units of the drawing */
     const REACH = 62;
+    /** The cloud over a hidden colour, in a drawing where it is about 64 wide */
+    const CLOUD = 'M-28 30A20 20 0 0 1-33-9A20 20 0 0 1-12-27A24 24 0 0 1 28-15A23 23 0 0 1 27 30Z';
 
     const page = {};
     for (const id of [
@@ -28,14 +31,21 @@
         'thinking-indicator', 'colour-popover', 'colour-popover-title', 'colour-options', 'colour-cancel', 'result-banner',
         'result-title', 'result-text', 'game-announcer', 'mode-select', 'difficulty-select', 'size-select', 'order-select',
         'setup-note', 'new-game', 'new-board', 'reset-board', 'undo-button', 'show-letters', 'board-info',
-        'sound-button', 'sound-state',
+        'sound-button', 'sound-state', 'fog-select', 'fog-legend', 'show-risk', 'handover', 'handover-title', 'handover-button',
     ]) {
         page[id] = document.getElementById(id);
     }
 
     let board = null;
     let state = null;
-    /** What was chosen when this game began: { isForTwo, level, visitor }. The visitor is a player's number. */
+    /**
+     * What the visitor may see of `state`. Without fog, and after the end of a game, it is `state` itself. Everything that
+     * the page shows, says or plays comes from here.
+     */
+    let view = null;
+    /** Two people pass the device between their turns in the fog. Until the next one is ready, the page hides what only one may see. */
+    let isHandedOver = false;
+    /** What was chosen when this game began: { isForTwo, level, isFoggy, visitor }. The visitor is a player's number. */
     let match = null;
     /** Counts the games, so that an answer to an earlier game can be told apart. */
     let gameNumber = 0;
@@ -78,13 +88,23 @@
         return say('desc.interior', { n: id + 1 });
     }
 
+    /** Brings `view` up to date. It is needed after every change of the position, and when the device changes hands. */
+    function look() {
+        const viewer = !match.isForTwo ? match.visitor : isHandedOver ? null : state.currentPlayer;
+        view = match.isFoggy && state.status === 'playing' ? Fog.view(state, viewer) : state;
+    }
+
     /** What a screen reader says for a vertex */
     function vertexText(id) {
-        const colour = state.vertexColors[id];
-        const legal = Engine.getLegalColours(state, id);
+        const colour = view.vertexColors[id];
+        const legal = Engine.getLegalColours(view, id);
         return [
             vertexName(id),
-            colour === null ? say('state.uncoloured') : say('state.coloured', { colour: colourMid(colour) }),
+            colour === null
+                ? say('state.uncoloured')
+                : colour === Engine.HIDDEN
+                  ? say('state.hidden')
+                  : say('state.coloured', { colour: colourMid(colour) }),
             legal.length > 0 && say('state.legal', { colours: legal.map(colourMid).join(', ') }),
             state.status === 'finished' && say('state.gameOver'),
         ].filter(Boolean).join('. ');
@@ -113,7 +133,12 @@
         state: page['sound-state'],
         words: { on: say('sound.on'), off: say('sound.off') },
         cues: window.SpernerSound.cues,
-        phrase: (random) => window.SpernerSound.phrase(board, state.vertexColors, random),
+        // Two people hear the same music, so in the fog it plays only what both of them see.
+        phrase: (random) => {
+            const { vertexColors } =
+                match.isFoggy && match.isForTwo && state.status === 'playing' ? Fog.view(state, null) : view;
+            return window.SpernerSound.phrase(board, vertexColors, random);
+        },
     });
 
     // --- Drawing ---
@@ -167,6 +192,7 @@
             circle(dot + 7, 'vertex-selection-ring'),
             ...(kind === 'corner' ? [circle(dot + 8, 'vertex-fixed-ring')] : []),
             circle(dot, 'vertex-dot'),
+            ...(kind === 'corner' ? [] : [draw('path', { d: CLOUD, transform: `translate(${x} ${y}) scale(${dot / 18})`, class: 'vertex-cloud' })]),
             label);
         group.addEventListener('keydown', (event) => {
             if (event.key === 'Enter' || event.key === ' ') {
@@ -203,18 +229,19 @@
     function renderVertex(id) {
         const { group, label } = drawing.vertices[id];
         const { kind } = board.vertices[id];
-        const colour = state.vertexColors[id];
+        const colour = view.vertexColors[id];
+        const isHidden = colour === Engine.HIDDEN;
         const isFinished = state.status === 'finished';
         group.setAttribute('class', [
             'vertex',
             kind === 'interior' && 'is-interior',
-            colour !== null && 'is-coloured is-' + Engine.COLOURS[colour].key,
+            colour !== null && 'is-coloured is-' + (isHidden ? 'hidden' : Engine.COLOURS[colour].key),
             selected === id && 'is-selected',
             isFinished && colour === null && 'is-dimmed',
         ].filter(Boolean).join(' '));
         group.setAttribute('aria-label', vertexText(id));
         group.setAttribute('aria-disabled', colour !== null || !isVisitorsTurn());
-        label.textContent = colour !== null && page['show-letters'].checked ? Engine.COLOURS[colour].letter : '';
+        label.textContent = isHidden ? '?' : colour !== null && page['show-letters'].checked ? Engine.COLOURS[colour].letter : '';
     }
 
     function endingKind() {
@@ -247,6 +274,8 @@
         page['remaining-counter'].textContent = Engine.getUncolouredCount(state);
         page['thinking-indicator'].hidden = !isThinking;
         page['undo-button'].disabled = !canUndo();
+        page['fog-legend'].hidden = !match.isFoggy;
+        page.handover.hidden = !isHandedOver;
         renderResult();
     }
 
@@ -256,9 +285,15 @@
         first.textContent = say(isForTwo ? 'order.p1first' : 'order.first');
         second.textContent = say(isForTwo ? 'order.p2first' : 'order.second');
         page['difficulty-select'].disabled = isForTwo;
-        page['setup-note'].textContent = isForTwo
-            ? say('setup.hh')
-            : say('hint.' + page['difficulty-select'].value) + ' ' + say('setup.tail');
+        const level = page['difficulty-select'].value;
+        const isFoggy = page['fog-select'].value === 'on';
+        // Only the novice plays in the fog as without it.
+        const hint = say((isFoggy && level !== 'random' ? 'fog.' : 'hint.') + level);
+        page['setup-note'].textContent = [
+            ...(isForTwo ? [] : [hint]),
+            ...(isFoggy ? [say(isForTwo ? 'fog.two' : 'fog.fair'), say('fog.rule')] : []),
+            say(isForTwo ? 'setup.hh' : 'setup.tail'),
+        ].join(' ');
     }
 
     // --- The course of a game ---
@@ -275,11 +310,18 @@
         forgetQuestion();
         isThinking = false;
         selected = null;
+        isHandedOver = false;
         page['colour-popover'].hidden = true;
         // Two players choose who starts. Against the computer, player 1 starts, and the visitor chooses to be player 1 or 2.
-        match = { isForTwo, level: page['difficulty-select'].value, visitor: place };
+        match = {
+            isForTwo,
+            level: page['difficulty-select'].value,
+            isFoggy: page['fog-select'].value === 'on',
+            visitor: place,
+        };
         board = nextBoard;
         state = Engine.createGame(board, { startingPlayer: isForTwo ? place : 0 });
+        look();
         page['size-select'].value = board.size;
         drawBoard();
         render();
@@ -296,31 +338,70 @@
     }
 
     function isVisitorsTurn() {
-        return state.status === 'playing' && (match.isForTwo || state.currentPlayer === match.visitor);
+        return state.status === 'playing' && !isHandedOver && (match.isForTwo || state.currentPlayer === match.visitor);
     }
 
     function play(vertex, colour) {
         const player = state.currentPlayer;
         const isVisitor = isVisitorsTurn();
+        const before = view;
         Engine.applyMove(state, vertex, colour);
+        isHandedOver = match.isFoggy && match.isForTwo && state.status === 'playing';
+        look();
         render();
+        const isHidden = view.vertexColors[vertex] === Engine.HIDDEN;
         if (state.status === 'finished') {
             sound.cue('end', match.isForTwo ? 'two' : endingKind());
+        } else if (isHidden) {
+            sound.cue('hide');
         } else {
             sound.cue('place', board.vertices[vertex], colour, player === 1);
         }
 
         const kind = match.isForTwo ? 'player' : isVisitor ? 'you' : 'computer';
-        announce(say('move.' + kind, { actor: playerName(player), vertex: vertexName(vertex), colour: colourMid(colour) }));
-        if (isVisitor) {
+        const values = { actor: playerName(player), vertex: vertexName(vertex) };
+        const said = isHidden
+            ? say(match.isForTwo ? 'fog.player' : 'fog.computer', values)
+            : say('move.' + kind, { ...values, colour: colourMid(colour) });
+        announce([said, isHandedOver ? '' : uncovered(before)].filter(Boolean).join(' '));
+        if (isHandedOver) {
+            askForHandover();
+        } else if (isVisitor) {
             const next = state.status === 'finished' ? page['result-banner'] : drawing.vertices[vertex].group;
             next.focus({ preventScroll: true });
         }
         letComputerPlay();
     }
 
+    /** Which colours came out of the fog since an earlier view, for screen readers. Without fog there are none. */
+    function uncovered(before) {
+        const list = board.vertices
+            .filter(({ id }) => before.vertexColors[id] === Engine.HIDDEN && view.vertexColors[id] !== Engine.HIDDEN)
+            .map(({ id }) => say('fog.item', { vertex: vertexName(id), colour: colourMid(view.vertexColors[id]) }));
+        return list.length ? say('fog.seen', { list: list.join(', ') }) : '';
+    }
+
+    function askForHandover() {
+        const player = playerName(state.currentPlayer);
+        page['handover-title'].textContent = say('pass.title', { player });
+        page['handover-button'].textContent = say('pass.button', { player });
+        page['handover-button'].focus({ preventScroll: true });
+    }
+
+    function endHandover() {
+        if (!isHandedOver) {
+            return;
+        }
+        const before = view;
+        isHandedOver = false;
+        look();
+        render();
+        announce([turnText(), uncovered(before)].filter(Boolean).join('. '));
+        drawing.vertices[state.moveHistory.at(-1).vertex].group.focus({ preventScroll: true });
+    }
+
     async function letComputerPlay() {
-        if (state.status === 'finished' || isVisitorsTurn()) {
+        if (state.status === 'finished' || match.isForTwo || isVisitorsTurn()) {
             return;
         }
         isThinking = true;
@@ -335,7 +416,8 @@
     }
 
     function canUndo() {
-        return !isThinking && state.moveHistory.some(({ player }) => match.isForTwo || player === match.visitor);
+        // In the fog, a move that is taken back would still have uncovered something.
+        return !match.isFoggy && !isThinking && state.moveHistory.some(({ player }) => match.isForTwo || player === match.visitor);
     }
 
     /** Takes back the last move, and against the computer all moves since the visitor's last one */
@@ -348,6 +430,7 @@
         while (!match.isForTwo && move.player !== match.visitor) {
             move = Engine.undoMove(state);
         }
+        look();
         render();
         sound.cue('undo');
         announce(say('announce.undone'));
@@ -365,7 +448,7 @@
     let forgetQuestion = () => {};
 
     /** Asks the worker for a move. The answer is null if the worker fails or takes far too long. */
-    function askWorker(question, level) {
+    function askWorker(question, options) {
         return new Promise((resolve) => {
             const finish = (move) => {
                 window.clearTimeout(timer);
@@ -388,7 +471,7 @@
                 worker ??= new Worker('ai-worker.js');
                 worker.onmessage = ({ data }) => finish(data);
                 worker.onerror = fail;
-                worker.postMessage({ state: question, level });
+                worker.postMessage({ state: question, ...options });
             } catch {
                 fail();
             }
@@ -396,10 +479,11 @@
     }
 
     async function computerMove() {
-        const { level } = match;
-        const question = Engine.cloneState(state);
-        const move = level === 'strategic' && !isWorkerBroken ? await askWorker(question, level) : null;
-        return move ?? AI.chooseMove(question, { level });
+        const { level, isFoggy, visitor } = match;
+        // In the fog, the computer gets what its player sees, and nothing more.
+        const question = isFoggy ? Fog.view(state, 1 - visitor) : Engine.cloneState(state);
+        const move = level === 'strategic' && !isWorkerBroken ? await askWorker(question, { level, isFoggy }) : null;
+        return move ?? AI.chooseMove(question, { level, isFoggy });
     }
 
     // --- The choice of a colour ---
@@ -412,7 +496,7 @@
         if (!isVisitorsTurn()) {
             return;
         }
-        if (state.vertexColors[id] !== null) {
+        if (view.vertexColors[id] !== null) {
             const name = vertexName(id);
             // Only the first letter: names of colours keep the capitals of their language.
             announce(say('announce.alreadyColoured', { vertex: name.charAt(0).toUpperCase() + name.slice(1) }));
@@ -424,11 +508,20 @@
         }
     }
 
+    /** What the help says about a colour: nothing if it is safe. A risk that is not certain never becomes 0% or 100%. */
+    function warningFor(risk) {
+        return risk === 0
+            ? ''
+            : risk === 1
+              ? say('picker.loses')
+              : say('picker.risk', { percent: Math.min(99, Math.max(1, Math.round(100 * risk))) });
+    }
+
     function openPicker(id) {
         selected = id;
         renderVertex(id);
         sound.cue('pick');
-        page['colour-options'].replaceChildren(...Engine.getLegalColours(state, id).map((colour) => {
+        page['colour-options'].replaceChildren(...Engine.getLegalColours(view, id).map((colour) => {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'colour-option';
@@ -439,6 +532,14 @@
             const name = document.createElement('span');
             name.textContent = colourName(colour);
             button.append(swatch, name);
+            const warning = page['show-risk'].checked ? warningFor(Fog.risk(view, id, colour)) : '';
+            if (warning) {
+                const note = document.createElement('span');
+                note.className = 'colour-warning';
+                note.textContent = warning;
+                button.append(note);
+                button.setAttribute('aria-label', button.getAttribute('aria-label') + ', ' + warning);
+            }
             button.addEventListener('click', () => choose(colour));
             return button;
         }));
@@ -514,7 +615,7 @@
             return;
         }
         event.preventDefault();
-        if (Engine.isLegalMove(state, selected, colour)) {
+        if (Engine.isLegalMove(view, selected, colour)) {
             choose(colour);
         } else {
             announce(say('announce.notAllowed', { colour: colourName(colour) }));
@@ -530,6 +631,7 @@
 
     page['mode-select'].addEventListener('change', newGame);
     page['difficulty-select'].addEventListener('change', renderSettings);
+    page['fog-select'].addEventListener('change', renderSettings);
     page['new-game'].addEventListener('click', newGame);
     page['new-board'].addEventListener('click', () => startGame(randomBoard()));
     page['reset-board'].addEventListener('click', () => startGame(board));
@@ -537,6 +639,7 @@
         page[id].addEventListener('click', () => sound.cue('begin'));
     }
     page['undo-button'].addEventListener('click', undo);
+    page['handover-button'].addEventListener('click', endHandover);
     page['show-letters'].addEventListener('change', render);
     page['colour-cancel'].addEventListener('click', () => closePicker({ returnsFocus: true }));
     page['game-board'].addEventListener('click', clickBoard);
@@ -545,5 +648,10 @@
     document.addEventListener('keydown', pressKey);
     window.addEventListener('resize', placePicker);
 
+    document.querySelector('[data-fog]').replaceChildren(
+        draw('svg', { class: 'cloud-icon', viewBox: '-56 -34 112 68', 'aria-hidden': 'true', focusable: 'false' },
+            draw('path', { d: CLOUD, class: 'vertex-cloud' }),
+            draw('text', { class: 'cloud-text' }, '?')),
+    );
     newGame();
 })();

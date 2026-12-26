@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=67a6abaf7c">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -112,6 +112,7 @@
                         <li>Mensch gegen Computer</li>
                         <li>Lokal, am selben Gerät</li>
                         <li>Keine Unentschieden</li>
+                        <li>Auf Wunsch mit Nebel</li>
                     </ul>
                 </header>
 
@@ -149,6 +150,10 @@
                                         aria-label="Zulässige Farben für den gewählten Eckpunkt"></div>
                                     <button type="button" class="colour-cancel" id="colour-cancel">Abbrechen</button>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                             <p class="board-help" id="board-help">
                                 Wählen Sie einen ungefärbten Eckpunkt und dann eine seiner zulässigen Farben. Auf einem Touchscreen können Sie nahe einem Eckpunkt tippen. Tastaturnutzende drücken auf einem Eckpunkt Enter und dann R, G oder B.
@@ -157,6 +162,7 @@
                                 <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> Feste Ecke</li>
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> Randpunkt</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> Innerer Punkt</li>
+                                <li id="fog-legend" hidden><span data-fog></span> Gefärbt, aber im Nebel verborgen</li>
                             </ul>
                         </div>
 
@@ -207,6 +213,14 @@
                                 </select>
                             </label>
 
+                            <label class="control-field">
+                                <span>Nebel</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>Keiner — alle Farben sind sichtbar</option>
+                                    <option value="on">Nebel — entfernte Farben sind verborgen</option>
+                                </select>
+                            </label>
+
                             <p class="control-note" id="setup-note">
                                 Ein Moduswechsel startet ein neues Spiel; andere Einstellungen gelten für das nächste Spiel.
                             </p>
@@ -218,6 +232,14 @@
                                 <button type="button" class="button-plain" id="undo-button">Zug rückgängig</button>
                             </div>
                         </form>
+
+                        <div class="help-panel">
+                            <h3 class="control-subheading">Hilfe</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-risk">
+                                <span>Farben zeigen, die sofort verlieren würden, und im Nebel ihr Risiko</span>
+                            </label>
+                        </div>
 
                         <div class="accessibility-panel">
                             <h3 class="control-subheading">Barrierefreiheit</h3>
@@ -275,6 +297,17 @@
                             Eine hilfreiche Art, das Lemma zu sehen: Wählen Sie ein Farbpaar, etwa Rot–Grün, und zählen Sie die Rot-Grün-Kanten. Die äußere Seite Rot–Grün enthält eine ungerade Anzahl von Rand-Rot-Grün-Kanten, die beiden anderen äußeren Seiten keine. Jede Randkante gehört zu einem Elementardreieck, und jede innere Rot-Grün-Kante wird von zwei Dreiecken geteilt; die Gesamtzahl der Dreieck-Kanten-Zugehörigkeiten mit Rot-Grün-Kanten ist also ungerade. Ein Dreieck hat genau dann eine ungerade Anzahl Rot-Grün-Kanten, wenn es ein Regenbogendreieck ist. Daher ist die Anzahl der Regenbogendreiecke ungerade.
                         </p>
 
+                        <h3>Nebel</h3>
+                        <p>
+                            Mit Nebel sehen Sie nicht alles, wie beim <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">Schach im Nebel (dark chess)</a>. Sie sehen immer, welche Eckpunkte eine Farbe haben. Die Farbe selbst sehen Sie nur, wenn sie von Ihnen ist, wenn sie neben einer von Ihnen steht oder wenn sie in einer der drei Ecken liegt. Eine Farbe im Nebel kann ein Regenbogendreieck vervollständigen wie jede andere.
+                        </p>
+                        <p>
+                            Das Spernersche Lemma hängt nicht davon ab, was die Spielenden sehen. Also verliert weiterhin immer jemand. Wenn ein Eckpunkt eines Dreiecks von Ihnen ist, sehen Sie alle seine Farben. Gefährlich sind also die Dreiecke, in denen Sie noch keinen Eckpunkt haben. Und solange das Spiel weitergeht, gibt es kein Regenbogendreieck. Sie wissen also selbst über eine verborgene Farbe etwas: In einem Dreieck mit einem roten und einem grünen Eckpunkt ist sie nicht Blau.
+                        </p>
+                        <p>
+                            Der Computer bekommt nur, was jemand an seiner Stelle sehen würde. Im Nebel kann deshalb jeder Gegner Fehler machen. Wenn Sie die Hilfe einschalten, zeigt sie das Risiko jeder Farbe: den Anteil derjenigen Möglichkeiten, die verborgenen Farben passend zu dem zu ergänzen, was Sie sehen, bei denen diese Farbe sofort verlieren würde. Im Nebel kann kein Zug rückgängig gemacht werden. Zwei Personen geben das Gerät nach jedem Zug weiter. Die Musik verrät keine verborgene Farbe, und am Ende sehen Sie das ganze Spielfeld.
+                        </p>
+
                         <h3>Strategiehinweise</h3>
                         <p>
                             Der taktische Gegner spielt nie einen sofort verlierenden Zug, wenn ein sicherer Zug existiert, und bevorzugt Züge, die Ihnen weniger sichere Antworten lassen. Der strategische Gegner nutzt zeitlich begrenzte Vorausschau, um Sie in eine Lage zu zwingen, in der jeder zulässige Zug ein Regenbogendreieck vervollständigt.
@@ -303,13 +336,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=821219b04f"></script>
+    <script src="strings.js?v=826eb00aa1"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
-    <script src="engine.js?v=00b2923524" defer></script>
-    <script src="ai.js?v=8a25bc678a" defer></script>
+    <script src="engine.js?v=e521e64535" defer></script>
+    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=47716a86ea" defer></script>
-    <script src="ui.js?v=b7a7fe2bc4" defer></script>
+    <script src="sound.js?v=94572b6b6a" defer></script>
+    <script src="ui.js?v=b12c5a6717" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

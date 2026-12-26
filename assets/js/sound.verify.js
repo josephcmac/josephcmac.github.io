@@ -14,11 +14,13 @@ const { RATE, HOME, VOICES, ENDINGS } = require('./sound.js');
 const ROOT = path.join(__dirname, '..', '..');
 const games = path.join(ROOT, 'portfolio');
 const Sperner = {
+    ...require(path.join(games, 'sperners-curse', 'fog.js')),
     ...require(path.join(games, 'sperners-curse', 'engine.js')),
     ...require(path.join(games, 'sperners-curse', 'triangulation.js')),
     sound: require(path.join(games, 'sperners-curse', 'sound.js')),
 };
 const Tucker = {
+    ...require(path.join(games, 'tuckers-curse', 'fog.js')),
     ...require(path.join(games, 'tuckers-curse', 'engine.js')),
     ...require(path.join(games, 'tuckers-curse', 'triangulation.js')),
     sound: require(path.join(games, 'tuckers-curse', 'sound.js')),
@@ -155,6 +157,37 @@ test("Tucker's Curse: the second half of the music is the first half upside down
     return phrases + ' phrases';
 });
 
+test('in the fog, the music gives no hidden colour and no hidden label away', () => {
+    let hidden = 0;
+    const HIDDEN = Sperner.HIDDEN;
+    for (let game = 0; game < 40; game += 1) {
+        const colours = Sperner.createGame(Sperner.generateTriangulation({ size: 'medium' }));
+        const labels = Tucker.createGame(Tucker.generateBoard('medium'));
+        for (let i = 0; i < 8; i += 1) {
+            const colour = pick(Sperner.getSafeMoves(colours));
+            Sperner.applyMove(colours, colour.vertex, colour.colour);
+            const label = pick(Tucker.getSafeMoves(labels));
+            Tucker.applyMove(labels, label.vertex, label.label);
+            for (const player of [0, 1, null]) {
+                const seen = Sperner.view(colours, player).vertexColors;
+                const seed = Math.floor(1e9 * random());
+                // The music is the same as if the hidden vertices had no colour at all.
+                assert.deepEqual(
+                    Sperner.sound.phrase(colours.board, seen, Bus.createRandom(seed)),
+                    Sperner.sound.phrase(colours.board, seen.map((value) => (value === HIDDEN ? null : value)), Bus.createRandom(seed)),
+                );
+                const view = Tucker.view(labels, player);
+                for (const { pitch, loud } of Tucker.sound.melody(view, view.board.vertices.map(({ id }) => id)).filter((_, id) => view.labels[id] === HIDDEN)) {
+                    assert.deepEqual([pitch, loud], [0, 0.05]);
+                    hidden += 1;
+                }
+                hidden += seen.filter((value) => value === HIDDEN).length;
+            }
+        }
+    }
+    return hidden + ' hidden vertices';
+});
+
 test('Bus Stop Game: whoever stands is a note, whoever sits is a rest, and the music knows nothing more', () => {
     const { STEP, SCALE, phrase } = Bus.sound;
     for (const { settings } of Bus.LEVELS) {
@@ -186,6 +219,8 @@ test('every sound of the three games can be played', () => {
         ...[Sperner, Tucker].flatMap(({ sound }) => [sound.cues.pick(), sound.cues.undo(), sound.cues.begin()]),
         ...[true, false].flatMap((bus) => [true, false].map((right) => Bus.sound.cues.open(bus, right))),
         ...[true, false].map(Bus.sound.cues.change),
+        Sperner.sound.cues.hide(),
+        Tucker.sound.cues.hide(),
         Bus.sound.cues.next(),
         Bus.sound.cues.begin(),
         ...Array.from({ length: 50 }, () => Bus.sound.cues.summary(Array.from({ length: 10 }, () => random() < 0.6))),

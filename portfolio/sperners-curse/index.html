@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=67a6abaf7c">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -115,6 +115,7 @@
                         <li>Human vs computer</li>
                         <li>Local pass-and-play</li>
                         <li>No draws</li>
+                        <li>Fog option</li>
                     </ul>
                 </header>
 
@@ -154,6 +155,10 @@
                                         aria-label="Legal colours for the selected vertex"></div>
                                     <button type="button" class="colour-cancel" id="colour-cancel">Cancel</button>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                             <p class="board-help" id="board-help">
                                 Select an uncoloured vertex, then choose one of its legal colours. On a touch
@@ -164,6 +169,7 @@
                                 <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> Fixed corner</li>
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> Boundary vertex</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> Interior vertex</li>
+                                <li id="fog-legend" hidden><span data-fog></span> Coloured, but hidden in the fog</li>
                             </ul>
                         </div>
 
@@ -214,6 +220,14 @@
                                 </select>
                             </label>
 
+                            <label class="control-field">
+                                <span>Fog</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>None — you see every colour</option>
+                                    <option value="on">Fog — distant colours are hidden</option>
+                                </select>
+                            </label>
+
                             <p class="control-note" id="setup-note">
                                 Changing mode starts a fresh game; other setup changes take effect when you start a new game.
                             </p>
@@ -225,6 +239,14 @@
                                 <button type="button" class="button-plain" id="undo-button">Undo move</button>
                             </div>
                         </form>
+
+                        <div class="help-panel">
+                            <h3 class="control-subheading">Help</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-risk">
+                                <span>Show which colours would lose at once, and in the fog their risk</span>
+                            </label>
+                        </div>
 
                         <div class="accessibility-panel">
                             <h3 class="control-subheading">Accessibility</h3>
@@ -300,6 +322,17 @@
                             rainbow triangles is odd.
                         </p>
 
+                        <h3>Fog</h3>
+                        <p>
+                            With fog, as in <a href="https://en.wikipedia.org/wiki/Dark_chess" rel="noreferrer">dark chess</a>, you do not see everything. You always see which vertices have a colour. You see the colour itself only if it is your own, if it is next to one of yours, or if it is at one of the three corners. A colour in the fog can complete a rainbow like any other.
+                        </p>
+                        <p>
+                            Sperner's Lemma does not depend on what the players see, so there is still always a loser. If a vertex of a triangle is yours, you see all its colours, so the danger is in the triangles where you have no vertex yet. And as long as the game goes on, there is no rainbow triangle. So you know something even about a hidden colour: in a triangle with a red and a green vertex, it is not blue.
+                        </p>
+                        <p>
+                            The computer gets only what a player in its place would see. So in the fog, every opponent can make mistakes. If you switch the help on, it shows the risk of each colour: the share of all ways to fill in the hidden colours that agree with what you see in which this colour would lose at once. In the fog, no move can be undone. Two people pass the device after each move. The music gives no hidden colour away, and at the end you see the whole board.
+                        </p>
+
                         <h3>Strategy notes</h3>
                         <p>
                             The tactical opponent never plays an immediately losing move when a safe move exists,
@@ -334,13 +367,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=821219b04f"></script>
+    <script src="strings.js?v=826eb00aa1"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
-    <script src="engine.js?v=00b2923524" defer></script>
-    <script src="ai.js?v=8a25bc678a" defer></script>
+    <script src="engine.js?v=e521e64535" defer></script>
+    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=47716a86ea" defer></script>
-    <script src="ui.js?v=b7a7fe2bc4" defer></script>
+    <script src="sound.js?v=94572b6b6a" defer></script>
+    <script src="ui.js?v=b12c5a6717" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

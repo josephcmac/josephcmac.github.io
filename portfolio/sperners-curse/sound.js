@@ -5,14 +5,15 @@
 // has written a melody. The curse is the moment when all three notes sound at once.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) {
-        module.exports = factory(require('../../assets/js/sound.js'));
+        module.exports = factory(require('../../assets/js/sound.js'), require('./engine.js'));
     } else {
-        root.SpernerSound = factory(root.GameSound);
+        root.SpernerSound = factory(root.GameSound, root.SpernerEngine);
     }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (GameSound) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (GameSound, Engine) {
     'use strict';
 
     const { curse } = GameSound;
+    const { HIDDEN } = Engine;
 
     /** The notes of red, green and blue, in semitones from D */
     const NOTES = Object.freeze([0, 3, 7]);
@@ -44,7 +45,9 @@
         return path;
     }
 
-    function phrase(board, colours, random) {
+    /** `seen` has the colours as the listeners see them. One that is hidden in the fog is a rest, like no colour at all. */
+    function phrase(board, seen, random) {
+        const colours = seen.map((colour) => (colour === HIDDEN ? null : colour));
         const notes = walk(board, colours, random).flatMap((id, i) =>
             colours[id] === null ? [] : [[i * STEP, 'bell', pitchOf(board.vertices[id], colours[id]), 0.3]]);
         const bass = BASSES[Math.floor(random() * BASSES.length)];
@@ -59,6 +62,8 @@
             [0, 'knock', 0, 0.25],
             [0.02, isOther ? 'string' : 'bell', pitchOf(vertex, colour), 0.4],
         ],
+        /** A colour goes into the fog. Its note would give it away, so there is only a breath of wind. */
+        hide: () => [[0, 'knock', 0, 0.22], [0.02, 'wind', 0, 0.2]],
         undo: () => [[0, 'knock', 5, 0.25], [0.09, 'knock', 0, 0.25]],
         /** The three corners, which have their colours from the start */
         begin: () => NOTES.map((pitch, i) => [0.13 * i, 'bell', pitch, 0.3]),

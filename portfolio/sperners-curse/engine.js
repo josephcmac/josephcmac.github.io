@@ -15,6 +15,11 @@
         Object.freeze({ key: 'green', letter: 'G' }),
         Object.freeze({ key: 'blue', letter: 'B' }),
     ]);
+    /**
+     * In a game with fog, this stands for a colour that a player does not see. The functions below count its vertex as
+     * coloured, but not as a danger.
+     */
+    const HIDDEN = 9;
 
     function createGame(board, { startingPlayer = 0 } = {}) {
         return {
@@ -61,7 +66,8 @@
         return state.board.vertexTriangles[vertex].filter((id) => {
             const [a, b, c] = state.board.triangles[id].vertices.map((other) =>
                 other === vertex ? colour : state.vertexColors[other]);
-            return a !== null && b !== null && c !== null && a !== b && b !== c && c !== a;
+            // Three different colours are 0, 1 and 2. With a hidden one, the sum is larger than 3.
+            return a !== null && b !== null && c !== null && a !== b && b !== c && c !== a && a + b + c === 3;
         });
     }
 
@@ -105,6 +111,7 @@
 
     return {
         COLOURS,
+        HIDDEN,
         createGame,
         cloneState,
         getUncolouredCount,

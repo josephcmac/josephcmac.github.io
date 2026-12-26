@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=09616d19e8">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -116,6 +116,7 @@
                         <li>Persona contra ordenador</li>
                         <li>Dos personas en la misma pantalla</li>
                         <li>Sin empates</li>
+                        <li>Opción con niebla</li>
                     </ul>
                 </header>
 
@@ -150,6 +151,10 @@
                                     <div class="picker-options" id="picker-options"></div>
                                     <p class="picker-note" id="picker-note"></p>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                         </div>
 
@@ -164,6 +169,7 @@
                         <ul class="board-legend" role="list" aria-label="Aristas que pierden">
                             <li><span data-edge="1"></span> <span>+1 junto a −1 pierde</span></li>
                             <li><span data-edge="2"></span> <span>+2 junto a −2 pierde</span></li>
+                            <li id="fog-legend" hidden><span data-fog></span> <span>Ocupado, pero con la etiqueta oculta</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             Elija un vértice sin etiqueta y luego una de las etiquetas que puede tener. En una
@@ -210,6 +216,14 @@
                                     <option value="first" selected>Empieza usted</option>
                                     <option value="second">Empieza el ordenador</option>
                                     <option value="random">Al azar</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Niebla</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>Sin niebla — se ven todas las etiquetas</option>
+                                    <option value="on">Con niebla — etiquetas lejanas ocultas</option>
                                 </select>
                             </label>
 
@@ -351,6 +365,17 @@
                             y la misma presión.
                         </p>
 
+                        <h3>Niebla</h3>
+                        <p>
+                            Con niebla, como en el <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">ajedrez a oscuras (dark chess)</a>, no se ve todo. Siempre se ve qué vértices tienen etiqueta. La etiqueta misma solo se ve si es suya, si está junto a una suya o si está en el borde, donde el vértice opuesto la delataría. Una etiqueta en la niebla puede hacerle perder como cualquier otra.
+                        </p>
+                        <p>
+                            El lema de Tucker no depende de lo que ven los jugadores, así que siempre hay alguien que pierde. Y mientras la partida continúa, no hay dos vecinos que sumen cero. Por eso se sabe algo incluso de una etiqueta oculta: junto a +1, no es −1.
+                        </p>
+                        <p>
+                            El ordenador recibe solo lo que vería un jugador en su lugar. Por eso, en la niebla cualquier oponente puede equivocarse. Si activa la ayuda, esta muestra el riesgo de cada etiqueta: entre todas las maneras de completar las etiquetas ocultas que concuerdan con lo que usted ve, la proporción de aquellas en las que esa etiqueta perdería de inmediato. En la niebla no se puede deshacer ninguna jugada. Dos personas se pasan el dispositivo después de cada jugada. La música no delata ninguna etiqueta oculta, y al final se ve el tablero completo.
+                        </p>
+
                         <h3>Notas sobre la estrategia</h3>
                         <p>
                             Cada etiqueta les quita algo a sus vecinos: junto a un +1, la etiqueta −1 pierde. Un
@@ -399,14 +424,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=c39292af6e"></script>
+    <script src="strings.js?v=01a059ad7c"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
-    <script src="engine.js?v=379014b637" defer></script>
+    <script src="engine.js?v=c99a89bb86" defer></script>
+    <script src="fog.js?v=91cbb0390c" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
-    <script src="ai.js?v=a816ad15dd" defer></script>
+    <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=f60a9eb704" defer></script>
-    <script src="ui.js?v=c49d5bc106" defer></script>
+    <script src="sound.js?v=9ea047f89b" defer></script>
+    <script src="ui.js?v=67e86a4ac3" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

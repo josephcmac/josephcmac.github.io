@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=67a6abaf7c">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -115,6 +115,7 @@
                         <li>Humain contre ordinateur</li>
                         <li>Local, à tour de rôle</li>
                         <li>Pas de match nul</li>
+                        <li>Option brouillard</li>
                     </ul>
                 </header>
 
@@ -154,6 +155,10 @@
                                         aria-label="Couleurs légales pour le sommet sélectionné"></div>
                                     <button type="button" class="colour-cancel" id="colour-cancel">Annuler</button>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                             <p class="board-help" id="board-help">
                                 Sélectionnez un sommet non coloré, puis choisissez l'une de ses couleurs légales. Sur un
@@ -164,6 +169,7 @@
                                 <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> Coin fixe</li>
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> Sommet de bordure</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> Sommet intérieur</li>
+                                <li id="fog-legend" hidden><span data-fog></span> Colorié, mais caché dans le brouillard</li>
                             </ul>
                         </div>
 
@@ -214,6 +220,14 @@
                                 </select>
                             </label>
 
+                            <label class="control-field">
+                                <span>Brouillard</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>Aucun — toutes les couleurs sont visibles</option>
+                                    <option value="on">Brouillard — couleurs lointaines cachées</option>
+                                </select>
+                            </label>
+
                             <p class="control-note" id="setup-note">
                                 Changer de mode démarre une nouvelle partie&nbsp;; les autres réglages prennent effet
                                 lorsque vous démarrez une nouvelle partie.
@@ -226,6 +240,14 @@
                                 <button type="button" class="button-plain" id="undo-button">Annuler le coup</button>
                             </div>
                         </form>
+
+                        <div class="help-panel">
+                            <h3 class="control-subheading">Aide</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-risk">
+                                <span>Montrer les couleurs qui feraient perdre aussitôt et, dans le brouillard, leur risque</span>
+                            </label>
+                        </div>
 
                         <div class="accessibility-panel">
                             <h3 class="control-subheading">Accessibilité</h3>
@@ -304,6 +326,17 @@
                             Par conséquent, le nombre de triangles arc-en-ciel est impair.
                         </p>
 
+                        <h3>Brouillard</h3>
+                        <p>
+                            Avec le brouillard, comme aux <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">échecs dans le brouillard (dark chess)</a>, vous ne voyez pas tout. Vous voyez toujours quels sommets ont une couleur. La couleur elle-même n'est visible que si elle est à vous, si elle est à côté d'une des vôtres ou si elle est à l'un des trois coins. Une couleur dans le brouillard peut compléter un arc-en-ciel comme n'importe quelle autre.
+                        </p>
+                        <p>
+                            Le lemme de Sperner ne dépend pas de ce que voient les joueurs&nbsp;: il y a donc toujours un perdant. Si un sommet d'un triangle est à vous, vous voyez toutes ses couleurs&nbsp;; le danger se trouve donc dans les triangles où vous n'avez encore aucun sommet. Et tant que la partie continue, il n'y a pas de triangle arc-en-ciel. Vous savez donc quelque chose même d'une couleur cachée&nbsp;: dans un triangle qui a un sommet rouge et un sommet vert, ce n'est pas le bleu.
+                        </p>
+                        <p>
+                            L'ordinateur ne reçoit que ce qu'un joueur verrait à sa place. Dans le brouillard, tout adversaire peut donc se tromper. Si vous activez l'aide, elle montre le risque de chaque couleur&nbsp;: parmi toutes les façons de compléter les couleurs cachées qui s'accordent avec ce que vous voyez, la proportion de celles où cette couleur ferait perdre aussitôt. Dans le brouillard, aucun coup ne peut être annulé. Deux personnes se passent l'appareil après chaque coup. La musique ne trahit aucune couleur cachée, et à la fin vous voyez tout le plateau.
+                        </p>
+
                         <h3>Notes sur la stratégie</h3>
                         <p>
                             L'adversaire tactique ne joue jamais un coup immédiatement perdant lorsqu'un coup sûr existe,
@@ -338,13 +371,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=821219b04f"></script>
+    <script src="strings.js?v=826eb00aa1"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
-    <script src="engine.js?v=00b2923524" defer></script>
-    <script src="ai.js?v=8a25bc678a" defer></script>
+    <script src="engine.js?v=e521e64535" defer></script>
+    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=47716a86ea" defer></script>
-    <script src="ui.js?v=b7a7fe2bc4" defer></script>
+    <script src="sound.js?v=94572b6b6a" defer></script>
+    <script src="ui.js?v=b12c5a6717" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

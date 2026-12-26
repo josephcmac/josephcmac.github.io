@@ -14,7 +14,7 @@
     'use strict';
 
     const { curse } = GameSound;
-    const { reservedLabel } = Engine;
+    const { HIDDEN, reservedLabel } = Engine;
 
     /** Semitones from D for the labels 1 and 2 */
     const DISTANCE = Object.freeze({ 1: 2, 2: 7 });
@@ -28,10 +28,13 @@
         return label === 0 ? 0 : Math.sign(label) * DISTANCE[Math.abs(label)];
     }
 
-    /** One note for each vertex of a way. A label that is only reserved is soft, and a vertex without one is a breath. */
+    /**
+     * One note for each vertex of a way. A label that is only reserved is soft. A vertex without a label is a breath, and
+     * so is one whose label is hidden in the fog.
+     */
     function melody(state, path) {
         return path.map((id) => {
-            const label = state.labels[id];
+            const label = state.labels[id] === HIDDEN ? 0 : state.labels[id];
             const reserved = label ? 0 : reservedLabel(state, id);
             return { pitch: pitchOf(label || reserved), loud: label ? 0.36 : reserved ? 0.2 : 0.05 };
         });
@@ -77,6 +80,8 @@
             [0.02, 'string', pitchOf(label), 0.45],
             ...(hasOpposite ? [[0.2, 'string', pitchOf(-label), 0.16]] : []),
         ],
+        /** A label goes into the fog. Its note would give it away, so there is only a breath of wind. */
+        hide: () => [[0, 'knock', 0, 0.22], [0.02, 'wind', 0, 0.2]],
         undo: () => [[0, 'knock', 5, 0.25], [0.09, 'knock', 0, 0.25]],
         begin: () => [2, 1, -1, -2].map((label, i) => [0.12 * i, 'string', pitchOf(label), 0.3]),
         end: (label, kind) => curse('string', [pitchOf(label), pitchOf(-label)], kind),

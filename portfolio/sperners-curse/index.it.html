@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=67a6abaf7c">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -112,6 +112,7 @@
                         <li>Umano contro computer</li>
                         <li>Locale a turno</li>
                         <li>Nessun pareggio</li>
+                        <li>Opzione nebbia</li>
                     </ul>
                 </header>
 
@@ -149,6 +150,10 @@
                                         aria-label="Colori ammessi per il vertice selezionato"></div>
                                     <button type="button" class="colour-cancel" id="colour-cancel">Annulla</button>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                             <p class="board-help" id="board-help">
                                 Selezioni un vertice non colorato, poi scelga uno dei colori ammessi. Su uno schermo touch può toccare vicino a un vertice. Chi usa la tastiera può premere Invio su un vertice e poi R, G o B.
@@ -157,6 +162,7 @@
                                 <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> Angolo fisso</li>
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> Vertice di bordo</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> Vertice interno</li>
+                                <li id="fog-legend" hidden><span data-fog></span> Colorato, ma nascosto nella nebbia</li>
                             </ul>
                         </div>
 
@@ -207,6 +213,14 @@
                                 </select>
                             </label>
 
+                            <label class="control-field">
+                                <span>Nebbia</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>Nessuna — tutti i colori sono visibili</option>
+                                    <option value="on">Nebbia — colori lontani nascosti</option>
+                                </select>
+                            </label>
+
                             <p class="control-note" id="setup-note">
                                 Cambiare modalità avvia una nuova partita; le altre modifiche alla configurazione hanno effetto all'inizio di una nuova partita.
                             </p>
@@ -218,6 +232,14 @@
                                 <button type="button" class="button-plain" id="undo-button">Annulla mossa</button>
                             </div>
                         </form>
+
+                        <div class="help-panel">
+                            <h3 class="control-subheading">Aiuto</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-risk">
+                                <span>Mostra i colori che farebbero perdere subito e, nella nebbia, il loro rischio</span>
+                            </label>
+                        </div>
 
                         <div class="accessibility-panel">
                             <h3 class="control-subheading">Accessibilità</h3>
@@ -275,6 +297,17 @@
                             Un modo utile per vedere il lemma è scegliere una coppia di colori, per esempio rosso–verde, e contare i lati rosso–verde. Il lato esterno rosso–verde contiene un numero dispari di lati di bordo rosso–verde, mentre gli altri due lati esterni non ne contengono nessuno. Ogni lato di bordo appartiene a un solo triangolo elementare, e ogni lato interno rosso–verde è condiviso da due triangoli, quindi il numero totale delle incidenze tra triangoli e lati rosso–verde è dispari. Un triangolo ha un numero dispari di lati rosso–verde esattamente quando è un triangolo arcobaleno. Quindi il numero di triangoli arcobaleno è dispari.
                         </p>
 
+                        <h3>Nebbia</h3>
+                        <p>
+                            Con la nebbia, come negli <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">scacchi al buio (dark chess)</a>, non si vede tutto. Si vede sempre quali vertici hanno un colore. Il colore stesso si vede solo se è Suo, se è accanto a uno dei Suoi o se è in uno dei tre angoli. Un colore nella nebbia può completare un arcobaleno come qualsiasi altro.
+                        </p>
+                        <p>
+                            Il lemma di Sperner non dipende da ciò che vedono i giocatori, quindi c'è sempre qualcuno che perde. Se un vertice di un triangolo è Suo, vede tutti i colori di quel triangolo; il pericolo sta quindi nei triangoli in cui non ha ancora nessun vertice. E finché la partita continua, non c'è nessun triangolo arcobaleno. Perciò si sa qualcosa anche di un colore nascosto: in un triangolo con un vertice rosso e uno verde, non è blu.
+                        </p>
+                        <p>
+                            Il computer riceve solo ciò che vedrebbe un giocatore al suo posto. Perciò nella nebbia ogni avversario può sbagliare. Se attiva l'aiuto, viene mostrato il rischio di ogni colore: fra tutti i modi di completare i colori nascosti che concordano con ciò che vede, la quota di quelli in cui quel colore farebbe perdere subito. Nella nebbia nessuna mossa può essere annullata. Due persone si passano il dispositivo dopo ogni mossa. La musica non tradisce nessun colore nascosto, e alla fine si vede tutto il tabellone.
+                        </p>
+
                         <h3>Note sulla strategia</h3>
                         <p>
                             L'avversario tattico non gioca mai una mossa che porta subito alla sconfitta quando esiste una mossa sicura, e preferisce le mosse che le lasciano meno risposte sicure. L'avversario strategico usa una previsione a tempo limitato per cercare di costringerla in una posizione in cui ogni mossa legale completa un arcobaleno.
@@ -303,13 +336,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=821219b04f"></script>
+    <script src="strings.js?v=826eb00aa1"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
-    <script src="engine.js?v=00b2923524" defer></script>
-    <script src="ai.js?v=8a25bc678a" defer></script>
+    <script src="engine.js?v=e521e64535" defer></script>
+    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=47716a86ea" defer></script>
-    <script src="ui.js?v=b7a7fe2bc4" defer></script>
+    <script src="sound.js?v=94572b6b6a" defer></script>
+    <script src="ui.js?v=b12c5a6717" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

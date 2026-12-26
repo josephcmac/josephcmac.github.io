@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=67a6abaf7c">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -112,6 +112,7 @@
                         <li>إنسان ضد حاسوب</li>
                         <li>لعب محلي بالتناوب</li>
                         <li>لا تعادل</li>
+                        <li>خيار اللعب في الضباب</li>
                     </ul>
                 </header>
 
@@ -149,6 +150,10 @@
                                         aria-label="الألوان المسموحة للرأس المحدد"></div>
                                     <button type="button" class="colour-cancel" id="colour-cancel">إلغاء</button>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                             <p class="board-help" id="board-help">
                                 اختر رأسًا غير مُلوَّن، ثم اختر أحد ألوانه المسموحة. على الشاشات التي تعمل باللمس يمكنك النقر قرب الرأس. ومستخدمو لوحة المفاتيح يضغطون Enter على الرأس ثم R أو G أو B.
@@ -157,6 +162,7 @@
                                 <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> ركن ثابت</li>
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> رأس حدّي</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> رأس داخلي</li>
+                                <li id="fog-legend" hidden><span data-fog></span> مُلوَّن، لكنه مخفي في الضباب</li>
                             </ul>
                         </div>
 
@@ -207,6 +213,14 @@
                                 </select>
                             </label>
 
+                            <label class="control-field">
+                                <span>الضباب</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>بلا ضباب — كل الألوان ظاهرة</option>
+                                    <option value="on">ضباب — الألوان البعيدة مخفية</option>
+                                </select>
+                            </label>
+
                             <p class="control-note" id="setup-note">
                                 تغيير الوضع يبدأ لعبة جديدة؛ وتسري تغييرات الإعداد الأخرى عند بدء لعبة جديدة.
                             </p>
@@ -218,6 +232,14 @@
                                 <button type="button" class="button-plain" id="undo-button">تراجع عن الحركة</button>
                             </div>
                         </form>
+
+                        <div class="help-panel">
+                            <h3 class="control-subheading">مساعدة</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-risk">
+                                <span>إظهار الألوان التي تؤدي إلى خسارة فورية، وخطرها في الضباب</span>
+                            </label>
+                        </div>
 
                         <div class="accessibility-panel">
                             <h3 class="control-subheading">إمكانية الوصول</h3>
@@ -275,6 +297,17 @@
                             طريقة مفيدة لرؤية المبرهنة هي اختيار زوج لونين، مثلًا الأحمر–الأخضر، وعدّ أضلاعهما. يحتوي الضلع الخارجي الأحمر–الأخضر على عدد فردي من أضلاع الحدود الحمراء–الخضراء، بينما لا تحتوي الأضلاع الخارجية الأخرى على أي منها. وينتمي كل ضلع حدّي إلى مثلث أولي واحد، وكل ضلع داخلي أحمر–أخضر مشترك بين مثلثين؛ فيكون مجموع ورود أضلاع أحمر–أخضر في المثلثات عددًا فرديًا. ولمثلث عدد فردي من أضلاع أحمر–أخضر إذا وفقط إذا كان مثلث قوس قزح. إذن عدد مثلثات قوس القزح فردي.
                         </p>
 
+                        <h3>الضباب</h3>
+                        <p>
+                            في الضباب، كما في <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">الشطرنج المظلم (dark chess)</a>، لا ترى كل شيء. ترى دائمًا أي الرؤوس لها لون. أما اللون نفسه فلا تراه إلا إذا كان لك، أو كان بجوار أحد ألوانك، أو كان في أحد الأركان الثلاثة. ويمكن للون في الضباب أن يكمل مثلث قوس قزح مثل أي لون آخر.
+                        </p>
+                        <p>
+                            لا تعتمد مبرهنة سبيرنر على ما يراه اللاعبون، ولذلك يوجد دائمًا خاسر. إذا كان أحد رؤوس المثلث لك، فإنك ترى كل ألوانه؛ فالخطر إذن في المثلثات التي ليس لك فيها رأس بعد. وما دامت اللعبة مستمرة، فلا يوجد أي مثلث قوس قزح. لذلك تعرف شيئًا حتى عن لون مخفي: في مثلث له رأس أحمر ورأس أخضر، لا يكون أزرق.
+                        </p>
+                        <p>
+                            لا يحصل الحاسوب إلا على ما يراه لاعب في مكانه. ولذلك يمكن لأي خصم أن يخطئ في الضباب. وإذا فعّلت المساعدة، فإنها تعرض خطر كل لون: من بين كل طرق إكمال الألوان المخفية المتفقة مع ما تراه، نسبة الطرق التي يخسر فيها هذا اللون فورًا. وفي الضباب لا يمكن إلغاء أي حركة. ويتبادل الشخصان الجهاز بعد كل حركة. ولا تكشف الموسيقى أي لون مخفي، وفي النهاية ترى اللوحة كاملة.
+                        </p>
+
                         <h3>ملاحظات استراتيجية</h3>
                         <p>
                             لا يلعب الخصم التكتيكي حركة خاسرة فورًا ما دامت هناك حركة آمنة، ويفضّل الحركات التي تترك لك ردودًا آمنة أقل. أما الخصم الاستراتيجي فيستخدم بحثًا مسبقًا محدود الزمن ليحاول أن يدفعك إلى موقف تكمل فيه كل حركة قانونية مثلث قوس قزح.
@@ -303,13 +336,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=821219b04f"></script>
+    <script src="strings.js?v=826eb00aa1"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
-    <script src="engine.js?v=00b2923524" defer></script>
-    <script src="ai.js?v=8a25bc678a" defer></script>
+    <script src="engine.js?v=e521e64535" defer></script>
+    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=47716a86ea" defer></script>
-    <script src="ui.js?v=b7a7fe2bc4" defer></script>
+    <script src="sound.js?v=94572b6b6a" defer></script>
+    <script src="ui.js?v=b12c5a6717" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

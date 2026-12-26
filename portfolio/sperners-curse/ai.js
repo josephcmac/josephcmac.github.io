@@ -1,15 +1,18 @@
 // The three opponents of Sperner's Curse. A move is { vertex, colour }.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) {
-        module.exports = factory(require('./engine.js'));
+        module.exports = factory(require('./engine.js'), require('./fog.js'));
     } else {
-        root.SpernerAI = factory(root.SpernerEngine);
+        root.SpernerAI = factory(root.SpernerEngine, root.SpernerFog);
     }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (Engine) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Engine, Fog) {
     'use strict';
 
     /** In milliseconds */
     const TIME_LIMITS = Object.freeze({ small: 430, medium: 380, large: 320 });
+    /** On how many boards that agree with what they see the opponents try a move out in the fog */
+    const TACTICAL_GUESSES = 12;
+    const STRATEGIC_GUESSES = 12;
 
     /** One of the values at random */
     function pick(values, rng) {
@@ -264,9 +267,75 @@
         return bestMove;
     }
 
-    function chooseMove(state, { level, ...options }) {
+    // --- In the fog. These opponents get the view of their player from fog.js, and nothing else. ---
+
+    /**
+     * Of these moves, those with the least risk of losing at once. Among them, the one that leaves the other player the
+     * fewest safe moves on boards that agree with the view, and among such moves the most losing ones.
+     */
+    function chooseCarefully(view, moves, boards, rng) {
+        const total = Fog.count(view);
+        const risks = moves.map(({ vertex, colour }) => Fog.risk(view, vertex, colour, total));
+        const least = Math.min(...risks);
+        const careful = moves.filter((_, index) => risks[index] === least);
+        const scores = careful.map((move) => {
+            let safe = 0;
+            let traps = 0;
+            for (const board of boards) {
+                const next = applyCloned(board, move);
+                const count = Engine.getSafeMoves(next).length;
+                safe += count;
+                traps += Engine.getLegalMoves(next).length - count;
+            }
+            return { safe, traps };
+        });
+        const bestSafe = Math.min(...scores.map(({ safe }) => safe));
+        const bestTraps = Math.max(...scores.map(({ safe, traps }) => (safe === bestSafe ? traps : 0)));
+        return pick(careful.filter((_, index) => scores[index].safe === bestSafe && scores[index].traps === bestTraps), rng);
+    }
+
+    function chooseTacticalMoveInFog(view, { rng = Math.random } = {}) {
+        return chooseCarefully(view, Engine.getLegalMoves(view), Fog.guesses(view, TACTICAL_GUESSES, rng), rng);
+    }
+
+    /**
+     * Looks ahead on boards that agree with the view, one move deeper after the other until the time is over, and takes
+     * the move that does best there on average. Between equally good moves, it chooses as the tactical opponent does.
+     */
+    function chooseStrategicMoveInFog(view, { rng = Math.random, timeLimit = TIME_LIMITS[view.board.size] } = {}) {
+        if (!view.vertexColors.includes(Engine.HIDDEN)) {
+            return chooseStrategicMove(view, { rng, timeLimit });
+        }
+        const context = { deadline: performance.now() + timeLimit, nodes: 0, transposition: new Map(), rng };
+        const boards = Fog.guesses(view, STRATEGIC_GUESSES, rng);
+        const moves = Engine.getLegalMoves(view);
+        // `negamax` takes only positions in which the game goes on, so a move that loses at once is counted here.
+        const valueOn = (board, move, depth) =>
+            Engine.isLosingMove(board, move.vertex, move.colour)
+                ? -1
+                : -negamax(applyCloned(board, move), depth, -Infinity, Infinity, context);
+        let equal = moves;
+        try {
+            for (let depth = 0; depth < Engine.getUncolouredCount(view); depth += 1) {
+                const values = moves.map((move) => boards.reduce((sum, board) => sum + valueOn(board, move, depth), 0));
+                const best = Math.max(...values);
+                equal = moves.filter((_, index) => values[index] > best - 1e-9);
+            }
+        } catch (error) {
+            if (!(error instanceof SearchTimeout)) {
+                throw error;
+            }
+        }
+        return chooseCarefully(view, equal, boards, rng);
+    }
+
+    /** `state` is the position, or in a game with fog (`isFoggy`) the view of the player to move */
+    function chooseMove(state, { level, isFoggy = false, ...options }) {
         if (state.status === 'finished') {
             return null;
+        }
+        if (isFoggy && level !== 'random') {
+            return level === 'strategic' ? chooseStrategicMoveInFog(state, options) : chooseTacticalMoveInFog(state, options);
         }
         if (level === 'strategic') {
             return chooseStrategicMove(state, options);

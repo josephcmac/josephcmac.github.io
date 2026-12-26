@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=67a6abaf7c">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -112,6 +112,7 @@
                         <li>人机对战</li>
                         <li>本地轮流操作</li>
                         <li>无平局</li>
+                        <li>可选迷雾</li>
                     </ul>
                 </header>
 
@@ -149,6 +150,10 @@
                                         aria-label="所选顶点的可用颜色"></div>
                                     <button type="button" class="colour-cancel" id="colour-cancel">取消</button>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                             <p class="board-help" id="board-help">
                                 选择一个未着色的顶点，然后选择其一个可用颜色。在触屏上，可以点击顶点附近。键盘用户可以在顶点上按 Enter，然后按 R、G 或 B。
@@ -157,6 +162,7 @@
                                 <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> 固定角</li>
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> 边界顶点</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> 内部顶点</li>
+                                <li id="fog-legend" hidden><span data-fog></span> 已着色，但隐藏在迷雾中</li>
                             </ul>
                         </div>
 
@@ -207,6 +213,14 @@
                                 </select>
                             </label>
 
+                            <label class="control-field">
+                                <span>迷雾</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>无 — 所有颜色可见</option>
+                                    <option value="on">迷雾 — 远处的颜色被隐藏</option>
+                                </select>
+                            </label>
+
                             <p class="control-note" id="setup-note">
                                 更改模式将开始新游戏；其他设置的更改将在开始新游戏时生效。
                             </p>
@@ -218,6 +232,14 @@
                                 <button type="button" class="button-plain" id="undo-button">撤销走法</button>
                             </div>
                         </form>
+
+                        <div class="help-panel">
+                            <h3 class="control-subheading">帮助</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-risk">
+                                <span>显示会立即输掉的颜色，在迷雾中则显示其风险</span>
+                            </label>
+                        </div>
 
                         <div class="accessibility-panel">
                             <h3 class="control-subheading">无障碍</h3>
@@ -275,6 +297,17 @@
                             理解此引理的一种有效方法是：选定一组颜色对，例如红—绿，并计算红—绿边的数量。红—绿外边含有奇数条红—绿边界边，而其余两条外边则不含此类边。每条边界边属于一个基本三角形，每条内部红—绿边则被两个三角形共享，因此三角形与红—绿边的关联总次数为奇数。当且仅当一个三角形恰有奇数条红—绿边时，它才是彩虹三角形。因此，彩虹三角形的数量为奇数。
                         </p>
 
+                        <h3>迷雾</h3>
+                        <p>
+                            有迷雾时，就像<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">暗棋（dark chess）</a>一样，您看不到全部。您始终能看到哪些顶点已经着色。但颜色本身，只有在它是您自己的、与您的顶点相邻，或位于三个角上时才看得到。迷雾中的颜色和其他颜色一样，可以完成彩虹三角形。
+                        </p>
+                        <p>
+                            斯佩纳引理与玩家看到什么无关，所以仍然总会有人输。如果三角形有一个顶点是您的，您就能看到它的所有颜色；因此，危险在于您还没有顶点的那些三角形。而且只要对局还在继续，就没有彩虹三角形。因此，即使是隐藏的颜色，您也知道一些信息：在已有一个红色顶点和一个绿色顶点的三角形中，它不会是蓝色。
+                        </p>
+                        <p>
+                            电脑只得到处在它位置的玩家所能看到的信息。所以在迷雾中，每种对手都可能犯错。如果您打开帮助，它会显示每种颜色的风险：在所有与您所见相符的隐藏颜色填法中，这种颜色会立即输掉的填法所占的比例。在迷雾中不能撤销走法。两人对局时，每走一步就把设备交给对方。音乐不会泄露任何隐藏的颜色，对局结束时您会看到整个棋盘。
+                        </p>
+
                         <h3>策略说明</h3>
                         <p>
                             战术型对手在存在安全走法时，绝不走会立即导致失败的棋，并偏好那些让您可选的安全应对更少的走法。策略型对手则利用限时前瞻搜索，试图把您逼入这样一种局面：每一个合法走法都会完成彩虹三角形。
@@ -303,13 +336,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=821219b04f"></script>
+    <script src="strings.js?v=826eb00aa1"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
-    <script src="engine.js?v=00b2923524" defer></script>
-    <script src="ai.js?v=8a25bc678a" defer></script>
+    <script src="engine.js?v=e521e64535" defer></script>
+    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=47716a86ea" defer></script>
-    <script src="ui.js?v=b7a7fe2bc4" defer></script>
+    <script src="sound.js?v=94572b6b6a" defer></script>
+    <script src="ui.js?v=b12c5a6717" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

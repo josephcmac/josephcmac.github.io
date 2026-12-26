@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=67a6abaf7c">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -112,6 +112,7 @@
                         <li>אדם נגד מחשב</li>
                         <li>משחק מקומי בתור</li>
                         <li>ללא תיקו</li>
+                        <li>אפשרות לערפל</li>
                     </ul>
                 </header>
 
@@ -149,6 +150,10 @@
                                         aria-label="צבעים חוקיים לקודקוד הנבחר"></div>
                                     <button type="button" class="colour-cancel" id="colour-cancel">ביטול</button>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                             <p class="board-help" id="board-help">
                                 בחרו קודקוד לא צבוע, ואז בחרו באחד מהצבעים החוקיים שלו. במסך מגע אפשר להקיש קרוב לקודקוד. משתמשים במקלדת יכולים ללחוץ Enter על קודקוד, ואז על R, G או B.
@@ -157,6 +162,7 @@
                                 <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> פינה קבועה</li>
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> קודקוד גבול</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> קודקוד פנימי</li>
+                                <li id="fog-legend" hidden><span data-fog></span> צבוע, אבל מוסתר בערפל</li>
                             </ul>
                         </div>
 
@@ -207,6 +213,14 @@
                                 </select>
                             </label>
 
+                            <label class="control-field">
+                                <span>ערפל</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>ללא — כל הצבעים גלויים</option>
+                                    <option value="on">ערפל — צבעים רחוקים מוסתרים</option>
+                                </select>
+                            </label>
+
                             <p class="control-note" id="setup-note">
                                 שינוי מצב מתחיל משחק חדש; שינויים אחרים בהגדרות ייכנסו לתוקף כשמתחילים משחק חדש.
                             </p>
@@ -218,6 +232,14 @@
                                 <button type="button" class="button-plain" id="undo-button">ביטול מהלך</button>
                             </div>
                         </form>
+
+                        <div class="help-panel">
+                            <h3 class="control-subheading">עזרה</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-risk">
+                                <span>הצגת הצבעים שיביאו להפסד מיידי, ובערפל את הסיכון שלהם</span>
+                            </label>
+                        </div>
 
                         <div class="accessibility-panel">
                             <h3 class="control-subheading">נגישות</h3>
@@ -275,6 +297,17 @@
                             דרך שימושית לראות את הלמה היא לבחור זוג צבעים אחד, למשל אדום–ירוק, ולספור את הצלעות אדום–ירוק. הצלע החיצונית האדום–ירוק מכילה מספר אי-זוגי של צלעות גבול אדום–ירוק, ואילו שתי הצלעות החיצוניות האחרות אינן מכילות כאלה. כל צלע גבול שייכת למשולש יסודי אחד, וכל צלע פנימית אדום–ירוק משותפת לשני משולשים, ולכן סך ההופעות של צלעות אדום–ירוק במשולשים הוא אי-זוגי. למשולש יש מספר אי-זוגי של צלעות אדום–ירוק בדיוק כשהוא משולש קשת. לכן מספר משולשי הקשת הוא אי-זוגי.
                         </p>
 
+                        <h3>ערפל</h3>
+                        <p>
+                            בערפל, כמו ב<a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">שחמט אפל (dark chess)</a>, לא רואים הכול. תמיד רואים לאילו קודקודים יש צבע. את הצבע עצמו רואים רק אם הוא שלך, אם הוא ליד אחד משלך, או אם הוא באחת משלוש הפינות. צבע בערפל יכול להשלים משולש קשת כמו כל צבע אחר.
+                        </p>
+                        <p>
+                            הלמה של שפרנר אינה תלויה במה שהשחקנים רואים, ולכן גם כאן תמיד יש מי שמפסיד. אם אחד מקודקודי המשולש הוא שלך, כל הצבעים של המשולש גלויים; לכן הסכנה היא במשולשים שעדיין אין לך בהם קודקוד. וכל עוד המשחק נמשך, אין משולש קשת. לכן יודעים משהו גם על צבע מוסתר: במשולש שיש בו קודקוד אדום וקודקוד ירוק, הוא אינו כחול.
+                        </p>
+                        <p>
+                            המחשב מקבל רק את מה ששחקן במקומו היה רואה. לכן בערפל כל יריב יכול לטעות. כשהעזרה פועלת, היא מציגה את הסיכון של כל צבע: מתוך כל הדרכים להשלים את הצבעים המוסתרים בהתאם למה שרואים, החלק שבו הצבע הזה היה מפסיד מיד. בערפל אי אפשר לבטל מהלכים. שני אנשים מעבירים את המכשיר זה לזה אחרי כל מהלך. המוזיקה אינה מסגירה אף צבע מוסתר, ובסוף רואים את הלוח כולו.
+                        </p>
+
                         <h3>הערות על אסטרטגיה</h3>
                         <p>
                             היריב הטקטי לעולם אינו משחק מהלך מפסיד מיידי כשקיים מהלך בטוח, ומעדיף מהלכים שמשאירים לך פחות תשובות בטוחות. היריב האסטרטגי משתמש בחישוב קדימה מוגבל בזמן כדי לנסות לכפות עליך עמדה שבה כל מהלך חוקי משלים משולש קשת.
@@ -303,13 +336,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=821219b04f"></script>
+    <script src="strings.js?v=826eb00aa1"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
-    <script src="engine.js?v=00b2923524" defer></script>
-    <script src="ai.js?v=8a25bc678a" defer></script>
+    <script src="engine.js?v=e521e64535" defer></script>
+    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=47716a86ea" defer></script>
-    <script src="ui.js?v=b7a7fe2bc4" defer></script>
+    <script src="sound.js?v=94572b6b6a" defer></script>
+    <script src="ui.js?v=b12c5a6717" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

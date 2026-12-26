@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=09616d19e8">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=b5b1d9d6c7">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/tuckers-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/tuckers-curse/index.fr.html">
@@ -115,6 +115,7 @@
                         <li>Human vs computer</li>
                         <li>Two people on one screen</li>
                         <li>No draws</li>
+                        <li>Fog option</li>
                     </ul>
                 </header>
 
@@ -149,6 +150,10 @@
                                     <div class="picker-options" id="picker-options"></div>
                                     <p class="picker-note" id="picker-note"></p>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                         </div>
 
@@ -163,6 +168,7 @@
                         <ul class="board-legend" role="list" aria-label="Edges that lose">
                             <li><span data-edge="1"></span> <span>+1 next to −1 loses</span></li>
                             <li><span data-edge="2"></span> <span>+2 next to −2 loses</span></li>
+                            <li id="fog-legend" hidden><span data-fog></span> <span>Taken, but the label is hidden</span></li>
                         </ul>
                         <p class="board-help" id="board-help">
                             Choose a vertex without a label, then one of the labels that it may have. On a touch
@@ -209,6 +215,14 @@
                                     <option value="first" selected>You start</option>
                                     <option value="second">The computer starts</option>
                                     <option value="random">Random</option>
+                                </select>
+                            </label>
+
+                            <label class="control-field">
+                                <span>Fog</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>None — you see every label</option>
+                                    <option value="on">Fog — distant labels are hidden</option>
                                 </select>
                             </label>
 
@@ -344,6 +358,17 @@
                             opposite places that have the same temperature and the same air pressure.
                         </p>
 
+                        <h3>Fog</h3>
+                        <p>
+                            With fog, as in <a href="https://en.wikipedia.org/wiki/Dark_chess" rel="noreferrer">dark chess</a>, you do not see everything. You always see which vertices have a label. You see the label itself only if it is your own, if it is next to one of yours, or if it is on the boundary, where the opposite vertex would give it away. A label in the fog can make you lose like any other.
+                        </p>
+                        <p>
+                            Tucker's Lemma does not depend on what the players see, so there is still always a loser. And as long as the game goes on, no two neighbours add up to zero. So you know something even about a hidden label: next to a +1, it is not −1.
+                        </p>
+                        <p>
+                            The computer gets only what a player in its place would see. So in the fog, every opponent can make mistakes. If you switch the help on, it shows the risk of each label: the share of all ways to fill in the hidden labels that agree with what you see in which this label would lose at once. In the fog, no move can be taken back. Two people pass the device after each move. The music gives no hidden label away, and at the end you see the whole board.
+                        </p>
+
                         <h3>Strategy notes</h3>
                         <p>
                             Every label takes something from its neighbours: beside a +1, the label −1 loses. A vertex
@@ -390,14 +415,15 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=c39292af6e"></script>
+    <script src="strings.js?v=01a059ad7c"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
-    <script src="engine.js?v=379014b637" defer></script>
+    <script src="engine.js?v=c99a89bb86" defer></script>
+    <script src="fog.js?v=91cbb0390c" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
-    <script src="ai.js?v=a816ad15dd" defer></script>
+    <script src="ai.js?v=3e8d1b858f" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=f60a9eb704" defer></script>
-    <script src="ui.js?v=c49d5bc106" defer></script>
+    <script src="sound.js?v=9ea047f89b" defer></script>
+    <script src="ui.js?v=67e86a4ac3" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

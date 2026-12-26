@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const Triangulation = require('./triangulation.js');
 const Engine = require('./engine.js');
+const Fog = require('./fog.js');
 const { Solver, safeLabels, bitOf, labelOf, now } = require('./solver.js');
 const AI = require('./ai.js');
 const { LANGUAGES, ROWS, translate } = require('./strings.js');
@@ -487,6 +488,171 @@ test('a finished game has no more moves for any opponent', () => {
     }
 });
 
+// --- Fog ---
+
+/** Every way to fill in the hidden labels of a view, found without any cleverness */
+function everyGuess(view) {
+    const hidden = view.board.vertices.map(({ id }) => id).filter((id) => view.labels[id] === Engine.HIDDEN);
+    const all = hidden.reduce((lists, id) => lists.flatMap((labels) =>
+        Engine.LABELS.map((label) => labels.map((old, vertex) => (vertex === id ? label : old)))), [view.labels]);
+    return all.filter((labels) => view.board.edges.every(({ a, b }) => labels[a] === 0 || labels[a] + labels[b] !== 0));
+}
+
+/** Positions in the middle of games, each with what both players see */
+function foggyPositions(count, seed) {
+    const rng = mulberry32(seed);
+    return Array.from({ length: count }, (_, index) => {
+        const board = boards[index % boards.length];
+        const state = playSafely(board, rng, Math.floor(rng() * board.vertices.length));
+        return { state, views: [0, 1].map((player) => Fog.view(state, player)), rng };
+    });
+}
+
+test('in the fog, a player sees the own labels, those beside them and those on the boundary, and no others', () => {
+    let hidden = 0;
+    for (const { state, views } of foggyPositions(200, 11)) {
+        const owner = new Map(state.history.map(({ vertex, player }) => [vertex, player]));
+        for (const [player, view] of [...views, Fog.view(state, null)].entries()) {
+            for (const { id, opposite, neighbours } of state.board.vertices) {
+                const isSeen = opposite !== null || owner.get(id) === player || neighbours.some((other) => owner.get(other) === player);
+                const label = state.labels[id];
+                assert.equal(view.labels[id], label === 0 || isSeen ? label : Engine.HIDDEN);
+                hidden += view.labels[id] === Engine.HIDDEN ? 1 : 0;
+            }
+            for (const move of view.history) {
+                assert.equal(move.label, view.labels[move.vertex]);
+            }
+            // The fog hides no rule: the same moves are allowed as without it, and they are known to both.
+            assert.deepEqual(Engine.getLegalMoves(view), Engine.getLegalMoves(state));
+        }
+    }
+    assert.ok(hidden > 500, hidden + ' hidden labels');
+});
+
+test('what a player has seen never goes back into the fog', () => {
+    for (const [index, board] of boards.entries()) {
+        const state = Engine.createGame(board, 0);
+        const rng = mulberry32(index + 40);
+        let before = [0, 1].map((player) => Fog.sight(state, player));
+        for (let safe = Engine.getSafeMoves(state); safe.length; safe = Engine.getSafeMoves(state)) {
+            const { vertex, label } = pick(safe, rng);
+            Engine.applyMove(state, vertex, label);
+            const after = [0, 1].map((player) => Fog.sight(state, player));
+            after.forEach((sight, player) => assert.ok(before[player].every((seen, id) => !seen || sight[id])));
+            before = after;
+        }
+    }
+});
+
+test('the risk of a label is the share of all ways to fill in the hidden labels in which it loses', () => {
+    let compared = 0;
+    let between = 0;
+    for (const { state, views } of foggyPositions(300, 12)) {
+        for (const view of views) {
+            if (view.labels.filter((label) => label === Engine.HIDDEN).length > 5) {
+                continue;
+            }
+            const all = everyGuess(view);
+            assert.equal(Fog.count(view.board, Fog.openQuestions(view)), all.length);
+            assert.ok(all.some((labels) => labels.every((label, id) => label === state.labels[id])));
+            for (const { vertex, label } of Engine.getLegalMoves(view)) {
+                const loses = all.filter((labels) => Engine.isLosingMove({ ...view, labels }, vertex, label)).length;
+                const risk = Fog.risk(view, vertex, label);
+                assert.ok(Math.abs(risk - loses / all.length) < 1e-12);
+                assert.deepEqual([risk === 0, risk === 1], [loses === 0, loses === all.length]);
+                compared += 1;
+                between += loses > 0 && loses < all.length ? 1 : 0;
+            }
+        }
+    }
+    assert.ok(between > 1000, between + ' of ' + compared + ' risks between 0 and 1');
+});
+
+test('the boards that a player imagines agree with the view, are all different, and are drawn evenly', () => {
+    const rng = mulberry32(5);
+    for (const { views } of foggyPositions(120, 13)) {
+        for (const view of views) {
+            const guesses = Fog.guesses(view, 20, rng);
+            const total = Fog.count(view.board, Fog.openQuestions(view));
+            assert.equal(new Set(guesses.map(({ labels }) => labels.join())).size, Math.min(20, total));
+            for (const { labels } of guesses) {
+                assert.ok(labels.every((label, id) => label !== Engine.HIDDEN && (view.labels[id] === Engine.HIDDEN || label === view.labels[id])));
+                assert.ok(view.board.edges.every(({ a, b }) => labels[a] === 0 || labels[a] + labels[b] !== 0));
+            }
+        }
+    }
+    const view = foggyPositions(200, 14).flatMap(({ views }) => views).find((option) => {
+        const total = Fog.count(option.board, Fog.openQuestions(option));
+        return total >= 10 && total <= 30;
+    });
+    const all = everyGuess(view).map(String);
+    const found = new Map(all.map((labels) => [labels, 0]));
+    for (let i = 0; i < 500 * all.length; i += 1) {
+        const labels = String(Fog.guesses(view, 1, rng)[0].labels);
+        found.set(labels, found.get(labels) + 1);
+    }
+    const chiSquare = [...found.values()].reduce((sum, n) => sum + (n - 500) ** 2 / 500, 0);
+    assert.equal(found.size, all.length);
+    assert.ok(chiSquare < all.length - 1 + 5 * Math.sqrt(2 * (all.length - 1)), 'chi-square ' + chiSquare);
+});
+
+test('in the fog, the computer decides the same whatever the hidden labels are', () => {
+    let changed = 0;
+    for (const { state, views, rng } of foggyPositions(200, 15)) {
+        const others = Fog.guesses(views[1], 3, rng);
+        for (const { labels } of others) {
+            const history = state.history.map((move) => ({ ...move, label: labels[move.vertex] }));
+            const view = Fog.view({ ...state, labels, history }, 1);
+            assert.deepEqual(view, views[1]);
+            changed += String(labels) !== String(state.labels) ? 1 : 0;
+            for (const level of ['random', 'tactical']) {
+                const move = (position) => AI.chooseMove(position, { level, isFoggy: true, rng: mulberry32(1) });
+                assert.deepEqual(move(view), move(views[1]));
+            }
+        }
+    }
+    assert.ok(changed > 50, changed + ' positions with other hidden labels');
+    // The page gives the computer the view of its player.
+    assert.match(read('ui.js'), /const question = isFoggy \? Fog\.view\(state, 1\) : Engine\.cloneState\(state\);/);
+});
+
+test('in the fog, the tactical opponent takes the least risk, and the strategic one never a sure loss if there is another move', () => {
+    for (const { views, rng } of foggyPositions(120, 16)) {
+        for (const view of views) {
+            const moves = Engine.getLegalMoves(view);
+            if (!moves.length) {
+                continue;
+            }
+            const least = Math.min(...moves.map(({ vertex, label }) => Fog.risk(view, vertex, label)));
+            const { vertex, label } = AI.chooseMove(view, { level: 'tactical', isFoggy: true, rng });
+            assert.equal(Fog.risk(view, vertex, label), least);
+            const other = AI.chooseMove(view, { level: 'strategic', isFoggy: true, rng, timeLimit: 10 });
+            assert.ok(Engine.isLegalMove(view, other.vertex, other.label));
+            assert.ok(least === 1 || Fog.risk(view, other.vertex, other.label) < 1);
+        }
+    }
+});
+
+test('in the fog, the strategic opponent is stronger than the tactical one on small boards, and that one than the novice', () => {
+    const rng = mulberry32(17);
+    const share = (first, second, games) => {
+        let won = 0;
+        for (let game = 0; game < games; game += 1) {
+            const state = Engine.createGame(boardFor('small', 500 + game), game % 2);
+            while (state.status === 'playing') {
+                const player = state.currentPlayer;
+                const level = player === 0 ? first : second;
+                const { vertex, label } = AI.chooseMove(Fog.view(state, player), { level, isFoggy: true, rng, timeLimit: 40 });
+                Engine.applyMove(state, vertex, label);
+            }
+            won += state.winner === 0 ? 1 : 0;
+        }
+        return won / games;
+    };
+    assert.ok(share('tactical', 'random', 60) > 0.9);
+    assert.ok(share('strategic', 'tactical', 60) > 0.65);
+});
+
 // --- Words and pages ---
 
 const read = (...names) => fs.readFileSync(path.join(__dirname, ...names), 'utf8');
@@ -511,6 +677,7 @@ test('every text of the program exists in every language, with the same places f
     ['win', 'lose', 'player'].forEach((kind) => asked.add(kind + '.title').add(kind + '.text'));
     ['you', 'computer', 'player'].forEach((who) => asked.add('said.' + who));
     AI.LEVELS.forEach((level) => asked.add('hint.' + level));
+    ['tactical', 'strategic'].forEach((level) => asked.add('fog.' + level));
     assert.deepEqual([...asked].sort(), Object.keys(ROWS).sort());
     assert.equal(translate('fr-CA', 'said.taken', { n: 3 }), 'Le sommet 3 a déjà une étiquette.');
     assert.equal(translate('nl', 'said.taken', { n: 3 }), 'Vertex 3 already has a label.');
@@ -524,7 +691,7 @@ test('every page has all that the program looks for', () => {
             assert.equal(html.split(' id="' + id + '"').length - 1, 1, file + ': ' + id);
         }
         const scripts = [...html.matchAll(/<script src="(\w+)\.js/g)].map((match) => match[1]);
-        assert.deepEqual(scripts, ['strings', 'triangulation', 'engine', 'solver', 'ai', 'sound', 'ui'], file);
+        assert.deepEqual(scripts, ['strings', 'triangulation', 'engine', 'fog', 'solver', 'ai', 'sound', 'ui'], file);
         for (const [size, { pairs, interior }] of Object.entries(Triangulation.SIZE_PRESETS)) {
             const words = html.match(new RegExp('<option value="' + size + '"[^>]*>([^<]*)'))[1];
             assert.equal(Number(words.match(/\d+/)[0]), 2 * pairs + interior, file + ': ' + size);

@@ -1,9 +1,13 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const Triangulation = require('./triangulation.js');
 const Engine = require('./engine.js');
+const Fog = require('./fog.js');
 const AI = require('./ai.js');
+const { LANGUAGES, ROWS } = require('./strings.js');
 
 const results = [];
 
@@ -442,6 +446,209 @@ test('AI returns a legal fallback when every legal move is losing', () => {
         }
     }
     assert.equal(found, true, 'Expected to find a position with only losing moves.');
+});
+
+// --- Fog ---
+
+const read = (name) => fs.readFileSync(path.join(__dirname, name), 'utf8');
+const { HIDDEN } = Engine;
+
+/** Every way to fill in the hidden colours of a view, found without any cleverness */
+function everyGuess(view) {
+    let all = [view.vertexColors];
+    view.vertexColors.forEach((colour, id) => {
+        if (colour === HIDDEN) {
+            all = all.flatMap((colours) => view.board.vertices[id].allowedColors.map((option) => colours.with(id, option)));
+        }
+    });
+    return all.filter((vertexColors) => rainbowsOf({ ...view, vertexColors }).length === 0);
+}
+
+/** Positions in the middle of games without a mistake, each with what both players see */
+function foggyPositions(count, seed) {
+    const rng = Triangulation.mulberry32(seed);
+    return Array.from({ length: count }, (_, index) => {
+        const board = boards[index % boards.length];
+        const state = randomState(board, rng);
+        const moves = Math.floor(rng() * board.vertices.length);
+        for (let safe = Engine.getSafeMoves(state); safe.length && state.moveHistory.length < moves; safe = Engine.getSafeMoves(state)) {
+            const { vertex, colour } = safe[randomIndex(safe.length, rng)];
+            Engine.applyMove(state, vertex, colour);
+        }
+        return { state, views: [0, 1].map((player) => Fog.view(state, player)), rng };
+    });
+}
+
+test('in the fog, a player sees the corners, the own colours and those beside them, and no others', () => {
+    let hidden = 0;
+    for (const { state, views } of foggyPositions(200, 21)) {
+        const { board } = state;
+        const owner = new Map(state.moveHistory.map(({ vertex, player }) => [vertex, player]));
+        const isJoined = (first, second) => board.edges.some(({ a, b }) => (a === first && b === second) || (a === second && b === first));
+        for (const [player, view] of [...views, Fog.view(state, null)].entries()) {
+            for (const { id, kind } of board.vertices) {
+                const isSeen = kind === 'corner' || [...owner].some(([other, by]) => by === player && (other === id || isJoined(other, id)));
+                const colour = state.vertexColors[id];
+                assert.equal(view.vertexColors[id], colour === null || isSeen ? colour : HIDDEN);
+                hidden += view.vertexColors[id] === HIDDEN ? 1 : 0;
+            }
+            for (const move of view.moveHistory) {
+                assert.equal(move.colour, view.vertexColors[move.vertex]);
+            }
+            // A triangle with an own vertex hides nothing, as the pages say.
+            for (const { vertices } of board.triangles) {
+                assert.ok(!vertices.some((id) => owner.get(id) === player) || !vertices.some((id) => view.vertexColors[id] === HIDDEN));
+            }
+            // The fog hides no rule: the same moves are allowed as without it.
+            assert.deepEqual(Engine.getLegalMoves(view), Engine.getLegalMoves(state));
+            assert.equal(Engine.getUncolouredCount(view), Engine.getUncolouredCount(state));
+        }
+    }
+    assert.ok(hidden > 500, hidden + ' hidden colours');
+});
+
+test('what a player has seen never goes back into the fog', () => {
+    for (const [index, board] of boards.entries()) {
+        const rng = Triangulation.mulberry32(index + 40);
+        const state = Engine.createGame(board);
+        let before = [0, 1].map((player) => Fog.sight(state, player));
+        for (let safe = Engine.getSafeMoves(state); safe.length; safe = Engine.getSafeMoves(state)) {
+            const { vertex, colour } = safe[randomIndex(safe.length, rng)];
+            Engine.applyMove(state, vertex, colour);
+            const after = [0, 1].map((player) => Fog.sight(state, player));
+            after.forEach((sight, player) => assert.ok(before[player].every((seen, id) => !seen || sight[id])));
+            before = after;
+        }
+    }
+});
+
+test('the risk of a colour is the share of all ways to fill in the hidden colours in which it loses', () => {
+    let between = 0;
+    for (const { state, views } of foggyPositions(300, 22)) {
+        // What both players see hides the most, so it is the hardest to fill in.
+        for (const view of [...views, Fog.view(state, null)]) {
+            if (view.vertexColors.filter((colour) => colour === HIDDEN).length > 5) {
+                continue;
+            }
+            const all = everyGuess(view);
+            assert.equal(Fog.count(view), all.length);
+            assert.ok(all.some((colours) => colours.every((colour, id) => colour === state.vertexColors[id])));
+            for (const { vertex, colour } of Engine.getLegalMoves(view)) {
+                const loses = all.filter((colours) => rainbowsOf({ ...view, vertexColors: colours.with(vertex, colour) }).length > 0).length;
+                const risk = Fog.risk(view, vertex, colour);
+                assert.ok(Math.abs(risk - loses / all.length) < 1e-12);
+                assert.deepEqual([risk === 0, risk === 1], [loses === 0, loses === all.length]);
+                between += loses > 0 && loses < all.length ? 1 : 0;
+            }
+        }
+    }
+    assert.ok(between > 500, between + ' risks between 0 and 1');
+});
+
+test('the boards that a player imagines agree with the view, are all different, and are drawn evenly', () => {
+    const rng = Triangulation.mulberry32(5);
+    // What both players see is a harder case than any view in a game, and with too many hidden colours it takes too long.
+    const views = foggyPositions(150, 23)
+        .flatMap((position) => [...position.views, Fog.view(position.state, null)])
+        .filter(({ vertexColors }) => vertexColors.filter((colour) => colour === HIDDEN).length <= 8);
+    assert.ok(views.length > 300, views.length + ' views');
+    for (const view of views) {
+        const guesses = Fog.guesses(view, 10, rng);
+        assert.equal(new Set(guesses.map(({ vertexColors }) => vertexColors.join())).size, Math.min(10, Fog.count(view)));
+        for (const { vertexColors } of guesses) {
+            assert.ok(vertexColors.every((colour, id) => colour !== HIDDEN && (view.vertexColors[id] === HIDDEN || colour === view.vertexColors[id])));
+            assert.deepEqual(rainbowsOf({ ...view, vertexColors }), []);
+        }
+    }
+    const view = views.find((option) => Fog.count(option) >= 10 && Fog.count(option) <= 30);
+    const found = new Map(everyGuess(view).map((colours) => [String(colours), 0]));
+    for (let i = 0; i < 200 * found.size; i += 1) {
+        const colours = String(Fog.guesses(view, 1, rng)[0].vertexColors);
+        assert.ok(found.has(colours));
+        found.set(colours, found.get(colours) + 1);
+    }
+    const freedom = found.size - 1;
+    const chiSquare = [...found.values()].reduce((sum, n) => sum + (n - 200) ** 2 / 200, 0);
+    assert.ok(chiSquare < freedom + 5 * Math.sqrt(2 * freedom), 'chi-square ' + chiSquare);
+});
+
+test('in the fog, the computer decides the same whatever the hidden colours are', () => {
+    let changed = 0;
+    for (const { state, views, rng } of foggyPositions(200, 24)) {
+        for (const { vertexColors } of Fog.guesses(views[1], 3, rng)) {
+            const moveHistory = state.moveHistory.map((move) => ({ ...move, colour: vertexColors[move.vertex] }));
+            const view = Fog.view({ ...state, vertexColors, moveHistory }, 1);
+            assert.deepEqual(view, views[1]);
+            changed += String(vertexColors) !== String(state.vertexColors) ? 1 : 0;
+            for (const level of ['random', 'tactical']) {
+                const move = (position) => AI.chooseMove(position, { level, isFoggy: true, rng: Triangulation.mulberry32(1) });
+                assert.deepEqual(move(view), move(views[1]));
+            }
+        }
+    }
+    assert.ok(changed > 50, changed + ' positions with other hidden colours');
+    // The page gives the computer the view of its player.
+    assert.match(read('ui.js'), /const question = isFoggy \? Fog\.view\(state, 1 - visitor\) : Engine\.cloneState\(state\);/);
+});
+
+test('in the fog, the tactical opponent takes the least risk, and the strategic one never a sure loss if there is another move', () => {
+    for (const { views, rng } of foggyPositions(100, 25)) {
+        for (const view of views) {
+            const least = Math.min(...Engine.getLegalMoves(view).map(({ vertex, colour }) => Fog.risk(view, vertex, colour)));
+            const tactical = AI.chooseMove(view, { level: 'tactical', isFoggy: true, rng });
+            assert.equal(Fog.risk(view, tactical.vertex, tactical.colour), least);
+            const strategic = AI.chooseMove(view, { level: 'strategic', isFoggy: true, rng, timeLimit: 10 });
+            assert.ok(Engine.isLegalMove(view, strategic.vertex, strategic.colour));
+            assert.ok(least === 1 || Fog.risk(view, strategic.vertex, strategic.colour) < 1);
+        }
+    }
+});
+
+test('in the fog, the tactical and the strategic opponent are far stronger than the novice', () => {
+    const rng = Triangulation.mulberry32(26);
+    for (const level of ['tactical', 'strategic']) {
+        let won = 0;
+        for (let game = 0; game < 50; game += 1) {
+            const state = Engine.createGame(boardFor('small', 500 + game), { startingPlayer: game % 2 });
+            while (state.status === 'playing') {
+                const player = state.currentPlayer;
+                const move = AI.chooseMove(Fog.view(state, player), { level: player === 0 ? level : 'random', isFoggy: true, rng, timeLimit: 20 });
+                Engine.applyMove(state, move.vertex, move.colour);
+            }
+            won += state.winner === 0 ? 1 : 0;
+        }
+        assert.ok(won >= 45, level + ' won ' + won + ' of 50 games');
+    }
+});
+
+// --- Words and pages ---
+
+test('every text of the program exists in every language, with the same places for values', () => {
+    const places = (text) => (text.match(/\{\w+\}/g) || []).sort();
+    for (const [key, row] of Object.entries(ROWS)) {
+        assert.equal(row.length, LANGUAGES.length, key);
+        for (const text of row) {
+            assert.ok(text.length > 0, key);
+            assert.deepEqual(places(text), places(row[0]), key);
+        }
+    }
+    for (const [, key] of read('ui.js').matchAll(/say\('([a-z0-9]+(?:\.\w+)+)'/gi)) {
+        assert.ok(key in ROWS, key);
+    }
+});
+
+test('every page has all that the program looks for', () => {
+    const ids = read('ui.js').match(/for \(const id of \[([^\]]+)\]/)[1].match(/[\w-]+/g);
+    assert.ok(ids.length > 30);
+    for (const language of LANGUAGES) {
+        const file = language === 'en-GB' ? 'index.html' : 'index.' + language.slice(0, 2) + '.html';
+        const html = read(file);
+        for (const id of ids) {
+            assert.equal(html.split(' id="' + id + '"').length - 1, 1, file + ': ' + id);
+        }
+        const scripts = [...html.matchAll(/<script src="(\w+)\.js/g)].map((match) => match[1]);
+        assert.deepEqual(scripts, ['strings', 'triangulation', 'engine', 'fog', 'ai', 'sound', 'ui'], file);
+    }
 });
 
 const failures = results.filter((result) => !result.ok);

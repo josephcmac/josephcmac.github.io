@@ -31,8 +31,8 @@
     <link rel="preload" href="../../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/style.css?v=d984c1818b">
-    <link rel="stylesheet" href="../../assets/css/board-game.css?v=efab926d0a">
-    <link rel="stylesheet" href="game.css?v=67a6abaf7c">
+    <link rel="stylesheet" href="../../assets/css/board-game.css?v=b1dcd8d27b">
+    <link rel="stylesheet" href="game.css?v=bbe5ee2ccf">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/portfolio/sperners-curse/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/portfolio/sperners-curse/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/portfolio/sperners-curse/index.fr.html">
@@ -112,6 +112,7 @@
                         <li>Persona contra ordenador</li>
                         <li>Juego local por turnos</li>
                         <li>Sin empates</li>
+                        <li>Opción con niebla</li>
                     </ul>
                 </header>
 
@@ -149,6 +150,10 @@
                                         aria-label="Colores permitidos para el vértice seleccionado"></div>
                                     <button type="button" class="colour-cancel" id="colour-cancel">Cancelar</button>
                                 </div>
+                                <div class="handover" id="handover" role="dialog" aria-labelledby="handover-title" hidden>
+                                    <p class="handover-title" id="handover-title"></p>
+                                    <button type="button" class="button-plain button-strong" id="handover-button"></button>
+                                </div>
                             </div>
                             <p class="board-help" id="board-help">
                                 Seleccione un vértice sin colorear y luego elija uno de sus colores permitidos. En una pantalla táctil, puede tocar cerca de un vértice. Quienes usan teclado pueden pulsar Intro sobre un vértice y después R, G o B.
@@ -157,6 +162,7 @@
                                 <li><span class="legend-marker legend-fixed" aria-hidden="true"></span> Esquina fija</li>
                                 <li><span class="legend-marker legend-boundary" aria-hidden="true"></span> Vértice del borde</li>
                                 <li><span class="legend-marker legend-interior" aria-hidden="true"></span> Vértice interior</li>
+                                <li id="fog-legend" hidden><span data-fog></span> Coloreado, pero oculto en la niebla</li>
                             </ul>
                         </div>
 
@@ -207,6 +213,14 @@
                                 </select>
                             </label>
 
+                            <label class="control-field">
+                                <span>Niebla</span>
+                                <select id="fog-select">
+                                    <option value="off" selected>Sin niebla — se ven todos los colores</option>
+                                    <option value="on">Con niebla — colores lejanos ocultos</option>
+                                </select>
+                            </label>
+
                             <p class="control-note" id="setup-note">
                                 Cambiar el modo inicia una partida nueva; los demás cambios de configuración se aplican al empezar una nueva partida.
                             </p>
@@ -218,6 +232,14 @@
                                 <button type="button" class="button-plain" id="undo-button">Deshacer jugada</button>
                             </div>
                         </form>
+
+                        <div class="help-panel">
+                            <h3 class="control-subheading">Ayuda</h3>
+                            <label class="toggle-field">
+                                <input type="checkbox" id="show-risk">
+                                <span>Mostrar los colores que harían perder de inmediato y, en la niebla, su riesgo</span>
+                            </label>
+                        </div>
 
                         <div class="accessibility-panel">
                             <h3 class="control-subheading">Accesibilidad</h3>
@@ -275,6 +297,17 @@
                             Una forma útil de ver el lema es elegir un par de colores, por ejemplo rojo–verde, y contar las aristas rojo–verde. El lado exterior rojo–verde contiene un número impar de aristas del borde rojo–verde, mientras que los otros dos lados exteriores no contienen ninguna. Cada arista del borde pertenece a un triángulo elemental, y cada arista interior rojo–verde es compartida por dos, así que el número total de incidencias entre triángulos y aristas rojo–verde es impar. Un triángulo tiene un número impar de aristas rojo–verde precisamente cuando es un triángulo arcoíris. Por tanto, el número de triángulos arcoíris es impar.
                         </p>
 
+                        <h3>Niebla</h3>
+                        <p>
+                            Con niebla, como en el <a href="https://en.wikipedia.org/wiki/Dark_chess" hreflang="en" rel="noreferrer">ajedrez a oscuras (dark chess)</a>, no se ve todo. Siempre se ve qué vértices tienen color. El color mismo solo se ve si es suyo, si está junto a uno suyo o si está en una de las tres esquinas. Un color en la niebla puede completar un arcoíris como cualquier otro.
+                        </p>
+                        <p>
+                            El lema de Sperner no depende de lo que ven los jugadores, así que siempre hay alguien que pierde. Si un vértice de un triángulo es suyo, usted ve todos los colores de ese triángulo; el peligro está, por tanto, en los triángulos donde todavía no tiene ningún vértice. Y mientras la partida continúa, no hay ningún triángulo arcoíris. Por eso se sabe algo incluso de un color oculto: en un triángulo con un vértice rojo y otro verde, no es azul.
+                        </p>
+                        <p>
+                            El ordenador recibe solo lo que vería un jugador en su lugar. Por eso, en la niebla cualquier rival puede equivocarse. Si activa la ayuda, esta muestra el riesgo de cada color: entre todas las maneras de completar los colores ocultos que concuerdan con lo que usted ve, la proporción de aquellas en las que ese color perdería de inmediato. En la niebla no se puede deshacer ninguna jugada. Dos personas se pasan el dispositivo después de cada jugada. La música no delata ningún color oculto, y al final se ve el tablero completo.
+                        </p>
+
                         <h3>Notas sobre la estrategia</h3>
                         <p>
                             El rival táctico nunca juega una jugada que pierda de inmediato cuando existe una jugada segura, y prefiere las jugadas que le dejan a usted menos respuestas seguras. El rival estratégico usa una anticipación de duración limitada para intentar obligarle a usted a una posición en la que toda jugada permitida complete un arcoíris.
@@ -303,13 +336,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=821219b04f"></script>
+    <script src="strings.js?v=826eb00aa1"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
-    <script src="engine.js?v=00b2923524" defer></script>
-    <script src="ai.js?v=8a25bc678a" defer></script>
+    <script src="engine.js?v=e521e64535" defer></script>
+    <script src="fog.js?v=4066e2597a" defer></script>
+    <script src="ai.js?v=21c04afda6" defer></script>
     <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
-    <script src="sound.js?v=47716a86ea" defer></script>
-    <script src="ui.js?v=b7a7fe2bc4" defer></script>
+    <script src="sound.js?v=94572b6b6a" defer></script>
+    <script src="ui.js?v=b12c5a6717" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
