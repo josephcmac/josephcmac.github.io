@@ -133,6 +133,7 @@
                                     <dd id="remaining-counter">0</dd>
                                 </div>
                             </dl>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">声音 <span id="sound-state" aria-hidden="true">开</span></button>
                             <p class="thinking-indicator" id="thinking-indicator" hidden>
                                 <span class="thinking-dot" aria-hidden="true"></span> 电脑正在思考……
                             </p>
@@ -235,6 +236,10 @@
                             <p>
                                 三个外角是固定的。外边上的顶点只能使用该边的两种颜色。内部顶点可以使用任何颜色。加粗的着色带显示每条外边允许的两种颜色。
                             </p>
+                            <h3 class="control-subheading">音乐</h3>
+                            <p>
+                                颜色就是音符：红是 D，绿是 F，蓝是 A。音乐沿着棋盘的边行走，奏出遇到的颜色。三个音同时响起，就是诅咒。
+                            </p>
                         </div>
                     </aside>
                 </div>
@@ -298,11 +303,13 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=d184e1779c"></script>
+    <script src="strings.js?v=821219b04f"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
     <script src="engine.js?v=00b2923524" defer></script>
     <script src="ai.js?v=8a25bc678a" defer></script>
-    <script src="ui.js?v=f22248cad9" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=47716a86ea" defer></script>
+    <script src="ui.js?v=b7a7fe2bc4" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

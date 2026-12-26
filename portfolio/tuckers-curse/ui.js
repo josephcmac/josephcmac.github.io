@@ -23,6 +23,7 @@
         'picker-options', 'picker-note', 'picker-cancel', 'result-banner', 'result-title', 'result-text',
         'result-again', 'game-announcer', 'mode-select', 'difficulty-select', 'size-select', 'order-select',
         'setup-note', 'new-game', 'same-board', 'undo-button', 'show-losing', 'board-info',
+        'sound-button', 'sound-state',
     ]) {
         page[id] = document.getElementById(id);
     }
@@ -73,6 +74,10 @@
         return say(state.currentPlayer === VISITOR ? 'turn.you' : 'turn.computer');
     }
 
+    function endingKind() {
+        return match.mode === 'two' ? 'player' : state.loser === VISITOR ? 'lose' : 'win';
+    }
+
     function resultText() {
         const { label } = state.history[state.history.length - 1];
         const values = {
@@ -81,7 +86,7 @@
             winner: playerName(state.winner),
             loser: playerName(state.loser),
         };
-        const kind = match.mode === 'two' ? 'player' : state.loser === VISITOR ? 'lose' : 'win';
+        const kind = endingKind();
         return { title: say(kind + '.title', values), text: say(kind + '.text', values) };
     }
 
@@ -113,6 +118,16 @@
         const announcer = page['game-announcer'];
         announcer.textContent = announcer.textContent === message ? message + '\u00a0' : message;
     }
+
+    // --- Sound ---
+
+    const sound = window.GameSound.create({
+        button: page['sound-button'],
+        state: page['sound-state'],
+        words: { on: say('sound.on'), off: say('sound.off') },
+        cues: window.TuckerSound.cues,
+        phrase: (random) => window.TuckerSound.phrase(state, random),
+    });
 
     // --- Drawing ---
 
@@ -362,6 +377,11 @@
         const player = state.currentPlayer;
         Engine.applyMove(state, vertex, label);
         render();
+        if (state.status === 'finished') {
+            sound.cue('end', label, match.mode === 'two' ? 'two' : endingKind());
+        } else {
+            sound.cue('place', label, board.vertices[vertex].opposite !== null);
+        }
 
         const who = match.mode === 'two' ? 'player' : player === VISITOR ? 'you' : 'computer';
         const said = say('said.' + who, { player: playerName(player), label: written(label), n: vertex + 1 });
@@ -405,6 +425,7 @@
             move = Engine.undoMove(state);
         }
         render();
+        sound.cue('undo');
         announce(say('said.undone') + ' ' + turnText());
     }
 
@@ -500,6 +521,7 @@
         page['label-picker'].setAttribute('aria-label', say('picker.name', { n: id + 1 }));
         page['label-picker'].hidden = false;
         render();
+        sound.cue('pick');
         placePicker();
         options[0].focus({ preventScroll: true });
     }
@@ -705,6 +727,9 @@
             drawing.places[0].group.focus({ preventScroll: true });
         });
         page['same-board'].addEventListener('click', () => startGame(board));
+        for (const id of ['new-game', 'result-again', 'same-board']) {
+            page[id].addEventListener('click', () => sound.cue('begin'));
+        }
         page['undo-button'].addEventListener('click', undo);
         page['show-losing'].addEventListener('change', render);
         for (const id of ['mode-select', 'difficulty-select', 'size-select', 'order-select']) {

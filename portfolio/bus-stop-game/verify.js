@@ -429,7 +429,7 @@ test('every page has all that the program looks for', () => {
             assert.equal(html.split(' id="' + id + '"').length - 1, 1, file + ': ' + id);
         }
         const scripts = [...html.matchAll(/<script src="(\w+)\.js/g)].map((match) => match[1]);
-        assert.deepEqual(scripts, ['strings', 'engine', 'scene', 'ui'], file);
+        assert.deepEqual(scripts, ['strings', 'engine', 'scene', 'sound', 'ui'], file);
         for (const [name, { min, max, step }] of Object.entries(Engine.LIMITS)) {
             const slider = `<input type="range" id="${name}" min="${min}" max="${max}" step="${step}">`;
             assert.ok(html.includes(slider), file + ': ' + name);

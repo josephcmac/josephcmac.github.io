@@ -676,6 +676,30 @@
             '表格又是空的了。',
             '表は空に戻りました。',
         ],
+        'sound.on': [
+            'on',
+            'ligado',
+            'activé',
+            'activado',
+            'attivo',
+            'an',
+            'פועל',
+            'مفعّل',
+            '开',
+            'オン',
+        ],
+        'sound.off': [
+            'off',
+            'desligado',
+            'coupé',
+            'desactivado',
+            'disattivato',
+            'aus',
+            'כבוי',
+            'مكتوم',
+            '关',
+            'オフ',
+        ],
     };
 
     /** The text for a key in a language of the site, such as "fr-FR" or "fr". Other languages get English. */

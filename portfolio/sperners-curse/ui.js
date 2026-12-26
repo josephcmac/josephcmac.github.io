@@ -28,6 +28,7 @@
         'thinking-indicator', 'colour-popover', 'colour-popover-title', 'colour-options', 'colour-cancel', 'result-banner',
         'result-title', 'result-text', 'game-announcer', 'mode-select', 'difficulty-select', 'size-select', 'order-select',
         'setup-note', 'new-game', 'new-board', 'reset-board', 'undo-button', 'show-letters', 'board-info',
+        'sound-button', 'sound-state',
     ]) {
         page[id] = document.getElementById(id);
     }
@@ -104,6 +105,16 @@
         const announcer = page['game-announcer'];
         announcer.textContent = announcer.textContent === message ? message + '\u00a0' : message;
     }
+
+    // --- Sound ---
+
+    const sound = window.GameSound.create({
+        button: page['sound-button'],
+        state: page['sound-state'],
+        words: { on: say('sound.on'), off: say('sound.off') },
+        cues: window.SpernerSound.cues,
+        phrase: (random) => window.SpernerSound.phrase(board, state.vertexColors, random),
+    });
 
     // --- Drawing ---
 
@@ -206,6 +217,10 @@
         label.textContent = colour !== null && page['show-letters'].checked ? Engine.COLOURS[colour].letter : '';
     }
 
+    function endingKind() {
+        return match.isForTwo ? 'pvp' : state.loser === match.visitor ? 'lose' : 'win';
+    }
+
     function renderResult() {
         const isFinished = state.status === 'finished';
         page['result-banner'].hidden = !isFinished;
@@ -218,7 +233,7 @@
             loser: playerName(state.loser),
             winner: playerName(state.winner),
         };
-        const kind = match.isForTwo ? 'pvp' : state.loser === match.visitor ? 'lose' : 'win';
+        const kind = endingKind();
         page['result-title'].textContent = say('result.' + kind + '.title', values);
         page['result-text'].textContent = say('result.' + kind + '.text', values);
     }
@@ -289,6 +304,11 @@
         const isVisitor = isVisitorsTurn();
         Engine.applyMove(state, vertex, colour);
         render();
+        if (state.status === 'finished') {
+            sound.cue('end', match.isForTwo ? 'two' : endingKind());
+        } else {
+            sound.cue('place', board.vertices[vertex], colour, player === 1);
+        }
 
         const kind = match.isForTwo ? 'player' : isVisitor ? 'you' : 'computer';
         announce(say('move.' + kind, { actor: playerName(player), vertex: vertexName(vertex), colour: colourMid(colour) }));
@@ -329,6 +349,7 @@
             move = Engine.undoMove(state);
         }
         render();
+        sound.cue('undo');
         announce(say('announce.undone'));
         const last = state.moveHistory.at(-1);
         if (last) {
@@ -406,6 +427,7 @@
     function openPicker(id) {
         selected = id;
         renderVertex(id);
+        sound.cue('pick');
         page['colour-options'].replaceChildren(...Engine.getLegalColours(state, id).map((colour) => {
             const button = document.createElement('button');
             button.type = 'button';
@@ -511,6 +533,9 @@
     page['new-game'].addEventListener('click', newGame);
     page['new-board'].addEventListener('click', () => startGame(randomBoard()));
     page['reset-board'].addEventListener('click', () => startGame(board));
+    for (const id of ['new-game', 'new-board', 'reset-board']) {
+        page[id].addEventListener('click', () => sound.cue('begin'));
+    }
     page['undo-button'].addEventListener('click', undo);
     page['show-letters'].addEventListener('change', render);
     page['colour-cancel'].addEventListener('click', () => closePicker({ returnsFocus: true }));

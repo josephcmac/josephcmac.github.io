@@ -135,6 +135,7 @@
                                     <dd id="remaining-counter">0</dd>
                                 </div>
                             </dl>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">الصوت <span id="sound-state" aria-hidden="true">مفعّل</span></button>
                         </div>
 
                         <div class="board-frame">
@@ -239,6 +240,10 @@
                                 رأس حدّي، أو اختره، لترى أي رأس يقابله.
                             </p>
                             <p id="board-info"></p>
+                            <h3 class="control-subheading">الموسيقى</h3>
+                            <p>
+                                الوسمان المتعاكسان نغمتان على مسافة متساوية فوق ري وتحتها. تدور الموسيقى حول حافة القرص أو تسير على الأضلاع في داخله، ونصفها الثاني هو نصفها الأول مقلوبًا.
+                            </p>
                         </div>
                     </aside>
                 </div>
@@ -386,12 +391,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=9fa26b6dfc"></script>
+    <script src="strings.js?v=c39292af6e"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=379014b637" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=a816ad15dd" defer></script>
-    <script src="ui.js?v=03ef0292fe" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=f60a9eb704" defer></script>
+    <script src="ui.js?v=c49d5bc106" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

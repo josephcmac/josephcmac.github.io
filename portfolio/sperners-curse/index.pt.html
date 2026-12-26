@@ -137,6 +137,7 @@
                                     <dd id="remaining-counter">0</dd>
                                 </div>
                             </dl>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">Som <span id="sound-state" aria-hidden="true">ligado</span></button>
                             <p class="thinking-indicator" id="thinking-indicator" hidden>
                                 <span class="thinking-dot" aria-hidden="true"></span>
                                 O computador está a pensar…
@@ -245,6 +246,10 @@
                                 duas cores dessa aresta. Os vértices interiores podem usar qualquer cor. As faixas grossas
                                 com tonalidade indicam as duas cores permitidas para cada aresta exterior.
                             </p>
+                            <h3 class="control-subheading">Música</h3>
+                            <p>
+                                As cores são notas: vermelho é ré, verde é fá e azul é lá. A música segue as arestas do tabuleiro e toca as cores que encontra. A maldição são as três notas ao mesmo tempo.
+                            </p>
                         </div>
                     </aside>
                 </div>
@@ -331,11 +336,13 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=d184e1779c"></script>
+    <script src="strings.js?v=821219b04f"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
     <script src="engine.js?v=00b2923524" defer></script>
     <script src="ai.js?v=8a25bc678a" defer></script>
-    <script src="ui.js?v=f22248cad9" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=47716a86ea" defer></script>
+    <script src="ui.js?v=b7a7fe2bc4" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

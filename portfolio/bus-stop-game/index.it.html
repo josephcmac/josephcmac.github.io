@@ -116,6 +116,7 @@
                         <div class="game-status-bar">
                             <p class="level-name" id="level-name"></p>
                             <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">Audio <span id="sound-state" aria-hidden="true">attivo</span></button>
                         </div>
 
                         <ul class="crowd-key" role="list" aria-label="Chi è nella folla">
@@ -292,6 +293,8 @@
                         <li>La <strong>specificità</strong> è la quota dei turni senza autobus in cui ha risposto «Niente autobus».</li>
                         </ul>
                         <p>Accanto ai Suoi numeri ci sono quelli di chi sceglie sempre la risposta migliore. Sono medie esatte, quindi la fortuna non le cambia. Le Sue tabelle restano solo in questa pagina, finché non la chiude o la ricarica.</p>
+                        <h3>Musica</h3>
+                        <p>La musica è la folla. Va da una persona all'altra: chi è in piedi è una nota e chi è seduto è una pausa. Sa solo ciò che vede anche Lei, quindi non tradisce l'autobus.</p>
                         <h3>Una folla tutta Sua</h3>
                         <p>Sposti un cursore sotto «La folla», e giocherà con una folla tutta Sua. Il grafico accanto ai cursori mostra la probabilità esatta di ogni numero di persone in piedi, con l'autobus e senza. Il numero di persone in piedi in questo momento è segnato sotto le barre.</p>
                     </div>
@@ -421,10 +424,12 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=012f830470" defer></script>
+    <script src="strings.js?v=bb672f06c1" defer></script>
     <script src="engine.js?v=012181996e" defer></script>
     <script src="scene.js?v=786d62f0d1" defer></script>
-    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=c3a0237747" defer></script>
+    <script src="ui.js?v=e200f03885" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

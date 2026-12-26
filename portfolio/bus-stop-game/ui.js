@@ -11,6 +11,8 @@
     const OWN = Engine.LEVELS.length;
     /** For this time after a click, in milliseconds, the buttons that took its place do not react to a second one. */
     const DOUBLE_CLICK = 350;
+    /** In a replay, people often move at the same time. One sound in so many milliseconds is enough. */
+    const HUSH = 70;
     /** How long a replay takes, in milliseconds, whatever the number of steps */
     const REPLAY_TIME = 7000;
     /** From this width of the drawing on, in pixels, there is room for the wide one. */
@@ -24,7 +26,7 @@
         'guess-buttons', 'guess-bus', 'guess-none', 'next-buttons', 'next-round', 'play-again', 'show-replay',
         'announcer', 'tally-name', 'count-busBus', 'count-busNone', 'count-noneBus', 'count-noneNone', 'rate-right',
         'rate-withBus', 'rate-without', 'best-right', 'best-withBus', 'best-without', 'reset-tally', 'level-options',
-        'marked', 'chances-heading', 'chances-chart', 'chances-ticks', 'chances-text',
+        'sound-button', 'sound-state', 'marked', 'chances-heading', 'chances-chart', 'chances-ticks', 'chances-text',
         ...SLIDERS, ...SLIDERS.map((name) => name + '-value'),
     ]) {
         page[id] = document.getElementById(id);
@@ -51,6 +53,8 @@
     const tallies = new Map();
     const finished = new Set();
     let scene = null;
+    /** Who stands in the drawing now. The music plays this crowd. */
+    let crowd = [];
     let readyAt = 0;
 
     // --- Words ---
@@ -96,6 +100,16 @@
         // The same text twice would not be read again.
         page.announcer.textContent = page.announcer.textContent === message ? message + '\u00a0' : message;
     }
+
+    // --- Sound ---
+
+    const sound = window.GameSound.create({
+        button: page['sound-button'],
+        state: page['sound-state'],
+        words: { on: say('sound.on'), off: say('sound.off') },
+        cues: window.BusStopSound.cues,
+        phrase: (random) => window.BusStopSound.phrase(crowd, random),
+    });
 
     // --- Exact chances and counts for the crowd of the moment ---
 
@@ -155,6 +169,7 @@
                 stands[change.person] = change.stands ? 1 : 0;
             }
         }
+        crowd = stands;
         scene.showPeople(stands, phase !== 'guess' || settings.marked ? round.watches : null);
         return stands;
     }
@@ -207,6 +222,7 @@
         round.best = best;
         showCrowd();
         showRoad();
+        sound.cue('open', round.bus, bus === round.bus);
         renderStatus();
         renderAnswer();
         renderTally();
@@ -226,6 +242,7 @@
             endLevel();
         } else {
             startRound();
+            sound.cue('next');
             goOn(page.question);
             announce(wordsOf(page.facts));
         }
@@ -235,6 +252,7 @@
         closeReplay();
         state.phase = 'summary';
         finished.add(state.level);
+        sound.cue('summary', state.results);
         showCrowd();
         renderAnswer();
         renderLevels();
@@ -245,6 +263,7 @@
 
     /** After the visitor chose a level: to the first question, with the whole stop in the window. */
     function goToStop() {
+        sound.cue('begin');
         const { top } = page['level-name'].getBoundingClientRect();
         if (top < headerHeight() || page['scene-frame'].getBoundingClientRect().bottom > window.innerHeight) {
             page.board.scrollIntoView({ block: 'start', behavior: scrolling() });
@@ -512,16 +531,24 @@
         page['replay-slider'].setAttribute('aria-valuetext', words);
         page['replay-text'].textContent = words;
         replay.marker.setAttribute('d', `M${(1000 * step) / round.steps} 0V100`);
+        return standing;
     }
 
     function play() {
         const { round } = state;
         const from = replay.step >= round.steps ? 0 : replay.step;
         let start = null;
+        let standing = null;
+        let heardAt = 0;
         const show = (now) => {
             start ??= now;
             const step = Math.min(round.steps, from + Math.floor(((now - start) / REPLAY_TIME) * round.steps));
-            showStep(step);
+            const before = standing ?? 0;
+            standing = showStep(step);
+            if (standing !== before && now - heardAt > HUSH) {
+                sound.cue('change', standing > before);
+                heardAt = now;
+            }
             if (step < round.steps) {
                 replay.frame = window.requestAnimationFrame(show);
             } else {

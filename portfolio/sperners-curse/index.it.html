@@ -133,6 +133,7 @@
                                     <dd id="remaining-counter">0</dd>
                                 </div>
                             </dl>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">Audio <span id="sound-state" aria-hidden="true">attivo</span></button>
                             <p class="thinking-indicator" id="thinking-indicator" hidden>
                                 <span class="thinking-dot" aria-hidden="true"></span> Il computer sta pensando…
                             </p>
@@ -235,6 +236,10 @@
                             <p>
                                 I tre angoli esterni sono fissi. I vertici su un lato esterno possono usare solo i due colori di quel lato. I vertici interni possono usare qualsiasi colore. Le fasce colorate spesse mostrano i due colori ammessi per ciascun lato esterno.
                             </p>
+                            <h3 class="control-subheading">Musica</h3>
+                            <p>
+                                I colori sono note: il rosso è re, il verde è fa e il blu è la. La musica segue i lati del tabellone e suona i colori che incontra. La maledizione sono le tre note insieme.
+                            </p>
                         </div>
                     </aside>
                 </div>
@@ -298,11 +303,13 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=d184e1779c"></script>
+    <script src="strings.js?v=821219b04f"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
     <script src="engine.js?v=00b2923524" defer></script>
     <script src="ai.js?v=8a25bc678a" defer></script>
-    <script src="ui.js?v=f22248cad9" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=47716a86ea" defer></script>
+    <script src="ui.js?v=b7a7fe2bc4" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

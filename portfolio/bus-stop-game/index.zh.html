@@ -116,6 +116,7 @@
                         <div class="game-status-bar">
                             <p class="level-name" id="level-name"></p>
                             <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">声音 <span id="sound-state" aria-hidden="true">开</span></button>
                         </div>
 
                         <ul class="crowd-key" role="list" aria-label="人群中有谁">
@@ -292,6 +293,8 @@
                         <li><strong>特异度</strong>是在公交车不在的回合中，您猜“没有公交车”的比例。</li>
                         </ul>
                         <p>在您的数字旁边，是总是选择最佳猜测的人的数字。它们是精确的平均值，所以不受运气影响。您的表格只留在这个页面上，直到您关闭或重新加载它。</p>
+                        <h3>音乐</h3>
+                        <p>音乐就是人群。它从一个人走到下一个人：站着的人是一个音，坐着的人是休止。它只知道您看到的，所以不会泄露公交车在不在。</p>
                         <h3>您自己的人群</h3>
                         <p>在“人群”下移动一个滑块，您就会面对自己设定的人群。滑块旁边的图表显示每一种站立人数的精确概率，包括公交车在和公交车不在两种情况。现在站着的人数标在柱形的下方。</p>
                     </div>
@@ -421,10 +424,12 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=012f830470" defer></script>
+    <script src="strings.js?v=bb672f06c1" defer></script>
     <script src="engine.js?v=012181996e" defer></script>
     <script src="scene.js?v=786d62f0d1" defer></script>
-    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=c3a0237747" defer></script>
+    <script src="ui.js?v=e200f03885" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

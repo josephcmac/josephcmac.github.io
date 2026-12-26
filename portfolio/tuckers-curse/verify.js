@@ -524,7 +524,7 @@ test('every page has all that the program looks for', () => {
             assert.equal(html.split(' id="' + id + '"').length - 1, 1, file + ': ' + id);
         }
         const scripts = [...html.matchAll(/<script src="(\w+)\.js/g)].map((match) => match[1]);
-        assert.deepEqual(scripts, ['strings', 'triangulation', 'engine', 'solver', 'ai', 'ui'], file);
+        assert.deepEqual(scripts, ['strings', 'triangulation', 'engine', 'solver', 'ai', 'sound', 'ui'], file);
         for (const [size, { pairs, interior }] of Object.entries(Triangulation.SIZE_PRESETS)) {
             const words = html.match(new RegExp('<option value="' + size + '"[^>]*>([^<]*)'))[1];
             assert.equal(Number(words.match(/\d+/)[0]), 2 * pairs + interior, file + ': ' + size);

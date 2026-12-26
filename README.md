@@ -16,6 +16,7 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `assets/js/sections.js` | Sections that open and close |
 | `assets/js/blog.js` | On the three entries of the blog: the filters of the directories. It also shows the top of a long table when the Tab key reaches it |
 | `assets/js/detection.js` | The figure "Detection", on the homepage and on `detection/`: a quantum particle in a disc whose edge is an idealised detector, and exact Bayesian inference from the clicks of the detector. Test it with `node assets/js/detection.verify.js`, which also calculates again the numbers that its page takes from the model, and compares the ten versions of the page with each other and with the homepage |
+| `assets/js/sound.js` | The sound of the three games Sperner's Curse, Tucker's Curse and Bus Stop Game: calculated tones, no recordings. The `sound.js` of each game makes its music from the position of the game, so no melody is stored. Test all of it with `node assets/js/sound.verify.js` |
 | `assets/fonts/`, `assets/images/` | Fonts with their licences, icon, portrait and the picture for social sharing |
 | `blog/` | Scientific blog entries and their detail pages |
 | `portfolio/` | Software development portfolio: one folder for each project |

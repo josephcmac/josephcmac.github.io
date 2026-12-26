@@ -116,6 +116,7 @@
                         <div class="game-status-bar">
                             <p class="level-name" id="level-name"></p>
                             <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">צליל <span id="sound-state" aria-hidden="true">פועל</span></button>
                         </div>
 
                         <ul class="crowd-key" role="list" aria-label="מי נמצא בקהל">
@@ -292,6 +293,8 @@
                         <li><strong>סגוליות</strong> היא החלק מהסיבובים בלי אוטובוס שבו ניחשת “אין אוטובוס”.</li>
                         </ul>
                         <p>לצד המספרים שלך מופיעים המספרים של מי שבוחר תמיד בניחוש הטוב ביותר. אלה ממוצעים מדויקים, ולכן המזל אינו משנה אותם. הטבלאות שלך נשארות רק בדף הזה, עד שסוגרים אותו או טוענים אותו מחדש.</p>
+                        <h3>מוזיקה</h3>
+                        <p>המוזיקה היא הקהל. היא עוברת מאדם לאדם: מי שעומד הוא צליל, ומי שיושב הוא הפסקה. היא יודעת רק מה שרואים, ולכן אינה מסגירה את האוטובוס.</p>
                         <h3>קהל משלך</h3>
                         <p>הזיזו מחוון תחת “הקהל”, והמשחק ימשיך עם קהל משלך. התרשים שליד המחוונים מראה את ההסתברות המדויקת של כל מספר עומדים, עם האוטובוס ובלעדיו. מספר העומדים כרגע מסומן מתחת לעמודות.</p>
                     </div>
@@ -421,10 +424,12 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=012f830470" defer></script>
+    <script src="strings.js?v=bb672f06c1" defer></script>
     <script src="engine.js?v=012181996e" defer></script>
     <script src="scene.js?v=786d62f0d1" defer></script>
-    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=c3a0237747" defer></script>
+    <script src="ui.js?v=e200f03885" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

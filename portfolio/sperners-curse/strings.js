@@ -711,6 +711,30 @@
             '为顶点 {n} 选择{colour}',
             '頂点 {n} に{colour}を選ぶ',
         ],
+        'sound.on': [
+            'on',
+            'ligado',
+            'activé',
+            'activado',
+            'attivo',
+            'an',
+            'פועל',
+            'مفعّل',
+            '开',
+            'オン',
+        ],
+        'sound.off': [
+            'off',
+            'desligado',
+            'coupé',
+            'desactivado',
+            'disattivato',
+            'aus',
+            'כבוי',
+            'مكتوم',
+            '关',
+            'オフ',
+        ],
     };
 
     /** The text for a key in a language of the site, such as "fr-FR" or "fr". Other languages get English. */

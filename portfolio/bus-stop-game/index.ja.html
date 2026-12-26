@@ -116,6 +116,7 @@
                         <div class="game-status-bar">
                             <p class="level-name" id="level-name"></p>
                             <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">音 <span id="sound-state" aria-hidden="true">オン</span></button>
                         </div>
 
                         <ul class="crowd-key" role="list" aria-label="群衆の中にいる人">
@@ -292,6 +293,8 @@
                         <li><strong>特異度</strong>は、バスが来ていなかったラウンドのうち、「バスなし」と予想した割合です。</li>
                         </ul>
                         <p>あなたの数の隣には、いつも最善の予想を選ぶ人の数があります。これは正確な平均なので、運では変わりません。あなたの表はこのページだけに残り、ページを閉じるか読み込み直すと消えます。</p>
+                        <h3>音楽</h3>
+                        <p>音楽は人々そのものです。一人ずつ順に進み、立っている人は音、座っている人は休符になります。見えていることしか知らないので、バスがいるかどうかは漏らしません。</p>
                         <h3>あなた自身の群衆</h3>
                         <p>「群衆」のスライダーを動かすと、あなた自身の群衆で遊べます。スライダーの隣の図は、立っている人数ごとの正確な確率を、バスが来ている場合と来ていない場合について示します。いま立っている人数には、棒の下に印が付いています。</p>
                     </div>
@@ -421,10 +424,12 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=012f830470" defer></script>
+    <script src="strings.js?v=bb672f06c1" defer></script>
     <script src="engine.js?v=012181996e" defer></script>
     <script src="scene.js?v=786d62f0d1" defer></script>
-    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=c3a0237747" defer></script>
+    <script src="ui.js?v=e200f03885" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

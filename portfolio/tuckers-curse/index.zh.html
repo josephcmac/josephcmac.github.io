@@ -131,6 +131,7 @@
                                     <dd id="remaining-counter">0</dd>
                                 </div>
                             </dl>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">声音 <span id="sound-state" aria-hidden="true">开</span></button>
                         </div>
 
                         <div class="board-frame">
@@ -232,6 +233,10 @@
                                 虚线图形表示某个边界顶点只剩下这一个标号，因为对面的顶点已有标号。指向一个边界顶点，或选择它，就能看到对面是哪个顶点。
                             </p>
                             <p id="board-info"></p>
+                            <h3 class="control-subheading">音乐</h3>
+                            <p>
+                                两个相反的标号是两个音，与 D 的距离相等，一个在上，一个在下。音乐绕圆盘的边缘一周，或沿着内部的边行走，后半段就是前半段的倒影。
+                            </p>
                         </div>
                     </aside>
                 </div>
@@ -344,12 +349,14 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=9fa26b6dfc"></script>
+    <script src="strings.js?v=c39292af6e"></script>
     <script src="triangulation.js?v=6466bf43dd" defer></script>
     <script src="engine.js?v=379014b637" defer></script>
     <script src="solver.js?v=f85acfb75c" defer></script>
     <script src="ai.js?v=a816ad15dd" defer></script>
-    <script src="ui.js?v=03ef0292fe" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=f60a9eb704" defer></script>
+    <script src="ui.js?v=c49d5bc106" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

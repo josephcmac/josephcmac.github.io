@@ -137,6 +137,7 @@
                                     <dd id="remaining-counter">0</dd>
                                 </div>
                             </dl>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">Sound <span id="sound-state" aria-hidden="true">on</span></button>
                             <p class="thinking-indicator" id="thinking-indicator" hidden>
                                 <span class="thinking-dot" aria-hidden="true"></span>
                                 Computer is thinking…
@@ -244,6 +245,10 @@
                                 colours of that edge. Interior vertices may use any colour. Thick tinted bands show
                                 the two allowed colours for each outer edge.
                             </p>
+                            <h3 class="control-subheading">Music</h3>
+                            <p>
+                                The colours are notes: red is D, green is F and blue is A. The music follows the edges of the board and plays the colours that it meets. The curse is all three notes at once.
+                            </p>
                         </div>
                     </aside>
                 </div>
@@ -329,11 +334,13 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=d184e1779c"></script>
+    <script src="strings.js?v=821219b04f"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
     <script src="engine.js?v=00b2923524" defer></script>
     <script src="ai.js?v=8a25bc678a" defer></script>
-    <script src="ui.js?v=f22248cad9" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=47716a86ea" defer></script>
+    <script src="ui.js?v=b7a7fe2bc4" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

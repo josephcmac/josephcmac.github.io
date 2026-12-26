@@ -133,6 +133,7 @@
                                     <dd id="remaining-counter">0</dd>
                                 </div>
                             </dl>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">Ton <span id="sound-state" aria-hidden="true">an</span></button>
                             <p class="thinking-indicator" id="thinking-indicator" hidden>
                                 <span class="thinking-dot" aria-hidden="true"></span> Der Computer denkt nach …
                             </p>
@@ -235,6 +236,10 @@
                             <p>
                                 Die drei äußeren Ecken sind festgelegt. Eckpunkte auf einer äußeren Kante dürfen nur die beiden Farben dieser Kante verwenden. Innere Eckpunkte dürfen jede Farbe verwenden. Dicke getönte Bänder zeigen für jede äußere Kante die beiden erlaubten Farben.
                             </p>
+                            <h3 class="control-subheading">Musik</h3>
+                            <p>
+                                Die Farben sind Töne: Rot ist D, Grün ist F und Blau ist A. Die Musik folgt den Kanten des Spielfelds und spielt die Farben, denen sie begegnet. Der Fluch sind alle drei Töne zugleich.
+                            </p>
                         </div>
                     </aside>
                 </div>
@@ -298,11 +303,13 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=d184e1779c"></script>
+    <script src="strings.js?v=821219b04f"></script>
     <script src="triangulation.js?v=4a435d645a" defer></script>
     <script src="engine.js?v=00b2923524" defer></script>
     <script src="ai.js?v=8a25bc678a" defer></script>
-    <script src="ui.js?v=f22248cad9" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=47716a86ea" defer></script>
+    <script src="ui.js?v=b7a7fe2bc4" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>

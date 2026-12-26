@@ -116,6 +116,7 @@
                         <div class="game-status-bar">
                             <p class="level-name" id="level-name"></p>
                             <p class="round-count"><span id="round-text"></span> <span class="round-marks" id="round-marks" aria-hidden="true"></span></p>
+                            <button type="button" class="button-plain sound-button" id="sound-button" aria-pressed="true">Ton <span id="sound-state" aria-hidden="true">an</span></button>
                         </div>
 
                         <ul class="crowd-key" role="list" aria-label="Wer zur Gruppe gehört">
@@ -292,6 +293,8 @@
                         <li>Die <strong>Spezifität</strong> ist der Anteil der Runden ohne Bus, in denen Sie „Kein Bus“ getippt haben.</li>
                         </ul>
                         <p>Neben Ihren Zahlen stehen die einer Person, die immer den besten Tipp wählt. Es sind exakte Durchschnittswerte, und deshalb ändert das Glück sie nicht. Ihre Tabellen bleiben nur auf dieser Seite, bis Sie sie schließen oder neu laden.</p>
+                        <h3>Musik</h3>
+                        <p>Die Musik ist die Menschenmenge. Sie geht von Person zu Person: Wer steht, ist ein Ton, und wer sitzt, ist eine Pause. Sie weiß nur, was Sie sehen, und verrät den Bus daher nicht.</p>
                         <h3>Ihre eigene Gruppe</h3>
                         <p>Verschieben Sie unter „Die Gruppe“ einen Regler, und Sie spielen mit einer eigenen Gruppe. Das Diagramm neben den Reglern zeigt die exakte Wahrscheinlichkeit für jede Anzahl stehender Personen, mit dem Bus und ohne ihn. Wie viele gerade stehen, ist unter den Balken markiert.</p>
                     </div>
@@ -421,10 +424,12 @@
         </footer>
     </div>
 
-    <script src="strings.js?v=012f830470" defer></script>
+    <script src="strings.js?v=bb672f06c1" defer></script>
     <script src="engine.js?v=012181996e" defer></script>
     <script src="scene.js?v=786d62f0d1" defer></script>
-    <script src="ui.js?v=fd2e959786" defer></script>
+    <script src="../../assets/js/sound.js?v=fe5be04106" defer></script>
+    <script src="sound.js?v=c3a0237747" defer></script>
+    <script src="ui.js?v=e200f03885" defer></script>
     <script src="../../assets/js/sections.js?v=0ef2949ae8" defer></script>
     <script src="../../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
