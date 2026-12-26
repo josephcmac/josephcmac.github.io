@@ -70,14 +70,38 @@ const Game = (() => {
         open: '<circle cx="12" cy="12" r="9" fill="none" stroke="#f3e2c1" stroke-width="2"/>',
         locked: '<circle cx="12" cy="12" r="7" fill="none" stroke="#77707d" stroke-width="1.500" stroke-dasharray="3 3"/>',
     }[kind]}</svg>`;
+    get('exit').innerHTML = `${Menus.DOOR}<span>${TEXT.exit.open}</span>`;
+    get('exit').setAttribute('aria-label', TEXT.exit.open);
+    get('help-open').innerHTML = `${Menus.ASK}<span>${TEXT.help.open}</span>`;
+    get('help-open').setAttribute('aria-label', TEXT.help.open);
+    get('skip').textContent = TEXT.skip;
+    get('skip').addEventListener('click', UI.hurry);
+    const isPlaying = () => sections[screen] === 'night';
+    get('exit').addEventListener('click', () => {
+        if (isPlaying()) Menus.ask();
+        else home();
+    });
+    get('help-open').addEventListener('click', () => {
+        if (isTravelling) return;
+        if (!isPlaying()) Menus.introduce(false);
+        else {
+            const isDaily = screen === 'daily';
+            Menus.assist(isDaily ? 5 : Number(screen.slice(5)), isDaily, !isDaily && !document.body.dataset.result);
+        }
+    });
+    addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || event.defaultPrevented || event.repeat || !isPlaying() || isTravelling || document.querySelector('dialog[open]')) return;
+        event.preventDefault();
+        Menus.ask();
+    });
     function header() {
         get('moons').innerHTML = TEXT.nights.map((night, i) => {
             const n = i + 1;
             const reached = isOpen(n) || screen === `night${n}`;
             const kind = progress.nights[n] ?? (reached ? 'open' : 'locked');
             const label = fill(TEXT.moon, { n, name: night.name, state: TEXT.marks[kind] });
-            if (!reached) return `<span class="moon ${kind}">${moonShape(kind)}<span class="sr">${label}</span></span>`;
-            return `<button type="button" class="moon ${kind}" data-night="${n}" aria-label="${label}"${screen === `night${n}` ? ' aria-current="page"' : ''}>${moonShape(kind)}</button>`;
+            if (!reached) return `<span class="moon ${kind}" title="${night.name}">${moonShape(kind)}<span class="sr">${label}</span></span>`;
+            return `<button type="button" class="moon ${kind}" data-night="${n}" title="${night.name}" aria-label="${label}"${screen === `night${n}` ? ' aria-current="page"' : ''}>${moonShape(kind)}</button>`;
         }).join('');
     }
     get('moons').setAttribute('aria-label', TEXT.header);
@@ -125,6 +149,7 @@ const Game = (() => {
 
     // --- Screens ---
     function result(kind) {
+        document.body.classList.remove('hurry');
         if (kind) document.body.dataset.result = kind;
         else delete document.body.dataset.result;
     }
@@ -132,7 +157,8 @@ const Game = (() => {
         clearShower();
         if (current) current.leave();
         current = null;
-        for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+        Menus.closeAll();
+        Menus.forgetHint();
         Opening.stop();
         result(null);
         Sound.hush(false);
@@ -141,9 +167,11 @@ const Game = (() => {
         screen = name;
         document.body.dataset.screen = name;
         for (const id of ['stage', 'night', 'end']) get(id).hidden = sections[name] !== id;
-        get('top').hidden = sections[name] === 'stage';
-        get('call').hidden = name === 'daily';
-        if (sections[name] === 'stage') get('stage').querySelector('footer').append(soundButton);
+        get('top').hidden = name === 'title';
+        get('moons').hidden = name === 'opening';
+        get('call').hidden = name === 'daily' || name === 'opening';
+        get('title-exit').hidden = name !== 'title' || !document.querySelector('#back');
+        if (name === 'title') get('stage').querySelector('footer').append(soundButton);
         else get('top').append(soundButton);
         header();
         scrollTo(0, 0);
@@ -182,6 +210,19 @@ const Game = (() => {
         element?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
     }
 
+    // --- The browser's Back button leads to the title, like the buttons that leave ---
+    let returning = null; // The clock of a step back that the game itself has asked for and that has not arrived
+    function cleanAddress() {
+        const url = new URL(location.href);
+        url.searchParams.delete('day');
+        if (url.hash.startsWith('#day=')) url.hash = '';
+        return url.href;
+    }
+    /** One entry stands for all of the play */
+    function enterPlay() {
+        if (!history.state?.play) history.pushState({ play: true }, '');
+    }
+
     // --- The iris of a silent film, and the card of a night ---
     const iris = get('iris');
     const hole = iris.firstElementChild;
@@ -218,58 +259,78 @@ const Game = (() => {
         await wait(0.47);
         if (mine === travel) iris.hidden = true;
     }
-    const FRAME = 'M8 44H26V26H44V8H556V26H574V44H592V296H574V314H556V332H44V314H26V296H8z';
+    let endCard = null;
     function card(n) {
-        nightcard.innerHTML = `<div class="frame"><svg viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true"><path d="${FRAME}" fill="none" stroke="#dcae55" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="${FRAME}" fill="none" stroke="#dcae55" stroke-width="1" vector-effect="non-scaling-stroke" transform="translate(300 170) scale(0.955 0.92) translate(-300 -170)"/></svg>
-            <p>${fill(TEXT.night, { n })}</p><h2 tabindex="-1">${TEXT.nights[n - 1].name}</h2><p>${TEXT.nights[n - 1].question}</p></div>`;
+        nightcard.innerHTML = `<div class="frame" role="dialog" aria-modal="true" aria-labelledby="card-name">
+            <div class="inside" tabindex="0">${Menus.cardHtml(n)}</div><button type="button" id="ready" class="solid">${TEXT.help.ready}</button></div>`;
         nightcard.hidden = false;
-        focus(nightcard.querySelector('h2'));
-        announce(`${fill(TEXT.night, { n })}. ${TEXT.nights[n - 1].name}. ${TEXT.nights[n - 1].question}`);
+        behind(true);
+        nightcard.querySelector('#ready').focus({ preventScroll: true });
         return new Promise((done) => {
-            const end = () => {
-                clearTimeout(timer);
+            const onKey = (event) => {
+                if (event.key !== 'Escape') return;
+                event.preventDefault();
+                event.stopPropagation();
+                endCard();
+            };
+            endCard = () => {
+                endCard = null;
                 removeEventListener('keydown', onKey, true);
-                nightcard.removeEventListener('click', end);
                 done();
             };
-            const onKey = (event) => {
-                if (['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(event.key)) return;
-                event.preventDefault();
-                end();
-            };
-            const timer = setTimeout(end, 1800);
-            // Not at once: the key or the click that brought the card must not end it
-            setTimeout(() => {
-                addEventListener('keydown', onKey, true);
-                nightcard.addEventListener('click', end);
-            }, 120);
+            nightcard.querySelector('#ready').addEventListener('click', () => endCard?.());
+            addEventListener('keydown', onKey, true);
         });
+    }
+    /** What lies under the card cannot be reached */
+    function behind(isCovered) {
+        for (const element of [get('top'), document.querySelector('main')]) element.inert = isCovered;
+    }
+    function uncover() {
+        nightcard.hidden = true;
+        nightcard.innerHTML = '';
+        behind(false);
+    }
+    /** A journey that is under way is given up */
+    function abort() {
+        travel += 1;
+        isTravelling = false;
+        endCard?.();
+        uncover();
+        iris.hidden = true;
     }
     /** To a night, through the iris and its card */
     async function go(n, options = {}) {
         if (isTravelling) return;
         const mine = ++travel;
         isTravelling = true;
+        enterPlay();
+        Menus.closeAll();
         if (current) current.pause();
         if (!calm.matches && !(await close(mine))) return;
-        const shown = card(n);
-        await shown;
+        // Who has called the statistician is not kept waiting
+        if (!options.called) await card(n);
+        if (mine !== travel) return;
         leave();
+        uncover();
         place(`night${n}`);
         if (n === 5) Commission.day(null);
         current = nights()[n];
         current.enter();
-        nightcard.hidden = true;
         isTravelling = false;
         focus(current.heading());
         if (!calm.matches) await open(mine);
-        if (mine === travel && options.called) current.call();
+        if (mine !== travel) return;
+        if (options.called) current.call();
+        else if (n === 5) Commission.hand();
     }
     /** To the commission of a day, without a card */
     async function goDaily(date = Commission.today()) {
         if (isTravelling) return;
         const mine = ++travel;
         isTravelling = true;
+        enterPlay();
+        Menus.closeAll();
         if (current) current.pause();
         if (!calm.matches && !(await close(mine))) return;
         leave();
@@ -285,6 +346,7 @@ const Game = (() => {
         if (isTravelling) return;
         const mine = ++travel;
         isTravelling = true;
+        enterPlay();
         if (current) current.pause();
         if (!calm.matches && !(await close(mine))) return;
         leave();
@@ -318,22 +380,62 @@ const Game = (() => {
     const about = get('about');
     about.innerHTML = `<div class="paper"><h2 tabindex="-1">${TEXT.about.head}</h2>${TEXT.about.text.map((text) => `<p>${text}</p>`).join('')}</div><button type="button" class="close">${TEXT.about.close}</button>`;
     function explain() {
-        about.showModal();
-        about.querySelector('h2').focus({ preventScroll: true });
-        about.querySelector('.paper').scrollTop = 0;
+        Menus.show(about);
     }
-    for (const dialog of [about, get('letterbox')]) {
-        dialog.addEventListener('click', (event) => { if (event.target === dialog || event.target.closest('.close')) dialog.close(); });
-    }
+    Menus.wire(about);
+    Menus.wire(get('letterbox'));
     get('how').textContent = TEXT.about.open;
     get('how').addEventListener('click', explain);
 
     function home() {
+        abort();
         // The day has been seen: it does not stay in the address
-        if (location.hash.startsWith('#day=')) history.replaceState(null, '', location.pathname + location.search);
+        history.replaceState(history.state, '', cleanAddress());
         showTitle();
         focus(get('name'));
+        stepBack();
     }
+    /** From the entry of the play to that of the title. Never two steps at once: the second one would leave the page */
+    function stepBack() {
+        if (!history.state?.play || returning) return;
+        returning = setTimeout(() => { returning = null; }, 1000);
+        history.back();
+    }
+    addEventListener('popstate', (event) => {
+        // A new hash in the address has no state: that is not a step through the history
+        if (!event.state) return;
+        history.replaceState(event.state, '', cleanAddress());
+        if (returning) {
+            clearTimeout(returning);
+            returning = null;
+            // The player has begun again in the meantime
+            if ((screen !== 'title' || isTravelling) && !event.state.play) history.pushState({ play: true }, '');
+        } else if (screen !== 'title' || isTravelling) {
+            abort();
+            showTitle();
+            focus(get('name'));
+        }
+    });
+    function forget() {
+        if (current) current.pause();
+        Object.assign(progress, { nights: {}, tricks: [], second: false, told: false, tellOffered: false, daily: {} });
+        try {
+            localStorage.removeItem('bluff');
+        } catch {
+            // Nothing was kept
+        }
+        header();
+    }
+    function refocus() {
+        const heading = document.querySelector('#night:not([hidden]) .result:not([hidden]) h2') ?? (current ? current.heading() : null);
+        focus(heading?.checkVisibility() ? heading : get('first'));
+    }
+    Menus.init({
+        hasProgress, forget, home, refocus, explain,
+        start: () => startOpening(),
+        jump: () => go(1),
+        call: () => current?.call(),
+    });
 
     // --- Title ---
     const [first, second, third] = ['first', 'second', 'third'].map(get);
@@ -345,8 +447,8 @@ const Game = (() => {
         line.textContent = TEXT.title.line;
         get('more').textContent = TEXT.title.more;
         UI.face(scene, 'smile');
-        first.textContent = !hasProgress() ? TEXT.title.gut : next === 'end' ? TEXT.title.toEnd : fill(TEXT.title.goOn, { n: next });
-        second.textContent = TEXT.title.call;
+        first.textContent = !hasProgress() ? TEXT.title.play : next === 'end' ? TEXT.title.toEnd : fill(TEXT.title.goOn, { n: next });
+        second.textContent = TEXT.title.help;
         second.hidden = false;
         third.textContent = TEXT.title.opening;
         third.hidden = !hasProgress();
@@ -356,6 +458,7 @@ const Game = (() => {
         get('shelf').innerHTML = hasProgress() ? Album.html(progress.tricks, true) : '';
     }
     function startOpening() {
+        enterPlay();
         place('opening');
         third.hidden = true;
         get('today').hidden = true;
@@ -366,22 +469,25 @@ const Game = (() => {
     first.addEventListener('click', () => {
         if (isTravelling) return;
         if (screen === 'opening') Opening.first();
-        else if (!hasProgress()) startOpening();
+        else if (!hasProgress()) Menus.introduce(true);
         else if (nextNight() === 'end') toEnd();
         else go(nextNight());
     });
     second.addEventListener('click', () => {
         if (isTravelling) return;
         if (screen === 'opening') Opening.second();
-        else {
-            get('line').textContent = TEXT.title.already;
-            get('more').textContent = TEXT.title.alreadyMore;
-            UI.talk(scene, TEXT.title.already, 'grin');
-        }
+        else Menus.introduce(!hasProgress());
     });
     third.addEventListener('click', startOpening);
     get('today').addEventListener('click', () => goDaily());
 
+    // The way out of the title is that of the link which the site puts in the footer
+    get('title-exit').innerHTML = `${Menus.DOOR}<span>${TEXT.exit.open}</span>`;
+    get('title-exit').setAttribute('aria-label', TEXT.exit.open);
+    if (document.querySelector('#back')) get('title-exit').href = document.querySelector('#back').getAttribute('href');
+
+    // A reload keeps the state of the entry it happens on
+    if (!history.state?.play) history.replaceState({ base: true }, '');
     document.title = TEXT.title.name;
     get('name').textContent = TEXT.title.name;
     get('footnote').textContent = TEXT.title.footer;
@@ -391,12 +497,16 @@ const Game = (() => {
     function follow() {
         const asked = new URLSearchParams(location.hash.slice(1)).get('day') ?? new URLSearchParams(location.search).get('day');
         if (asked === null) return;
+        // An address typed into the open page is an entry of the play
+        if (!history.state) history.replaceState({ play: true }, '');
         const now = Commission.today();
         const date = /^\d{4}-\d\d-\d\d$/.test(asked) && !Number.isNaN(Date.parse(asked)) && asked <= now ? asked : now;
         // A journey that is under way ends first
         if (isTravelling) setTimeout(follow, 200);
         else goDaily(date);
     }
+    // After a reload in the middle of a play, the title is shown on the entry of the play
+    stepBack();
     setTimeout(follow, 0);
     addEventListener('hashchange', follow);
 

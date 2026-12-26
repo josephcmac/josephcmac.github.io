@@ -105,11 +105,15 @@ const Commission = (() => {
     const sheet = (missed) => `<p class="open">${T.open}</p><p>${Object.entries(facts()).map(([key, text]) => `<span data-fact="${key}"${missed.includes(key) ? ' class="missed"' : ''}>${text}</span>`).join(' ')}</p>`;
     let missed = [];
     /** Where the whole letter cannot lie open, a button opens it */
-    const fits = new ResizeObserver(() => {
+    function measure() {
         const letter = find('.letter');
         const button = find('#letter');
         if (letter && button) button.classList.toggle('needed', !letter.clientHeight || letter.scrollHeight > letter.clientHeight + 1);
-    });
+    }
+    const fits = new ResizeObserver(measure);
+    function openLetter() {
+        Menus.show(get('letterbox'), get('letterbox').querySelector('h2'));
+    }
     function letters() {
         const desk = find('.letter');
         if (desk) {
@@ -137,7 +141,7 @@ const Commission = (() => {
     const group = (name, legend, inner, kind = 'row') => `<fieldset class="${kind}" data-choice="${name}"><legend>${legend}</legend><div>${inner}</div></fieldset>`;
     function build() {
         const title = mode === 'daily' ? E.daily : TEXT.nights[4].name;
-        const small = mode === 'daily' ? daily : `${fill(TEXT.night, { n: 5 })} · ${fill(T.number, { n: number + 1 })}`;
+        const small = mode === 'daily' ? daily : `${fill(TEXT.nightOf, { n: 5 })} · ${fill(T.number, { n: number + 1 })}`;
         const parts = [
             `${group('evenings', T.evenings, ARRIVE_AT.evenings.map((v) => token('evenings', v, v)).join(''))}
                 ${group('pots', T.pots, Engine.POTS.map((v) => token('pots', v, v)).join(''))}
@@ -153,7 +157,7 @@ const Commission = (() => {
         panel().innerHTML = `
             <div class="plan five">
                 <h1 class="place" tabindex="-1"><small>${small}</small> ${title}</h1>
-                <p class="brief">${mode === 'daily' ? E.dailyMore : T.brief}</p>
+                ${mode === 'daily' ? `<p class="task">${E.dailyMore}</p>` : `<p class="task"><b>${TEXT.task}:</b> ${TEXT.tasks[4]}</p>`}
                 <p class="steps" hidden></p>
                 <div class="parts">${T.parts.map((name, i) => `<button type="button" data-part="${i}" aria-pressed="false">${name}</button>`).join('')}</div>
                 ${parts.map((inner, i) => `<div class="part" data-part-body="${i}" hidden>${inner}</div>`).join('')}
@@ -196,10 +200,7 @@ const Commission = (() => {
         Walls.desk(find('.letter'));
         find('#seal').addEventListener('click', () => begin(false));
         find('#step').addEventListener('click', onward);
-        find('#letter').addEventListener('click', () => {
-            get('letterbox').showModal();
-            get('letterbox').querySelector('h2').focus({ preventScroll: true });
-        });
+        find('#letter').addEventListener('click', openLetter);
     }
     /** The one way in for every decision */
     function choose(name, value) {
@@ -609,6 +610,12 @@ const Commission = (() => {
         },
         call,
         heading: () => find('.place'),
+        /** On entering: where the letter does not lie open, it is handed over */
+        hand() {
+            if (phase !== 'plan') return;
+            measure();
+            if (find('#letter').checkVisibility()) openLetter();
+        },
         /** For the tests: any commission of the pool */
         load(index) {
             read(Commissions.POOL[index]);

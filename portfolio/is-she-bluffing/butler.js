@@ -64,8 +64,8 @@ const Butler = (() => {
     function build() {
         panel().innerHTML = `
             <div class="plan">
-                <h1 class="place" tabindex="-1"><small>${fill(TEXT.night, { n: 1 })}</small> ${TEXT.nights[0].name}</h1>
-                <p class="brief">${T.brief}</p>
+                <h1 class="place" tabindex="-1"><small>${fill(TEXT.nightOf, { n: 1 })}</small> ${TEXT.nights[0].name}</h1>
+                <p class="task"><b>${TEXT.task}:</b> ${TEXT.tasks[0]}</p>
                 <p class="goal">${T.goal}</p>
                 <p class="steps" hidden></p>
                 <div class="detail"><h2></h2><p></p><button type="button" id="change" class="solid" hidden></button></div>
@@ -343,7 +343,7 @@ const Butler = (() => {
             UI.tune(true);
         } else {
             say(speech, 'smile');
-            await UI.wait(calm.matches ? 0 : 1.2);
+            await UI.wait(run.skipped ? 0 : 1.2);
             if (mine !== turn) return;
             UI.tune(false);
             UI.face(lady(), 'grin');

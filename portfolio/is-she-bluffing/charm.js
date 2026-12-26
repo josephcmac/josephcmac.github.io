@@ -40,9 +40,8 @@ const Charm = (() => {
     function build() {
         panel().innerHTML = `
             <div class="plan">
-                <h1 class="place" tabindex="-1"><small>${fill(TEXT.night, { n: 4 })}</small> ${TEXT.nights[3].name}</h1>
-                <p class="brief">${T.brief}</p>
-                <p class="goal">${T.goal}</p>
+                <h1 class="place" tabindex="-1"><small>${fill(TEXT.nightOf, { n: 4 })}</small> ${TEXT.nights[3].name}</h1>
+                <p class="task"><b>${TEXT.task}:</b> ${TEXT.tasks[3]}</p>
                 <p class="steps" hidden></p>
                 <div class="scene"><p class="count"></p><h2></h2><p class="said echo"></p><p class="reply" aria-live="polite"></p>
                     <div class="answers"><button type="button" id="allow">${T.allow}</button><button type="button" id="refuse">${T.refuse}</button></div></div>

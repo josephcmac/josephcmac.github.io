@@ -24,8 +24,8 @@ const Bar = (() => {
         const dial = (id, label) => `<div class="dial"><label for="${id}">${label}</label><output for="${id}"></output><input type="range" id="${id}" step="${id === 'cups' ? Rules.CUPS.step : 1}"></div>`;
         panel().innerHTML = `
             <div class="plan">
-                <h1 class="place" tabindex="-1"><small>${fill(TEXT.night, { n: 2 })}</small> ${TEXT.nights[1].name}</h1>
-                <p class="brief">${T.brief}</p>
+                <h1 class="place" tabindex="-1"><small>${fill(TEXT.nightOf, { n: 2 })}</small> ${TEXT.nights[1].name}</h1>
+                <p class="task"><b>${TEXT.task}:</b> ${TEXT.tasks[1]}</p>
                 <div class="goals"><p>${T.goal}</p><p data-goal="bluff">${T.goalBluff}</p><p data-goal="gift">${T.goalGift}</p></div>
                 <p class="steps" hidden></p>
                 <div class="machine">

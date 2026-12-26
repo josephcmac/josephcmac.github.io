@@ -65,17 +65,27 @@ const UI = (() => {
         if (ready) button.removeAttribute('aria-disabled');
         else button.setAttribute('aria-disabled', 'true');
     }
-    /** The waits of an evening. A click, Escape, Enter or the space bar ends them all. */
+    let current = null; // Ends the wait that is under way
+    /** To the result: every wait of this evening, also those still to come */
+    function hurry() {
+        document.body.classList.add('hurry');
+        current?.();
+    }
+
+    /** The waits of an evening. A click, Enter or the space bar ends them all. */
     function skipper() {
         let skipped = false;
         let release = null;
+        const hurried = () => document.body.classList.contains('hurry');
         const skip = () => {
             skipped = true;
             release?.();
         };
-        const onClick = (event) => { if (!event.target.closest('#top, a')) skip(); };
+        // What the header, a dialog or a link is pressed for is not to hurry; the button Skip hurries all of the evening
+        const elsewhere = (event) => event.target.closest('#top, a, dialog');
+        const onClick = (event) => { if (!elsewhere(event)) skip(); };
         const onKey = (event) => {
-            if (!['Escape', 'Enter', ' '].includes(event.key) || event.target.closest('#top, a')) return;
+            if (!['Enter', ' '].includes(event.key) || elsewhere(event) || event.target.closest('#skip')) return;
             event.preventDefault();
             if (!event.repeat) skip();
         };
@@ -84,10 +94,11 @@ const UI = (() => {
             addEventListener('click', onClick);
             addEventListener('keydown', onKey);
         }, 150);
+        current = skip;
         return {
-            get skipped() { return skipped || calm.matches; },
+            get skipped() { return skipped || hurried() || calm.matches; },
             wait(seconds) {
-                if (skipped || calm.matches) return Promise.resolve();
+                if (skipped || hurried() || calm.matches) return Promise.resolve();
                 return new Promise((done) => {
                     const clock = setTimeout(done, 1000 * seconds);
                     release = () => {
@@ -115,5 +126,5 @@ const UI = (() => {
     function number(value, decimals = 0) {
         return new Intl.NumberFormat(document.documentElement.lang || 'en', { useGrouping: 'always', numberingSystem: 'latn', minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
     }
-    return { number, skipper, tick, tune, get, calm, narrow, seed, random, fill, wait, quote, escape, ladies, gaze, talk, face, setReady };
+    return { number, hurry, skipper, tick, tune, get, calm, narrow, seed, random, fill, wait, quote, escape, ladies, gaze, talk, face, setReady };
 })();

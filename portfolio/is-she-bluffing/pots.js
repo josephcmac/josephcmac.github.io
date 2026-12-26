@@ -56,8 +56,8 @@ const Pots = (() => {
         const dial = (id, label, min, max, step) => `<div class="dial"><label for="${id}">${label}</label><output for="${id}"></output><input type="range" id="${id}" min="${min}" max="${max}" step="${step}"></div>`;
         panel().innerHTML = `
             <div class="plan">
-                <h1 class="place" tabindex="-1"><small>${fill(TEXT.night, { n: 3 })}</small> ${TEXT.nights[2].name}</h1>
-                <p class="brief">${T.brief}</p>
+                <h1 class="place" tabindex="-1"><small>${fill(TEXT.nightOf, { n: 3 })}</small> ${TEXT.nights[2].name}</h1>
+                <p class="task"><b>${TEXT.task}:</b> <span>${TEXT.tasks[2]}</span></p>
                 <div class="goals"><p>${T.goal}</p><p data-goal="bluff">${T.goalBluff}</p><p data-goal="gift">${T.goalGift}</p></div>
                 <p class="steps" hidden></p>
                 <div class="machine">
@@ -291,12 +291,14 @@ const Pots = (() => {
         box.querySelector('.ask-help')?.addEventListener('click', () => call());
         Walls.reveal(box);
     }
-    /** What was missed is red in the brief too, when the player comes back to it */
+    /** What was missed is red above the calculator too, when the player comes back to it */
     function markMissed(fault, missed) {
-        const brief = find('.brief');
+        const task = find('.task span');
+        task.innerHTML = TEXT.tasks[2];
+        find('.task.added')?.remove();
         if (fault === 'fooled' || fault === 'deaf') find(`[data-goal="${fault === 'fooled' ? 'bluff' : 'gift'}"]`).classList.add('missed');
-        else if (T.brief.includes(missed)) brief.innerHTML = T.brief.replace(missed, `<span class="missed">${missed}</span>`);
-        else brief.innerHTML = `${T.brief} <span class="missed">${missed}</span>`;
+        else if (TEXT.tasks[2].includes(missed)) task.innerHTML = TEXT.tasks[2].replace(missed, `<span class="missed">${missed}</span>`);
+        else find('.goals').insertAdjacentHTML('afterend', `<p class="task added"><span class="missed">${missed}</span></p>`);
     }
     function reset() {
         phase = 'plan';
