@@ -30,8 +30,8 @@
 
     <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/style.css?v=fc352260cb">
-    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="stylesheet" href="../assets/css/style.css?v=825cf0ffeb">
+    <link rel="stylesheet" href="../assets/css/project.css?v=d032e207da">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
@@ -122,6 +122,209 @@
                         <p>Partiamo dagli obiettivi e da tutto ciò che può far variare i risultati: i trattamenti e i loro livelli, le unità sperimentali, i blocchi che formano e le covariate che vale la pena registrare. Poi fissiamo la regola che assegna le unità ai trattamenti e la randomizzazione che la mette in pratica, che cosa si misura e come, il modello e la sua analisi, e il numero di osservazioni. Tutto questo è deciso prima che l'esperimento cominci. Se una piccola prova pilota vale il suo costo, si fa prima.</p>
                         <h3>Scelta del disegno</h3>
                         <p>Il disegno deve adattarsi alla domanda, alle unità e al budget. Può essere completamente randomizzato, oppure usare blocchi completi o incompleti, o due fattori di blocco insieme, come fa un quadrato latino. Può essere un esperimento fattoriale, con confondimento nei blocchi quando in un blocco non c'è posto per tutte le combinazioni. Molti fattori e poche prove richiedono un disegno fattoriale frazionario o un piccolo disegno di screening, e la ricerca di buone condizioni operative richiede un disegno per superficie di risposta. Pianifico anche disegni con effetti casuali, con fattori annidati o split-plot, ed esperimenti al computer, in cui un simulatore prende il posto del laboratorio.</p>
+                        <h3 id="how-experiments-are-designed">Come progettare un esperimento</h3>
+                        <p>Ogni pulsante apre una breve spiegazione. Può leggerle in ordine, o solo quelle che Le servono, e non occorre conoscere la statistica. Un solo esempio le accompagna tutte: un panificio vuole sapere se una nuova farina fa crescere di più i suoi pani. Il panificio e i suoi numeri sono inventati.</p>
+                        <div class="explanations">
+                            <details id="experiment-question" class="explanation">
+                                <summary>
+                                    <h4>Che cosa rende uno studio un esperimento?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>È Lei a decidere chi o che cosa riceve ciascun trattamento. Il panificio sceglie quale impasto si fa con la farina nuova e quale con la vecchia. Se affida questa scelta al caso e tratta tutto l'impasto allo stesso modo in ogni altra cosa, solo due cose possono spiegare una differenza tra i pani: la farina o la fortuna. E quanto può fare la fortuna, si può calcolare.</p>
+                                    <p>Supponga invece che il panificio si limiti a guardare i propri registri e trovi che i pani fatti con la farina nuova erano più alti. La ragione potrebbe essere la farina. Potrebbero però essere anche le settimane calde in cui è stata usata, o il fornaio che la preferisce. Registri di questo genere richiedono uno <a href="#how-observational-studies-are-designed">studio osservazionale</a>, che ha bisogno di altre precauzioni.</p>
+                                    <p>Prima di tutto viene la domanda. Che cosa vuole scoprire esattamente, e che cosa farebbe con ogni risposta possibile? Tenga breve la lista, perché ogni domanda secondaria rende l'esperimento più costoso e gli errori più probabili. Ma non ne dimentichi una importante: più tardi i dati potrebbero non essere in grado di rispondere.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-units" class="explanation">
+                                <summary>
+                                    <h4>Che cosa conta come un'osservazione?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>La farina va in un impasto, e da un impasto si ottengono dodici pani. Quante osservazioni della farina sono? Una. I dodici pani condividono lo stesso impasto, la stessa lavorazione e la stessa ora. Sono una sola osservazione, misurata dodici volte.</p>
+                                    <p>Ciò che conta è la cosa più piccola che avrebbe potuto ricevere, da sola, un trattamento diverso. Si chiama <strong>unità sperimentale</strong>. Se tutti gli animali di un recinto mangiano lo stesso mangime, è il recinto e non l'animale. Se a un'intera classe si insegna allo stesso modo, è la classe e non l'alunno.</p>
+                                    <p>Più pani dello stesso impasto Le dicono di più su quell'impasto. Solo più impasti Le dicono di più sulla farina. Contare i pani come se fossero impasti si chiama <strong>pseudoreplicazione</strong>, e fa sembrare gli indizi molto più forti di quanto siano.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-randomisation" class="explanation">
+                                <summary>
+                                    <h4>Perché lasciar decidere il caso?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Se sceglie il fornaio, la farina nuova può finire nell'impasto migliore senza che nessuno lo voglia. Se la farina vecchia va sempre per prima, forse trova sempre il forno più freddo. <strong>Randomizzazione</strong> significa che decide un sorteggio. Così nessuna preferenza e nessuna causa nascosta può favorire sistematicamente una farina, nemmeno una causa a cui nessuno ha pensato.</p>
+                                    <p>Il sorteggio rende anche possibile l'analisi. Poiché sa come ha agito il caso, può calcolare quale differenza produrrebbe la fortuna da sola, e confrontarla con la differenza che ha trovato.</p>
+                                    <p>Deve essere un sorteggio vero, fatto con un computer o con i dadi. Le persone imitano male il caso: quando si è chiesta ad alcuni studenti una cifra a caso da 0 a 9, circa il 40% ha detto 3 o 7, il doppio di quanto darebbe il caso. E non si ripete il sorteggio perché il risultato sembra troppo ordinato. Se alcuni ordini fossero un problema, è il disegno che deve escluderli in anticipo, per esempio con i <a href="#experiment-blocks">blocchi</a>.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-blocks" class="explanation">
+                                <summary>
+                                    <h4>Come evitare che altre differenze disturbino?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Nei giorni caldi tutti gli impasti crescono di più. Se le due farine si usassero in giorni diversi, il tempo confonderebbe il confronto. Perciò il panificio fa ogni giorno un impasto con ciascuna farina, e confronta i due impasti dello stesso giorno. I giorni sono <strong>blocchi</strong>: gruppi di unità che si somigliano. Un sorteggio decide quale farina va per prima ogni giorno.</p>
+                                    <div class="table-wrap">
+                                        <table class="data-table figures">
+                                            <caption>Il piano dei primi sei giorni, come lo ha sorteggiato un computer</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Giorno</th>
+                                                    <th scope="col">Primo impasto</th>
+                                                    <th scope="col">Secondo impasto</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">1</th>
+                                                    <td>farina vecchia</td>
+                                                    <td>farina nuova</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">2</th>
+                                                    <td>farina nuova</td>
+                                                    <td>farina vecchia</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">3</th>
+                                                    <td>farina vecchia</td>
+                                                    <td>farina nuova</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">4</th>
+                                                    <td>farina nuova</td>
+                                                    <td>farina vecchia</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">5</th>
+                                                    <td>farina nuova</td>
+                                                    <td>farina vecchia</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">6</th>
+                                                    <td>farina vecchia</td>
+                                                    <td>farina nuova</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>I blocchi non sono l'unico mezzo. Può tenere costante ciò che disturba, per esempio usando un solo forno, ma allora la risposta vale solo per quel forno. Può misurarlo prima, come la temperatura della farina, e tenerne conto nell'analisi. Oppure può farlo variare di proposito, se vuole una ricetta che riesca in ogni cucina.</p>
+                                    <p>Una regola pratica: faccia blocchi con ciò che conosce, e lasci che il caso si occupi del resto.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-factors" class="explanation">
+                                <summary>
+                                    <h4>Si possono provare più cose insieme?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Sì, e di solito è meglio che provarle una dopo l'altra. Diciamo che il panificio si chiede anche se l'impasto debba lievitare un'ora o due. Due farine e due tempi danno quattro combinazioni, e l'esperimento le usa tutte. È un <strong>esperimento fattoriale</strong>.</p>
+                                    <p>Ogni impasto fa allora due lavori. Metà degli impasti ha la farina nuova e metà la vecchia, e in ciascuna metà i due tempi compaiono lo stesso numero di volte. Così tutti gli impasti aiutano a confrontare le farine, e gli stessi impasti aiutano a confrontare i tempi.</p>
+                                    <p>Mostra anche ciò che esperimenti separati non vedono. Forse la farina nuova aiuta solo se l'impasto lievita due ore. Quando l'effetto di un fattore dipende da un altro, si parla di <strong>interazione</strong>.</p>
+                                    <p>Otto fattori con due livelli ciascuno danno 256 combinazioni, troppe per la maggior parte dei budget. Un sedicesimo scelto con cura, 16 prove, può ancora mostrare quali fattori contano di più. Il prezzo è che alcuni effetti non si possono più distinguere, e il disegno dice in anticipo quali.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-choice" class="explanation">
+                                <summary>
+                                    <h4>Quale disegno è adatto al Suo caso?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>Un primo orientamento</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">La Sua situazione</th>
+                                                    <th scope="col">Un buon inizio</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Le unità si somigliano molto, e nulla suggerisce come raggrupparle.</th>
+                                                    <td>Disegno completamente randomizzato</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Le unità formano gruppi, come giorni, luoghi o cucciolate, e in ogni gruppo c'è posto per tutti i trattamenti.</th>
+                                                    <td>Disegno a blocchi completi randomizzati</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">I gruppi sono troppo piccoli per tutti i trattamenti.</th>
+                                                    <td>Disegno a blocchi incompleti</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Due cose disturbano nello stesso tempo, come il giorno e il forno.</th>
+                                                    <td>Quadrato latino, o un altro disegno a righe e colonne</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Ci sono diversi fattori, e i loro effetti possono dipendere l'uno dall'altro.</th>
+                                                    <td>Disegno fattoriale</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Ci sono molti fattori, e può permettersi poche prove.</th>
+                                                    <td>Disegno fattoriale frazionario o disegno di screening</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Un fattore è difficile da cambiare, come la temperatura di un intero forno.</th>
+                                                    <td>Disegno split-plot</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Cerca la regolazione migliore di quantità come il tempo e la temperatura.</th>
+                                                    <td>Disegno per superficie di risposta</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Un simulatore prende il posto del laboratorio.</th>
+                                                    <td>Esperimento al computer, con le prove distribuite su tutto l'intervallo dei valori</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>I casi reali combinano spesso due di questi disegni. Tra quelli che rispondono alla Sua domanda, il più semplice è di solito il migliore.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-size" class="explanation">
+                                <summary>
+                                    <h4>Di quante osservazioni ha bisogno?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Dipende da quattro cose:</p>
+                                    <ul>
+                                        <li>la più piccola differenza che avrebbe importanza per Lei;</li>
+                                        <li>quanto le unità variano comunque;</li>
+                                        <li>con quanta sicurezza vuole trovare una tale differenza, e non vederne una dove non c'è;</li>
+                                        <li>il disegno.</li>
+                                    </ul>
+                                    <p>Diciamo che per il panificio contano 5 millimetri. Le altezze degli impasti di uno stesso giorno hanno una deviazione standard di 4 millimetri, e le medie dei giorni ne hanno una di 6. Il panificio vuole una probabilità del 90% di trovare la differenza, e un rischio del 5% di vederne una dove non c'è. Con i giorni come blocchi, ha bisogno di 16 giorni con due impasti ciascuno, cioè di 32 impasti. Senza blocchi, con ogni impasto in un giorno diverso, ne servirebbero 90. Il disegno risparmia quasi due terzi del lavoro.</p>
+                                    <p>Con troppo poche osservazioni, un esperimento può non vedere ciò che cercava. Con troppe, spreca tempo e denaro. Se il numero supera ciò che può permettersi, restringa la domanda, e non si limiti a sperare. Per un esperimento in un cotonificio, pubblicato nel 1953, il calcolo chiedeva 56 blocchi di circa una settimana ciascuno. Gli sperimentatori analizzarono i dati dopo 13, e accettarono una probabilità molto minore di trovare la differenza.</p>
+                                    <p>Se non sa quanto variano le unità, esperimenti precedenti o una piccola prova pilota possono dirglielo. È più sicuro stimare troppo che troppo poco.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-plan" class="explanation">
+                                <summary>
+                                    <h4>Che cosa contiene un piano finito?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Nove decisioni, messe per iscritto prima di raccogliere i dati:</p>
+                                    <ol>
+                                        <li>gli obiettivi;</li>
+                                        <li>tutto ciò che può far variare i risultati: i trattamenti e i loro livelli, le unità sperimentali, e che cosa raggruppare in blocchi o registrare;</li>
+                                        <li>la regola che assegna le unità ai trattamenti, e il sorteggio;</li>
+                                        <li>che cosa si misura, con quale precisione e in che modo, e che cosa potrebbe andare storto;</li>
+                                        <li>una piccola prova pilota, se vale il suo costo;</li>
+                                        <li>il modello, che lega i risultati ai trattamenti e ai blocchi;</li>
+                                        <li>l'analisi, con i suoi test e i suoi intervalli di confidenza;</li>
+                                        <li>il numero di osservazioni;</li>
+                                        <li>un ultimo sguardo a tutto questo, e modifiche dove qualcosa non quadra.</li>
+                                    </ol>
+                                    <p>Le decisioni dipendono l'una dall'altra, quindi dovrà andare avanti e indietro tra loro. Ci vuole tempo, e ne vale la pena, perché nessuna analisi può salvare un esperimento mal progettato.</p>
+                                    <p>Qualcuno deve anche controllare che il piano sia seguito. Mentre si costruiva un terminal aeroportuale a New York, una parte del calcestruzzo che arrivava poco dopo mezzogiorno era debole. La ragione, così si racconta, era un camionista che si fermava a pranzo e aggiungeva acqua perché il calcestruzzo non indurisse. Nessun calcolo lo ha scoperto. Qualcuno ha seguito il camion.</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">Fonti: le cifre a caso, il cotonificio e il calcestruzzo si trovano in Dean, Voss e Draguljić, <em>Design and Analysis of Experiments</em>, 2ª edizione, capitoli 1 e 2. I numeri di impasti sono stati calcolati per questa pagina, con test <em>t</em> bilaterali.</p>
                         <h3>Analisi</h3>
                         <p>Analizzo l'esperimento così com'è stato realmente condotto, che non sempre è come era stato pianificato. A seconda del disegno, questo significa analisi della varianza, modelli lineari o misti, contrasti e confronti multipli, analisi della covarianza, componenti della varianza o una superficie di risposta adattata ai dati, sempre con una verifica delle assunzioni del modello. Lavoro in R e Python.</p>
                         <h3>Valutazione</h3>
@@ -161,6 +364,181 @@
                         <p>Partiamo dalla domanda causale e dalle spiegazioni che competono con essa. Poi fissiamo chi conta come trattato e chi come controllo, e da quale momento; quale gruppo di controllo usare, o se usarne più di uno; e quali covariate sono state misurate prima del trattamento. Il protocollo e il piano di analisi vengono messi per iscritto. Indicano anche, in anticipo, verifiche che potrebbero rivelare una distorsione: un secondo gruppo di controllo, un esito su cui si sa che il trattamento non ha effetto, o un andamento dettagliato che i risultati dovrebbero mostrare se la spiegazione causale è giusta.</p>
                         <h3>Rendere confrontabili i gruppi</h3>
                         <p>Il gruppo trattato e il gruppo di controllo di solito sono diversi già prima che il trattamento cominci. Per le differenze che sono state misurate uso l'appaiamento (<em>matching</em>) e la stratificazione, i <em>propensity score</em> e l'appaiamento ottimale, e verifico poi se le covariate sono bilanciate. Quando l'esito è raro, può essere meglio partire dall'esito, con uno studio caso-controllo, detto anche studio caso-referente. Una situazione in cui il caso o una regola esterna ha deciso una parte dell'assegnazione può servire da esperimento naturale, talvolta con una variabile strumentale.</p>
+                        <h3 id="how-observational-studies-are-designed">Come progettare uno studio osservazionale</h3>
+                        <p>Ogni pulsante apre una breve spiegazione. Può leggerle in ordine, o solo quelle che Le servono, e non occorre conoscere la statistica. Gli esempi sono studi pubblicati.</p>
+                        <div class="explanations">
+                            <details id="observational-question" class="explanation">
+                                <summary>
+                                    <h4>Che cosa rende osservazionale uno studio?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Chiede la stessa cosa di un esperimento: che cosa causa un trattamento? Ma non è Lei a decidere chi lo riceve. Forse il trattamento è dannoso, come fumare. Forse decide un governo, o le persone stesse, o tutto è già accaduto. Un sondaggio d'opinione o una previsione sono un'altra cosa, perché lì non c'è un trattamento.</p>
+                                    <p>La difficoltà è sempre la stessa: le persone che hanno ricevuto il trattamento potevano essere diverse dalle altre già prima che cominciasse. Nel 1976 uno studio riferì che pazienti con un cancro avanzato a cui era stata data vitamina C erano vissuti circa quattro volte più a lungo di pazienti simili tratti da vecchi archivi. Nel 1985 un esperimento che assegnava il trattamento a caso non trovò alcun beneficio. I due gruppi del primo studio erano stati appaiati per età, sesso e tipo di cancro. Evidentemente non erano comunque uguali.</p>
+                                    <p>Il disegno ha quindi un solo scopo: avvicinarsi il più possibile all'esperimento che nessuno poteva fare.</p>
+                                </div>
+                            </details>
+                            <details id="observational-groups" class="explanation">
+                                <summary>
+                                    <h4>Chi si confronta con chi?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Per prima cosa definisca nettamente il trattamento: che cosa esattamente, da quale momento, e rispetto a che cosa. Le situazioni migliori sono quelle in cui il trattamento ha fatto una differenza chiara ed è arrivato alle persone quasi per caso. Uno studio su persone che avevano perso il marito, la moglie o un figlio in un incidente d'auto ha incluso solo quelle la cui auto non aveva colpa, perché un incidente simile può capitare a chiunque. Nelle scuole pubbliche israeliane una classe con più di 40 alunni deve essere divisa. Così 40 alunni stanno in una sola classe, e 41 in due classi di circa 20. A decidere è un bambino in più, e non la ricchezza del quartiere.</p>
+                                    <p>Poi trovi il <strong>gruppo di controllo</strong>: persone che non hanno ricevuto il trattamento, ma che facilmente avrebbero potuto riceverlo. Le scelga con le stesse regole, le misuri allo stesso modo e le segua dallo stesso punto di partenza. Senza un gruppo di controllo, tutto ciò che è cambiato nello stesso momento sembra un effetto del trattamento.</p>
+                                    <p>Due gruppi di controllo possono essere meglio di uno, se differiscono proprio in ciò che La preoccupa. Nessuno dei due ha ricevuto il trattamento, che quindi non può spiegare una differenza tra loro. Una differenza del genere rivela una distorsione. Se concordano, c'è meno da preoccuparsi.</p>
+                                </div>
+                            </details>
+                            <details id="observational-covariates" class="explanation">
+                                <summary>
+                                    <h4>Che cosa bisogna sapere di prima del trattamento?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Tutto ciò che potrebbe influire sia su chi riceve il trattamento sia su come vanno le cose: l'età, la salute, il reddito, i risultati precedenti. Questi dati si chiamano <strong>covariate</strong>, e il trattamento non deve aver potuto cambiarli. Faccia la lista fin dall'inizio. Ciò che vi manca diventa una differenza nascosta, e nessuna analisi può rimediarvi del tutto.</p>
+                                    <p>Ciò che il trattamento stesso può aver cambiato non appartiene alla lista. Immagini un farmaco che previene gli ictus abbassando la pressione arteriosa. Se confronta solo pazienti che sei mesi dopo hanno la stessa pressione, elimina proprio l'effetto che sta cercando, e il farmaco sembra inutile.</p>
+                                </div>
+                            </details>
+                            <details id="observational-comparable" class="explanation">
+                                <summary>
+                                    <h4>Come si rendono confrontabili i gruppi?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Confrontando ciò che è simile. Questi sono i decessi in uno studio su uomini che fumavano o no:</p>
+                                    <div class="table-wrap">
+                                        <table class="data-table figures">
+                                            <caption>Decessi per 1000 uomini all'anno</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Fumo</th>
+                                                    <th scope="col">Età media</th>
+                                                    <th scope="col">Conteggio diretto</th>
+                                                    <th scope="col">A parità di età</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Nessuno</th>
+                                                    <td>54,9</td>
+                                                    <td>20,2</td>
+                                                    <td>20,2</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Sigarette</th>
+                                                    <td>50,5</td>
+                                                    <td>20,5</td>
+                                                    <td>29,5</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Sigari o pipa</th>
+                                                    <td>65,9</td>
+                                                    <td>35,5</td>
+                                                    <td>19,8</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Nel conteggio diretto le sigarette sembrano innocue, e i sigari e la pipa sembrano mortali. Ma gli uomini che fumavano sigari o pipa avevano in media 11 anni più di quelli che non fumavano, e quelli delle sigarette erano i più giovani. Confronti uomini di età simile, e il quadro si rovescia.</p>
+                                    <p>Ci sono diversi modi di farlo. Nell'<strong>appaiamento</strong> (<em>matching</em>) ogni persona trattata riceve uno o più compagni che prima del trattamento le somigliavano. Nella <strong>stratificazione</strong> si confrontano le persone all'interno di gruppi; per questa tabella erano dodici gruppi di età. Se le covariate sono molte, il <strong>propensity score</strong> le riassume in un solo numero: quanto era probabile che questa persona ricevesse il trattamento, dato tutto ciò che era stato registrato prima.</p>
+                                    <p>Poi si controlla se i gruppi sono diventati davvero simili. È meglio fare tutto questo prima che qualcuno guardi i risultati, in modo che il desiderio di un certo risultato non possa influenzarlo.</p>
+                                </div>
+                            </details>
+                            <details id="observational-hidden-bias" class="explanation">
+                                <summary>
+                                    <h4>E una differenza che nessuno ha misurato?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Non può contare su nessun appaiamento e su nessun calcolo per eliminarla. Ma può chiedersi quanto dovrebbe essere grande per cambiare la conclusione. Questa è un'<strong>analisi di sensibilità</strong>.</p>
+                                    <p>Uno studio ha appaiato 36.975 forti fumatori con persone che non fumavano e che erano simili a loro per età, istruzione, stato di salute, consumo di alcol e molto altro. In 122 delle coppie, esattamente una delle due persone è morta di cancro ai polmoni. In 110 di queste era quella che fumava, e in 12 l'altra.</p>
+                                    <p>Potrebbe spiegarlo qualcosa di non misurato, come un'inclinazione ereditaria a fumare? Solo se moltiplicasse per più di cinque le probabilità relative (<em>odds</em>) di fumare, e se in più prevedesse quasi perfettamente il cancro ai polmoni. È chiedere molto.</p>
+                                    <p>Altri studi sono più fragili. In uno sul caffè e gli infarti sarebbe bastata una differenza nascosta che non raddoppiasse nemmeno quelle probabilità relative. Un buon rapporto dice quanto può reggere la sua conclusione.</p>
+                                </div>
+                            </details>
+                            <details id="observational-checks" class="explanation">
+                                <summary>
+                                    <h4>Come mettere alla prova la propria conclusione?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Dica in anticipo che cos'altro dovrebbe vedere se il trattamento è davvero la causa, e che cosa non dovrebbe vedere. Poi guardi.</p>
+                                    <ul>
+                                        <li><strong>Qualcosa che il trattamento non può cambiare.</strong> Se i gruppi differiscono anche lì, non erano uguali, e il risultato principale è in dubbio.</li>
+                                        <li><strong>Più e meno trattamento.</strong> I bambini con un genitore che lavorava in una fabbrica di batterie avevano più piombo nel sangue di altri bambini della stessa età e dello stesso quartiere. Ne avevano di più se il lavoro del genitore comportava più piombo, e di meno se il genitore si lavava bene prima di tornare a casa. È difficile immaginare una sola differenza nascosta che spieghi tutte e tre le cose.</li>
+                                        <li><strong>Spiegazioni rivali.</strong> Le elenchi Lei prima che lo facciano i Suoi critici, e cerchi un punto in cui prevedono qualcosa di diverso dalla Sua.</li>
+                                    </ul>
+                                    <p>Una conclusione che supera queste prove non è dimostrata, ma è diventata difficile da spiegare in un altro modo.</p>
+                                </div>
+                            </details>
+                            <details id="observational-choice" class="explanation">
+                                <summary>
+                                    <h4>Quale tipo di studio è adatto al Suo caso?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>Un primo orientamento</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">La Sua situazione</th>
+                                                    <th scope="col">Un buon inizio</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Può ancora decidere chi riceve il trattamento.</th>
+                                                    <td><a href="#how-experiments-are-designed">Un esperimento</a>, che richiede meno assunzioni</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Alcune persone hanno ricevuto il trattamento e altre no, e l'esito non è raro.</th>
+                                                    <td>Gruppo trattato e gruppo di controllo, appaiati e confrontati</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">L'esito è raro.</th>
+                                                    <td>Studio caso-controllo, che parte dalle persone che lo presentano e chiede chi era stato trattato</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Il caso o una regola esterna ha deciso una parte dell'assegnazione.</th>
+                                                    <td>Esperimento naturale, talvolta con una variabile strumentale</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Il trattamento è cominciato in momenti diversi per persone diverse.</th>
+                                                    <td>Ogni persona trattata appaiata a qualcuno che fino a quel momento le somigliava e non era ancora stato trattato</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Tutti hanno ricevuto il trattamento nello stesso momento.</th>
+                                                    <td>Confronto con luoghi o gruppi che non ha raggiunto. Se non ce ne sono, solo con assunzioni dichiarate apertamente</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Uno studio caso-controllo può essere piccolo e dire comunque molto. Nel 1971 otto giovani donne con un cancro molto raro furono confrontate ciascuna con altre quattro, nate nello stesso ospedale a pochi giorni di distanza. Le madri di sette delle otto avevano preso il farmaco DES durante la gravidanza. Delle altre 32 madri, nessuna. Solo una differenza nascosta molto forte potrebbe spiegarlo in un altro modo.</p>
+                                </div>
+                            </details>
+                            <details id="observational-plan" class="explanation">
+                                <summary>
+                                    <h4>Che cosa contiene un piano finito?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Un protocollo scritto, terminato prima che qualcuno guardi i risultati:</p>
+                                    <ol>
+                                        <li>la domanda causale, e le spiegazioni che competono con la Sua;</li>
+                                        <li>il trattamento, e il momento in cui comincia;</li>
+                                        <li>il gruppo o i gruppi di controllo, e le regole che dicono chi viene incluso;</li>
+                                        <li>le covariate, tutte di prima del trattamento;</li>
+                                        <li>l'esito, e come lo si misura allo stesso modo in ogni gruppo;</li>
+                                        <li>come si rendono confrontabili i gruppi, e come si verificherà che lo siano;</li>
+                                        <li>l'analisi, compresa l'analisi di sensibilità;</li>
+                                        <li>le prove: che cosa dovrebbe vedere se il trattamento è la causa, e che cosa no.</li>
+                                    </ol>
+                                    <p>Poi mostri il protocollo a qualcuno che lo critichi. In questa fase la critica costa poco: si può ancora aggiungere una covariata, si può ancora cambiare un gruppo di controllo. Più tardi, la stessa critica può essere la fine dello studio.</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">Fonti: Cameron e Pauling (1976) e Moertel e altri (1985) sulla vitamina C; Lehman, Wortman e Williams (1987) sugli incidenti d'auto; Angrist e Lavy (1999) sulle classi scolastiche; Cochran (1968) e Hammond (1964) sul fumo; Jick e altri (1973) sul caffè; Morton e altri (1982) sul piombo; Herbst, Ulfelder e Poskanzer (1971) sul DES. Rosenbaum li discute tutti in <em>Observational Studies</em>, 2ª edizione.</p>
                         <h3>Analisi</h3>
                         <p>Non si può contare su nessun aggiustamento per eliminare una differenza che nessuno ha misurato. Per questo l'analisi comprende un'analisi di sensibilità, che dice quanto forte dovrebbe essere una distorsione non misurata per cambiare la conclusione. Gli effetti già noti, e più di un gruppo di controllo o di riferimento, possono aiutare a scoprire una distorsione di questo tipo. Quando i dati lo permettono, stimo anche effetti che variano da individuo a individuo ed effetti attribuibili, come il numero di eventi che il trattamento ha causato. Lavoro in R e Python.</p>
                         <h3>Valutazione</h3>
@@ -200,6 +578,168 @@
                             <li><a href="../?lang=it#experience">Ricercatore junior presso l'Università di Tartu</a>, 2019–21, nel progetto <em>Verification of Quantum Cryptography</em>, con Isabelle/HOL.</li>
                             <li><a href="../portfolio/rainproof/index.it.html">Rainproof</a>, un pianificatore le cui risposte si possono dimostrare con Lean 4.</li>
                         </ul>
+                        <h4 id="how-formal-verification-works">Come funziona la verifica formale</h4>
+                        <p>Ogni pulsante apre una breve spiegazione. Può leggerle in ordine, o solo quelle che Le servono, e non occorre conoscere la logica né la programmazione. Un piccolo esempio ritorna in molte di esse: un negozio vuole un programma che ordini le date di consegna dei suoi pacchi. Il negozio è inventato, ma il programma e la sua dimostrazione sono reali.</p>
+                        <div class="explanations">
+                            <details id="formal-question" class="explanation">
+                                <summary>
+                                    <h5>Che cos'è la verifica formale?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Si scrive con esattezza che cosa deve fare un programma, o che cosa dice un teorema, in un linguaggio con regole fisse. Poi lo si dimostra, e un computer controlla ogni passo della dimostrazione. Il software che fa questo si chiama <strong>assistente alla dimostrazione</strong>. Isabelle/HOL e Lean 4 sono due di essi.</p>
+                                    <p>Un test prova degli esempi. Una dimostrazione copre tutti i casi in una volta. Dieci pacchi con date diverse possono arrivare in 3.628.800 sequenze diverse, e il negozio può avere un numero qualsiasi di pacchi. Nessun test le prova tutte. Una dimostrazione può dire: per ogni lista di date, per quanto lunga, il risultato è giusto.</p>
+                                    <p>È utile anche in matematica. Nel 1998 Thomas Hales e Samuel Ferguson avevano una dimostrazione della congettura di Keplero, che dice come impilare delle sfere nel modo più denso possibile. Si basava su lunghi calcoli al computer, e i revisori la trovarono così difficile da controllare che fu pubblicata per intero solo nel 2006. Hales e altre 21 persone scrissero allora una dimostrazione in cui un computer controlla ogni passo. Fu pubblicata nel 2017.</p>
+                                </div>
+                            </details>
+                            <details id="formal-specification" class="explanation">
+                                <summary>
+                                    <h5>Che cosa si dimostra esattamente?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Solo ciò che dice la <strong>specifica</strong>, cioè la descrizione esatta di quello che si vuole. Per il negozio si potrebbe scrivere: «Le date del risultato vanno dalla più vicina alla più lontana». Sembra completo. Ma anche un programma che perde tutte le date lo soddisfa, perché una lista vuota non è mai in disordine.</p>
+                                    <p>Serve quindi un secondo requisito: il risultato contiene le stesse date di prima, ciascuna tante volte quante prima. Insieme, i due lasciano un solo risultato possibile.</p>
+                                    <p>Per i pacchi stessi resta una domanda. Se due vanno consegnati lo stesso giorno, quale viene prima? Qualcuno deve deciderlo. Scrivere una specifica fa emergere queste domande prima che le ponga un cliente.</p>
+                                    <p>Per questo la specifica merita la massima cura. Il computer può controllare la dimostrazione, ma solo le persone possono dire se l'enunciato è quello che volevano. Aiuta leggerlo ad alta voce con parole semplici, provarlo su alcuni esempi e cercare un programma assurdo che lo soddisfi.</p>
+                                </div>
+                            </details>
+                            <details id="formal-proof" class="explanation">
+                                <summary>
+                                    <h5>Che aspetto ha una dimostrazione?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Questo è il programma del negozio in Lean 4, seguito dall'enunciato che è stato dimostrato. Le date sono scritte come numeri di giorni.</p>
+                                    <pre><code>def insertDate (d : Nat) : List Nat → List Nat
+  | [] =&gt; [d]
+  | e :: rest =&gt;
+    if d ≤ e then d :: e :: rest
+    else e :: insertDate d rest
+
+def sortDates : List Nat → List Nat
+  | [] =&gt; []
+  | d :: rest =&gt; insertDate d (sortDates rest)
+
+theorem sortDates_correct (dates : List Nat) :
+    (sortDates dates).Pairwise (· ≤ ·) ∧
+    (sortDates dates).Perm dates</code></pre>
+                                    <p>La prima parte mette una data al suo posto in una lista ordinata. La seconda ordina una lista intera, inserendo una data dopo l'altra. L'ultima parte è l'enunciato. Per ogni lista di date valgono due cose: il risultato va dal più piccolo al più grande, ed è un riordinamento della lista originale.</p>
+                                    <p>L'idea della dimostrazione è semplice. L'enunciato è vero per la lista vuota. Se è vero per una lista, resta vero quando si aggiunge un'altra data. Quindi è vero per tutte le liste. Questo si chiama <strong>induzione</strong>. Qui la dimostrazione occupa meno di 30 righe. Può scaricare <a href="SortDates.lean" download>il file completo</a> e lasciare che Lean lo controlli sul Suo computer.</p>
+                                </div>
+                            </details>
+                            <details id="formal-trust" class="explanation">
+                                <summary>
+                                    <h5>Perché credere al computer?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Perché basta fidarsi di una sua piccola parte. Gli assistenti alla dimostrazione come questi hanno un piccolo <strong>nucleo</strong>, che controlla ogni passo con poche regole fisse. Il resto del software aiuta soltanto a trovare la dimostrazione. Se sbaglia, il nucleo respinge il risultato.</p>
+                                    <p>Perciò non importa chi ha scritto la dimostrazione, una persona o un sistema di IA. Supera lo stesso controllo. Restano tre cose che devono guardare le persone:</p>
+                                    <ul>
+                                        <li><strong>L'enunciato.</strong> Dice quello che si intendeva, e lo dicono anche le definizioni che usa?</li>
+                                        <li><strong>Le lacune.</strong> In Isabelle e in Lean, la parola <code>sorry</code> segna un passo che manca ancora. Una dimostrazione finita non ne contiene.</li>
+                                        <li><strong>Gli assiomi.</strong> Sono le ipotesi che si accettano senza dimostrazione. Lean li elenca, se glielo si chiede. La dimostrazione del negozio ne usa tre, e tutti e tre sono abituali in Lean.</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details id="formal-limits" class="explanation">
+                                <summary>
+                                    <h5>Che cosa non copre una dimostrazione?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Tutto ciò che sta al di fuori. Una dimostrazione parla di un modello del programma, e la realtà può essere diversa dal modello.</p>
+                                    <p>I numeri sono un esempio. La ricerca binaria è un modo comune di cercare qualcosa in una lista ordinata. Un noto libro di testo aveva dimostrato corretta la propria versione. Nel 2006 Joshua Bloch segnalò che quella versione, e quella che lui stesso aveva scritto per Java, contenevano lo stesso errore. La dimostrazione aveva trattato i numeri come se potessero crescere senza limite. In un computer non possono, e con circa un miliardo di voci una somma diventava troppo grande.</p>
+                                    <p>Ciò che sta intorno è un altro. Nel 2017 un gruppo di ricerca esaminò tre sistemi verificati, ciascuno fatto per funzionare su più computer, e trovò 16 errori. Venivano da ipotesi sbagliate, soprattutto nei punti in cui la parte verificata incontra il resto.</p>
+                                    <p>Il lavoro vale comunque la pena. Nel 2011 un altro gruppo mise alla prova 11 compilatori del linguaggio C, i programmi che trasformano il codice sorgente in qualcosa che un computer può eseguire. Tutti commettevano errori. Ma nella fase intermedia di CompCert, che è verificata, non trovò nessuno degli errori che aveva trovato lì in tutti gli altri. Un buon rapporto dice quindi che cosa è stato dimostrato e che cosa è stato ipotizzato, e le ipotesi vengono messe alla prova.</p>
+                                </div>
+                            </details>
+                            <details id="formal-choice" class="explanation">
+                                <summary>
+                                    <h5>Che cosa è adatto al Suo caso?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>Un primo orientamento</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">La Sua situazione</th>
+                                                    <th scope="col">Un buon inizio</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Un errore sarebbe fastidioso, ma facile da correggere.</th>
+                                                    <td>Test e una revisione. Una dimostrazione costerebbe più di quanto fa risparmiare.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Non è chiaro che cosa debba fare il programma.</th>
+                                                    <td>Una specifica formale, anche senza dimostrazione</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Una piccola parte è critica, come un calcolo di denaro o una regola di sicurezza.</th>
+                                                    <td>Una dimostrazione di quella parte, e test per il resto</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Più macchine o programmi lavorano insieme, e la sequenza degli eventi conta.</th>
+                                                    <td>Un piccolo modello del progetto, in cui un model checker prova tutte le sequenze</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Le risposte devono essere giuste, ma il programma che le trova è complicato.</th>
+                                                    <td>Un piccolo programma verificato che controlla ogni risposta</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Una dimostrazione matematica è lunga, o difficile da controllare per i revisori.</th>
+                                                    <td>Una formalizzazione in un assistente alla dimostrazione</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Un sistema di IA scrive le dimostrazioni.</th>
+                                                    <td>Un assistente alla dimostrazione che le controlla, e una persona che legge gli enunciati</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Non occorre dimostrare tutto. Di solito conviene cominciare dalla parte in cui un errore costerebbe di più.</p>
+                                </div>
+                            </details>
+                            <details id="formal-engineering" class="explanation">
+                                <summary>
+                                    <h5>Che cos'è l'ingegneria delle dimostrazioni?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Una grande dimostrazione si costruisce come un grande programma. Ha parti, librerie e versioni, ci lavorano più persone, e qualcuno deve averne cura. L'ingegneria delle dimostrazioni è il mestiere di fare bene tutto questo.</p>
+                                    <p>Quando il programma cambia, la sua dimostrazione può non andare più bene, e il computer mostra dove. Anche una nuova versione dell'assistente può rompere una vecchia dimostrazione. In una dimostrazione ben costruita, la riparazione tocca pochi punti. In una costruita male, si allarga.</p>
+                                    <p>Aiuta ciò che aiuta anche nel buon software: passi brevi e riutilizzabili, definizioni facili da maneggiare, librerie esistenti al posto di nuove, e un controllo automatico dopo ogni modifica.</p>
+                                    <p>Le grandi dimostrazioni richiedono molto lavoro. Il nucleo del sistema operativo seL4 ha 8.700 righe nel linguaggio C. La sua dimostrazione, presentata nel 2009, ha richiesto 200.000 righe e circa 20 anni di lavoro di una persona, ripartiti in una squadra. Circa 9 di quegli anni sono andati in metodi e strumenti riutilizzabili. Le parti piccole costano molto meno, perciò conviene scegliere bene che cosa dimostrare.</p>
+                                </div>
+                            </details>
+                            <details id="formal-plan" class="explanation">
+                                <summary>
+                                    <h5>Che cosa contiene un piano finito?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Otto decisioni, messe per iscritto prima di cominciare la dimostrazione principale:</p>
+                                    <ol>
+                                        <li>che cosa verrà dimostrato, con parole semplici, e quanto costerebbe lì un errore;</li>
+                                        <li>che cosa non verrà dimostrato, e come verrà invece messo alla prova;</li>
+                                        <li>la specifica formale, con esempi che deve accettare ed esempi che deve respingere;</li>
+                                        <li>le ipotesi su tutto ciò che sta fuori: numeri, hardware, altro software, utenti;</li>
+                                        <li>l'assistente alla dimostrazione, la sua versione e le librerie;</li>
+                                        <li>i passi principali della dimostrazione, a partire dai più dubbi;</li>
+                                        <li>le tappe, ciascuna utile anche se la successiva non arrivasse mai;</li>
+                                        <li>chi avrà cura della dimostrazione in seguito, e come verrà controllata dopo ogni modifica.</li>
+                                    </ol>
+                                    <p>Cominci dalla specifica e da una piccola prova. Spesso gli errori vengono alla luce in questo momento, prima che sia stato dimostrato qualcosa, e allora correggerli costa poco.</p>
+                                    <p>Poi legga l'enunciato con parole semplici a qualcuno che conosce l'argomento ma non il linguaggio formale. Se quella persona dice «non è questo che volevamo», il piano si è già ripagato.</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">Fonti: Hales e altri (2017) sulla congettura di Keplero; Bloch (2006) sulla ricerca binaria; Fonseca e altri (2017) sui tre sistemi verificati; Yang e altri (2011) sui compilatori; Klein e altri (2009) su seL4. Il programma del negozio e la sua dimostrazione sono stati controllati per questa pagina con Lean 4.37.1.</p>
                         <h3 id="training">Formazione</h3>
                         <p>Tengo workshop e lezioni individuali su disegno sperimentale, studi osservazionali, statistica, matematica e assistenti alla dimostrazione.</p>
                         <ul>
@@ -260,7 +800,7 @@
         </footer>
     </div>
 
-    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/sections.js?v=c0e703048b" defer></script>
     <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
 </html>

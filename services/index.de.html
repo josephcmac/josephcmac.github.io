@@ -30,8 +30,8 @@
 
     <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/style.css?v=fc352260cb">
-    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="stylesheet" href="../assets/css/style.css?v=825cf0ffeb">
+    <link rel="stylesheet" href="../assets/css/project.css?v=d032e207da">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
@@ -122,6 +122,209 @@
                         <p>Wir beginnen mit den Zielen und mit allem, was die Ergebnisse schwanken lassen kann: den Behandlungen und ihren Stufen, den Versuchseinheiten, den Blöcken, die sie bilden, und den Kovariablen, die zu erfassen sich lohnt. Dann legen wir fest, nach welcher Regel die Einheiten den Behandlungen zugeteilt werden und welche Randomisierung das umsetzt, was gemessen wird und wie, das Modell und seine Auswertung sowie die Zahl der Beobachtungen. All das steht fest, bevor das Experiment beginnt. Wenn ein kleiner Vorversuch seine Kosten wert ist, findet er vorher statt.</p>
                         <h3>Wahl des Versuchsplans</h3>
                         <p>Der Versuchsplan muss zur Frage, zu den Einheiten und zum Budget passen. Er kann vollständig randomisiert sein, vollständige oder unvollständige Blöcke verwenden oder zwei Blockfaktoren zugleich, wie ein lateinisches Quadrat. Er kann faktoriell sein, mit Konfundierung in Blöcken, wenn in einem Block nicht alle Kombinationen Platz haben. Viele Faktoren und wenige Versuche verlangen einen teilfaktoriellen Plan oder einen kleinen Screening-Plan, und die Suche nach guten Einstellungen verlangt einen Wirkungsflächenplan. Ich plane auch Experimente mit zufälligen Effekten, mit geschachtelten Faktoren oder als Split-Plot-Anlage sowie Computerexperimente, in denen ein Simulator an die Stelle des Labors tritt.</p>
+                        <h3 id="how-experiments-are-designed">Wie man ein Experiment plant</h3>
+                        <p>Jede Schaltfläche öffnet eine kurze Erklärung. Sie können sie der Reihe nach lesen oder nur die, die Sie brauchen, und Statistikkenntnisse sind nicht nötig. Ein Beispiel zieht sich durch alle: Eine Bäckerei will wissen, ob ihre Brote mit einem neuen Mehl höher aufgehen. Die Bäckerei und ihre Zahlen sind erfunden.</p>
+                        <div class="explanations">
+                            <details id="experiment-question" class="explanation">
+                                <summary>
+                                    <h4>Was macht eine Studie zum Experiment?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Sie entscheiden, wer oder was welche Behandlung bekommt. Die Bäckerei legt fest, welcher Teig mit dem neuen und welcher mit dem alten Mehl gemacht wird. Wenn sie diese Wahl dem Zufall überlässt und sonst allen Teig gleich behandelt, können nur zwei Dinge einen Unterschied zwischen den Broten erklären: das Mehl oder das Glück. Und was das Glück ausrichten kann, lässt sich berechnen.</p>
+                                    <p>Angenommen, die Bäckerei sieht stattdessen nur in ihren Aufzeichnungen nach und stellt fest, dass die Brote mit dem neuen Mehl höher waren. Der Grund kann das Mehl sein. Es können aber auch die warmen Wochen sein, in denen es verwendet wurde, oder der Bäcker, der es bevorzugt. Solche Aufzeichnungen verlangen eine <a href="#how-observational-studies-are-designed">Beobachtungsstudie</a>, und die braucht andere Vorkehrungen.</p>
+                                    <p>Vor allem anderen kommt die Frage. Was genau wollen Sie herausfinden, und was würden Sie mit jeder möglichen Antwort tun? Halten Sie die Liste kurz, denn jede Nebenfrage macht das Experiment teurer und Fehler wahrscheinlicher. Aber vergessen Sie keine wichtige: Später können die Daten sie vielleicht nicht mehr beantworten.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-units" class="explanation">
+                                <summary>
+                                    <h4>Was zählt als eine Beobachtung?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Das Mehl kommt in eine Teigcharge, und eine Charge ergibt zwölf Brote. Wie viele Beobachtungen des Mehls sind das? Eine. Die zwölf Brote teilen sich denselben Teig, dasselbe Kneten und dieselbe Stunde. Sie sind eine einzige Beobachtung, zwölfmal gemessen.</p>
+                                    <p>Es zählt das kleinste Ding, das für sich allein eine andere Behandlung hätte bekommen können. Es heißt <strong>Versuchseinheit</strong>. Fressen alle Tiere in einem Gehege dasselbe Futter, dann ist es das Gehege und nicht das Tier. Wird eine ganze Klasse auf dieselbe Weise unterrichtet, dann ist es die Klasse und nicht das Kind.</p>
+                                    <p>Mehr Brote aus einer Charge sagen Ihnen mehr über diese Charge. Nur mehr Chargen sagen Ihnen mehr über das Mehl. Die Brote so zu zählen, als wären sie Chargen, heißt <strong>Pseudoreplikation</strong>, und es lässt die Belege viel stärker aussehen, als sie sind.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-randomisation" class="explanation">
+                                <summary>
+                                    <h4>Warum den Zufall entscheiden lassen?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Wenn der Bäcker wählt, landet das neue Mehl vielleicht im besten Teig, ohne dass es jemand beabsichtigt. Wenn das alte Mehl immer zuerst an der Reihe ist, trifft es vielleicht immer auf den kälteren Ofen. <strong>Randomisierung</strong> heißt, dass das Los entscheidet. Dann kann keine Vorliebe und keine verborgene Ursache ein Mehl systematisch begünstigen, nicht einmal eine Ursache, an die niemand gedacht hat.</p>
+                                    <p>Das Los macht auch die Auswertung möglich. Weil Sie wissen, wie der Zufall gewirkt hat, können Sie berechnen, wie groß ein Unterschied durch Glück allein wäre, und ihn mit dem Unterschied vergleichen, den Sie gefunden haben.</p>
+                                    <p>Es muss ein echtes Los sein, mit einem Computer oder mit Würfeln. Menschen ahmen den Zufall schlecht nach: Als Studierende eine zufällige Ziffer von 0 bis 9 nennen sollten, sagten etwa 40 % 3 oder 7, doppelt so viele, wie der Zufall ergäbe. Und man lost nicht noch einmal, weil das Ergebnis zu ordentlich aussieht. Wären manche Reihenfolgen ein Problem, dann muss der Versuchsplan sie im Voraus ausschließen, zum Beispiel mit <a href="#experiment-blocks">Blöcken</a>.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-blocks" class="explanation">
+                                <summary>
+                                    <h4>Wie hält man andere Unterschiede fern?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>An warmen Tagen geht jeder Teig stärker auf. Würden die beiden Mehle an verschiedenen Tagen verwendet, dann würde das Wetter den Vergleich verwischen. Deshalb macht die Bäckerei jeden Tag eine Charge mit jedem Mehl und vergleicht die beiden Chargen desselben Tages. Die Tage sind <strong>Blöcke</strong>: Gruppen von Einheiten, die sich ähneln. Das Los entscheidet, welches Mehl an welchem Tag zuerst kommt.</p>
+                                    <div class="table-wrap">
+                                        <table class="data-table figures">
+                                            <caption>Der Plan für die ersten sechs Tage, wie ihn ein Computer ausgelost hat</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Tag</th>
+                                                    <th scope="col">Erste Charge</th>
+                                                    <th scope="col">Zweite Charge</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">1</th>
+                                                    <td>altes Mehl</td>
+                                                    <td>neues Mehl</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">2</th>
+                                                    <td>neues Mehl</td>
+                                                    <td>altes Mehl</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">3</th>
+                                                    <td>altes Mehl</td>
+                                                    <td>neues Mehl</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">4</th>
+                                                    <td>neues Mehl</td>
+                                                    <td>altes Mehl</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">5</th>
+                                                    <td>neues Mehl</td>
+                                                    <td>altes Mehl</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">6</th>
+                                                    <td>altes Mehl</td>
+                                                    <td>neues Mehl</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Blöcke sind nicht das einzige Mittel. Sie können konstant halten, was stört, etwa indem Sie nur einen Ofen verwenden, aber dann gilt die Antwort nur für diesen Ofen. Sie können es vorher messen, wie die Temperatur des Mehls, und in der Auswertung berücksichtigen. Oder Sie können es absichtlich verändern, wenn Sie ein Rezept wollen, das in jeder Küche gelingt.</p>
+                                    <p>Eine Faustregel: Bilden Sie Blöcke aus dem, was Sie kennen, und überlassen Sie den Rest dem Zufall.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-factors" class="explanation">
+                                <summary>
+                                    <h4>Kann man mehrere Dinge zugleich prüfen?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Ja, und meist ist es besser, als eines nach dem anderen zu prüfen. Sagen wir, die Bäckerei fragt sich auch, ob der Teig eine Stunde oder zwei gehen soll. Zwei Mehle und zwei Gehzeiten ergeben vier Kombinationen, und das Experiment verwendet sie alle. Das ist ein <strong>faktorielles Experiment</strong>.</p>
+                                    <p>Jede Charge leistet dann doppelte Arbeit. Die Hälfte der Chargen enthält das neue Mehl und die Hälfte das alte, und in jeder Hälfte kommen beide Gehzeiten gleich oft vor. So helfen alle Chargen, die Mehle zu vergleichen, und dieselben Chargen helfen, die Gehzeiten zu vergleichen.</p>
+                                    <p>Es zeigt auch, was getrennten Experimenten entgeht. Vielleicht hilft das neue Mehl nur, wenn der Teig zwei Stunden geht. Hängt die Wirkung eines Faktors von einem anderen ab, dann nennt man das eine <strong>Wechselwirkung</strong>.</p>
+                                    <p>Acht Faktoren mit je zwei Stufen ergeben 256 Kombinationen, zu viele für die meisten Budgets. Ein sorgfältig gewähltes Sechzehntel davon, 16 Versuche, kann immer noch zeigen, welche Faktoren am wichtigsten sind. Der Preis ist, dass sich manche Effekte nicht mehr unterscheiden lassen, und der Versuchsplan sagt im Voraus, welche.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-choice" class="explanation">
+                                <summary>
+                                    <h4>Welcher Versuchsplan passt zu Ihrem Fall?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>Eine erste Orientierung</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Ihre Lage</th>
+                                                    <th scope="col">Ein guter Anfang</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Die Einheiten sind einander sehr ähnlich, und nichts legt nahe, wie man sie gruppieren sollte.</th>
+                                                    <td>Vollständig randomisierter Plan</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Die Einheiten bilden Gruppen, etwa Tage, Orte oder Würfe, und in jeder Gruppe haben alle Behandlungen Platz.</th>
+                                                    <td>Randomisierter vollständiger Blockplan</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Die Gruppen sind zu klein für alle Behandlungen.</th>
+                                                    <td>Unvollständiger Blockplan</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Zwei Dinge stören zugleich, etwa der Tag und der Ofen.</th>
+                                                    <td>Lateinisches Quadrat oder ein anderer Zeilen-Spalten-Plan</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Es gibt mehrere Faktoren, und ihre Wirkungen können voneinander abhängen.</th>
+                                                    <td>Faktorieller Plan</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Es gibt viele Faktoren, und Sie können sich nur wenige Versuche leisten.</th>
+                                                    <td>Teilfaktorieller Plan oder Screening-Plan</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Ein Faktor ist schwer zu ändern, etwa die Temperatur eines ganzen Ofens.</th>
+                                                    <td>Split-Plot-Anlage</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Sie suchen die beste Einstellung von Größen wie Zeit und Temperatur.</th>
+                                                    <td>Wirkungsflächenplan</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Ein Simulator tritt an die Stelle des Labors.</th>
+                                                    <td>Computerexperiment, dessen Läufe über den ganzen Wertebereich verteilt sind</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Wirkliche Fälle verbinden oft zwei dieser Pläne. Unter denen, die Ihre Frage beantworten, ist der einfachste meist der beste.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-size" class="explanation">
+                                <summary>
+                                    <h4>Wie viele Beobachtungen brauchen Sie?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Das hängt von vier Dingen ab:</p>
+                                    <ul>
+                                        <li>vom kleinsten Unterschied, der für Sie wichtig wäre;</li>
+                                        <li>davon, wie stark die Einheiten ohnehin schwanken;</li>
+                                        <li>davon, wie sicher Sie einen solchen Unterschied finden und wie sicher Sie keinen sehen wollen, wo keiner ist;</li>
+                                        <li>vom Versuchsplan.</li>
+                                    </ul>
+                                    <p>Sagen wir, der Bäckerei kommt es auf 5 Millimeter an. Die Höhen der Chargen desselben Tages haben eine Standardabweichung von 4 Millimetern, und die Mittelwerte der Tage haben eine von 6. Die Bäckerei will den Unterschied mit einer Wahrscheinlichkeit von 90 % finden und höchstens ein Risiko von 5 %, einen zu sehen, wo keiner ist. Mit den Tagen als Blöcken braucht sie 16 Tage mit je zwei Chargen, also 32 Chargen. Ohne Blöcke, mit jeder Charge an einem anderen Tag, wären es 90. Der Versuchsplan spart fast zwei Drittel der Arbeit.</p>
+                                    <p>Mit zu wenigen Beobachtungen kann ein Experiment verfehlen, wonach es sucht. Mit zu vielen verschwendet es Zeit und Geld. Ist die Zahl größer, als Sie sich leisten können, dann engen Sie die Frage ein, statt nur zu hoffen. Bei einem Experiment in einer Baumwollspinnerei, das 1953 veröffentlicht wurde, verlangte die Rechnung 56 Blöcke von je etwa einer Woche. Die Versuchsleiter werteten die Daten nach 13 aus und nahmen in Kauf, den Unterschied mit viel geringerer Wahrscheinlichkeit zu finden.</p>
+                                    <p>Wenn Sie nicht wissen, wie stark die Einheiten schwanken, können frühere Experimente oder ein kleiner Vorversuch es Ihnen sagen. Es ist sicherer, zu hoch zu schätzen als zu niedrig.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-plan" class="explanation">
+                                <summary>
+                                    <h4>Was enthält ein fertiger Plan?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Neun Entscheidungen, aufgeschrieben, bevor die Daten erhoben werden:</p>
+                                    <ol>
+                                        <li>die Ziele;</li>
+                                        <li>alles, was die Ergebnisse schwanken lassen kann: die Behandlungen und ihre Stufen, die Versuchseinheiten und was in Blöcke zu gruppieren oder zu erfassen ist;</li>
+                                        <li>die Regel, nach der die Einheiten den Behandlungen zugeteilt werden, und das Los;</li>
+                                        <li>was gemessen wird, wie genau und auf welche Weise, und was dabei schiefgehen könnte;</li>
+                                        <li>ein kleiner Vorversuch, wenn er seine Kosten wert ist;</li>
+                                        <li>das Modell, das die Ergebnisse mit den Behandlungen und den Blöcken verbindet;</li>
+                                        <li>die Auswertung mit ihren Tests und Konfidenzintervallen;</li>
+                                        <li>die Zahl der Beobachtungen;</li>
+                                        <li>ein letzter Blick auf all das, und Änderungen, wo etwas nicht passt.</li>
+                                    </ol>
+                                    <p>Die Entscheidungen hängen voneinander ab, deshalb werden Sie zwischen ihnen hin und her gehen. Das braucht Zeit, und es lohnt sich, denn keine Auswertung kann ein schlecht geplantes Experiment retten.</p>
+                                    <p>Jemand muss auch prüfen, ob der Plan eingehalten wird. Als in New York ein Flughafenterminal gebaut wurde, war ein Teil des Betons, der kurz nach Mittag ankam, zu schwach. Der Grund war, so wird erzählt, ein Fahrer, der zum Mittagessen anhielt und Wasser zugab, damit der Beton nicht hart wurde. Keine Rechnung hat das herausgefunden. Jemand ist dem Lastwagen nachgefahren.</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">Quellen: Die zufälligen Ziffern, die Spinnerei und der Beton stehen in Dean, Voss und Draguljić, <em>Design and Analysis of Experiments</em>, 2. Auflage, Kapitel 1 und 2. Die Zahlen der Chargen wurden für diese Seite berechnet, mit zweiseitigen <em>t</em>-Tests.</p>
                         <h3>Auswertung</h3>
                         <p>Ich werte das Experiment so aus, wie es tatsächlich durchgeführt wurde, und das ist nicht immer so, wie es geplant war. Je nach Versuchsplan heißt das Varianzanalyse, lineare oder gemischte Modelle, Kontraste und multiple Vergleiche, Kovarianzanalyse, Varianzkomponenten oder eine angepasste Wirkungsfläche, immer mit einer Prüfung der Modellannahmen. Ich arbeite in R und Python.</p>
                         <h3>Begutachtung</h3>
@@ -161,6 +364,181 @@
                         <p>Wir beginnen mit der kausalen Frage und mit den Erklärungen, die mit ihr konkurrieren. Dann legen wir fest, wer als behandelt und wer als Kontrolle gilt und ab welchem Zeitpunkt; welche Kontrollgruppe wir verwenden oder ob es mehr als eine sein soll; und welche Kovariablen vor der Behandlung gemessen wurden. Das Protokoll und der Auswertungsplan werden schriftlich festgehalten. Sie nennen auch im Voraus Prüfungen, die eine Verzerrung aufdecken könnten: eine zweite Kontrollgruppe, eine Zielgröße, auf die die Behandlung bekanntermaßen nicht wirkt, oder ein detailliertes Muster, das die Ergebnisse zeigen sollten, wenn die kausale Erklärung stimmt.</p>
                         <h3>Die Gruppen vergleichbar machen</h3>
                         <p>Die behandelte Gruppe und die Kontrollgruppe unterscheiden sich meist schon, bevor die Behandlung beginnt. Für die Unterschiede, die gemessen wurden, verwende ich Matching und Stratifizierung, Propensity Scores und optimales Matching, und ich prüfe danach, ob die Kovariablen ausgeglichen sind. Ist das untersuchte Ereignis selten, kann es besser sein, von ihm auszugehen, mit einer Fall-Kontroll-Studie, auch Fall-Referenten-Studie genannt. Eine Situation, in der der Zufall oder eine äußere Regel einen Teil der Zuteilung bestimmt hat, kann als natürliches Experiment dienen, manchmal mit einer Instrumentvariablen.</p>
+                        <h3 id="how-observational-studies-are-designed">Wie man eine Beobachtungsstudie plant</h3>
+                        <p>Jede Schaltfläche öffnet eine kurze Erklärung. Sie können sie der Reihe nach lesen oder nur die, die Sie brauchen, und Statistikkenntnisse sind nicht nötig. Die Beispiele sind veröffentlichte Studien.</p>
+                        <div class="explanations">
+                            <details id="observational-question" class="explanation">
+                                <summary>
+                                    <h4>Was macht eine Studie zur Beobachtungsstudie?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Sie fragt dasselbe wie ein Experiment: Was verursacht eine Behandlung? Aber Sie entscheiden nicht, wer sie bekommt. Vielleicht ist die Behandlung schädlich, wie das Rauchen. Vielleicht entscheidet eine Regierung, oder die Menschen selbst, oder alles ist schon geschehen. Eine Meinungsumfrage oder eine Prognose ist etwas anderes, weil es darin keine Behandlung gibt.</p>
+                                    <p>Die Schwierigkeit ist immer dieselbe: Die Menschen, die die Behandlung bekamen, waren vielleicht schon vorher anders als die übrigen. 1976 berichtete eine Studie, dass Patienten mit fortgeschrittenem Krebs, die Vitamin C bekamen, etwa viermal so lange lebten wie ähnliche Patienten aus alten Akten. 1985 fand ein Experiment, das die Behandlung zufällig zuteilte, keinen Nutzen. Die beiden Gruppen der ersten Studie waren nach Alter, Geschlecht und Krebsart gepaart worden. Offenbar waren sie trotzdem nicht gleich.</p>
+                                    <p>Der Studienplan hat also ein einziges Ziel: dem Experiment, das niemand machen konnte, so nahe wie möglich zu kommen.</p>
+                                </div>
+                            </details>
+                            <details id="observational-groups" class="explanation">
+                                <summary>
+                                    <h4>Wer wird mit wem verglichen?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Legen Sie zuerst die Behandlung scharf fest: was genau, ab welchem Zeitpunkt und im Vergleich womit. Am besten sind Situationen, in denen die Behandlung einen deutlichen Unterschied machte und die Menschen fast zufällig traf. Eine Studie über Menschen, die ihren Mann, ihre Frau oder ein Kind bei einem Autounfall verloren hatten, nahm nur diejenigen auf, deren Auto keine Schuld traf, weil ein solcher Unfall jedem passieren kann. In staatlichen Schulen in Israel muss eine Klasse mit mehr als 40 Kindern geteilt werden. So sitzen 40 Kinder in einer Klasse und 41 in zwei Klassen mit etwa 20. Es entscheidet ein Kind mehr und nicht der Wohlstand der Gegend.</p>
+                                    <p>Suchen Sie dann die <strong>Kontrollgruppe</strong>: Menschen, die die Behandlung nicht bekamen, sie aber leicht hätten bekommen können. Wählen Sie sie nach denselben Regeln aus, messen Sie sie auf dieselbe Weise und verfolgen Sie sie vom selben Ausgangspunkt an. Ohne Kontrollgruppe sieht alles, was sich zur selben Zeit änderte, wie eine Wirkung der Behandlung aus.</p>
+                                    <p>Zwei Kontrollgruppen können besser sein als eine, wenn sie sich gerade in dem unterscheiden, was Ihnen Sorgen macht. Keine von beiden bekam die Behandlung, also kann diese einen Unterschied zwischen ihnen nicht erklären. Ein solcher Unterschied verrät eine Verzerrung. Stimmen sie überein, gibt es weniger Grund zur Sorge.</p>
+                                </div>
+                            </details>
+                            <details id="observational-covariates" class="explanation">
+                                <summary>
+                                    <h4>Was muss man aus der Zeit vor der Behandlung wissen?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Alles, was sowohl beeinflussen könnte, wer die Behandlung bekommt, als auch, wie es ausgeht: Alter, Gesundheit, Einkommen, frühere Ergebnisse. Solche Angaben heißen <strong>Kovariablen</strong>, und die Behandlung darf sie nicht verändert haben können. Machen Sie die Liste ganz am Anfang. Was darauf fehlt, wird zu einem verborgenen Unterschied, und keine Auswertung kann das ganz ausgleichen.</p>
+                                    <p>Was die Behandlung selbst verändert haben kann, gehört nicht auf die Liste. Stellen Sie sich ein Medikament vor, das Schlaganfälle verhindert, indem es den Blutdruck senkt. Wenn Sie nur Patienten vergleichen, die sechs Monate später denselben Blutdruck haben, entfernen Sie genau die Wirkung, die Sie suchen, und das Medikament scheint nutzlos.</p>
+                                </div>
+                            </details>
+                            <details id="observational-comparable" class="explanation">
+                                <summary>
+                                    <h4>Wie macht man die Gruppen vergleichbar?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Indem man Gleiches mit Gleichem vergleicht. Das sind die Todesfälle in einer Studie über Männer, die rauchten oder nicht:</p>
+                                    <div class="table-wrap">
+                                        <table class="data-table figures">
+                                            <caption>Todesfälle pro 1000 Männer und Jahr</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Rauchen</th>
+                                                    <th scope="col">Alter im Mittel</th>
+                                                    <th scope="col">Wie gezählt</th>
+                                                    <th scope="col">Bei gleichem Alter</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Nicht</th>
+                                                    <td>54,9</td>
+                                                    <td>20,2</td>
+                                                    <td>20,2</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Zigaretten</th>
+                                                    <td>50,5</td>
+                                                    <td>20,5</td>
+                                                    <td>29,5</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Zigarren oder Pfeife</th>
+                                                    <td>65,9</td>
+                                                    <td>35,5</td>
+                                                    <td>19,8</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Wie gezählt, sehen Zigaretten harmlos aus und Zigarren und Pfeifen tödlich. Aber die Männer mit Zigarren oder Pfeife waren im Durchschnitt 11 Jahre älter als die, die nicht rauchten, und die Männer mit Zigaretten waren die jüngsten. Vergleichen Sie Männer ähnlichen Alters, und das Bild kehrt sich um.</p>
+                                    <p>Dafür gibt es mehrere Wege. Beim <strong>Matching</strong> bekommt jede behandelte Person einen oder mehrere Partner, die ihr vor der Behandlung ähnlich waren. Bei der <strong>Stratifizierung</strong> werden Menschen innerhalb von Gruppen verglichen; für diese Tabelle waren es zwölf Altersgruppen. Gibt es viele Kovariablen, fasst der <strong>Propensity Score</strong> sie in einer Zahl zusammen: wie wahrscheinlich es war, dass diese Person die Behandlung bekam, nach allem, was vorher erfasst wurde.</p>
+                                    <p>Dann prüft man, ob die Gruppen einander wirklich ähnlich geworden sind. Am besten geschieht all das, bevor jemand die Ergebnisse ansieht, damit der Wunsch nach einem bestimmten Ergebnis es nicht lenken kann.</p>
+                                </div>
+                            </details>
+                            <details id="observational-hidden-bias" class="explanation">
+                                <summary>
+                                    <h4>Und ein Unterschied, den niemand gemessen hat?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Auf kein Matching und keine Rechnung ist Verlass, wenn er beseitigt werden soll. Aber Sie können fragen, wie groß er sein müsste, um die Schlussfolgerung zu ändern. Das ist eine <strong>Sensitivitätsanalyse</strong>.</p>
+                                    <p>Eine Studie paarte 36.975 starke Raucher mit Menschen, die nicht rauchten und ihnen in Alter, Bildung, Gesundheitszustand, Alkoholkonsum und vielem mehr glichen. In 122 der Paare starb genau eine der beiden Personen an Lungenkrebs. In 110 davon war es die, die rauchte, und in 12 die andere.</p>
+                                    <p>Könnte etwas nicht Gemessenes das erklären, etwa eine ererbte Neigung zum Rauchen? Nur wenn es die Chance (<em>odds</em>) zu rauchen auf mehr als das Fünffache erhöhte und außerdem den Lungenkrebs fast perfekt vorhersagte. Das ist viel verlangt.</p>
+                                    <p>Andere Studien sind zerbrechlicher. Bei einer über Kaffee und Herzinfarkte hätte ein verborgener Unterschied genügt, der diese Chance nicht einmal verdoppelt. Ein guter Bericht sagt, wie viel seine Schlussfolgerung aushält.</p>
+                                </div>
+                            </details>
+                            <details id="observational-checks" class="explanation">
+                                <summary>
+                                    <h4>Wie prüft man die eigene Schlussfolgerung?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Sagen Sie im Voraus, was Sie außerdem sehen müssten, wenn die Behandlung wirklich die Ursache ist, und was Sie nicht sehen dürften. Dann sehen Sie nach.</p>
+                                    <ul>
+                                        <li><strong>Etwas, das die Behandlung nicht ändern kann.</strong> Unterscheiden sich die Gruppen auch dort, dann waren sie nicht gleich, und das Hauptergebnis ist fraglich.</li>
+                                        <li><strong>Mehr und weniger Behandlung.</strong> Kinder, von denen ein Elternteil in einer Batteriefabrik arbeitete, hatten mehr Blei im Blut als andere Kinder desselben Alters aus derselben Nachbarschaft. Es war mehr, wenn der Elternteil bei der Arbeit mit mehr Blei zu tun hatte, und weniger, wenn er sich vor dem Heimweg gut wusch. Man kann sich kaum einen einzigen verborgenen Unterschied vorstellen, der alle drei Dinge erklärt.</li>
+                                        <li><strong>Konkurrierende Erklärungen.</strong> Stellen Sie sie selbst zusammen, bevor Ihre Kritiker es tun, und suchen Sie eine Stelle, an der sie etwas anderes vorhersagen als Ihre.</li>
+                                    </ul>
+                                    <p>Eine Schlussfolgerung, die solche Prüfungen besteht, ist nicht bewiesen, aber sie lässt sich kaum noch anders erklären.</p>
+                                </div>
+                            </details>
+                            <details id="observational-choice" class="explanation">
+                                <summary>
+                                    <h4>Welche Art von Studie passt zu Ihrem Fall?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>Eine erste Orientierung</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Ihre Lage</th>
+                                                    <th scope="col">Ein guter Anfang</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Sie können noch entscheiden, wer die Behandlung bekommt.</th>
+                                                    <td><a href="#how-experiments-are-designed">Ein Experiment</a>, das weniger Annahmen braucht</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Manche bekamen die Behandlung und andere nicht, und das untersuchte Ereignis ist nicht selten.</th>
+                                                    <td>Behandelte Gruppe und Kontrollgruppe, gepaart und verglichen</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Das untersuchte Ereignis ist selten.</th>
+                                                    <td>Fall-Kontroll-Studie, die von den Betroffenen ausgeht und fragt, wer behandelt worden war</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Der Zufall oder eine äußere Regel bestimmte einen Teil der Zuteilung.</th>
+                                                    <td>Natürliches Experiment, manchmal mit einer Instrumentvariablen</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Die Behandlung begann bei verschiedenen Menschen zu verschiedenen Zeiten.</th>
+                                                    <td>Jede behandelte Person gepaart mit jemandem, der ihr bis dahin ähnlich und noch nicht behandelt war</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Alle bekamen die Behandlung zur selben Zeit.</th>
+                                                    <td>Vergleich mit Orten oder Gruppen, die sie nicht erreichte. Gibt es keine, dann nur mit offen genannten Annahmen</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Eine Fall-Kontroll-Studie kann klein sein und trotzdem viel sagen. 1971 wurden acht junge Frauen mit einem sehr seltenen Krebs mit je vier anderen verglichen, die im selben Krankenhaus innerhalb weniger Tage geboren waren. Die Mütter von sieben der acht hatten in der Schwangerschaft das Medikament DES genommen. Von den 32 anderen Müttern keine. Nur ein sehr starker verborgener Unterschied könnte das anders erklären.</p>
+                                </div>
+                            </details>
+                            <details id="observational-plan" class="explanation">
+                                <summary>
+                                    <h4>Was enthält ein fertiger Plan?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Ein schriftliches Protokoll, abgeschlossen, bevor jemand die Ergebnisse ansieht:</p>
+                                    <ol>
+                                        <li>die kausale Frage und die Erklärungen, die mit Ihrer konkurrieren;</li>
+                                        <li>die Behandlung und der Zeitpunkt, an dem sie beginnt;</li>
+                                        <li>die Kontrollgruppe oder Kontrollgruppen und die Regeln dafür, wer aufgenommen wird;</li>
+                                        <li>die Kovariablen, alle aus der Zeit vor der Behandlung;</li>
+                                        <li>die Zielgröße, und wie sie in jeder Gruppe auf dieselbe Weise gemessen wird;</li>
+                                        <li>wie die Gruppen vergleichbar gemacht werden, und wie Sie prüfen, dass sie es sind;</li>
+                                        <li>die Auswertung einschließlich der Sensitivitätsanalyse;</li>
+                                        <li>die Prüfungen: was Sie sehen müssten, wenn die Behandlung die Ursache ist, und was nicht.</li>
+                                    </ol>
+                                    <p>Zeigen Sie das Protokoll dann jemandem, der es kritisiert. In dieser Phase kostet Kritik wenig: Noch lässt sich eine Kovariable hinzufügen, noch lässt sich eine Kontrollgruppe ändern. Später kann dieselbe Kritik das Ende der Studie sein.</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">Quellen: Cameron und Pauling (1976) und Moertel und andere (1985) zu Vitamin C; Lehman, Wortman und Williams (1987) zu Autounfällen; Angrist und Lavy (1999) zu Schulklassen; Cochran (1968) und Hammond (1964) zum Rauchen; Jick und andere (1973) zu Kaffee; Morton und andere (1982) zu Blei; Herbst, Ulfelder und Poskanzer (1971) zu DES. Rosenbaum behandelt sie alle in <em>Observational Studies</em>, 2. Auflage.</p>
                         <h3>Auswertung</h3>
                         <p>Auf keine Adjustierung ist Verlass, wenn ein Unterschied beseitigt werden soll, den niemand gemessen hat. Deshalb gehört zur Auswertung eine Sensitivitätsanalyse; sie sagt, wie stark eine nicht gemessene Verzerrung sein müsste, um die Schlussfolgerung zu ändern. Bekannte Effekte und mehr als eine Kontroll- oder Referenzgruppe können helfen, eine solche Verzerrung zu erkennen. Wo die Daten es erlauben, schätze ich auch Effekte, die sich von Individuum zu Individuum unterscheiden, und zuschreibbare Effekte (attributable effects), etwa die Zahl der Ereignisse, die die Behandlung verursacht hat. Ich arbeite in R und Python.</p>
                         <h3>Begutachtung</h3>
@@ -200,6 +578,168 @@
                             <li><a href="../?lang=de#experience">Junior Research Fellow an der Universität Tartu</a>, 2019–21, im Projekt <em>Verification of Quantum Cryptography</em>, mit Isabelle/HOL.</li>
                             <li><a href="../portfolio/rainproof/index.de.html">Rainproof</a>, ein Planer, dessen Antworten Sie mit Lean 4 beweisen können.</li>
                         </ul>
+                        <h4 id="how-formal-verification-works">Wie formale Verifikation funktioniert</h4>
+                        <p>Jede Schaltfläche öffnet eine kurze Erklärung. Sie können sie der Reihe nach lesen oder nur die, die Sie brauchen, und Kenntnisse in Logik oder Programmierung sind nicht nötig. Ein kleines Beispiel kehrt in mehreren wieder: Ein Laden will ein Programm, das die Liefertermine seiner Pakete sortiert. Der Laden ist erfunden, aber das Programm und sein Beweis sind echt.</p>
+                        <div class="explanations">
+                            <details id="formal-question" class="explanation">
+                                <summary>
+                                    <h5>Was ist formale Verifikation?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Man schreibt in einer Sprache mit festen Regeln genau auf, was ein Programm tun muss oder was ein Satz aussagt. Dann beweist man es, und ein Computer prüft jeden Schritt des Beweises. Die Software dafür heißt <strong>Beweisassistent</strong>. Isabelle/HOL und Lean 4 sind zwei davon.</p>
+                                    <p>Ein Test probiert Beispiele aus. Ein Beweis erfasst alle Fälle auf einmal. Zehn Pakete mit verschiedenen Terminen können in 3.628.800 verschiedenen Reihenfolgen ankommen, und der Laden kann beliebig viele Pakete haben. Kein Test probiert sie alle aus. Ein Beweis kann sagen: Für jede Liste von Terminen, wie lang sie auch ist, stimmt das Ergebnis.</p>
+                                    <p>Auch in der Mathematik hilft das. 1998 hatten Thomas Hales und Samuel Ferguson einen Beweis der Keplerschen Vermutung, die sagt, wie man Kugeln möglichst dicht stapelt. Er stützte sich auf lange Computerrechnungen, und für die Gutachter war er so schwer zu prüfen, dass er erst 2006 vollständig erschien. Hales und 21 weitere Personen schrieben daraufhin einen Beweis, bei dem ein Computer jeden Schritt prüft. Er erschien 2017.</p>
+                                </div>
+                            </details>
+                            <details id="formal-specification" class="explanation">
+                                <summary>
+                                    <h5>Was genau wird bewiesen?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Nur das, was die <strong>Spezifikation</strong> sagt, also die genaue Beschreibung dessen, was man will. Für den Laden könnte man schreiben: „Die Termine im Ergebnis gehen vom frühesten zum spätesten.“ Das klingt vollständig. Aber auch ein Programm, das alle Termine verliert, erfüllt es, denn eine leere Liste ist nie ungeordnet.</p>
+                                    <p>Also braucht es eine zweite Anforderung: Das Ergebnis enthält dieselben Termine wie vorher, jeden so oft wie vorher. Zusammen lassen die beiden nur ein einziges Ergebnis zu.</p>
+                                    <p>Für die Pakete selbst bleibt eine Frage. Wenn zwei am selben Tag fällig sind, welches kommt zuerst? Jemand muss das entscheiden. Wer eine Spezifikation schreibt, stößt auf solche Fragen, bevor ein Kunde sie stellt.</p>
+                                    <p>Deshalb verdient die Spezifikation die größte Sorgfalt. Der Computer kann den Beweis prüfen, aber nur Menschen können sagen, ob die Aussage das ist, was sie gemeint haben. Es hilft, sie in einfachen Worten laut vorzulesen, sie an Beispielen auszuprobieren und nach einem unsinnigen Programm zu suchen, das sie erfüllen würde.</p>
+                                </div>
+                            </details>
+                            <details id="formal-proof" class="explanation">
+                                <summary>
+                                    <h5>Wie sieht ein Beweis aus?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Das ist das Programm des Ladens in Lean 4, gefolgt von der Aussage, die bewiesen wurde. Die Termine sind als Anzahl von Tagen geschrieben.</p>
+                                    <pre><code>def insertDate (d : Nat) : List Nat → List Nat
+  | [] =&gt; [d]
+  | e :: rest =&gt;
+    if d ≤ e then d :: e :: rest
+    else e :: insertDate d rest
+
+def sortDates : List Nat → List Nat
+  | [] =&gt; []
+  | d :: rest =&gt; insertDate d (sortDates rest)
+
+theorem sortDates_correct (dates : List Nat) :
+    (sortDates dates).Pairwise (· ≤ ·) ∧
+    (sortDates dates).Perm dates</code></pre>
+                                    <p>Der erste Teil setzt einen Termin an seinen Platz in einer sortierten Liste. Der zweite sortiert eine ganze Liste, indem er einen Termin nach dem anderen einfügt. Der letzte Teil ist die Aussage. Für jede Liste von Terminen gilt zweierlei: Das Ergebnis geht vom Kleinsten zum Größten, und es ist eine Umordnung der ursprünglichen Liste.</p>
+                                    <p>Die Idee des Beweises ist einfach. Die Aussage stimmt für die leere Liste. Wenn sie für eine Liste stimmt, stimmt sie auch noch, wenn ein weiterer Termin hinzukommt. Also stimmt sie für alle Listen. Das nennt man <strong>Induktion</strong>. Hier braucht der Beweis weniger als 30 Zeilen. Sie können <a href="SortDates.lean" download>die ganze Datei</a> herunterladen und sie auf Ihrem eigenen Computer von Lean prüfen lassen.</p>
+                                </div>
+                            </details>
+                            <details id="formal-trust" class="explanation">
+                                <summary>
+                                    <h5>Warum sollte man dem Computer glauben?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Weil man nur einem kleinen Teil davon vertrauen muss. Beweisassistenten wie diese haben einen kleinen <strong>Kern</strong>, der jeden Schritt nach wenigen festen Regeln prüft. Der Rest der Software hilft nur, den Beweis zu finden. Macht er einen Fehler, weist der Kern das Ergebnis zurück.</p>
+                                    <p>Deshalb ist es gleichgültig, wer den Beweis geschrieben hat, ein Mensch oder ein KI-System. Er durchläuft dieselbe Prüfung. Drei Dinge müssen sich Menschen noch ansehen:</p>
+                                    <ul>
+                                        <li><strong>Die Aussage.</strong> Sagt sie, was gemeint war, und tun das auch die Definitionen, die sie verwendet?</li>
+                                        <li><strong>Die Lücken.</strong> In Isabelle und in Lean kennzeichnet das Wort <code>sorry</code> einen Schritt, der noch fehlt. Ein fertiger Beweis enthält keines.</li>
+                                        <li><strong>Die Axiome.</strong> Das sind die Annahmen, die ohne Beweis gelten sollen. Lean listet sie auf Wunsch auf. Der Beweis für den Laden verwendet drei, und alle drei sind in Lean üblich.</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details id="formal-limits" class="explanation">
+                                <summary>
+                                    <h5>Was deckt ein Beweis nicht ab?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Alles, was außerhalb von ihm liegt. Ein Beweis spricht über ein Modell des Programms, und die Wirklichkeit kann vom Modell abweichen.</p>
+                                    <p>Zahlen sind ein Beispiel. Die binäre Suche ist ein gängiger Weg, etwas in einer sortierten Liste nachzuschlagen. Ein bekanntes Lehrbuch hatte seine Fassung als richtig bewiesen. 2006 berichtete Joshua Bloch, dass diese Fassung und die, die er selbst für Java geschrieben hatte, denselben Fehler enthielten. Der Beweis hatte Zahlen so behandelt, als könnten sie unbegrenzt wachsen. In einem Computer können sie das nicht, und bei etwa einer Milliarde Einträgen wurde eine Summe zu groß.</p>
+                                    <p>Die Umgebung ist ein weiteres. 2017 untersuchte eine Forschungsgruppe drei verifizierte Systeme, die jeweils auf mehreren Computern laufen sollen, und fand 16 Fehler. Sie kamen von falschen Annahmen, meist an den Stellen, an denen der verifizierte Teil auf den Rest trifft.</p>
+                                    <p>Die Arbeit lohnt sich trotzdem. 2011 testete eine andere Gruppe 11 Compiler für die Sprache C, also die Programme, die Quellcode in etwas umwandeln, das ein Computer ausführen kann. Alle machten Fehler. Aber in der mittleren Stufe von CompCert, die verifiziert ist, fand sie keinen der Fehler, die sie dort bei allen anderen gefunden hatte. Ein guter Bericht sagt daher, was bewiesen und was angenommen wurde, und die Annahmen werden getestet.</p>
+                                </div>
+                            </details>
+                            <details id="formal-choice" class="explanation">
+                                <summary>
+                                    <h5>Was passt zu Ihrem Fall?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>Eine erste Orientierung</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Ihre Lage</th>
+                                                    <th scope="col">Ein guter Anfang</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">Ein Fehler wäre ärgerlich, aber leicht zu beheben.</th>
+                                                    <td>Tests und eine Durchsicht. Ein Beweis würde mehr kosten, als er spart.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Es ist unklar, was das Programm tun soll.</th>
+                                                    <td>Eine formale Spezifikation, auch ohne Beweis</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Ein kleiner Teil ist kritisch, etwa eine Geldberechnung oder eine Sicherheitsregel.</th>
+                                                    <td>Ein Beweis für diesen Teil und Tests für den Rest</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Mehrere Maschinen oder Programme arbeiten zusammen, und die Abfolge der Ereignisse ist wichtig.</th>
+                                                    <td>Ein kleines Modell des Entwurfs, in dem ein Model Checker jede Abfolge ausprobiert</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Die Antworten müssen stimmen, aber das Programm, das sie findet, ist kompliziert.</th>
+                                                    <td>Ein kleines verifiziertes Programm, das jede Antwort prüft</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Ein mathematischer Beweis ist lang oder für Gutachter schwer zu prüfen.</th>
+                                                    <td>Eine Formalisierung in einem Beweisassistenten</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Ein KI-System schreibt die Beweise.</th>
+                                                    <td>Ein Beweisassistent, der sie prüft, und ein Mensch, der die Aussagen liest</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Man muss nicht alles beweisen. Meist beginnt man am besten mit dem Teil, in dem ein Fehler am meisten kosten würde.</p>
+                                </div>
+                            </details>
+                            <details id="formal-engineering" class="explanation">
+                                <summary>
+                                    <h5>Was ist Proof Engineering?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Ein großer Beweis ist gebaut wie ein großes Programm. Er hat Teile, Bibliotheken und Versionen, mehrere Personen arbeiten daran, und jemand muss ihn pflegen. Proof Engineering ist das Handwerk, das gut zu machen.</p>
+                                    <p>Wenn sich das Programm ändert, passt sein Beweis vielleicht nicht mehr, und der Computer zeigt, wo. Auch eine neue Version des Beweisassistenten kann einen alten Beweis unbrauchbar machen. In einem gut gebauten Beweis betrifft die Reparatur wenige Stellen. In einem schlecht gebauten breitet sie sich aus.</p>
+                                    <p>Es hilft dasselbe wie bei guter Software: kurze Schritte, die man wiederverwenden kann, Definitionen, mit denen sich leicht arbeiten lässt, vorhandene Bibliotheken statt neuer und eine automatische Prüfung nach jeder Änderung.</p>
+                                    <p>Große Beweise machen viel Arbeit. Der Kern des Betriebssystems seL4 hat 8.700 Zeilen in der Sprache C. Sein Beweis, 2009 vorgestellt, brauchte 200.000 Zeilen und etwa 20 Arbeitsjahre einer Person, verteilt auf ein Team. Etwa 9 dieser Jahre flossen in Methoden und Werkzeuge, die man wiederverwenden kann. Kleine Teile kosten weit weniger, deshalb lohnt es sich, gut auszuwählen, was man beweist.</p>
+                                </div>
+                            </details>
+                            <details id="formal-plan" class="explanation">
+                                <summary>
+                                    <h5>Was enthält ein fertiger Plan?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Acht Entscheidungen, aufgeschrieben, bevor der eigentliche Beweis beginnt:</p>
+                                    <ol>
+                                        <li>was bewiesen wird, in einfachen Worten, und was ein Fehler dort kosten würde;</li>
+                                        <li>was nicht bewiesen wird und wie man es stattdessen testet;</li>
+                                        <li>die formale Spezifikation, mit Beispielen, die sie annehmen muss, und Beispielen, die sie ablehnen muss;</li>
+                                        <li>die Annahmen über alles, was außerhalb liegt: Zahlen, Hardware, andere Software, Benutzer;</li>
+                                        <li>der Beweisassistent, seine Version und die Bibliotheken;</li>
+                                        <li>die Hauptschritte des Beweises, die zweifelhaftesten zuerst;</li>
+                                        <li>die Etappen, von denen jede nützlich ist, auch wenn die nächste nie kommt;</li>
+                                        <li>wer den Beweis später pflegt und wie er nach jeder Änderung geprüft wird.</li>
+                                    </ol>
+                                    <p>Beginnen Sie mit der Spezifikation und einem kleinen Versuch. Oft kommen Fehler schon hier ans Licht, bevor irgendetwas bewiesen ist, und dann sind sie billig zu beheben.</p>
+                                    <p>Lesen Sie danach die Aussage in einfachen Worten jemandem vor, der das Fachgebiet kennt, aber nicht die formale Sprache. Sagt diese Person „Das haben wir nicht gemeint“, hat sich der Plan schon bezahlt gemacht.</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">Quellen: Hales und andere (2017) zur Keplerschen Vermutung; Bloch (2006) zur binären Suche; Fonseca und andere (2017) zu den drei verifizierten Systemen; Yang und andere (2011) zu den Compilern; Klein und andere (2009) zu seL4. Das Programm des Ladens und sein Beweis wurden für diese Seite mit Lean 4.37.1 geprüft.</p>
                         <h3 id="training">Schulungen</h3>
                         <p>Ich gebe Workshops und Einzelunterricht zu Versuchsplanung, Beobachtungsstudien, Statistik, Mathematik und Beweisassistenten.</p>
                         <ul>
@@ -260,7 +800,7 @@
         </footer>
     </div>
 
-    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/sections.js?v=c0e703048b" defer></script>
     <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
 </html>

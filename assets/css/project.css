@@ -15,6 +15,113 @@
     white-space: nowrap;
 }
 
+/* The explanations on the page of the services: each one opens under a button of its own. */
+.explanations {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    max-width: var(--measure);
+}
+
+.prose > p + .explanations {
+    margin-block-start: 1.5rem;
+}
+
+/* The heading of the explanations of a service that is itself a side heading */
+.prose > h4 {
+    margin-block-start: 2rem;
+    font-size: var(--size-text);
+    font-weight: 600;
+}
+
+.prose > h4 + p {
+    margin-block-start: 0.5rem;
+}
+
+.explanation > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--edge);
+    list-style: none;
+    cursor: pointer;
+    transition: background-color var(--quick), color var(--quick);
+}
+
+.explanation > summary::-webkit-details-marker {
+    display: none;
+}
+
+.explanation > summary:hover {
+    border-color: var(--ink);
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.explanation[open] > summary {
+    border-color: var(--ink);
+}
+
+.explanation > summary :is(h4, h5) {
+    font-size: var(--size-text);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.explanation-text {
+    padding: 1.25rem 1rem 2rem;
+}
+
+/* On a phone, the tables need the whole width. */
+@media (max-width: 40rem) {
+    .explanation-text {
+        padding-inline: 0;
+    }
+}
+
+.explanation-text > .table-wrap:first-child {
+    margin-block-start: 0;
+}
+
+/* The sign stands low in its line. This brings it level with the words. */
+.explanation .section-indicator {
+    translate: 0 -0.2em;
+}
+
+.explanation .data-table caption {
+    padding-block-end: 0.625rem;
+    font-weight: 600;
+    text-align: start;
+}
+
+.explanation .data-table tbody th {
+    border-block-end: 1px solid var(--hairline);
+    font-weight: 400;
+}
+
+.explanation .data-table td {
+    color: var(--ink);
+}
+
+.explanation .figures td {
+    font-variant-numeric: tabular-nums;
+}
+
+.explanations-sources {
+    color: var(--ink-soft);
+    font-size: var(--size-note);
+}
+
+@media print {
+    .explanation::details-content {
+        display: block;
+        content-visibility: visible;
+    }
+}
+
 /* The terms: a line and a heading for each point. On a wide screen the text stands beside the heading. */
 .terms {
     position: relative;

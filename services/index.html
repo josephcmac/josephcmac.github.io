@@ -30,8 +30,8 @@
 
     <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/style.css?v=fc352260cb">
-    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="stylesheet" href="../assets/css/style.css?v=825cf0ffeb">
+    <link rel="stylesheet" href="../assets/css/project.css?v=d032e207da">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
@@ -122,6 +122,209 @@
                         <p>We begin with the objectives and with everything that can make the results vary: the treatments and their levels, the experimental units, the blocks that they form, and the covariates worth recording. Then we settle the rule that assigns units to treatments and the randomisation that carries it out, what is measured and how, the model and its analysis, and the number of observations. All of this is fixed before the experiment begins. If a small pilot run is worth its cost, it comes before that.</p>
                         <h3>Choosing the design</h3>
                         <p>The design has to fit the question, the units and the budget. It can be completely randomised, or use complete or incomplete blocks, or two blocking factors at once, as a Latin square does. It can be a factorial experiment, confounded in blocks where one block has no room for every combination. Many factors and few runs call for a fractional factorial or a small screening design, and the search for good settings calls for a response surface design. I also plan designs with random effects, nested factors or split plots, and computer experiments, in which a simulator takes the place of the laboratory.</p>
+                        <h3 id="how-experiments-are-designed">How to design an experiment</h3>
+                        <p>Each button opens a short explanation. You can read them in order, or only the ones you need, and you do not have to know any statistics. One example runs through all of them: a bakery wants to know whether a new flour makes its loaves rise higher. The bakery and its numbers are invented.</p>
+                        <div class="explanations">
+                            <details id="experiment-question" class="explanation">
+                                <summary>
+                                    <h4>What makes a study an experiment?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>You decide who or what receives each treatment. The bakery chooses which dough is made with the new flour and which with the old one. If it leaves that choice to chance and treats all the dough alike in everything else, only two things can explain a difference between the loaves: the flour, or luck. And how much luck can do, you can calculate.</p>
+                                    <p>Suppose instead that the bakery only looks at its records, and finds that loaves made with the new flour were higher. The reason could be the flour. It could also be the warm weeks in which the flour was used, or the baker who prefers it. Records of this kind call for an <a href="#how-observational-studies-are-designed">observational study</a>, which needs other precautions.</p>
+                                    <p>Before anything else comes the question. What exactly do you want to find out, and what would you do with each possible answer? Keep the list short, because every side question makes the experiment dearer and mistakes more likely. But do not forget an important one: the data may be unable to answer it later.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-units" class="explanation">
+                                <summary>
+                                    <h4>What counts as one observation?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>The flour goes into a batch of dough, and one batch gives twelve loaves. How many observations of the flour is that? One. The twelve loaves share the same dough, the same mixing and the same hour. They are one observation, measured twelve times.</p>
+                                    <p>What counts is the smallest thing that could have received a different treatment by itself. It is called the <strong>experimental unit</strong>. If all the animals in a pen eat the same feed, it is the pen and not the animal. If a whole class is taught in the same way, it is the class and not the pupil.</p>
+                                    <p>More loaves from one batch tell you more about that batch. Only more batches tell you more about the flour. To count the loaves as if they were batches is called <strong>pseudoreplication</strong>, and it makes the evidence look much stronger than it is.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-randomisation" class="explanation">
+                                <summary>
+                                    <h4>Why let chance decide?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>If the baker chooses, the new flour may end up in the best dough, without anybody intending it. If the old flour always goes first, it may always meet a colder oven. <strong>Randomisation</strong> means that a random draw decides. Then no preference and no hidden cause can systematically favour one flour, not even a cause that nobody has thought of.</p>
+                                    <p>The draw also makes the analysis possible. Because you know how chance worked, you can calculate how large a difference luck alone would produce, and compare it with the difference that you found.</p>
+                                    <p>It has to be a real draw, made with a computer or with dice. People are poor at imitating chance: when students were asked for a random digit from 0 to 9, about 40% said 3 or 7, twice as many as chance would give. And you do not draw again because the result looks too orderly. If some orders would be a problem, the design must rule them out beforehand, for instance with <a href="#experiment-blocks">blocks</a>.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-blocks" class="explanation">
+                                <summary>
+                                    <h4>How do you keep other differences out of the way?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>On warm days all dough rises more. If the two flours were used on different days, the weather would blur the comparison. So the bakery makes one batch with each flour every day, and compares the two batches of the same day. The days are <strong>blocks</strong>: groups of units that are alike. A draw decides which flour goes first on each day.</p>
+                                    <div class="table-wrap">
+                                        <table class="data-table figures">
+                                            <caption>The plan for the first six days, as a computer drew it</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Day</th>
+                                                    <th scope="col">First batch</th>
+                                                    <th scope="col">Second batch</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">1</th>
+                                                    <td>old flour</td>
+                                                    <td>new flour</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">2</th>
+                                                    <td>new flour</td>
+                                                    <td>old flour</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">3</th>
+                                                    <td>old flour</td>
+                                                    <td>new flour</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">4</th>
+                                                    <td>new flour</td>
+                                                    <td>old flour</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">5</th>
+                                                    <td>new flour</td>
+                                                    <td>old flour</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">6</th>
+                                                    <td>old flour</td>
+                                                    <td>new flour</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Blocks are not the only way. You can hold a disturbance constant, for instance by using a single oven, but then the answer holds for that oven only. You can measure it beforehand, such as the temperature of the flour, and allow for it in the analysis. Or you can vary it on purpose, if you want a recipe that works in every kitchen.</p>
+                                    <p>A rule of thumb: make blocks of what you know about, and let chance take care of the rest.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-factors" class="explanation">
+                                <summary>
+                                    <h4>Can you test several things at once?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Yes, and it is usually better than testing one after the other. Say the bakery also wonders whether the dough should rise for one hour or for two. Two flours and two rising times make four combinations, and the experiment uses all of them. This is a <strong>factorial experiment</strong>.</p>
+                                    <p>Every batch then does two jobs. Half of the batches have the new flour and half the old one, and each half contains both rising times equally often. So all the batches help to compare the flours, and the same batches help to compare the times.</p>
+                                    <p>It also shows what separate experiments miss. Perhaps the new flour helps only if the dough rises for two hours. When the effect of one factor depends on another, that is called an <strong>interaction</strong>.</p>
+                                    <p>Eight factors with two levels each make 256 combinations, too many for most budgets. A carefully chosen sixteenth of them, 16 runs, can still show which factors matter most. The price is that some effects can no longer be told apart, and the design says beforehand which ones.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-choice" class="explanation">
+                                <summary>
+                                    <h4>Which design fits your case?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>A first orientation</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Your situation</th>
+                                                    <th scope="col">A good start</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">The units are much alike, and nothing suggests how to group them.</th>
+                                                    <td>Completely randomised design</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">The units form groups, such as days, sites or litters, and every treatment fits into each group.</th>
+                                                    <td>Randomised complete block design</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">The groups are too small for all the treatments.</th>
+                                                    <td>Incomplete block design</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Two things disturb at the same time, such as the day and the oven.</th>
+                                                    <td>Latin square, or another row–column design</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">There are several factors, and their effects may depend on one another.</th>
+                                                    <td>Factorial design</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">There are many factors, and you can afford few runs.</th>
+                                                    <td>Fractional factorial or screening design</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">One factor is hard to change, such as the temperature of a whole oven.</th>
+                                                    <td>Split-plot design</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">You are looking for the best setting of quantities such as time and temperature.</th>
+                                                    <td>Response surface design</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">A simulator takes the place of the laboratory.</th>
+                                                    <td>Computer experiment, with its runs spread over the whole range</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>Real cases often combine two of these. Among the designs that answer your question, the simplest is usually the best.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-size" class="explanation">
+                                <summary>
+                                    <h4>How many observations do you need?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>That depends on four things:</p>
+                                    <ul>
+                                        <li>the smallest difference that would matter to you;</li>
+                                        <li>how much the units vary anyway;</li>
+                                        <li>how sure you want to be of finding such a difference, and of not seeing one where there is none;</li>
+                                        <li>the design.</li>
+                                    </ul>
+                                    <p>Say that 5 millimetres matter to the bakery. The heights of batches from the same day have a standard deviation of 4 millimetres, and the averages of the days have one of 6. The bakery wants a 90% chance of finding the difference, and a risk of 5% of seeing one where there is none. With the days as blocks, it needs 16 days with two batches each, which is 32 batches. Without blocks, with each batch on a day of its own, it would need 90. The design saves almost two thirds of the work.</p>
+                                    <p>With too few observations, an experiment can miss what it was looking for. With too many, it wastes time and money. If the number is more than you can afford, narrow the question, and do not just hope. In an experiment in a cotton mill, published in 1953, the calculation asked for 56 blocks of about a week each. The experimenters analysed the data after 13, and accepted a much smaller chance of finding the difference.</p>
+                                    <p>If you do not know how much the units vary, earlier experiments or a small pilot can tell you. It is safer to guess too high than too low.</p>
+                                </div>
+                            </details>
+                            <details id="experiment-plan" class="explanation">
+                                <summary>
+                                    <h4>What does a finished plan contain?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Nine decisions, written down before the data are collected:</p>
+                                    <ol>
+                                        <li>the objectives;</li>
+                                        <li>everything that can make the results vary: the treatments and their levels, the experimental units, and what to group into blocks or to record;</li>
+                                        <li>the rule that assigns the units to the treatments, and the random draw;</li>
+                                        <li>what is measured, how exactly and in what way, and what could go wrong;</li>
+                                        <li>a small pilot, if it is worth its cost;</li>
+                                        <li>the model, which links the results to the treatments and the blocks;</li>
+                                        <li>the analysis, with its tests and confidence intervals;</li>
+                                        <li>the number of observations;</li>
+                                        <li>a last look at all of this, and changes where something does not fit.</li>
+                                    </ol>
+                                    <p>The decisions depend on one another, so you will go back and forth between them. That takes time, and it is worth it, because no analysis can save a badly designed experiment.</p>
+                                    <p>Somebody must also check that the plan is followed. While an airport terminal was being built in New York, some of the concrete that arrived shortly after noon was weak. The reason, so the story goes, was a driver who stopped for lunch and added water so that the concrete would not harden. No calculation found that out. Somebody followed the lorry.</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">Sources: the random digits, the cotton mill and the concrete are in Dean, Voss and Draguljić, <em>Design and Analysis of Experiments</em>, 2nd edition, chapters 1 and 2. The numbers of batches were calculated for this page, with two-sided <em>t</em> tests.</p>
                         <h3>Analysis</h3>
                         <p>I analyse the experiment as it was actually run, which is not always how it was planned. Depending on the design, this means analysis of variance, linear or mixed models, contrasts and multiple comparisons, analysis of covariance, variance components or a fitted response surface, always with checks of the model’s assumptions. I work in R and Python.</p>
                         <h3>Review</h3>
@@ -161,6 +364,181 @@
                         <p>We begin with the causal question and with the explanations that compete with it. Then we settle who counts as treated and who as a control, and from what moment; which control group to use, or whether to use more than one; and which covariates were measured before the treatment. The protocol and the analysis plan are written down. They also name, in advance, checks that could expose a bias: a second control group, an outcome that the treatment is known not to affect, or a detailed pattern that the results should show if the causal explanation is right.</p>
                         <h3>Making the groups comparable</h3>
                         <p>The treated group and the control group usually differ before the treatment begins. For the differences that were measured, I use matching and stratification, propensity scores and optimal matching, and I check whether the covariates are balanced afterwards. Where the outcome is rare, it can be better to start from the outcome, with a case–control study, also called a case-referent study. A setting in which chance or an outside rule has done part of the assignment can serve as a natural experiment, sometimes with an instrumental variable.</p>
+                        <h3 id="how-observational-studies-are-designed">How to design an observational study</h3>
+                        <p>Each button opens a short explanation. You can read them in order, or only the ones you need, and you do not have to know any statistics. The examples are published studies.</p>
+                        <div class="explanations">
+                            <details id="observational-question" class="explanation">
+                                <summary>
+                                    <h4>What makes a study observational?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>It asks the same thing as an experiment: what does a treatment cause? But you do not decide who receives it. Perhaps the treatment is harmful, like smoking. Perhaps a government decides, or the people themselves, or everything has already happened. An opinion poll or a forecast is something else, because there is no treatment in it.</p>
+                                    <p>The difficulty is always the same: the people who received the treatment may have been different from the others before it began. In 1976 a study reported that patients with advanced cancer who were given vitamin C lived about four times as long as similar patients from old records. In 1985 an experiment that assigned the treatment at random found no benefit. The two groups of the first study had been matched by age, sex and type of cancer. Evidently they were still not alike.</p>
+                                    <p>So the design has one aim: to come as close as possible to the experiment that nobody could do.</p>
+                                </div>
+                            </details>
+                            <details id="observational-groups" class="explanation">
+                                <summary>
+                                    <h4>Who is compared with whom?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>First define the treatment sharply: what exactly, from which moment, and compared with what. The best settings are those in which the treatment made a clear difference and came to people almost by accident. A study of people who had lost a husband, a wife or a child in a car crash included only those whose car was not at fault, because such a crash can happen to anybody. In Israeli state schools, a class with more than 40 pupils must be divided. So 40 pupils sit in one class, and 41 in two classes of about 20. One more child decides, and not the wealth of the district.</p>
+                                    <p>Then find the <strong>control group</strong>: people who did not receive the treatment but easily could have. Choose them by the same rules, measure them in the same way, and follow them from the same starting point. Without a control group, everything else that changed at the same time looks like an effect of the treatment.</p>
+                                    <p>Two control groups can be better than one, if they differ in the very thing that worries you. Neither of them received the treatment, so it cannot explain a difference between them. Such a difference reveals a bias. If they agree, there is less to worry about.</p>
+                                </div>
+                            </details>
+                            <details id="observational-covariates" class="explanation">
+                                <summary>
+                                    <h4>What must you know from before the treatment?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Everything that could influence both who gets the treatment and how things turn out: age, health, income, earlier results. Such facts are called <strong>covariates</strong>, and the treatment must not have been able to change them. Make the list at the very beginning. What is missing from it becomes a hidden difference, and no analysis can fully make up for it.</p>
+                                    <p>What the treatment itself may have changed does not belong on the list. Imagine a drug that prevents strokes by lowering the blood pressure. If you compare only patients who have the same blood pressure six months later, you remove the very effect that you are looking for, and the drug seems useless.</p>
+                                </div>
+                            </details>
+                            <details id="observational-comparable" class="explanation">
+                                <summary>
+                                    <h4>How do you make the groups comparable?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>By comparing like with like. These are the deaths in a study of men who smoked or did not:</p>
+                                    <div class="table-wrap">
+                                        <table class="data-table figures">
+                                            <caption>Deaths per 1,000 men per year</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Smoking</th>
+                                                    <th scope="col">Average age</th>
+                                                    <th scope="col">As counted</th>
+                                                    <th scope="col">At equal ages</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">None</th>
+                                                    <td>54.9</td>
+                                                    <td>20.2</td>
+                                                    <td>20.2</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Cigarettes</th>
+                                                    <td>50.5</td>
+                                                    <td>20.5</td>
+                                                    <td>29.5</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Cigars or pipe</th>
+                                                    <td>65.9</td>
+                                                    <td>35.5</td>
+                                                    <td>19.8</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>As counted, cigarettes look harmless, and cigars and pipes look deadly. But the men with cigars or pipes were on average 11 years older than those who did not smoke, and the men with cigarettes were the youngest. Compare men of similar ages, and the picture is reversed.</p>
+                                    <p>There are several ways to do this. In <strong>matching</strong>, each treated person gets one or more partners who were alike before the treatment. In <strong>stratification</strong>, people are compared within groups; for this table there were twelve age groups. If there are many covariates, the <strong>propensity score</strong> sums them up in one number: how likely this person was to receive the treatment, given everything that was recorded beforehand.</p>
+                                    <p>Then you check whether the groups really have become alike. It is best to do all of this before anybody looks at the outcomes, so that the wish for a certain result cannot steer it.</p>
+                                </div>
+                            </details>
+                            <details id="observational-hidden-bias" class="explanation">
+                                <summary>
+                                    <h4>What about a difference that nobody measured?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>You cannot rely on any matching or calculation to remove it. But you can ask how large it would have to be to change the conclusion. That is a <strong>sensitivity analysis</strong>.</p>
+                                    <p>One study paired 36,975 heavy smokers with people who did not smoke and who were like them in age, education, state of health, use of alcohol and much else. In 122 of the pairs, exactly one of the two died of lung cancer. In 110 of these it was the smoker, and in 12 the other person.</p>
+                                    <p>Could something unmeasured explain this, such as an inherited inclination to smoke? Only if it raised the odds of smoking more than fivefold, and if it also predicted lung cancer almost perfectly. That is asking a lot.</p>
+                                    <p>Other studies are more fragile. In one about coffee and heart attacks, a hidden difference that did not even double the odds would have been enough. A good report says how much its conclusion can bear.</p>
+                                </div>
+                            </details>
+                            <details id="observational-checks" class="explanation">
+                                <summary>
+                                    <h4>How do you test your own conclusion?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Say beforehand what else you should see if the treatment really is the cause, and what you should not see. Then look.</p>
+                                    <ul>
+                                        <li><strong>Something that the treatment cannot change.</strong> If the groups differ there too, they were not alike, and the main result is in doubt.</li>
+                                        <li><strong>More and less of the treatment.</strong> Children whose parents worked in a battery factory had more lead in their blood than other children of the same age from the same neighbourhood. They had more if the parent's job involved more lead, and less if the parent washed well before going home. It is hard to imagine one hidden difference that explains all three.</li>
+                                        <li><strong>Rival explanations.</strong> List them yourself before your critics do, and look for a place where they predict something different from yours.</li>
+                                    </ul>
+                                    <p>A conclusion that passes such tests is not proved, but it has become hard to explain in any other way.</p>
+                                </div>
+                            </details>
+                            <details id="observational-choice" class="explanation">
+                                <summary>
+                                    <h4>Which kind of study fits your case?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>A first orientation</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Your situation</th>
+                                                    <th scope="col">A good start</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">You can still decide who receives the treatment.</th>
+                                                    <td><a href="#how-experiments-are-designed">An experiment</a>, which has to assume less</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Some people received the treatment and others did not, and the outcome is not rare.</th>
+                                                    <td>Treated group and control group, matched and compared</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">The outcome is rare.</th>
+                                                    <td>Case–control study, which starts from the people who have it and asks who had been treated</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Chance or an outside rule decided a part of the assignment.</th>
+                                                    <td>Natural experiment, sometimes with an instrumental variable</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">The treatment began at different times for different people.</th>
+                                                    <td>Each treated person matched with somebody who was alike up to that moment and not yet treated</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Everybody received the treatment at the same time.</th>
+                                                    <td>Comparison with places or groups that it did not reach. If there are none, only with assumptions that are stated openly</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>A case–control study can be small and still say a lot. In 1971, eight young women with a very rare cancer were each compared with four others who were born in the same hospital within a few days. The mothers of seven of the eight had taken the drug DES during pregnancy. Of the 32 other mothers, none had. Only a very strong hidden difference could explain that away.</p>
+                                </div>
+                            </details>
+                            <details id="observational-plan" class="explanation">
+                                <summary>
+                                    <h4>What does a finished plan contain?</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>A written protocol, finished before anybody looks at the outcomes:</p>
+                                    <ol>
+                                        <li>the causal question, and the explanations that compete with yours;</li>
+                                        <li>the treatment, and the moment at which it begins;</li>
+                                        <li>the control group or groups, and the rules for who is included;</li>
+                                        <li>the covariates, all of them from before the treatment;</li>
+                                        <li>the outcome, and how it is measured in the same way in every group;</li>
+                                        <li>how the groups are made comparable, and how you will check that they are;</li>
+                                        <li>the analysis, including the sensitivity analysis;</li>
+                                        <li>the tests: what you should see if the treatment is the cause, and what you should not.</li>
+                                    </ol>
+                                    <p>Then show the protocol to somebody who will criticise it. At this stage criticism costs little: a covariate can still be added, and a control group can still be changed. Later, the same criticism can be the end of the study.</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">Sources: Cameron and Pauling (1976) and Moertel and others (1985) on vitamin C; Lehman, Wortman and Williams (1987) on car crashes; Angrist and Lavy (1999) on school classes; Cochran (1968) and Hammond (1964) on smoking; Jick and others (1973) on coffee; Morton and others (1982) on lead; Herbst, Ulfelder and Poskanzer (1971) on DES. Rosenbaum discusses all of them in <em>Observational Studies</em>, 2nd edition.</p>
                         <h3>Analysis</h3>
                         <p>No adjustment can be relied on to remove a difference that nobody measured. So the analysis includes a sensitivity analysis, which says how strong an unmeasured bias would have to be to change the conclusion. Known effects, and more than one control or reference group, can help to detect such a bias. Where the data allow it, I also estimate effects that vary between individuals, and attributable effects, such as the number of events that the treatment caused. I work in R and Python.</p>
                         <h3>Review</h3>
@@ -200,6 +578,168 @@
                             <li><a href="../#experience">Junior research fellow at the University of Tartu</a>, 2019–21, in the project <em>Verification of Quantum Cryptography</em>, with Isabelle/HOL.</li>
                             <li><a href="../portfolio/rainproof/">Rainproof</a>, a planner whose answers you can prove with Lean 4.</li>
                         </ul>
+                        <h4 id="how-formal-verification-works">How formal verification works</h4>
+                        <p>Each button opens a short explanation. You can read them in order, or only the ones you need, and you do not have to know any logic or programming. One small example comes back in several of them: a shop wants a program that sorts the delivery dates of its parcels. The shop is invented, but the program and its proof are real.</p>
+                        <div class="explanations">
+                            <details id="formal-question" class="explanation">
+                                <summary>
+                                    <h5>What is formal verification?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>You write down exactly what a program must do, or what a theorem says, in a language with fixed rules. Then you prove it, and a computer checks every step of the proof. The software that does this is called a <strong>proof assistant</strong>. Isabelle/HOL and Lean 4 are two of them.</p>
+                                    <p>A test tries examples. A proof covers all cases at once. Ten parcels with different dates can arrive in 3,628,800 different sequences, and the shop may have any number of parcels. No test tries them all. A proof can say: for every list of dates, however long, the result is right.</p>
+                                    <p>It helps in mathematics too. In 1998 Thomas Hales and Samuel Ferguson had a proof of the Kepler conjecture, which says how to stack balls as densely as possible. It relied on long computer calculations, and the referees found it so hard to check that it was not published in full until 2006. Hales and 21 others then wrote a proof in which a computer checks every step. It was published in 2017.</p>
+                                </div>
+                            </details>
+                            <details id="formal-specification" class="explanation">
+                                <summary>
+                                    <h5>What exactly is proved?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Only what the <strong>specification</strong> says, which is the exact description of what you want. For the shop, one could write: “The dates in the result go from the earliest to the latest.” That sounds complete. But a program that loses all the dates fulfils it too, because an empty list is never out of sequence.</p>
+                                    <p>So a second requirement is needed: the result contains the same dates as before, each of them as often as before. Together, the two leave only one possible result.</p>
+                                    <p>For the parcels themselves, a question remains. If two are due on the same day, which comes first? Somebody has to decide. Writing a specification brings such questions up before a customer does.</p>
+                                    <p>This is why the specification deserves the most care. The computer can check the proof, but only people can say whether the statement is what they meant. It helps to read it aloud in plain words, to try it on examples, and to look for a foolish program that would fulfil it.</p>
+                                </div>
+                            </details>
+                            <details id="formal-proof" class="explanation">
+                                <summary>
+                                    <h5>What does a proof look like?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>This is the program of the shop in Lean 4, followed by the statement that was proved. The dates are written as numbers of days.</p>
+                                    <pre><code>def insertDate (d : Nat) : List Nat → List Nat
+  | [] =&gt; [d]
+  | e :: rest =&gt;
+    if d ≤ e then d :: e :: rest
+    else e :: insertDate d rest
+
+def sortDates : List Nat → List Nat
+  | [] =&gt; []
+  | d :: rest =&gt; insertDate d (sortDates rest)
+
+theorem sortDates_correct (dates : List Nat) :
+    (sortDates dates).Pairwise (· ≤ ·) ∧
+    (sortDates dates).Perm dates</code></pre>
+                                    <p>The first part puts one date into its place in a sorted list. The second sorts a whole list, by putting in one date after the other. The last part is the statement. For every list of dates, two things hold: the result goes from small to large, and it is a rearrangement of the original list.</p>
+                                    <p>The idea of the proof is simple. The statement is true for the empty list. If it is true for some list, it is still true when one more date is added. So it is true for all lists. This is called <strong>induction</strong>. Here the proof takes fewer than 30 lines. You can download <a href="SortDates.lean" download>the whole file</a> and let Lean check it on your own computer.</p>
+                                </div>
+                            </details>
+                            <details id="formal-trust" class="explanation">
+                                <summary>
+                                    <h5>Why believe the computer?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Because you have to trust only a small part of it. Proof assistants such as these have a <strong>kernel</strong>, a small core that checks every step by a few fixed rules. The rest of the software only helps to find the proof. If it makes a mistake, the kernel rejects the result.</p>
+                                    <p>So it does not matter who wrote the proof, a person or an AI system. It passes the same check. Three things are left for people to look at:</p>
+                                    <ul>
+                                        <li><strong>The statement.</strong> Does it say what was meant, and do the definitions that it uses?</li>
+                                        <li><strong>The gaps.</strong> In Isabelle and in Lean, the word <code>sorry</code> marks a step that is still missing. A finished proof has none.</li>
+                                        <li><strong>The axioms.</strong> These are the assumptions that are accepted without proof. Lean lists them if you ask. The proof for the shop uses three, and all three are standard ones of Lean.</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details id="formal-limits" class="explanation">
+                                <summary>
+                                    <h5>What does a proof not cover?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Everything outside it. A proof speaks about a model of the program, and reality can differ from the model.</p>
+                                    <p>Numbers are an example. Binary search is a common way to look something up in a sorted list. A well-known textbook proved its version correct. In 2006 Joshua Bloch reported that this version, and the one that he himself had written for Java, had the same mistake. The proof had treated numbers as if they could grow without limit. In a computer they cannot, and with about a billion entries one sum became too large.</p>
+                                    <p>The surroundings are another. In 2017 researchers examined three verified systems, each made to run on several computers, and found 16 bugs. They came from wrong assumptions, mostly at the places where the verified part meets the rest.</p>
+                                    <p>It is worth the work all the same. In 2011 researchers tested 11 compilers for the language C, the programs that turn source code into something a computer can run. All of them made mistakes. But in the middle stage of CompCert, which is verified, they found none of the bugs that they had found there in all the others. A good report therefore says what was proved and what was assumed, and the assumptions are tested.</p>
+                                </div>
+                            </details>
+                            <details id="formal-choice" class="explanation">
+                                <summary>
+                                    <h5>What fits your case?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>A first orientation</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Your situation</th>
+                                                    <th scope="col">A good start</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">A mistake would be annoying, but easy to put right.</th>
+                                                    <td>Tests and a review. A proof would cost more than it saves.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">It is not clear what the program should do.</th>
+                                                    <td>A formal specification, even without a proof</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">A small part is critical, such as a calculation with money or a safety rule.</th>
+                                                    <td>A proof of that part, and tests for the rest</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">Several machines or programs work together, and the sequence of events matters.</th>
+                                                    <td>A small model of the design, in which a model checker tries every sequence</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">The answers must be right, but the program that finds them is complicated.</th>
+                                                    <td>A small verified program that checks each answer</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">A mathematical proof is long, or hard for referees to check.</th>
+                                                    <td>A formalisation in a proof assistant</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">An AI system writes the proofs.</th>
+                                                    <td>A proof assistant that checks them, and a person who reads the statements</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>You do not have to prove everything. It is usually best to start with the part where a mistake would cost the most.</p>
+                                </div>
+                            </details>
+                            <details id="formal-engineering" class="explanation">
+                                <summary>
+                                    <h5>What is proof engineering?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>A large proof is built like a large program. It has parts, libraries and versions, several people work on it, and somebody has to look after it. Proof engineering is the craft of doing this well.</p>
+                                    <p>When the program changes, its proof may no longer fit, and the computer shows where. A new version of the proof assistant can also break an old proof. In a well-built proof, the repair touches a few places. In a badly built one, it spreads.</p>
+                                    <p>What helps is the same as in good software: short steps that can be used again, definitions that are easy to work with, existing libraries in place of new ones, and an automatic check after every change.</p>
+                                    <p>Large proofs are a lot of work. The core of the operating system seL4 has 8,700 lines in the language C. Its proof, reported in 2009, took 200,000 lines and about 20 years of work by one person, shared among a team. About 9 of those years went into methods and tools that can be used again. Small parts cost far less, so it pays to choose well what to prove.</p>
+                                </div>
+                            </details>
+                            <details id="formal-plan" class="explanation">
+                                <summary>
+                                    <h5>What does a finished plan contain?</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>Eight decisions, written down before the main proof begins:</p>
+                                    <ol>
+                                        <li>what will be proved, in plain words, and what a mistake there would cost;</li>
+                                        <li>what will not be proved, and how it will be tested instead;</li>
+                                        <li>the formal specification, with examples that it must accept and examples that it must reject;</li>
+                                        <li>the assumptions about everything outside: numbers, hardware, other software, users;</li>
+                                        <li>the proof assistant, its version, and the libraries;</li>
+                                        <li>the main steps of the proof, with the most doubtful ones first;</li>
+                                        <li>the stages, each of which is useful even if the next one never comes;</li>
+                                        <li>who looks after the proof later, and how it is checked after every change.</li>
+                                    </ol>
+                                    <p>Begin with the specification and a small trial. Mistakes often come to light at this point, before anything has been proved, and then they are cheap to correct.</p>
+                                    <p>Then read the statement in plain words to somebody who knows the subject but not the formal language. If that person says “that is not what we meant”, the plan has already paid for itself.</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">Sources: Hales and others (2017) on the Kepler conjecture; Bloch (2006) on binary search; Fonseca and others (2017) on the three verified systems; Yang and others (2011) on the compilers; Klein and others (2009) on seL4. The program of the shop and its proof were checked for this page with Lean 4.37.1.</p>
                         <h3 id="training">Training</h3>
                         <p>I give workshops and one-to-one lessons in experimental design, observational studies, statistics, mathematics and proof assistants.</p>
                         <ul>
@@ -260,7 +800,7 @@
         </footer>
     </div>
 
-    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/sections.js?v=c0e703048b" defer></script>
     <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
 </html>

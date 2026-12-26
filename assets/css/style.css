@@ -737,7 +737,7 @@ math {
     content: "+";
 }
 
-.content-section[open] > .section-toggle .section-indicator::before {
+details[open] > summary .section-indicator::before {
     content: "−";
 }
 
@@ -1118,6 +1118,10 @@ math {
     display: grid;
     gap: 0.625rem;
     list-style: none;
+}
+
+.service-explained {
+    margin-block-start: 1.25rem;
 }
 
 .service-tasks .links {

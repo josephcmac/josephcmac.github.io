@@ -30,8 +30,8 @@
 
     <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/style.css?v=fc352260cb">
-    <link rel="stylesheet" href="../assets/css/project.css?v=3ab3f1818b">
+    <link rel="stylesheet" href="../assets/css/style.css?v=825cf0ffeb">
+    <link rel="stylesheet" href="../assets/css/project.css?v=d032e207da">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
@@ -122,6 +122,209 @@
                         <p>我们首先明确目标，以及一切可能使结果产生变异的因素：处理及其水平、试验单元、由它们构成的区组，以及值得记录的协变量。然后确定将单元分配到各处理的规则以及执行该规则的随机化、测量什么和如何测量、模型及其分析，以及观测次数。所有这些都在试验开始之前确定。如果小规模的预试验值得其成本，则在此之前进行。</p>
                         <h3>选择设计</h3>
                         <p>设计必须与问题、试验单元和预算相匹配。它可以是完全随机设计，可以采用完全区组或不完全区组，也可以像拉丁方那样同时使用两个区组因子。它可以是析因试验；当一个区组容纳不下所有组合时，则采用与区组混杂的设计。因子多而试验次数少时，需要部分析因设计或小型筛选设计；寻找良好的参数设置时，需要响应面设计。我也规划含随机效应、嵌套因子或裂区结构的试验，以及以模拟器代替实验室的计算机试验。</p>
+                        <h3 id="how-experiments-are-designed">如何设计试验</h3>
+                        <p>每个按钮都会打开一段简短的说明。您可以按顺序阅读，也可以只看需要的部分，不需要懂统计学。所有说明都围绕同一个例子：一家面包房想知道，一种新面粉能否让面包发得更高。面包房和其中的数字都是虚构的。</p>
+                        <div class="explanations">
+                            <details id="experiment-question" class="explanation">
+                                <summary>
+                                    <h4>什么样的研究才算试验？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>由您决定谁或什么接受哪种处理。面包房选择哪些面团用新面粉，哪些用旧面粉。如果它把这个选择交给随机，并且在其他各方面对所有面团一视同仁，那么面包之间的差异就只有两种解释：面粉，或者运气。而运气能造成多大的差异，是可以计算的。</p>
+                                    <p>假设面包房只是翻看自己的记录，发现用新面粉做的面包更高。原因可能是面粉，也可能是使用它的那几周天气暖和，或者是偏爱它的那位面包师。这类记录需要用<a href="#how-observational-studies-are-designed">观察性研究</a>来处理，而它需要另外的防范措施。</p>
+                                    <p>首先要有问题。您究竟想弄清楚什么？对每一种可能的答案，您会怎么做？问题清单要短，因为每个次要问题都会让试验更贵，也更容易出错。但不要漏掉重要的问题：以后数据可能就无法回答它了。</p>
+                                </div>
+                            </details>
+                            <details id="experiment-units" class="explanation">
+                                <summary>
+                                    <h4>什么算一次观测？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>面粉加进一批面团，一批面团做出十二个面包。这算对面粉的几次观测？一次。这十二个面包来自同一块面团、同一次揉面、同一个时段。它们是一次观测，只是测量了十二次。</p>
+                                    <p>关键在于：能够单独接受不同处理的最小对象是什么。它叫作<strong>试验单元</strong>。如果一个围栏里的动物都吃同一种饲料，单元就是围栏，而不是动物。如果整个班级都用同一种方法教学，单元就是班级，而不是学生。</p>
+                                    <p>同一批面团多做几个面包，只能让您更了解这一批。只有多做几批，才能让您更了解面粉。把面包当作批次来计数，叫作<strong>伪重复</strong>，它会让证据看起来比实际强得多。</p>
+                                </div>
+                            </details>
+                            <details id="experiment-randomisation" class="explanation">
+                                <summary>
+                                    <h4>为什么要由随机来决定？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>如果由面包师选择，新面粉可能会用在最好的面团上，尽管谁也没有这个打算。如果旧面粉总是排在前面，它碰上的也许总是较凉的烤箱。<strong>随机化</strong>就是由抽签来决定。这样，任何偏好和任何隐藏的原因都不能系统性地偏向某一种面粉，哪怕是谁都没有想到的原因。</p>
+                                    <p>抽签也使分析成为可能。因为您知道随机是怎样起作用的，所以可以算出单凭运气会产生多大的差异，再与您发现的差异相比较。</p>
+                                    <p>抽签必须是真正的抽签，用计算机或骰子来做。人很不擅长模仿随机：请学生从 0 到 9 中随机说一个数字时，约 40% 的人说了 3 或 7，是随机情况下的两倍。也不能因为结果看起来太整齐就重新抽签。如果某些顺序会造成问题，设计就应当事先把它们排除，例如使用<a href="#experiment-blocks">区组</a>。</p>
+                                </div>
+                            </details>
+                            <details id="experiment-blocks" class="explanation">
+                                <summary>
+                                    <h4>如何排除其他差异的干扰？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>天气暖和时，所有面团都发得更高。如果两种面粉在不同的日子使用，天气就会让比较变得模糊。因此，面包房每天用每种面粉各做一批，再比较同一天的两批。这里的日子就是<strong>区组</strong>：由相似的单元组成的组。每天哪种面粉先做，由抽签决定。</p>
+                                    <div class="table-wrap">
+                                        <table class="data-table figures">
+                                            <caption>前六天的安排，由计算机抽签得出</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">天</th>
+                                                    <th scope="col">第一批</th>
+                                                    <th scope="col">第二批</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">1</th>
+                                                    <td>旧面粉</td>
+                                                    <td>新面粉</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">2</th>
+                                                    <td>新面粉</td>
+                                                    <td>旧面粉</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">3</th>
+                                                    <td>旧面粉</td>
+                                                    <td>新面粉</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">4</th>
+                                                    <td>新面粉</td>
+                                                    <td>旧面粉</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">5</th>
+                                                    <td>新面粉</td>
+                                                    <td>旧面粉</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">6</th>
+                                                    <td>旧面粉</td>
+                                                    <td>新面粉</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>区组不是唯一的办法。您可以让干扰因素保持不变，例如只用一台烤箱，但这样得到的答案只适用于这台烤箱。您可以事先测量它，例如面粉的温度，然后在分析中加以考虑。如果您想要一个在任何厨房都能成功的配方，也可以有意让它变化。</p>
+                                    <p>一条经验法则：对已知的因素划分区组，其余的交给随机。</p>
+                                </div>
+                            </details>
+                            <details id="experiment-factors" class="explanation">
+                                <summary>
+                                    <h4>可以同时检验几件事吗？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>可以，而且通常比一件一件地检验更好。假设面包房还想知道面团应该发酵一小时还是两小时。两种面粉和两种发酵时间构成四种组合，试验把它们全部用上。这就是<strong>析因试验</strong>。</p>
+                                    <p>这样，每一批都有两个用处。一半的批次用新面粉，一半用旧面粉，而每一半里两种发酵时间出现的次数相同。于是，所有批次都有助于比较面粉，同样这些批次也有助于比较发酵时间。</p>
+                                    <p>它还能显示分开做试验时看不到的东西。也许新面粉只在面团发酵两小时的时候才有用。一个因子的效应取决于另一个因子，这叫作<strong>交互作用</strong>。</p>
+                                    <p>八个因子各有两个水平，就有 256 种组合，对大多数预算来说太多了。从中精心选出十六分之一，也就是 16 次试验，仍然可以显示哪些因子最重要。代价是有些效应再也无法区分，而设计会事先说明是哪些。</p>
+                                </div>
+                            </details>
+                            <details id="experiment-choice" class="explanation">
+                                <summary>
+                                    <h4>哪种设计适合您的情况？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>初步参考</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">您的情况</th>
+                                                    <th scope="col">合适的起点</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">各单元非常相似，看不出应当怎样分组。</th>
+                                                    <td>完全随机设计</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">单元自然成组，例如日子、地点或同窝动物，而且每组都容得下所有处理。</th>
+                                                    <td>随机完全区组设计</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">每组太小，容不下所有处理。</th>
+                                                    <td>不完全区组设计</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">有两个因素同时造成干扰，例如日子和烤箱。</th>
+                                                    <td>拉丁方，或其他行列设计</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">有几个因子，它们的效应可能相互依赖。</th>
+                                                    <td>析因设计</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">因子很多，而您只能做少量试验。</th>
+                                                    <td>部分析因设计或筛选设计</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">有一个因子很难改变，例如整台烤箱的温度。</th>
+                                                    <td>裂区设计</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">您在寻找时间、温度等数量的最佳设置。</th>
+                                                    <td>响应面设计</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">用模拟器代替实验室。</th>
+                                                    <td>计算机试验，试验点分布在整个取值范围内</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>实际情况常常把其中两种结合起来。在能回答您问题的设计中，最简单的通常就是最好的。</p>
+                                </div>
+                            </details>
+                            <details id="experiment-size" class="explanation">
+                                <summary>
+                                    <h4>需要多少次观测？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>这取决于四件事：</p>
+                                    <ul>
+                                        <li>对您来说有意义的最小差异；</li>
+                                        <li>单元本来就有多大的变异；</li>
+                                        <li>您希望有多大把握发现这样的差异，又有多大把握不会在没有差异时误以为有；</li>
+                                        <li>设计本身。</li>
+                                    </ul>
+                                    <p>假设对面包房来说，5 毫米就有意义。同一天各批面包高度的标准差是 4 毫米，各天平均值的标准差是 6 毫米。面包房希望有 90% 的机会发现这一差异，而在没有差异时误以为有的风险为 5%。以日子为区组，需要 16 天，每天两批，共 32 批。如果没有区组，每一批都在不同的日子做，就需要 90 批。这个设计省下了将近三分之二的工作。</p>
+                                    <p>观测太少，试验可能会错过它要找的东西。观测太多，则浪费时间和金钱。如果所需的次数超出了您的能力，就应当缩小问题的范围，而不是只抱着希望。在 1953 年发表的一项棉纺厂试验中，计算要求 56 个区组，每个大约一周。试验者在完成 13 个之后就分析了数据，并接受了发现差异的机会大大降低这一事实。</p>
+                                    <p>如果您不知道单元的变异有多大，以前的试验或小规模的预试验可以告诉您。估计得偏高比偏低更稳妥。</p>
+                                </div>
+                            </details>
+                            <details id="experiment-plan" class="explanation">
+                                <summary>
+                                    <h4>一份完整的计划包含什么？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>在收集数据之前写下的九项决定：</p>
+                                    <ol>
+                                        <li>目标；</li>
+                                        <li>一切可能使结果产生变异的因素：处理及其水平、试验单元，以及哪些应划为区组、哪些应记录下来；</li>
+                                        <li>把单元分配到各处理的规则，以及抽签；</li>
+                                        <li>测量什么、测量到什么精度、用什么方法，以及可能出什么差错；</li>
+                                        <li>小规模的预试验，如果它值得其成本；</li>
+                                        <li>把结果与处理和区组联系起来的模型；</li>
+                                        <li>分析，包括其中的检验和置信区间；</li>
+                                        <li>观测次数；</li>
+                                        <li>最后把以上各项再看一遍，不合适的地方加以修改。</li>
+                                    </ol>
+                                    <p>这些决定相互依赖，所以您会在它们之间来回调整。这需要时间，但很值得，因为任何分析都救不了设计糟糕的试验。</p>
+                                    <p>还必须有人检查计划是否得到执行。据说，纽约修建一座机场航站楼时，刚过中午运到的混凝土有一部分强度不足。原因是一名司机停车吃午饭，为了不让混凝土变硬而加了水。没有任何计算发现这一点，是有人跟着卡车才发现的。</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">资料来源：随机数字、棉纺厂和混凝土的例子见 Dean、Voss 和 Draguljić，<em>Design and Analysis of Experiments</em>，第 2 版，第 1 章和第 2 章。面团批数是为本页计算的，使用双侧 <em>t</em> 检验。</p>
                         <h3>分析</h3>
                         <p>我按照试验实际执行的情况进行分析，而实际执行并不总是与计划一致。视设计而定，这意味着方差分析、线性模型或混合模型、对比与多重比较、协方差分析、方差分量或拟合的响应面，并且始终检验模型的假设。我使用 R 和 Python 工作。</p>
                         <h3>审查</h3>
@@ -161,6 +364,181 @@
                         <p>我们首先明确因果问题，以及与之竞争的其他解释。然后确定谁算作处理组、谁算作对照组，以及从什么时刻算起；使用哪个对照组，或者是否使用不止一个对照组；以及哪些协变量是在处理之前测量的。研究方案和分析计划都写成书面文件，并预先列出可能揭示偏倚的检查：第二个对照组、已知不受处理影响的结局，或在因果解释成立时结果应当呈现的详细模式。</p>
                         <h3>使各组具有可比性</h3>
                         <p>处理组与对照组通常在处理开始之前就已存在差异。对于已测量的差异，我使用匹配与分层、倾向得分和最优匹配，之后检查协变量是否平衡。当结局罕见时，从结局出发可能更好，即采用病例对照研究（也称 case-referent 研究）。如果部分分配由偶然因素或外部规则决定，这种情形可以作为自然实验，有时还可借助工具变量。</p>
+                        <h3 id="how-observational-studies-are-designed">如何设计观察性研究</h3>
+                        <p>每个按钮都会打开一段简短的说明。您可以按顺序阅读，也可以只看需要的部分，不需要懂统计学。例子都是已发表的研究。</p>
+                        <div class="explanations">
+                            <details id="observational-question" class="explanation">
+                                <summary>
+                                    <h4>什么样的研究是观察性的？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>它问的问题与试验相同：某种处理会引起什么？但由谁接受处理，不是您决定的。也许这种处理有害，例如吸烟。也许由政府决定，或由人们自己决定，或者一切都已经发生。民意调查或预测则是另一回事，因为其中没有处理。</p>
+                                    <p>困难总是同一个：接受处理的人，也许在处理开始之前就与其他人不同。1976 年，一项研究报告说，服用维生素 C 的晚期癌症患者，存活时间约为旧病历中类似患者的四倍。1985 年，一项随机分配处理的试验没有发现任何益处。第一项研究的两组患者已经按年龄、性别和癌症类型匹配过。显然，他们仍然并不相同。</p>
+                                    <p>因此，设计只有一个目的：尽可能接近那个谁也无法进行的试验。</p>
+                                </div>
+                            </details>
+                            <details id="observational-groups" class="explanation">
+                                <summary>
+                                    <h4>拿谁和谁比较？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>首先要明确界定处理：究竟是什么，从什么时刻开始，与什么相比。最好的情形是，处理带来了明显的差别，而且几乎是偶然地落到人们身上。有一项研究考察在车祸中失去丈夫、妻子或孩子的人，只纳入了己方车辆没有过错的人，因为这样的车祸可能发生在任何人身上。在以色列的公立学校，超过 40 名学生的班级必须拆分。于是 40 名学生坐在一个班里，41 名学生则分成两个各约 20 人的班。起决定作用的是多出来的一个孩子，而不是当地的富裕程度。</p>
+                                    <p>然后寻找<strong>对照组</strong>：没有接受处理、但本来很容易接受处理的人。用同样的规则选择他们，用同样的方法测量他们，从同样的起点跟踪他们。没有对照组，同一时间发生的其他变化看起来都会像是处理的效应。</p>
+                                    <p>如果两个对照组恰好在您担心的那一点上不同，那么两个对照组可能比一个更好。它们都没有接受处理，所以处理不能解释它们之间的差异。这样的差异揭示了偏倚。如果它们一致，需要担心的就少了一些。</p>
+                                </div>
+                            </details>
+                            <details id="observational-covariates" class="explanation">
+                                <summary>
+                                    <h4>处理之前的哪些情况必须了解？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>凡是既可能影响谁接受处理、又可能影响结局的因素：年龄、健康、收入、以往的成绩。这些信息叫作<strong>协变量</strong>，而且必须是处理不可能改变的。清单要在一开始就列好。遗漏的因素会变成隐藏的差异，任何分析都无法完全弥补。</p>
+                                    <p>处理本身可能改变的东西不应列入清单。设想一种通过降低血压来预防中风的药物。如果您只比较六个月后血压相同的患者，就恰好去掉了您要寻找的效应，药物看上去就毫无用处。</p>
+                                </div>
+                            </details>
+                            <details id="observational-comparable" class="explanation">
+                                <summary>
+                                    <h4>如何使各组具有可比性？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>就是拿相似的人来比较。下面是一项关于吸烟和不吸烟男性的研究中的死亡情况：</p>
+                                    <div class="table-wrap">
+                                        <table class="data-table figures">
+                                            <caption>每 1,000 名男性每年的死亡人数</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">吸烟情况</th>
+                                                    <th scope="col">平均年龄</th>
+                                                    <th scope="col">直接计数</th>
+                                                    <th scope="col">年龄相同时</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">不吸烟</th>
+                                                    <td>54.9</td>
+                                                    <td>20.2</td>
+                                                    <td>20.2</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">香烟</th>
+                                                    <td>50.5</td>
+                                                    <td>20.5</td>
+                                                    <td>29.5</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">雪茄或烟斗</th>
+                                                    <td>65.9</td>
+                                                    <td>35.5</td>
+                                                    <td>19.8</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>直接计数时，香烟看起来无害，而雪茄和烟斗看起来致命。但是，抽雪茄或烟斗的男性平均比不吸烟的人大 11 岁，而抽香烟的人最年轻。比较年龄相近的男性，情况就颠倒过来了。</p>
+                                    <p>做法有好几种。在<strong>匹配</strong>中，为每个接受处理的人找一个或几个在处理之前与其相似的人。在<strong>分层</strong>中，在各组内部比较；这张表用了十二个年龄组。如果协变量很多，<strong>倾向得分</strong>（propensity score）会把它们概括成一个数：根据事先记录的一切，这个人接受处理的可能性有多大。</p>
+                                    <p>然后检查各组是否真的变得相似。最好在任何人查看结局之前完成这一切，这样，对某种结果的期望就无法左右它。</p>
+                                </div>
+                            </details>
+                            <details id="observational-hidden-bias" class="explanation">
+                                <summary>
+                                    <h4>如果有谁也没有测量的差异呢？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>不能指望任何匹配或计算把它消除。但是您可以问：它要有多大，才会改变结论？这就是<strong>敏感性分析</strong>。</p>
+                                    <p>有一项研究为 36,975 名重度吸烟者各配上一名不吸烟的人，两人在年龄、教育程度、健康状况、饮酒等许多方面都相似。其中有 122 对，两人中恰好有一人死于肺癌。在这当中，有 110 对死的是吸烟者，有 12 对死的是另一个人。</p>
+                                    <p>会不会有某种没有测量的因素可以解释这一点，例如遗传的吸烟倾向？只有当它使吸烟的优势（odds）提高到五倍以上，并且几乎能完美地预测肺癌时才行。这个要求很高。</p>
+                                    <p>另一些研究则比较脆弱。在一项关于咖啡与心脏病发作的研究中，一个连这种优势都没有增加到两倍的隐藏差异就已足够。好的报告会说明它的结论能承受多大的偏倚。</p>
+                                </div>
+                            </details>
+                            <details id="observational-checks" class="explanation">
+                                <summary>
+                                    <h4>如何检验自己的结论？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>事先说明：如果处理确实是原因，您还应当看到什么，又不应当看到什么。然后去查看。</p>
+                                    <ul>
+                                        <li><strong>处理不可能改变的东西。</strong> 如果各组在这方面也有差异，它们就并不相同，主要结果也就值得怀疑。</li>
+                                        <li><strong>处理的多与少。</strong> 父母在蓄电池厂工作的儿童，血液中的铅比同一社区的同龄儿童更多。如果父母的工作接触的铅更多，孩子血液中的铅就更多；如果父母回家前认真清洗，就更少。很难想象有一个隐藏的差异能同时解释这三点。</li>
+                                        <li><strong>竞争性的解释。</strong> 在批评者提出之前，自己先把它们列出来，再寻找它们的预测与您的解释不同的地方。</li>
+                                    </ul>
+                                    <p>通过了这些检验的结论并没有得到证明，但已经很难用别的方式来解释。</p>
+                                </div>
+                            </details>
+                            <details id="observational-choice" class="explanation">
+                                <summary>
+                                    <h4>哪种研究适合您的情况？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>初步参考</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">您的情况</th>
+                                                    <th scope="col">合适的起点</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">您仍然可以决定谁接受处理。</th>
+                                                    <td><a href="#how-experiments-are-designed">试验</a>，它需要的假设更少</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">有些人接受了处理，另一些人没有，而且结局并不罕见。</th>
+                                                    <td>处理组与对照组，匹配后比较</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">结局罕见。</th>
+                                                    <td>病例对照研究，从出现结局的人出发，追问谁曾接受过处理</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">部分分配由偶然因素或外部规则决定。</th>
+                                                    <td>自然实验，有时借助工具变量</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">不同的人在不同的时间开始接受处理。</th>
+                                                    <td>为每个接受处理的人匹配一个到那一刻为止与其相似、且尚未接受处理的人</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">所有人同时接受了处理。</th>
+                                                    <td>与处理没有波及的地方或群体比较。如果没有，就只能依靠公开说明的假设</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>病例对照研究可以规模很小，却仍然很有说服力。1971 年，八名患有一种极罕见癌症的年轻女性，各与另外四名在同一家医院、相隔几天内出生的女性进行比较。八人中有七人的母亲在怀孕期间服用过药物 DES。另外 32 位母亲中，一个也没有。只有非常强的隐藏差异，才能对此作出别的解释。</p>
+                                </div>
+                            </details>
+                            <details id="observational-plan" class="explanation">
+                                <summary>
+                                    <h4>一份完整的计划包含什么？</h4>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>一份书面研究方案，在任何人查看结局之前完成：</p>
+                                    <ol>
+                                        <li>因果问题，以及与您的解释相竞争的其他解释；</li>
+                                        <li>处理，以及它开始的时刻；</li>
+                                        <li>一个或多个对照组，以及决定纳入谁的规则；</li>
+                                        <li>协变量，全部来自处理之前；</li>
+                                        <li>结局，以及如何在每一组中用同样的方法测量；</li>
+                                        <li>如何使各组具有可比性，以及如何检查它们确实如此；</li>
+                                        <li>分析，包括敏感性分析；</li>
+                                        <li>检验：如果处理是原因，您应当看到什么，不应当看到什么。</li>
+                                    </ol>
+                                    <p>然后把研究方案拿给会提出批评的人看。在这个阶段，批评的代价很小：还可以增加一个协变量，还可以更换对照组。到了以后，同样的批评可能会宣告研究的终结。</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">资料来源：Cameron 和 Pauling（1976）以及 Moertel 等（1985），关于维生素 C；Lehman、Wortman 和 Williams（1987），关于车祸；Angrist 和 Lavy（1999），关于学校班级；Cochran（1968）和 Hammond（1964），关于吸烟；Jick 等（1973），关于咖啡；Morton 等（1982），关于铅；Herbst、Ulfelder 和 Poskanzer（1971），关于 DES。Rosenbaum 在 <em>Observational Studies</em> 第 2 版中讨论了所有这些研究。</p>
                         <h3>分析</h3>
                         <p>不能指望任何调整来消除无人测量过的差异。因此，分析中包括敏感性分析，说明未测量的偏倚需要多强才会改变结论。已知的效应，以及不止一个对照组或参照组，有助于发现这类偏倚。在数据允许的情况下，我还会估计因个体而异的效应，以及归因效应（attributable effects），例如由处理引起的事件数量。我使用 R 和 Python 工作。</p>
                         <h3>审查</h3>
@@ -200,6 +578,168 @@
                             <li><a href="../?lang=zh#experience">塔尔图大学初级研究员</a>，2019–21，参与 <em>Verification of Quantum Cryptography</em> 项目，使用 Isabelle/HOL。</li>
                             <li><a href="../portfolio/rainproof/index.zh.html">Rainproof</a>，一款规划工具，您可以用 Lean 4 证明它给出的答案。</li>
                         </ul>
+                        <h4 id="how-formal-verification-works">形式化验证如何进行</h4>
+                        <p>每个按钮都会打开一段简短的说明。您可以按顺序阅读，也可以只看需要的部分，不需要懂逻辑或编程。其中几段会用到同一个小例子：一家商店想要一个程序，把包裹的送货日期排好顺序。商店是虚构的，但程序和它的证明是真实的。</p>
+                        <div class="explanations">
+                            <details id="formal-question" class="explanation">
+                                <summary>
+                                    <h5>什么是形式化验证？</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>用一种规则固定的语言，准确写下程序必须做什么，或者定理说的是什么。然后加以证明，由计算机检查证明的每一步。做这件事的软件叫作<strong>证明助手</strong>，Isabelle/HOL 和 Lean 4 就是其中两个。</p>
+                                    <p>测试只尝试一些例子，证明则一次涵盖所有情况。十个日期各不相同的包裹，可以有 3,628,800 种不同的到达顺序，而商店的包裹数量可以是任意的。没有哪种测试能全部试一遍。证明却可以说：对于任何日期列表，无论多长，结果都是正确的。</p>
+                                    <p>它对数学也有帮助。1998 年，Thomas Hales 和 Samuel Ferguson 有了开普勒猜想的证明，这个猜想说的是怎样把球堆得最密。证明依赖大量的计算机计算，审稿人觉得非常难以检查，直到 2006 年才全文发表。此后 Hales 和另外 21 人写出了一份由计算机检查每一步的证明，于 2017 年发表。</p>
+                                </div>
+                            </details>
+                            <details id="formal-specification" class="explanation">
+                                <summary>
+                                    <h5>证明的到底是什么？</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>只是<strong>规约</strong>所说的内容，也就是对您想要的东西的准确描述。对这家商店，可以这样写：“结果中的日期从最早排到最晚。”听起来很完整。但是，一个把所有日期都弄丢的程序也满足它，因为空列表永远不会乱序。</p>
+                                    <p>所以还需要第二个要求：结果包含与原来相同的日期，每个日期出现的次数也与原来相同。两个要求合在一起，只留下一种可能的结果。</p>
+                                    <p>对包裹本身，还有一个问题。如果两个包裹在同一天送货，哪个排在前面？必须有人来决定。编写规约，会让这类问题在客户提出之前就暴露出来。</p>
+                                    <p>因此，规约最值得用心。计算机可以检查证明，但只有人才能说，这个命题是不是自己的本意。有用的做法是：用平常的话把它大声读出来，用例子试一试，再找一找有没有荒唐的程序也能满足它。</p>
+                                </div>
+                            </details>
+                            <details id="formal-proof" class="explanation">
+                                <summary>
+                                    <h5>证明是什么样子？</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>下面是这家商店的 Lean 4 程序，后面是已被证明的命题。日期写成天数。</p>
+                                    <pre><code>def insertDate (d : Nat) : List Nat → List Nat
+  | [] =&gt; [d]
+  | e :: rest =&gt;
+    if d ≤ e then d :: e :: rest
+    else e :: insertDate d rest
+
+def sortDates : List Nat → List Nat
+  | [] =&gt; []
+  | d :: rest =&gt; insertDate d (sortDates rest)
+
+theorem sortDates_correct (dates : List Nat) :
+    (sortDates dates).Pairwise (· ≤ ·) ∧
+    (sortDates dates).Perm dates</code></pre>
+                                    <p>第一部分把一个日期放到已排序列表中的正确位置。第二部分逐个放入日期，从而给整个列表排序。最后一部分是命题。对于任何日期列表，有两点成立：结果从小到大排列，并且是原列表的重新排列。</p>
+                                    <p>证明的思路很简单。命题对空列表成立。如果它对某个列表成立，那么再加入一个日期后仍然成立。所以它对所有列表都成立。这叫作<strong>归纳法</strong>。这里的证明不到 30 行。您可以下载<a href="SortDates.lean" download>完整文件</a>，在自己的计算机上让 Lean 检查。</p>
+                                </div>
+                            </details>
+                            <details id="formal-trust" class="explanation">
+                                <summary>
+                                    <h5>为什么要相信计算机？</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>因为您只需要相信其中很小的一部分。这类证明助手有一个小小的<strong>内核</strong>，按照少数固定规则检查每一步。软件的其余部分只是帮助寻找证明。如果它们出错，内核就会拒绝结果。</p>
+                                    <p>所以，证明是谁写的并不重要，无论是人还是人工智能系统，都要通过同样的检查。还有三件事需要人来看：</p>
+                                    <ul>
+                                        <li><strong>命题。</strong> 它说的是不是本意？它用到的定义是不是也如此？</li>
+                                        <li><strong>缺口。</strong> 在 Isabelle 和 Lean 中，<code>sorry</code> 这个词标记尚缺的步骤。完成的证明中一个也没有。</li>
+                                        <li><strong>公理。</strong> 这些是不加证明就接受的假设。只要您要求，Lean 就会列出它们。商店的证明用了三条，都是 Lean 中的标准公理。</li>
+                                    </ul>
+                                </div>
+                            </details>
+                            <details id="formal-limits" class="explanation">
+                                <summary>
+                                    <h5>证明不涵盖什么？</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>证明之外的一切。证明说的是程序的一个模型，而现实可能与模型不同。</p>
+                                    <p>数字就是一个例子。二分查找是在已排序列表中查找内容的常用方法。一本著名的教科书证明了书中的版本是正确的。2006 年，Joshua Bloch 指出，这个版本和他自己为 Java 编写的版本有同样的错误。那份证明把数字当作可以无限增大。在计算机里却不行，当条目达到大约十亿时，有一个和就会变得过大。</p>
+                                    <p>周围的环境是另一个例子。2017 年，一个研究小组检查了三个经过验证的系统，它们都要在多台计算机上运行，结果发现了 16 个错误。这些错误来自不正确的假设，大多出现在经过验证的部分与其余部分相接的地方。</p>
+                                    <p>尽管如此，这项工作仍然值得。2011 年，另一个小组测试了 11 个 C 语言编译器，也就是把源代码变成计算机可以运行的东西的程序。它们全都出过错。但是，在 CompCert 经过验证的中间阶段，小组没有发现在其他所有编译器的这一阶段都发现过的那类错误。因此，好的报告会说明证明了什么、假设了什么，而假设要经过测试。</p>
+                                </div>
+                            </details>
+                            <details id="formal-choice" class="explanation">
+                                <summary>
+                                    <h5>什么适合您的情况？</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <div class="table-wrap">
+                                        <table class="data-table">
+                                            <caption>初步参考</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">您的情况</th>
+                                                    <th scope="col">合适的起点</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row">出错会带来麻烦，但很容易改正。</th>
+                                                    <td>测试和审查。证明的成本会超过它省下的。</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">还不清楚程序应当做什么。</th>
+                                                    <td>形式化规约，即使没有证明</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">有一小部分很关键，例如金额计算或安全规则。</th>
+                                                    <td>证明这一部分，其余部分用测试</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">几台机器或几个程序协同工作，事件的先后很重要。</th>
+                                                    <td>为设计建一个小模型，由模型检测器尝试每一种先后顺序</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">答案必须正确，但寻找答案的程序很复杂。</th>
+                                                    <td>一个经过验证的小程序，检查每个答案</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">数学证明很长，或者审稿人难以检查。</th>
+                                                    <td>在证明助手中形式化</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row">证明由人工智能系统编写。</th>
+                                                    <td>由证明助手检查证明，由人阅读命题</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>不必证明所有东西。通常最好从出错代价最高的部分开始。</p>
+                                </div>
+                            </details>
+                            <details id="formal-engineering" class="explanation">
+                                <summary>
+                                    <h5>什么是证明工程？</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>大型证明的构造和大型程序一样。它有各个部分、库和版本，由多人共同完成，还要有人维护。证明工程就是把这些做好的技艺。</p>
+                                    <p>程序改变后，它的证明可能不再适用，计算机会指出问题在哪里。证明助手的新版本也可能使旧证明失效。在构造良好的证明中，修复只涉及少数几处。在构造不好的证明中，修复会不断蔓延。</p>
+                                    <p>有帮助的做法与好软件相同：可以重复使用的简短步骤，便于使用的定义，用现有的库而不是另写新库，以及每次改动后的自动检查。</p>
+                                    <p>大型证明的工作量很大。操作系统 seL4 的内核有 8,700 行 C 语言代码。它的证明于 2009 年公布，用了 200,000 行，相当于一个人大约 20 年的工作，由一个团队分担。其中约 9 年用于可以重复使用的方法和工具。小的部分成本低得多，所以值得好好选择要证明什么。</p>
+                                </div>
+                            </details>
+                            <details id="formal-plan" class="explanation">
+                                <summary>
+                                    <h5>一份完整的计划包含什么？</h5>
+                                    <span class="section-indicator" aria-hidden="true"></span>
+                                </summary>
+                                <div class="explanation-text prose">
+                                    <p>在主要证明开始之前写下的八项决定：</p>
+                                    <ol>
+                                        <li>要证明什么，用平常的话来说，以及那里出错的代价；</li>
+                                        <li>不证明什么，以及改用什么方法测试；</li>
+                                        <li>形式化规约，并附上它必须接受的例子和必须拒绝的例子；</li>
+                                        <li>对外部一切的假设：数字、硬件、其他软件、用户；</li>
+                                        <li>证明助手、它的版本以及所用的库；</li>
+                                        <li>证明的主要步骤，最没有把握的放在最前面；</li>
+                                        <li>各个阶段，每个阶段即使没有下一个也有用；</li>
+                                        <li>以后由谁维护证明，以及每次改动后如何检查。</li>
+                                    </ol>
+                                    <p>先从规约和一次小规模尝试开始。错误往往在这时就会显露，此时什么都还没有证明，改正的代价很小。</p>
+                                    <p>然后，用平常的话把命题读给一位熟悉该领域但不懂形式语言的人听。如果对方说“我们不是这个意思”，这份计划就已经值回了成本。</p>
+                                </div>
+                            </details>
+                        </div>
+                        <p class="explanations-sources">资料来源：Hales 等（2017），关于开普勒猜想；Bloch（2006），关于二分查找；Fonseca 等（2017），关于三个经过验证的系统；Yang 等（2011），关于编译器；Klein 等（2009），关于 seL4。商店的程序及其证明已为本页用 Lean 4.37.1 检查。</p>
                         <h3 id="training">培训</h3>
                         <p>我提供试验设计、观察性研究、统计学、数学与证明助手方面的工作坊和一对一课程。</p>
                         <ul>
@@ -260,7 +800,7 @@
         </footer>
     </div>
 
-    <script src="../assets/js/sections.js?v=0ef2949ae8" defer></script>
+    <script src="../assets/js/sections.js?v=c0e703048b" defer></script>
     <script src="../assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
 </html>

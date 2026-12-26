@@ -2,10 +2,13 @@
 (() => {
     'use strict';
 
+    /** The sections of the homepage, and the explanations on the page of the services */
+    const SECTIONS = 'details:is(.content-section, .explanation)';
+
     /** Opens the section that a link leads into. Returns the place that the link means, or null if it is in no section. */
     function openSection(hash) {
         const target = document.getElementById(hash.slice(1));
-        const section = target?.closest('details.content-section');
+        const section = target?.closest(SECTIONS);
         if (!section) {
             return null;
         }
@@ -40,7 +43,7 @@
 
     let closed = [];
     window.addEventListener('beforeprint', () => {
-        closed = [...document.querySelectorAll('details.content-section:not([open])')];
+        closed = [...document.querySelectorAll(`${SECTIONS}:not([open])`)];
         for (const section of closed) {
             section.open = true;
         }
