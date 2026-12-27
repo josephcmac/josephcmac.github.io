@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Services: experiments and observational studies | José Manuel Rodríguez Caballero</title>
-    <meta name="description" content="Design, analysis and review of experiments and observational studies: for whom, how it runs and what you have at the end. Also formal verification and training.">
+    <title>Services: statistics and formal verification | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Design, analysis and independent review of experiments, trials, surveys, prediction models and AI evaluations, and formal verification in Isabelle/HOL and Lean 4.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://josephcmac.github.io/services/">
@@ -12,8 +12,8 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:locale" content="en_GB">
-    <meta property="og:title" content="Services: experiments and observational studies | José Manuel Rodríguez Caballero">
-    <meta property="og:description" content="Design, analysis and review of experiments and observational studies: for whom, how it runs and what you have at the end. Also formal verification and training.">
+    <meta property="og:title" content="Services: statistics and formal verification | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Design, analysis and independent review of experiments, trials, surveys, prediction models and AI evaluations, and formal verification in Isabelle/HOL and Lean 4.">
     <meta property="og:url" content="https://josephcmac.github.io/services/">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -21,8 +21,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Statistical consulting: design and analysis of experiments and observational studies.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Services: experiments and observational studies | José Manuel Rodríguez Caballero">
-    <meta name="twitter:description" content="Design, analysis and review of experiments and observational studies: for whom, how it runs and what you have at the end. Also formal verification and training.">
+    <meta name="twitter:title" content="Services: statistics and formal verification | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Design, analysis and independent review of experiments, trials, surveys, prediction models and AI evaluations, and formal verification in Isabelle/HOL and Lean 4.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Statistical consulting: design and analysis of experiments and observational studies.">
     <meta name="theme-color" content="#ffffff">
@@ -31,7 +31,7 @@
     <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/style.css?v=825cf0ffeb">
-    <link rel="stylesheet" href="../assets/css/project.css?v=d032e207da">
+    <link rel="stylesheet" href="../assets/css/project.css?v=f3f049e6d8">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/services/">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/services/index.pt.html">
     <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/services/index.fr.html">
@@ -101,8 +101,136 @@
                         <strong>José Manuel Rodríguez Caballero</strong>
                         <span>Associate Statistician (A.Stat.), Statistical Society of Canada</span>
                     </p>
-                    <p class="lead">I design, analyse and review studies that ask what a treatment, an intervention or a change causes. There are two kinds. What separates them is who decided which people, fields or machines received which treatment. In an experiment you decide, ideally at random. In an observational study somebody else or circumstance decided, and the study must account for that. You can come to me at any stage, from the first plan to the reviewers’ comments.</p>
+                    <p class="lead">I help people who have to rely on a number, a claim or a program: before the data exist, while a study is running, or when somebody already has an answer and you need to know whether it holds. I design studies, analyse data, check analyses made by people or by AI systems, and prove statements with a proof assistant.</p>
+                    <p class="text">A computer now runs most analyses in minutes. It does not tell you whether the question was the right one, whether the data can answer it, or what would make the answer wrong. That is the part I do, and I put my name to it.</p>
                 </header>
+
+                <section class="section" id="find" aria-labelledby="find-heading">
+                    <h2 id="find-heading" class="section-title">Where to begin</h2>
+                    <div class="section-body prose">
+                        <p>Find the line that is closest to your situation. If none fits, write to me and describe it in your own words.</p>
+                        <div class="table-wrap">
+                            <table class="data-table services-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Your situation</th>
+                                        <th scope="col">The service</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">You can still decide who or what receives a treatment.</th>
+                                        <td><a href="#experiments">Design and analysis of experiments</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">You are planning a trial with patients, pupils, villages or other people.</th>
+                                        <td><a href="#trials">Clinical trials and randomised studies in people</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">You run A/B tests on a website, an app or a marketplace.</th>
+                                        <td><a href="#online">Online experiments and A/B tests</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">An ethics committee, a funder or a reviewer asks why you need that many participants.</th>
+                                        <td><a href="#size">Sample size, power and simulation</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Everything has already happened, and you want to know what caused it.</th>
+                                        <td><a href="#observational-studies">Design and analysis of observational studies</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">You ask some people and want to speak for all of them.</th>
+                                        <td><a href="#surveys">Surveys, sampling and measurement</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">You have data, and a question about them.</th>
+                                        <td><a href="#analysis">Data analysis and missing data</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">A model predicts something, and decisions will depend on it.</th>
+                                        <td><a href="#prediction">Prediction models and their validation</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Many studies ask the same question, and they do not agree.</th>
+                                        <td><a href="#synthesis">Systematic reviews and meta-analysis</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">You must say how good an AI system is, or whether one is better than another.</th>
+                                        <td><a href="#ai">Evaluation of AI systems</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">You have a finished analysis, perhaps made by an AI tool, and must know whether to rely on it.</th>
+                                        <td><a href="#review">Independent review, also of analyses made by AI</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Your question belongs to a special field, such as forecasting, maps, quality control or a legal dispute.</th>
+                                        <td><a href="#fields">Special fields</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">A program or a theorem must be right in every case, not only in the cases tested.</th>
+                                        <td><a href="#formal-verification">Formal verification and proof engineering</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Your team wants to do this itself.</th>
+                                        <td><a href="#training">Training</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="first-step" aria-labelledby="first-step-heading">
+                    <h2 id="first-step-heading" class="section-title">A small first step</h2>
+                    <div class="section-body prose">
+                        <p>You do not have to begin with a large project. Each of these is a task of its own. We agree on the scope and the price beforehand, and you have something in your hands at the end.</p>
+                        <div class="table-wrap">
+                            <table class="data-table services-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">You send</th>
+                                        <th scope="col">You receive</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">A question, and a description of the data you have</th>
+                                        <td>A feasibility note: whether the data can answer the question, the nearest question that they can answer, and the study that would settle the original one</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">The plan of a study, with its main outcome</th>
+                                        <td>A sample size memo: the number, the source of every assumption behind it, how it moves when they change, and the code</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">A protocol or an analysis plan</th>
+                                        <td>Findings graded by how much they matter, each with its place in the text, the reason and a remedy, and a conversation about them</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">An analysis made by an AI tool, with the data, the code and the instructions it was given</th>
+                                        <td>A memo that traces the main numbers back to the data and says which of them you can rely on</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">A manuscript or a grant proposal</th>
+                                        <td>A report like a referee’s, in which every comment says what to change</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">An AI system that you want to evaluate</th>
+                                        <td>An evaluation plan: which tasks, how many, how the answers are graded and how they are analysed, tried out on a small sample</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">The plan, the code and the report of another statistician</th>
+                                        <td>A second review: the code run again on a clean computer, and every open point settled or left on the record</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">A program or a theorem, described in plain words</th>
+                                        <td>A formal specification: the exact statement to be proved, with examples that it must accept and examples that it must reject</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>If this first step shows that you do not need another, I say so.</p>
+                    </div>
+                </section>
 
                 <section class="section" id="experiments" aria-labelledby="experiments-heading">
                     <h2 id="experiments-heading" class="section-title">Design and analysis of experiments</h2>
@@ -122,6 +250,9 @@
                         <p>We begin with the objectives and with everything that can make the results vary: the treatments and their levels, the experimental units, the blocks that they form, and the covariates worth recording. Then we settle the rule that assigns units to treatments and the randomisation that carries it out, what is measured and how, the model and its analysis, and the number of observations. All of this is fixed before the experiment begins. If a small pilot run is worth its cost, it comes before that.</p>
                         <h3>Choosing the design</h3>
                         <p>The design has to fit the question, the units and the budget. It can be completely randomised, or use complete or incomplete blocks, or two blocking factors at once, as a Latin square does. It can be a factorial experiment, confounded in blocks where one block has no room for every combination. Many factors and few runs call for a fractional factorial or a small screening design, and the search for good settings calls for a response surface design. I also plan designs with random effects, nested factors or split plots, and computer experiments, in which a simulator takes the place of the laboratory.</p>
+                        <p>Some cases fit no standard design. Certain combinations are impossible, an oven cannot be reset for every run, the ingredients of a mixture must add up to a whole, or the budget allows 14 runs and not 16. Then I compute a design for exactly that case, compare it with the standard ones, and say which effects it can show and which it cannot tell apart. If you are looking for the best settings, I plan a series of small experiments: the first finds the factors that matter, the next ones look for the best settings, and the last confirms them. The settings can also be chosen so that the product stays good when the humidity or the raw material changes.</p>
+                        <h3>Before the first run</h3>
+                        <p>No experiment can find a difference that the measuring instrument cannot see. If there is any doubt, I first plan a small study of the measurement, in which several people measure the same parts. We go through the most extreme combinations together, because a run that fails costs as much as one that succeeds. And I simulate the whole experiment with its planned analysis, to see whether it would find what you are looking for. For work with animals, the plan follows the ARRIVE guidelines and uses as few animals as the question allows.</p>
                         <h3 id="how-experiments-are-designed">How to design an experiment</h3>
                         <p>Each button opens a short explanation. You can read them in order, or only the ones you need, and you do not have to know any statistics. One example runs through all of them: a bakery wants to know whether a new flour makes its loaves rise higher. The bakery and its numbers are invented.</p>
                         <div class="explanations">
@@ -329,6 +460,7 @@
                         <p>I analyse the experiment as it was actually run, which is not always how it was planned. Depending on the design, this means analysis of variance, linear or mixed models, contrasts and multiple comparisons, analysis of covariance, variance components or a fitted response surface, always with checks of the model’s assumptions. I work in R and Python.</p>
                         <h3>Review</h3>
                         <p>You send a protocol, a finished experiment or a manuscript, and I look for what could undo its conclusions: measurements counted as independent replicates when they are not (pseudoreplication), treatments confounded with the batch, the time or the operator, units that interfere with one another, or an analysis that ignores the design. I say what can be rescued and what cannot.</p>
+                        <p>If something has already gone wrong, such as lost runs, a changed order or a factor that was never reset, tell me what was really done. Often a part of the question can still be answered. For the rest, I design the smallest follow-up that would answer it.</p>
                         <h3>What you have at the end</h3>
                         <ul>
                             <li><strong>After planning:</strong> a design document with the layout, the randomisation and the script that generated it, the analysis plan, and the calculation of the sample size.</li>
@@ -343,6 +475,74 @@
                             <li>My <a href="../#experience">doctoral research</a>, which is in progress and includes statistical experimentation.</li>
                             <li>Three directories that I compile in the blog: <a href="../blog/software-for-design-of-experiments.html">software for the design of experiments</a>, <a href="../blog/erroneous-designs-of-experiments.html">published studies with flaws in their design</a>, each with a published critique, correction or retraction, and <a href="../blog/erroneous-designs-of-experiments-field-audits.html">audits of whole fields</a>.</li>
                         </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="trials" aria-labelledby="trials-heading">
+                    <h2 id="trials-heading" class="section-title">Clinical trials and randomised studies in people</h2>
+                    <div class="section-body prose">
+                        <p>For trials of medicines, devices, therapies, teaching methods and social programmes, and for the sponsors, clinicians, charities and public bodies that run them. A trial is an argument that is fixed in advance. Most of what goes wrong in it cannot be repaired once the results are known.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“What do we do with patients who stop the treatment, or die before the end?”</li>
+                            <li>“Our investors want to look at the results halfway.”</li>
+                            <li>“We can only randomise whole schools, and there are twelve of them.”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <ul>
+                            <li>Define exactly which effect the trial estimates, its <strong>estimand</strong>, and what happens with people who stop, switch or drop out.</li>
+                            <li>Choose the design: parallel groups, crossover, whole clinics or villages, or a roll-out in steps; also trials that must show that a treatment is not worse than another.</li>
+                            <li>Plan the randomisation, so that nobody who recruits can foresee the next assignment, and the rules for several outcomes.</li>
+                            <li>Plan interim looks, stopping rules and adaptive designs, and check by simulation that the risk of a false alarm stays where it should.</li>
+                            <li>Write or review the analysis plan and the report, in line with ICH E9(R1), SPIRIT and CONSORT, or act as an independent statistician, for example beside a data monitoring committee.</li>
+                        </ul>
+                        <h3>What you have at the end</h3>
+                        <p>A protocol and an analysis plan in which the question, the design and the analysis agree line by line, with the simulations behind them; later, the analysis and the report.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="online" aria-labelledby="online-heading">
+                    <h2 id="online-heading" class="section-title">Online experiments and A/B tests</h2>
+                    <div class="section-body prose">
+                        <p>For product and marketing teams whose platform already computes the results. What it leaves open is whether those results can be trusted, and what they are worth together.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“Our tests add up to 20% more sales, but revenue is flat.”</li>
+                            <li>“Can we stop as soon as the result is significant?”</li>
+                            <li>“Buyers and sellers share one marketplace, so the two groups affect each other.”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <ul>
+                            <li>Audit a testing programme: whether the groups have the sizes they should, whether a test of two identical versions shows no difference, and whether the numbers can be rebuilt from the raw logs.</li>
+                            <li>Write down a test before it starts: the metric that decides, the ones that must not get worse, the unit, the duration and the stopping rule.</li>
+                            <li>Use data from before the experiment to make it more sensitive, and allow looks along the way without extra false alarms.</li>
+                            <li>Design tests for hard cases: marketplaces, social networks, whole regions, advertising and long-term effects.</li>
+                            <li>Estimate what a year of successful tests is really worth, because the winners among many tests are overestimated.</li>
+                        </ul>
+                        <h3>What you have at the end</h3>
+                        <p>A signed memo on which results stand and which do not, or a protocol that your team can use for every test.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="size" aria-labelledby="size-heading">
+                    <h2 id="size-heading" class="section-title">Sample size, power and simulation</h2>
+                    <div class="section-body prose">
+                        <p>For everybody who must justify a number to others: applicants for a grant, companies before an ethics committee or an authority, laboratories that work with animals, product teams and buyers of surveys. A program gives you a number in seconds. What a reviewer questions is where its ingredients came from.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“The tool says 64 per group, our adviser says 120 in total, and the budget covers 90.”</li>
+                            <li>“A reviewer asks for the power of a study that is already finished.”</li>
+                            <li>“No formula fits our design.”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <ul>
+                            <li>Agree with you on the smallest difference that would change a decision, and find a source for every other assumption.</li>
+                            <li>Calculate the number for the analysis that will really be carried out, whether the aim is a test, a precise estimate or a prediction model.</li>
+                            <li>Simulate the study from beginning to end where no formula fits, and check the simulation against cases whose answer is known.</li>
+                            <li>If the budget fixes the number, say plainly what it can show and what it cannot.</li>
+                        </ul>
+                        <h3>What you have at the end</h3>
+                        <p>A memo with the number, a table of how it moves with the assumptions, the code, and the paragraph for your protocol. I also help you to answer reviewers. The power that a finished study “had” is not worth calculating, because it only restates the result; the confidence interval says more.</p>
                     </div>
                 </section>
 
@@ -362,8 +562,10 @@
                         </ul>
                         <h3>Planning, before the outcomes are examined</h3>
                         <p>We begin with the causal question and with the explanations that compete with it. Then we settle who counts as treated and who as a control, and from what moment; which control group to use, or whether to use more than one; and which covariates were measured before the treatment. The protocol and the analysis plan are written down. They also name, in advance, checks that could expose a bias: a second control group, an outcome that the treatment is known not to affect, or a detailed pattern that the results should show if the causal explanation is right.</p>
+                        <p>The protocol describes the randomised trial that you would have run if you could: who would take part, what would be compared, when the clock starts, and how long everybody is followed. This <strong>target trial</strong> brings to light mistakes that no calculation repairs afterwards. A common one is to credit the treatment with the time that people had to survive in order to receive it. Before anybody compares outcomes, I count how many cases the data really offer, and we decide whether the study is worth doing.</p>
                         <h3>Making the groups comparable</h3>
                         <p>The treated group and the control group usually differ before the treatment begins. For the differences that were measured, I use matching and stratification, propensity scores and optimal matching, and I check whether the covariates are balanced afterwards. Where the outcome is rare, it can be better to start from the outcome, with a case–control study, also called a case-referent study. A setting in which chance or an outside rule has done part of the assignment can serve as a natural experiment, sometimes with an instrumental variable.</p>
+                        <p>When a policy reaches some places earlier than others, the changes over time can be compared. When a rule with a threshold decides, such as a minimum score, people just above and just below it are almost alike. A single region can be compared with a weighted combination of others. Each of these designs rests on one main assumption. I say which one, test what can be tested, and calculate how far it could fail before the conclusion changes.</p>
                         <h3 id="how-observational-studies-are-designed">How to design an observational study</h3>
                         <p>Each button opens a short explanation. You can read them in order, or only the ones you need, and you do not have to know any statistics. The examples are published studies.</p>
                         <div class="explanations">
@@ -543,6 +745,7 @@
                         <p>No adjustment can be relied on to remove a difference that nobody measured. So the analysis includes a sensitivity analysis, which says how strong an unmeasured bias would have to be to change the conclusion. Known effects, and more than one control or reference group, can help to detect such a bias. Where the data allow it, I also estimate effects that vary between individuals, and attributable effects, such as the number of events that the treatment caused. I work in R and Python.</p>
                         <h3>Review</h3>
                         <p>You send a protocol, an analysis or a manuscript, and I say what the data can support as a causal claim and what they cannot. I also say how to word the claim, and how to answer the reviewers.</p>
+                        <p>If several analyses of the same data give different numbers, I find out why: whom each of them compares, which question each of them answers, and which one, if any, answers yours.</p>
                         <h3>What you have at the end</h3>
                         <ul>
                             <li><strong>After planning:</strong> a study protocol, with the analysis plan and the checks chosen in advance.</li>
@@ -567,23 +770,277 @@
                     </div>
                 </section>
 
-                <section class="section" id="also" aria-labelledby="also-heading">
-                    <h2 id="also-heading" class="section-title">Also available</h2>
+                <section class="section" id="surveys" aria-labelledby="surveys-heading">
+                    <h2 id="surveys-heading" class="section-title">Surveys, sampling and measurement</h2>
                     <div class="section-body prose">
-                        <h3 id="formal-verification">Formal verification and proof engineering</h3>
+                        <p>For public bodies, foundations, health researchers, market research teams, and firms that audit or inspect by sample. A survey speaks for people who were never asked. It can do so only if it is known how the others got into it.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“48,000 customers answered. Is that not enough?”</li>
+                            <li>“Satisfaction fell, but this year we asked online and last year by telephone.”</li>
+                            <li>“Two doctors score the same patients differently.”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <ul>
+                            <li>Design the sample: the list from which it is drawn, its strata and clusters, and enough cases for the smallest group that you will report on.</li>
+                            <li>Build weights, document every step, and analyse the data according to the design of the sample, so that the margins of error are honest.</li>
+                            <li>Judge samples that were not drawn at random, such as online panels, and answers generated by AI, and say what may be claimed from them.</li>
+                            <li>Develop and test questionnaires and scales: whether people understand them, whether they give the same answer twice, and whether they measure what they promise.</li>
+                            <li>Measure how well raters, instruments or laboratories agree.</li>
+                        </ul>
+                        <h3>What you have at the end</h3>
+                        <p>A sampling plan, weights with a memo from which they can be rebuilt, or a report in which every estimate says for whom it speaks and how precisely.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="analysis" aria-labelledby="analysis-heading">
+                    <h2 id="analysis-heading" class="section-title">Data analysis and missing data</h2>
+                    <div class="section-body prose">
+                        <p>For research groups, companies and public bodies that have data and a question about them. First we settle what kind of question it is: a description, a prediction, an effect or a decision. Then the plan is written and dated. Only after that do I look at the results.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“Which factors matter most?”</li>
+                            <li>“The same patients were measured four times, and thirty of them died.”</li>
+                            <li>“A fifth of the values are missing. Can we just leave those people out?”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <ul>
+                            <li>Regression models for outcomes of every kind, with results in units that a decision needs, such as percentage points or days.</li>
+                            <li>Repeated measurements, and data from schools, clinics or machines, where not every row is an independent observation.</li>
+                            <li>Time until an event, such as a relapse, a breakdown or a cancellation, also when another event can come first.</li>
+                            <li>Bayesian analysis, when earlier knowledge counts or when you need the probability that an effect is large enough, with a check of how much the answer depends on what was assumed.</li>
+                            <li>Missing data: which of them matter for the question, what is assumed about them, multiple imputation where it fits, and how wrong the assumption may be before the conclusion changes.</li>
+                            <li>An old or inherited analysis, rebuilt from the raw data, with an explanation of every difference between the old numbers and the new.</li>
+                        </ul>
+                        <h3>What you have at the end</h3>
+                        <p>A report that begins with the answer, its uncertainty and what could change it, and a package that calculates every number again with one command.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="prediction" aria-labelledby="prediction-heading">
+                    <h2 id="prediction-heading" class="section-title">Prediction models and their validation</h2>
+                    <div class="section-body prose">
+                        <p>For hospitals, banks, insurers, manufacturers and software companies that use a model or are about to. Fitting a model has become easy. The question is whether it is good enough for one particular use, for the people and at the moment for which it is meant.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“It is right in 93% of the test cases. Is it ready?”</li>
+                            <li>“Does the complicated model beat a simple one?”</li>
+                            <li>“It worked at one hospital. Will it work at ours?”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <ul>
+                            <li>Write down what the model is for: for whom, at what moment, with which information and for which decision.</li>
+                            <li>Look for leaks, through which the model has seen answers that it will not have in real use.</li>
+                            <li>Test it on new cases: whether it ranks them well, whether a risk of 20% really means 20 in 100, and whether using it does more good than harm.</li>
+                            <li>Compare it with a simple rule, and examine it separately for the groups of people whom it affects.</li>
+                            <li>Plan how it will be watched once it is in use, and when it must be corrected or withdrawn.</li>
+                        </ul>
+                        <h3>What you have at the end</h3>
+                        <p>A validation report with the intended use, the performance and its uncertainty, and a plan for monitoring; or written reasons not to use the model yet.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="synthesis" aria-labelledby="synthesis-heading">
+                    <h2 id="synthesis-heading" class="section-title">Systematic reviews and meta-analysis</h2>
+                    <div class="section-body prose">
+                        <p>For guideline groups, research teams, foundations, and companies whose evidence must convince the bodies that assess new treatments. Averaging numbers is quick. The work lies in deciding which studies belong together, and whether their numbers were read correctly.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“We found fourteen trials. May we average them?”</li>
+                            <li>“The studies disagree. Which of them should we believe?”</li>
+                            <li>“Nobody has compared our treatment directly with the competitor’s.”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <ul>
+                            <li>Plan the review as a study of its own: the question, the search, the rules for inclusion and the analysis, before the results are known.</li>
+                            <li>Check an existing review at its sources, for numbers read wrongly, patients counted twice, and studies that may not be genuine.</li>
+                            <li>Combine the results with methods that suit few studies or rare events, and report what to expect in a new setting, not only the average.</li>
+                            <li>Compare treatments that never met in one trial, through a network of trials or an adjusted indirect comparison, and say when that should not be done.</li>
+                            <li>Examine how much the studies that were never published could change.</li>
+                        </ul>
+                        <h3>What you have at the end</h3>
+                        <p>A table in which every number points to its page in the source, the analysis with its code, and a written judgement of what the evidence supports.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="ai" aria-labelledby="ai-heading">
+                    <h2 id="ai-heading" class="section-title">Evaluation of AI systems</h2>
+                    <div class="section-body prose">
+                        <p>For those who build, buy or use AI systems: companies, internal audit, hospitals, employers and public bodies. An evaluation is a sample of tasks, judged by an imperfect instrument. Treated as such, it can support a decision. A place in a ranking cannot.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“The new model scores 84.3% and the old one 81.7%. Should we switch?”</li>
+                            <li>“Another AI graded the answers. Can we trust the grades?”</li>
+                            <li>“It has not failed in 300 attempts. Is it safe?”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <ul>
+                            <li>Define the tasks that count for you, draw a proper sample of them, and work out how many are needed.</li>
+                            <li>Compare systems on the same tasks, with margins of error that allow for repeated runs and related tasks.</li>
+                            <li>Check an automatic judge against people, and correct the score for its mistakes.</li>
+                            <li>Plan experiments on whether an AI tool really helps the people who use it.</li>
+                            <li>Put a limit on how often rare failures may occur, look for unequal treatment of groups, and plan the monitoring.</li>
+                            <li>Examine a supplier’s claim, a benchmark or a ranking.</li>
+                        </ul>
+                        <h3>What you have at the end</h3>
+                        <p>A short protocol, the results with their uncertainty, and a memo on what the score supports and what it does not.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="review" aria-labelledby="review-heading">
+                    <h2 id="review-heading" class="section-title">Independent review, also of analyses made by AI</h2>
+                    <div class="section-body prose">
+                        <p>For anybody about to act on an analysis that somebody else made: companies, investors, journals, law firms, and authors before they submit. A report by an AI tool reads fluently whether it is right or wrong, and the errors that matter do not show in the text. So I first work out with you what the question was, and only then open the report.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“Our AI assistant wrote a report of 14 pages. Is it right?”</li>
+                            <li>“Two analysts got different numbers from the same data.”</li>
+                            <li>“We need an opinion on the other side’s study.”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <div class="table-wrap">
+                            <table class="data-table services-table">
+                                <caption>Three depths of review</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">What I do</th>
+                                        <th scope="col">What I can say afterwards</th>
+                                        <th scope="col">What I cannot say</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><strong>Reading.</strong> I read the report and the plan.</th>
+                                        <td>The method suits the question, and the conclusions follow from the results.</td>
+                                        <td>That any number is correct</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><strong>Reproduction.</strong> I run the code again on the same data, and read it against the method.</th>
+                                        <td>The code turns these data into these numbers and does what the report says, apart from the exceptions that I list.</td>
+                                        <td>That the data are complete, or that another analysis would agree</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><strong>New analysis.</strong> I analyse the raw data independently, and vary the choices that could reasonably be made differently.</th>
+                                        <td>An independent analysis agrees, or does not, and this is how much depends on those choices.</td>
+                                        <td>That the raw data are right, or that assumptions hold which nobody can test</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Every finding is graded as critical, major, minor or a remark. It names the place, the evidence, the consequence and a remedy. The memo also says what is sound. My fee never depends on the verdict, and I do not present as independent a review of something that I helped to make.</p>
+                        <h3>What you have at the end</h3>
+                        <p>A memo of findings, and a signed statement of what was checked, how deeply and with what result, and of what was not checked.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="fields" aria-labelledby="fields-heading">
+                    <h2 id="fields-heading" class="section-title">Special fields</h2>
+                    <div class="section-body prose">
+                        <p>Statistics has neighbouring fields with rules of their own. I take on questions from these as well. At the beginning I say which rules apply, and whether an authority or a court is likely to want a further specialist.</p>
+                        <div class="table-wrap">
+                            <table class="data-table services-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Field</th>
+                                        <th scope="col">What I can do for you</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Forecasting</th>
+                                        <td>Forecasts of demand, load or staffing, tested on the past as it was known at the time, and chosen by what an error costs you</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Maps and places</th>
+                                        <td>Maps of pollution, risk or yield with their uncertainty, and comparisons of areas that allow for small populations</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Genes, and other data with thousands of variables</th>
+                                        <td>A design before the samples are processed, and lists of findings with a controlled share of false ones</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Medical tests and screening</th>
+                                        <td>Studies of how often a test is right and for which patients, and of what a positive result then means</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Examinations and psychological tests</th>
+                                        <td>Analysis of the questions, comparable versions of one examination, and documented pass marks</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Quality control in production</th>
+                                        <td>Control charts, the capability of a process, and studies of the measuring system</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Reliability and service life</th>
+                                        <td>Test plans, models of the time to failure, and the analysis of units that are still running</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Laboratory and manufacture of medicines</th>
+                                        <td>Shelf life, limits for batches, and the validation and transfer of measuring methods</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Health economics</th>
+                                        <td>Models of costs and benefits, with the uncertainty carried through to the decision</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Doses and concentrations of medicines</th>
+                                        <td>Bioequivalence studies, and models of how the body handles a medicine</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Legal disputes</th>
+                                        <td>Analyses of pay, hiring, overpayments or damages, and reports on the statistics of the other side. As an expert, my duty is to the court.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Publication of confidential data</th>
+                                        <td>Tables and data sets that do not give individuals away, and an assessment of the risk that remains</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Texts and open answers</th>
+                                        <td>A codebook, checks of coding by people and by machines, and figures corrected for its errors</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="formal-verification" aria-labelledby="formal-verification-heading">
+                    <h2 id="formal-verification-heading" class="section-title">Formal verification and proof engineering</h2>
+                    <div class="section-body prose">
                         <p>I formalise definitions, statements and proofs in Isabelle/HOL or Lean 4, write formal specifications, and review or repair formal developments. I also offer formalisation work to teams that build or evaluate AI theorem provers.</p>
+                        <h3>Who it is for</h3>
+                        <p>For teams whose software must not fail, for mathematicians whose proofs are long or hard to check, for designers of protocols and cryptography, and for teams that build or evaluate AI systems that write proofs. A test tries examples. A proof covers every case.</p>
+                        <h3>What you may be asking</h3>
+                        <ul>
+                            <li>“The tests pass, but we cannot afford the one case that nobody tried.”</li>
+                            <li>“The referees cannot check a proof of this length.”</li>
+                            <li>“Our AI system writes proofs. Do they prove what we meant?”</li>
+                            <li>“The proof no longer works with the new version.”</li>
+                        </ul>
+                        <h3>What I do</h3>
+                        <ul>
+                            <li>Turn requirements in plain words into a formal specification, and look for the foolish program that would fulfil it too.</li>
+                            <li>Prove in Isabelle/HOL or Lean 4 that an algorithm, a protocol or a calculation has the properties you need, beginning where a mistake would cost the most.</li>
+                            <li>Formalise mathematics: the definitions, theorems and proofs of a paper, on top of the existing libraries.</li>
+                            <li>Formalise probability and statistics, so that a formula, a bound or the guarantee of a method is proved and not only simulated.</li>
+                            <li>Check proofs written by people or by AI: the statement, the gaps, the axioms, and whether the definitions say what was meant.</li>
+                            <li>Repair and look after existing developments: new versions, parts that can be used again, and an automatic check after every change.</li>
+                        </ul>
+                        <h3>What you have at the end</h3>
+                        <p>The files, which you can check on your own computer; a report in plain words on what was proved, what was assumed and what is not covered; and instructions for whoever looks after the proof later.</p>
+                        <h3>Evidence</h3>
                         <ul>
                             <li><a href="../#afp">Three peer-reviewed formalisations</a> in the Archive of Formal Proofs, in Isabelle/HOL.</li>
                             <li><a href="../#itp-2026-complex-bounded-operators">Complex bounded operators in Isabelle/HOL</a>, a paper at the ITP 2026 conference.</li>
                             <li><a href="../#experience">Junior research fellow at the University of Tartu</a>, 2019–21, in the project <em>Verification of Quantum Cryptography</em>, with Isabelle/HOL.</li>
                             <li><a href="../portfolio/rainproof/">Rainproof</a>, a planner whose answers you can prove with Lean 4.</li>
                         </ul>
-                        <h4 id="how-formal-verification-works">How formal verification works</h4>
+                        <h3 id="how-formal-verification-works">How formal verification works</h3>
                         <p>Each button opens a short explanation. You can read them in order, or only the ones you need, and you do not have to know any logic or programming. One small example comes back in several of them: a shop wants a program that sorts the delivery dates of its parcels. The shop is invented, but the program and its proof are real.</p>
                         <div class="explanations">
                             <details id="formal-question" class="explanation">
                                 <summary>
-                                    <h5>What is formal verification?</h5>
+                                    <h4>What is formal verification?</h4>
                                     <span class="section-indicator" aria-hidden="true"></span>
                                 </summary>
                                 <div class="explanation-text prose">
@@ -594,7 +1051,7 @@
                             </details>
                             <details id="formal-specification" class="explanation">
                                 <summary>
-                                    <h5>What exactly is proved?</h5>
+                                    <h4>What exactly is proved?</h4>
                                     <span class="section-indicator" aria-hidden="true"></span>
                                 </summary>
                                 <div class="explanation-text prose">
@@ -606,7 +1063,7 @@
                             </details>
                             <details id="formal-proof" class="explanation">
                                 <summary>
-                                    <h5>What does a proof look like?</h5>
+                                    <h4>What does a proof look like?</h4>
                                     <span class="section-indicator" aria-hidden="true"></span>
                                 </summary>
                                 <div class="explanation-text prose">
@@ -630,7 +1087,7 @@ theorem sortDates_correct (dates : List Nat) :
                             </details>
                             <details id="formal-trust" class="explanation">
                                 <summary>
-                                    <h5>Why believe the computer?</h5>
+                                    <h4>Why believe the computer?</h4>
                                     <span class="section-indicator" aria-hidden="true"></span>
                                 </summary>
                                 <div class="explanation-text prose">
@@ -645,7 +1102,7 @@ theorem sortDates_correct (dates : List Nat) :
                             </details>
                             <details id="formal-limits" class="explanation">
                                 <summary>
-                                    <h5>What does a proof not cover?</h5>
+                                    <h4>What does a proof not cover?</h4>
                                     <span class="section-indicator" aria-hidden="true"></span>
                                 </summary>
                                 <div class="explanation-text prose">
@@ -657,7 +1114,7 @@ theorem sortDates_correct (dates : List Nat) :
                             </details>
                             <details id="formal-choice" class="explanation">
                                 <summary>
-                                    <h5>What fits your case?</h5>
+                                    <h4>What fits your case?</h4>
                                     <span class="section-indicator" aria-hidden="true"></span>
                                 </summary>
                                 <div class="explanation-text prose">
@@ -707,7 +1164,7 @@ theorem sortDates_correct (dates : List Nat) :
                             </details>
                             <details id="formal-engineering" class="explanation">
                                 <summary>
-                                    <h5>What is proof engineering?</h5>
+                                    <h4>What is proof engineering?</h4>
                                     <span class="section-indicator" aria-hidden="true"></span>
                                 </summary>
                                 <div class="explanation-text prose">
@@ -719,7 +1176,7 @@ theorem sortDates_correct (dates : List Nat) :
                             </details>
                             <details id="formal-plan" class="explanation">
                                 <summary>
-                                    <h5>What does a finished plan contain?</h5>
+                                    <h4>What does a finished plan contain?</h4>
                                     <span class="section-indicator" aria-hidden="true"></span>
                                 </summary>
                                 <div class="explanation-text prose">
@@ -740,10 +1197,32 @@ theorem sortDates_correct (dates : List Nat) :
                             </details>
                         </div>
                         <p class="explanations-sources">Sources: Hales and others (2017) on the Kepler conjecture; Bloch (2006) on binary search; Fonseca and others (2017) on the three verified systems; Yang and others (2011) on the compilers; Klein and others (2009) on seL4. The program of the shop and its proof were checked for this page with Lean 4.37.1.</p>
-                        <h3 id="training">Training</h3>
+                    </div>
+                </section>
+
+                <section class="section" id="training" aria-labelledby="training-heading">
+                    <h2 id="training-heading" class="section-title">Training</h2>
+                    <div class="section-body prose">
                         <p>I give workshops and one-to-one lessons in experimental design, observational studies, statistics, mathematics and proof assistants.</p>
+                        <p>Training is most useful when it ends in your own problem: first the method, then your own recent studies, and some weeks later a review of what you did with it. Possible subjects are how to design an experiment, how to justify a sample size, how to judge a causal claim, how to check an analysis made by an AI tool, and how to begin with Isabelle/HOL or Lean 4.</p>
+                        <h3>Evidence</h3>
                         <ul>
                             <li><a href="../#experience">Lecturer and teaching assistant</a> at UQAM and Université de Montréal, 2013–18 and 2022, in mathematics and computer science.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section" id="method" aria-labelledby="method-heading">
+                    <h2 id="method-heading" class="section-title">How I work</h2>
+                    <div class="section-body prose">
+                        <ul>
+                            <li><strong>The question comes first.</strong> Before any calculation, we agree in one paragraph on the decision, the question, and which answer would change what you do.</li>
+                            <li><strong>The plan comes before the results.</strong> What was planned, what was changed and what was only explored is labelled as such.</li>
+                            <li><strong>Every number has an address.</strong> It can be traced from the report through the code to the raw data, and every row that was left out has a written reason.</li>
+                            <li><strong>The checks could have failed.</strong> We agree on how much checking the matter deserves, and you receive a record of what was checked, how, and what was not.</li>
+                            <li><strong>The report is in plain words.</strong> It begins with the answer, in units that you use, and what could overturn it stands beside it.</li>
+                            <li><strong>Your data stay yours.</strong> I ask only for what the plan needs, without names where possible. We agree in writing where the data are kept and when they are deleted.</li>
+                            <li><strong>AI tools are declared.</strong> I say whether I used one, for what, and how I checked it. Your data go into such a tool only if you have agreed in writing.</li>
                         </ul>
                     </div>
                 </section>
@@ -758,6 +1237,8 @@ theorem sortDates_correct (dates : List Nat) :
                             <li>I deliver what we agreed.</li>
                             <li>Afterwards you can still ask questions about what I delivered.</li>
                         </ol>
+                        <p>Longer work is divided into stages. Each ends with a document and a decision: go on, change the plan or stop. The first stage asks only whether your question can be answered. If it cannot, that is a result too, and you stop there.</p>
+                        <p>If I find a mistake in something that I delivered, I tell you at once and correct it.</p>
                         <p>The best moment to write is before the data are collected or, in an observational study, before the outcomes are examined, because everything can still be changed then. Writing later is still worthwhile: existing data can be analysed, and a finished study can be reviewed.</p>
                     </div>
                 </section>
@@ -770,6 +1251,9 @@ theorem sortDates_correct (dates : List Nat) :
                             <li>Present an association in data that were not randomised as proof of cause and effect, or describe as randomised a study that was not.</li>
                             <li>Do students’ assessed work for them. Advising and teaching them is welcome.</li>
                             <li>Give legal, financial or medical advice.</li>
+                            <li>Sign an analysis that I have neither done nor checked.</li>
+                            <li>Accept a fee that depends on the result, or leave out a result because it is unwelcome.</li>
+                            <li>Take on what I cannot judge. If your question needs another specialist, I say so, and say which kind.</li>
                         </ul>
                     </div>
                 </section>
@@ -781,7 +1265,7 @@ theorem sortDates_correct (dates : List Nat) :
                             <li>I work in English, French and Spanish.</li>
                             <li>I offer these services in a personal capacity, independently of the University of Porto and of the Software Reliability Lab.</li>
                             <li>What this website says about my services is neither advice nor a contract. The <a href="../terms/">terms</a> say more.</li>
-                            <li>The scope and the vocabulary of the two main services follow two standard texts: Angela Dean, Daniel Voss and Danel Draguljić, <em>Design and Analysis of Experiments</em>, 2nd edition (Springer, 2017), and Paul R. Rosenbaum, <em>Observational Studies</em>, 2nd edition (Springer, 2002).</li>
+                            <li>The scope and the vocabulary of the services for experiments and observational studies follow two standard texts: Angela Dean, Daniel Voss and Danel Draguljić, <em>Design and Analysis of Experiments</em>, 2nd edition (Springer, 2017), and Paul R. Rosenbaum, <em>Observational Studies</em>, 2nd edition (Springer, 2002).</li>
                         </ul>
                         <p class="invitation"><a class="button" href="../#contact">Discuss a project</a></p>
                     </div>

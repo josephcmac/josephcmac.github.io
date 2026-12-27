@@ -27,17 +27,6 @@
     margin-block-start: 1.5rem;
 }
 
-/* The heading of the explanations of a service that is itself a side heading */
-.prose > h4 {
-    margin-block-start: 2rem;
-    font-size: var(--size-text);
-    font-weight: 600;
-}
-
-.prose > h4 + p {
-    margin-block-start: 0.5rem;
-}
-
 .explanation > summary {
     display: flex;
     align-items: center;
@@ -65,7 +54,7 @@
     border-color: var(--ink);
 }
 
-.explanation > summary :is(h4, h5) {
+.explanation > summary h4 {
     font-size: var(--size-text);
     font-weight: 600;
     line-height: 1.35;
@@ -91,18 +80,20 @@
     translate: 0 -0.2em;
 }
 
-.explanation .data-table caption {
+/* The tables of the services, inside the explanations and outside */
+:is(.explanation .data-table, .services-table) caption {
     padding-block-end: 0.625rem;
     font-weight: 600;
     text-align: start;
 }
 
-.explanation .data-table tbody th {
+:is(.explanation .data-table, .services-table) tbody th {
     border-block-end: 1px solid var(--hairline);
     font-weight: 400;
 }
 
-.explanation .data-table td {
+.explanation .data-table td,
+.services-table td {
     color: var(--ink);
 }
 

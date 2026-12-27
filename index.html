@@ -124,7 +124,7 @@
                         "itemOffered": {
                             "@type": "Service",
                             "name": "Design and analysis of experiments",
-                            "description": "Planning, analysis and review of experiments: the design, the randomisation, the sample size, an analysis that matches the design, and written assessments of protocols, experiments and manuscripts.",
+                            "description": "Planning, analysis and review of experiments: the design, the randomisation, the sample size, designs computed for unusual constraints, an analysis that matches the design, and written assessments of protocols, experiments and manuscripts.",
                             "url": "https://josephcmac.github.io/services/#experiments"
                         }
                     },
@@ -132,8 +132,35 @@
                         "@type": "Offer",
                         "itemOffered": {
                             "@type": "Service",
+                            "name": "Clinical trials and randomised studies with people",
+                            "description": "Estimands, trial design, randomisation, interim analyses and adaptive designs checked by simulation, analysis plans, and reports.",
+                            "url": "https://josephcmac.github.io/services/#trials"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Online experiments and A/B tests",
+                            "description": "Audits of testing programmes, written plans for tests, designs for marketplaces, networks and regions, and estimates of what the tests are really worth.",
+                            "url": "https://josephcmac.github.io/services/#online"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Sample size, power and simulation",
+                            "description": "The number of participants or observations that a study needs, with the source of every assumption, a simulation where no formula fits, and the code.",
+                            "url": "https://josephcmac.github.io/services/#size"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
                             "name": "Design and analysis of observational studies",
-                            "description": "Planning, analysis and review of studies without random assignment: control groups, matching and stratification, propensity scores, sensitivity analysis, and written assessments of causal claims.",
+                            "description": "Planning, analysis and review of studies without random assignment: target trials, control groups, matching and stratification, propensity scores, natural experiments, sensitivity analysis, and written assessments of causal claims.",
                             "url": "https://josephcmac.github.io/services/#observational-studies"
                         }
                     },
@@ -141,8 +168,71 @@
                         "@type": "Offer",
                         "itemOffered": {
                             "@type": "Service",
+                            "name": "Surveys, sampling and measurement",
+                            "description": "Sampling plans, weights, analysis that follows the design of the sample, questionnaires and scales, and studies of agreement between raters or instruments.",
+                            "url": "https://josephcmac.github.io/services/#surveys"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Data analysis and missing data",
+                            "description": "Regression, repeated measurements, time to an event, Bayesian analysis, missing data, and the reconstruction of earlier analyses.",
+                            "url": "https://josephcmac.github.io/services/#analysis"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Prediction models and their validation",
+                            "description": "Validation of prediction models for a stated use: leaks, new cases, calibration, usefulness, comparison with simple rules, and monitoring.",
+                            "url": "https://josephcmac.github.io/services/#prediction"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Systematic reviews and meta-analysis",
+                            "description": "Planning and checking of systematic reviews, meta-analysis of few studies or rare events, network meta-analysis, and indirect comparisons.",
+                            "url": "https://josephcmac.github.io/services/#synthesis"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Evaluation of AI systems",
+                            "description": "Samples of tasks, comparisons of systems with margins of error, checks of automatic graders, experiments on the benefit of AI tools, and reviews of benchmarks and claims.",
+                            "url": "https://josephcmac.github.io/services/#ai"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Independent review of analyses",
+                            "description": "Review of analyses made by people or by AI systems, at a stated depth: reading, running the code again, or a new analysis of the raw data.",
+                            "url": "https://josephcmac.github.io/services/#review"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Statistics in special fields",
+                            "description": "Forecasting, maps, genomics, diagnostic tests, examinations, quality control, reliability, pharmaceutical laboratory work, health economics, pharmacokinetics, legal disputes, confidential data and text.",
+                            "url": "https://josephcmac.github.io/services/#fields"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
                             "name": "Formal verification and proof engineering",
-                            "description": "Formalisation of definitions, statements and proofs in Isabelle/HOL or Lean 4, formal specifications, and review or repair of formal developments.",
+                            "description": "Formal specifications, proofs about algorithms, protocols and calculations, formalisation of mathematics, probability and statistics in Isabelle/HOL or Lean 4, review of proofs written by people or by AI systems, and maintenance of formal developments.",
                             "url": "https://josephcmac.github.io/services/#formal-verification"
                         }
                     },
@@ -151,7 +241,7 @@
                         "itemOffered": {
                             "@type": "Service",
                             "name": "Training",
-                            "description": "Workshops and one-to-one teaching in experimental design, observational studies, statistics, mathematics and proof assistants.",
+                            "description": "Workshops and one-to-one teaching in experimental design, observational studies, statistics, mathematics, proof assistants, and the checking of analyses made by AI tools.",
                             "url": "https://josephcmac.github.io/services/#training"
                         }
                     }
@@ -314,11 +404,11 @@
                 <h2 id="services-heading" class="section-title" data-i18n="nav.services">Services</h2>
                 <div class="section-body">
                     <p class="lead" data-i18n="services.lead">
-                        I design and analyse studies that ask what a treatment, an intervention or a change causes:
-                        experiments, in which you decide who or what receives it, and observational studies, in which
-                        somebody else or circumstance decided. I also offer formal verification and training. Each
+                        I help people who have to rely on a number, a claim or a program. I design studies, analyse data,
+                        check analyses made by people or by AI systems, and prove statements with a proof assistant. Each
                         service stands beside its evidence, so you can check it.
                     </p>
+                    <p class="service-explained"><a class="button-plain" href="services/#find" data-i18n="services.find">Find the service for your situation</a></p>
                 </div>
                 <div class="services">
                     <div class="service">
@@ -328,6 +418,7 @@
                                 <li data-i18n="services.exp1">Plan the experiment before any data are collected: the design, the randomisation, the analysis and the number of observations.</li>
                                 <li data-i18n="services.exp2">Analyse it as it was actually run, and check the assumptions behind the analysis.</li>
                                 <li data-i18n="services.exp3">Review a protocol, a finished experiment or a manuscript, and say what can be rescued and what cannot.</li>
+                                <li data-i18n-html data-i18n="services.exp4">Also <a href="services/#trials">clinical trials</a>, <a href="services/#online">A/B tests</a> and <a href="services/#size">the justification of a sample size</a>.</li>
                             </ul>
                             <p class="service-explained"><a class="button-plain" href="services/#how-experiments-are-designed" data-i18n="services.expHow">How to design an experiment</a></p>
                             <p class="links"><a href="services/#experiments" data-i18n-html data-i18n="services.expMore">More about experiments &rarr;</a></p>
@@ -349,6 +440,7 @@
                                 <li data-i18n="services.obs1">Plan the study before the outcomes are examined: the causal question, the control group, and the checks that could expose a bias.</li>
                                 <li data-i18n="services.obs2">Compare groups that are alike in what was measured, and say how strong an unmeasured bias would have to be to change the conclusion.</li>
                                 <li data-i18n="services.obs3">Review a protocol, an analysis or a manuscript, and say what the data can support as a causal claim and what they cannot.</li>
+                                <li data-i18n-html data-i18n="services.obs4">Also policies that are introduced step by step, natural experiments, and <a href="services/#surveys">surveys</a>.</li>
                             </ul>
                             <p class="service-explained"><a class="button-plain" href="services/#how-observational-studies-are-designed" data-i18n="services.obsHow">How to design an observational study</a></p>
                             <p class="links"><a href="services/#observational-studies" data-i18n-html data-i18n="services.obsMore">More about observational studies &rarr;</a></p>
@@ -364,12 +456,54 @@
                     </div>
 
                     <div class="service">
+                        <h3 data-i18n="services.data">Data analysis, prediction and meta-analysis</h3>
+                        <div class="service-tasks">
+                            <ul role="list">
+                                <li data-i18n="services.data1">Analyse data with repeated measurements, times to an event or missing values, from a plan that is written before the results are seen.</li>
+                                <li data-i18n="services.data2">Test whether a prediction model is good enough for the use that you have in mind.</li>
+                                <li data-i18n="services.data3">Combine the studies on one question, and say what they support together.</li>
+                            </ul>
+                            <p class="service-explained" data-i18n-html data-i18n="services.dataMore">More about <a href="services/#analysis">data analysis</a>, <a href="services/#prediction">prediction models</a> and <a href="services/#synthesis">meta-analysis</a></p>
+                        </div>
+                        <div class="service-evidence">
+                            <h4 data-i18n="services.evidence">Evidence</h4>
+                            <ul role="list">
+                                <li data-i18n-html data-i18n="services.expE1"><a href="https://ssc.ca/en/accreditation/directory/contact/13499" rel="noreferrer">Associate Statistician (A.Stat.)</a>, Statistical Society of Canada</li>
+                                <li data-i18n-html data-i18n="services.dataE2"><a href="#experience">Statistical consultant at Université Laval</a>, 2023–25, on statistical modelling and other subjects</li>
+                                <li data-i18n-html data-i18n="services.dataE3"><a href="#education">MSc in Statistics</a>, Université Laval</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service">
+                        <h3 data-i18n="services.review">Independent review, also of analyses made by AI</h3>
+                        <div class="service-tasks">
+                            <ul role="list">
+                                <li data-i18n="services.review1">Check an analysis before you act on it: read it, run it again, or analyse the raw data anew.</li>
+                                <li data-i18n="services.review2">Say which numbers you can rely on, which you cannot, and what was not checked.</li>
+                                <li data-i18n="services.review3">Evaluate AI systems: which tasks, how many, who judges the answers, and what the score really supports.</li>
+                            </ul>
+                            <p class="service-explained" data-i18n-html data-i18n="services.reviewMore">More about <a href="services/#review">reviews</a> and <a href="services/#ai">the evaluation of AI systems</a></p>
+                        </div>
+                        <div class="service-evidence">
+                            <h4 data-i18n="services.evidence">Evidence</h4>
+                            <ul role="list">
+                                <li data-i18n-html data-i18n="services.reviewE1">Two directories in the blog: <a href="blog/erroneous-designs-of-experiments.html">published studies with flaws in their design</a>, each with its published critique, and <a href="blog/erroneous-designs-of-experiments-field-audits.html">audits of whole fields</a></li>
+                                <li data-i18n-html data-i18n="services.reviewE2">My <a href="#research">research profile</a>, which includes the statistical design of experiments, formal verification and machine learning</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="service">
                         <h3 data-i18n="services.verify">Formal verification and proof engineering</h3>
                         <div class="service-tasks">
                             <ul role="list">
                                 <li data-i18n="services.verify1">Formalise definitions, statements and proofs in Isabelle/HOL or Lean 4, write formal specifications, and review or repair formal developments.</li>
+                                <li data-i18n="services.verify2">Prove that an algorithm, a protocol or a calculation is right in every case, not only in the cases tested.</li>
+                                <li data-i18n="services.verify3">Check proofs written by people or by AI systems: the statement, the gaps and the axioms.</li>
                             </ul>
                             <p class="service-explained"><a class="button-plain" href="services/#how-formal-verification-works" data-i18n="services.verifyHow">How formal verification works</a></p>
+                            <p class="links"><a href="services/#formal-verification" data-i18n-html data-i18n="services.verifyMore">More about formal verification &rarr;</a></p>
                         </div>
                         <div class="service-evidence">
                             <h4 data-i18n="services.evidence">Evidence</h4>
@@ -385,6 +519,7 @@
                         <h3 data-i18n="services.training">Training</h3>
                         <ul class="service-tasks" role="list">
                             <li data-i18n="services.training1">Workshops and one-to-one teaching in experimental design, observational studies, statistics, mathematics and proof assistants.</li>
+                            <li data-i18n="services.training2">How to check what an AI tool has produced, with your team’s own work as the example.</li>
                         </ul>
                         <div class="service-evidence">
                             <h4 data-i18n="services.evidence">Evidence</h4>
@@ -1317,7 +1452,7 @@
             </ul>
         </footer>
     </div>
-    <script src="assets/js/messages.js?v=168cac2a21"></script>
+    <script src="assets/js/messages.js?v=2c06515346"></script>
     <script src="assets/js/i18n.js?v=89c4896fb8"></script>
 </body>
 </html>
