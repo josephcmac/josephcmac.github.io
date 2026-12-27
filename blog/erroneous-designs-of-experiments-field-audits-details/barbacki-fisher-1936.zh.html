@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Barbacki &amp; Fisher（1936）：系统性田间排列 | 审查详情</title>
-    <meta name="description" content="关于 Barbacki &amp; Fisher（1936）：系统性田间排列的审查说明、方法学批评与来源。">
+    <meta name="description" content="Barbacki &amp; Fisher（1936）：系统性田间排列：通常的做法、审查的结果、用伪代码表示的设计以及来源。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.zh.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Barbacki &amp; Fisher（1936）：系统性田间排列 | 审查详情">
-    <meta property="og:description" content="关于 Barbacki &amp; Fisher（1936）：系统性田间排列的审查说明、方法学批评与来源。">
+    <meta property="og:description" content="Barbacki &amp; Fisher（1936）：系统性田间排列：通常的做法、审查的结果、用伪代码表示的设计以及来源。">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.zh.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Barbacki &amp; Fisher（1936）：系统性田间排列 | 审查详情">
-    <meta name="twitter:description" content="关于 Barbacki &amp; Fisher（1936）：系统性田间排列的审查说明、方法学批评与来源。">
+    <meta name="twitter:description" content="Barbacki &amp; Fisher（1936）：系统性田间排列：通常的做法、审查的结果、用伪代码表示的设计以及来源。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.pt.html">
@@ -93,20 +93,85 @@
                 <header class="article-header">
                     <h1>Barbacki &amp; Fisher（1936）：系统性田间排列</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-26">2026年12月26日</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="范围说明">
-                        <p>本页介绍该审查及其所记录的设计问题。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。</p>
+                        <p>本页介绍该审查及其所记录的设计问题。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。伪代码是对设计的一种解读。它说明设计能够显示什么、不能显示什么，而不说明结论是否正确。</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">审查与批评</h2>
-                    <section class="section-body prose" id="barbacki-fisher-1936">
-                        <p><strong>审查。</strong> 作者使用 Wiebe 的 1,500 行小麦均匀性数据检验了系统性 ABBA 半条播带排列，并将其表观精度与随机化设计进行比较。</p>
-                        <p><strong>批评。</strong> 随系统性布局而变化的土壤差异，可能与处理顺序相吻合。该文发现，真实误差（约 1.745%，而随机化标准误为 0.699%）远大于系统性排列所暗示的误差，表明规则的排列可能低估了不确定性。</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">Barbacki &amp; Fisher (1936), Annals of Eugenics</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">通常的做法</h2>
+                    <div class="section-body prose" id="barbacki-fisher-1936">
+                        <p>两个小麦品种，哪一个产的粮食更多？对于这类试验，“Student”推荐 E. S. Beaven 的半条播带法（half-drill strip method）。条播机的一半装品种 A，另一半装品种 B。机器沿着田地开过去，掉头，再开回来。因此各条带总是按同样的顺序排列：ABBA、ABBA，依此类推。</p>
+                        <p>这个顺序很巧妙。如果土壤从田地的一边到另一边均匀地变好，这种变化在每四条带的一组里会相互抵消。“Student”认为，这样的布局比由随机来决定各品种位置的布局更精确。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">检验与回应</h2>
+                    <div class="section-body prose">
+                        <p>Barbacki 和 Fisher 在一块只种过一个品种的田里检验了这一点。G. A. Wiebe 发表过同一种小麦的 1,500 个短行的产量。两位作者把这些行合并成 192 条半条播带，并按 ABBA 的顺序把它们称为 A 和 B。因为全都是同一种小麦，所以 A 与 B 之间的任何差异都是误差。</p>
+                        <p>称为 A 的条带比称为 B 的条带多产 1.745%。如果在每一组里由随机在 ABBA 和 BAAB 之间作出决定，通常的误差是 0.699%（标准误）。也就是说，固定顺序的误差是它的两倍半。而试验本身没有给出任何警告：按它自己各组之间的差异来计算，误差似乎只有 0.659%。</p>
+                        <p>同一年，“Student”在 <em>Nature</em> 上作出回答，Fisher 也在那里作了回应；1938 年，在作者去世之后，“Student”的一篇长文回答得以发表。据 J. O. Irwin 介绍，其要点是：所比较的并不是同类的东西。Irwin 表示同意，并补充说，这块田本来就不适合做这个检验，因为一台有毛病的条播机在产量中留下了有规律的波动。平衡的顺序确实可以使真实误差变小。但那时算出的误差就太大，小的差异会更常被漏掉。后来的设计把两种想法结合起来：在小组里保持平衡，并在每个小组内由随机来决定。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">用伪代码表示的设计</h2>
+                    <div class="section-body prose">
+                        <p>伪代码说明谁得到了什么，以及观察到了什么。如果这些数据能够回答某个问题，这个问题就是 <code>estimable</code>（可估计）。如果不能，它就是 <code>aliased</code>（混杂），因为两个不同的世界 A 和 B 会给出同样的数据。<code>holds(…, r)</code> 表示某件事成立，不成立的概率至多为 r。其他词语的说明见<a href="../erroneous-designs-of-experiments.zh.html#pseudocode">如何阅读伪代码</a>。</p>
+                        <pre tabindex="0" role="region" aria-label="用伪代码表示的设计"><code># 名称
+<b>factor</b> variety : A, B
+<b>hidden</b> soil   # 条带的土壤有多好
+
+# 固定的顺序
+<b>design</b> AsRun
+    <b>for each</b> group of 4 strips side by side:
+        variety := A, B, B, A
+        <b>observe</b> yield
+
+# 这个顺序留下的土壤差异：一组之内 A 减 B
+soil 1, 2, 3, 4:  (1 + 4) − (2 + 3) = 0   # 均匀的渐变
+soil 0, 1, 4, 9:  (0 + 9) − (1 + 4) = 4   # 弯曲的变化
+
+# 品种 A 产的粮食比品种 B 多吗？
+<b>question</b> difference := yield(variety = A) − yield(variety = B)
+<b>aliased</b>(AsRun, difference)
+    <b>world A</b>   品种 A 多产 1.745%；土壤对两者没有偏向
+    <b>world B</b>   两个品种相同；A 的条带土壤更好
+    <b>data</b>      在两个世界里，A 的条带都多产 1.745%
+    <b>answer</b>    A: 1.745 %   B: 0 %
+
+# 每一组都由随机来决定
+<b>design</b> Corrected
+    <b>for each</b> group of 4 strips side by side:
+        variety := <b>draw</b>(ABBA, BAAB)
+        <b>observe</b> yield
+    <b>test</b> difference at 0.05   # 与所有可能抽到的顺序比较
+<b>estimable</b>(Corrected, difference)
+    <b>answer</b>    yield[variety = A] − yield[variety = B]
+<b>holds</b>(no false alarm, 0.05)
+
+# 检验所用田里的误差
+error(AsRun)     = 1.745 %   # 真实的误差
+claimed(AsRun)   = 0.659 %   # 试验自己报告的误差
+error(Corrected) = 0.699 %   # 由随机决定时通常的误差</code></pre>
+                        <p>在第一个设计里，条带种哪个品种取决于它的位置，因此土壤可能与品种一同变化。ABBA 的顺序能抵消均匀的渐变，但弯曲的变化或波动可能留下来。在检验所用的田里，真实的是世界 B。在第二个设计里，每一组都由随机来决定。两种顺序仍然能抵消均匀的渐变，而且不管土壤有什么样的规律，检验给出误报的情况至多占 5%。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">来源</h2>
+                    <div class="section-body prose">
+                        <p>以上文字依据该论文以及 Irwin 的文章，后者转述了“Student”的回答。</p>
+                        <ul class="citation-list">
+                            <li><strong>审查</strong>：<a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">Barbacki &amp; Fisher (1936), <em>Annals of Eugenics</em> 7:189&ndash;193</a></li>
+                            <li><strong>数据</strong>：Wiebe (1935), <em>Journal of Agricultural Research</em> 50:331&ndash;357</li>
+                            <li><strong>回应</strong>：<a href="https://doi.org/10.1038/138971b0" target="_blank" rel="noopener noreferrer">“Student” (1936), <em>Nature</em> 138:971&ndash;972</a>；<a href="https://doi.org/10.1038/1381101a0" target="_blank" rel="noopener noreferrer">Fisher (1936), <em>Nature</em> 138:1101</a>；<a href="https://doi.org/10.1093/biomet/29.3-4.363" target="_blank" rel="noopener noreferrer">“Student” (1938), <em>Biometrika</em> 29:363&ndash;379</a></li>
+                            <li><strong>背景</strong>：<a href="https://www.encyclopedia.com/people/social-sciences-and-law/sociology-biographies/william-sealy-gosset" target="_blank" rel="noopener noreferrer">Irwin, Gosset, William Sealy, <em>International Encyclopedia of the Social Sciences</em></a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="研究导航">

@@ -24,7 +24,7 @@
         "description": "A directory of field-wide methodological audits and design-class critiques documenting recurring experimental design problems across scientific literatures.",
         "inLanguage": "en-GB",
         "datePublished": "2026-12-11",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html",
         "author": {
             "@type": "Person",
@@ -121,12 +121,11 @@
                     <p class="article-meta">
                         <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
                         <span>Published <time datetime="2026-12-11">11 December 2026</time></span>
-                        <span>Last updated <time datetime="2026-12-11">11 December 2026</time></span>
+                        <span>Last updated <time datetime="2026-12-26">26 December 2026</time></span>
                         <span>Living directory (continuously updated)</span>
                     </p>
                     <p class="lead">
-                        A directory of field-wide methodological audits and design-class critiques documenting recurring experimental
-                        design problems across scientific literatures and classes of experiments.
+                        Five publications that examine not one study but a whole class of experiments, or the literature of a whole field, and show which mistakes in the design come back again and again. A page for every audit describes the common practice and what the audit found, and writes the designs in pseudocode. <a href="erroneous-designs-of-experiments.html">Single studies and their published critiques</a> are listed separately.
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Author's disclaimer">
                         <p>
@@ -138,11 +137,7 @@
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="AI declaration">
                         <p>
-                            <strong>AI declaration:</strong> Anthropic&rsquo;s AI assistant Claude was used to help check
-                            the bibliographic details and factual statements in the table below against the cited
-                            sources and to help edit some entries. AI-assisted checking can still miss errors or
-                            introduce them, so please consult the linked primary sources before relying on any entry.
-                            The selection of studies and responsibility for the content remain the author&rsquo;s.
+                            <strong>AI declaration:</strong> Anthropic’s AI assistant Claude was used to help check the bibliographic details and factual statements below and on the pages of the audits against the cited sources, to help write and translate the descriptions and the pseudocode, and to check the calculations. AI-assisted work can still miss errors or introduce them, so please consult the linked primary sources before relying on any entry. The selection of studies and responsibility for the content remain the author’s.
                         </p>
                     </aside>
                 </header>
@@ -191,8 +186,8 @@
                         Foundational empirical audits and design-class proofs diagnosing recurring experimental design
                         pathologies&mdash;systematic layout bias, pseudoreplication, preclinical animal-model
                         confounding, and test&ndash;control interference&mdash;across entire literatures or classes of
-                        experiments rather than single-paper rebuttals. Use the Details column for a concise summary
-                        of each audit and the design problem it documents.
+                        experiments rather than single-paper rebuttals.
+                        The Details column leads to a page for each audit with the common practice, the findings and the designs in pseudocode, which is explained <a href="#pseudocode">below the table</a>.
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Scrollable table of field-wide methodological audits and design-class critiques">
@@ -217,7 +212,7 @@
                                     <td role="cell" class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
                                     <td role="cell" class="col-year"><time datetime="1936">1936</time></td>
                                     <td role="cell" class="col-domain">Agricultural Field Trials</td>
-                                    <td role="cell" class="col-pathology">Tests systematic ABBA half-drill strips on Wiebe&rsquo;s 1,500-row wheat uniformity data; shows ~2.5&times; larger true error (1.745% vs. 0.699% randomised SE) paired with downward-biased error estimates</td>
+                                    <td role="cell" class="col-pathology">Tests systematic ABBA half-drill strips on Wiebe’s 1,500-row wheat uniformity data: the real error (1.745%) was about 2.5 times the standard error of a randomised layout (0.699%), while the error calculated from the layout itself was only 0.659%; “Student” disputed the comparison</td>
                                     <td role="cell" class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI: 10.1111/<wbr>j.1469-1809.1936.tb02138.x</a>
@@ -295,6 +290,58 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">How to read the pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>The pages of the audits also write the designs in pseudocode. A few fixed words say who got what, what was observed, and which questions the data can answer. All the words are explained on <a href="erroneous-designs-of-experiments.html#pseudocode">the page on single studies</a>. Here is a small example. A gardener wants to know whether a fertiliser makes tomatoes heavier:</p>
+                        <pre tabindex="0" role="region" aria-label="The design in pseudocode"><code># Names
+<b>factor</b> fertiliser : no, yes
+<b>hidden</b> bed   # what else differs between the beds
+
+# Two beds, many tomatoes
+<b>design</b> AsRun
+    fertiliser := <b>choose</b>(bed 1: yes, bed 2: no)
+    <b>for each</b> bed:
+        <b>for each</b> of 20 tomatoes:
+            <b>observe</b> weight
+
+# How much heavier do the tomatoes become with the fertiliser?
+<b>question</b> effect := weight(fertiliser = yes) − weight(fertiliser = no)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   the fertiliser adds 10 g; the beds are alike
+    <b>world B</b>   the fertiliser adds nothing;
+              bed 1 gets more sun, which adds 10 g
+    <b>data</b>      in both worlds the tomatoes of bed 1 are 10 g heavier
+    <b>answer</b>    A: 10 g   B: 0 g
+
+# Eight beds, and chance decides for each
+<b>design</b> Corrected
+    <b>for each</b> of 8 beds:
+        fertiliser := <b>draw</b>(4 beds: yes, 4 beds: no)
+        <b>for each</b> of 5 tomatoes:
+            <b>observe</b> weight
+        <b>keep</b> mean of weight   # one number for each bed
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    weight[fertiliser = yes] − weight[fertiliser = no]</code></pre>
+                        <p>Both designs use 40 tomatoes. But in the first one there are only two beds, and chance decides nothing, so the fertiliser cannot be told from the bed. More tomatoes from the same two beds do not help. In the second one chance decides for eight beds, and the differences between beds with the same treatment show how large the error can be.</p>
+                        <h3>The three statements</h3>
+                        <ul>
+                            <li><code>estimable(design, question)</code>: the data can answer the question. The reason below it is a formula.</li>
+                            <li><code>aliased(design, question)</code>: the data cannot answer the question. The reason below it is a pair of worlds with the same data and different answers.</li>
+                            <li><code>holds(event, risk)</code>: the event happens, except with a probability of at most this risk.</li>
+                        </ul>
+                        <h3>Five audits, one question: what did chance decide, and how often?</h3>
+                        <ol>
+                            <li>Nothing. The place in the field decided which strip got which variety: <a href="erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html">Barbacki &amp; Fisher (1936)</a>.</li>
+                            <li>Nothing, or only once, but every sample was counted as if it had been drawn: <a href="erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html">Hurlbert (1984)</a>.</li>
+                            <li>For every mouse, but there were too few mice: <a href="erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html">Scott et al. (2008)</a>.</li>
+                            <li>For every user, but the e-mail to one user also changed something for others: <a href="erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.html">Blake &amp; Coey (2014)</a>.</li>
+                            <li>At most once for each header tank, however many small tanks stood behind it: <a href="erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html">Cornwall &amp; Hurd (2016)</a>.</li>
+                        </ol>
+                        <p>All these statements are about designs. If a question is <code>aliased</code>, a conclusion may still be true. It only means that these data cannot show it. An audit, too, counts weak designs and not wrong results. The numbers in the worlds A and B are examples, unless the page says where they come from.</p>
                     </div>
                 </section>
 

@@ -24,7 +24,7 @@
         "description": "Un elenco di audit metodologici di settore e di critiche di disegno per classe di esperimenti, che documentano problemi ricorrenti nel disegno degli esperimenti nelle diverse letterature scientifiche.",
         "inLanguage": "it-IT",
         "datePublished": "2026-12-11",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html",
         "author": {
             "@type": "Person",
@@ -119,19 +119,19 @@
                 <header class="article-header">
                     <h1>Audit metodologici di settore e critiche di disegno per classe di esperimenti</h1>
                     <p class="article-meta">
-                        <span>Di <strong>José Manuel Rodríguez Caballero</strong></span> <span>Pubblicato l'<time datetime="2026-12-11">11 dicembre 2026</time></span> <span>Ultimo aggiornamento l'<time datetime="2026-12-11">11 dicembre 2026</time></span> <span>Elenco in aggiornamento continuo</span>
+                        <span>Di <strong>José Manuel Rodríguez Caballero</strong></span> <span>Pubblicato l’<time datetime="2026-12-11">11 dicembre 2026</time></span> <span>Ultimo aggiornamento l’<time datetime="2026-12-26">26 dicembre 2026</time></span> <span>Elenco in aggiornamento continuo</span>
                     </p>
                     <p class="lead">
-                        Un elenco di audit metodologici di settore e di critiche di disegno per classe di esperimenti, che documentano problemi ricorrenti nel disegno degli esperimenti nelle letterature scientifiche e nelle classi di esperimenti.
+                        Cinque pubblicazioni che non esaminano un singolo studio, ma un’intera classe di esperimenti o la letteratura di un intero settore, e che mostrano quali errori di disegno tornano sempre di nuovo. Una pagina per ogni audit descrive la pratica abituale e ciò che l’audit ha trovato, e scrive i disegni in pseudocodice. I <a href="erroneous-designs-of-experiments.it.html">singoli studi e le loro critiche pubblicate</a> sono elencati a parte.
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Dichiarazione dell'autore">
                         <p>
-                            <strong>Avvertenza:</strong> La selezione di pubblicazioni e di critiche metodologiche riportata in questa pagina riflette la raccolta personale dell'autore a fini di discussione scientifica e didattica, e non rappresenta la posizione ufficiale di alcuna istituzione, datore di lavoro od ordine professionale.
+                            <strong>Avvertenza:</strong> La selezione di pubblicazioni e di critiche metodologiche riportata in questa pagina riflette la raccolta personale dell’autore a fini di discussione scientifica e didattica, e non rappresenta la posizione ufficiale di alcuna istituzione, datore di lavoro od ordine professionale.
                         </p>
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="Dichiarazione sull'IA">
                         <p>
-                            <strong>Dichiarazione sull'IA:</strong> L'assistente IA Claude di Anthropic è stato usato per aiutare a verificare i dettagli bibliografici e le affermazioni fattuali della tabella seguente rispetto alle fonti citate, e per aiutare a redigere alcune voci. La verifica assistita dall'IA può comunque lasciare sfuggire errori o introdurne di nuovi, perciò si raccomanda di consultare le fonti primarie collegate prima di fare affidamento su una voce. La selezione degli studi e la responsabilità del contenuto restano dell'autore.
+                            <strong>Dichiarazione sull’IA:</strong> L’assistente IA Claude di Anthropic è stato usato per aiutare a verificare i dettagli bibliografici e le affermazioni fattuali di questa pagina e delle pagine degli audit rispetto alle fonti citate, per aiutare a scrivere e tradurre le descrizioni e lo pseudocodice, e per controllare i calcoli. Il lavoro assistito dall’IA può comunque lasciar sfuggire errori o introdurne di nuovi, perciò si raccomanda di consultare le fonti primarie collegate prima di fare affidamento su una voce. La selezione degli studi e la responsabilità del contenuto restano dell’autore.
                         </p>
                     </aside>
                 </header>
@@ -177,7 +177,8 @@
                 <section class="section" id="field-audits" aria-labelledby="field-audits-heading">
                     <h2 id="field-audits-heading" class="section-title">Voci degli audit di settore</h2>
                     <p class="section-body text">
-                        Audit empirici fondamentali e dimostrazioni per classe di disegno che diagnosticano patologie ricorrenti del disegno degli esperimenti — distorsione da disposizione sistematica, pseudoreplicazione, confondimento nei modelli animali preclinici e interferenza tra test e controllo — su intere letterature o classi di esperimenti, anziché come confutazioni di singoli articoli. Usa la colonna Dettagli per un riassunto conciso di ciascun audit e del problema di disegno che documenta.
+                        Audit empirici fondamentali e dimostrazioni per classe di disegno che diagnosticano patologie ricorrenti del disegno degli esperimenti — distorsione da disposizione sistematica, pseudoreplicazione, confondimento nei modelli animali preclinici e interferenza tra test e controllo — su intere letterature o classi di esperimenti, anziché come confutazioni di singoli articoli.
+                        La colonna Dettagli porta a una pagina per ogni audit, con la pratica abituale, i risultati e i disegni in pseudocodice, che è spiegato <a href="#pseudocode">sotto la tabella</a>.
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Tabella scorrevole degli audit metodologici di settore e delle critiche di disegno per classe">
@@ -202,7 +203,7 @@
                                     <td role="cell" class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
                                     <td role="cell" class="col-year"><time datetime="1936">1936</time></td>
                                     <td role="cell" class="col-domain">Prove di campo agrarie</td>
-                                    <td role="cell" class="col-pathology">Testa strisce ABBA a semina dimezzata sistematiche sui dati di uniformità di Wiebe su frumento con 1.500 file; mostra un errore effettivo circa 2,5&times; maggiore (1,745% contro 0,699% di errore standard randomizzato), abbinato a stime dell'errore distorte verso il basso</td>
+                                    <td role="cell" class="col-pathology">Mette alla prova le strisce sistematiche ABBA di mezza seminatrice sui dati di uniformità del frumento di Wiebe, con 1.500 file: l’errore reale (1,745%) era circa 2,5 volte l’errore standard di una disposizione sorteggiata (0,699%), mentre l’errore calcolato dalla disposizione stessa era solo dello 0,659%; “Student” contestò il confronto</td>
                                     <td role="cell" class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI: 10.1111/<wbr>j.1469-1809.1936.tb02138.x</a>
@@ -218,7 +219,7 @@
                                     <td role="cell" class="col-authors">S. H. Hurlbert</td>
                                     <td role="cell" class="col-year"><time datetime="1984">1984</time></td>
                                     <td role="cell" class="col-domain">Ecologia e biologia di campo</td>
-                                    <td role="cell" class="col-pathology">Esamina 176 studi sperimentali tratti da 156 articoli di ecologia (dopo il 1960, per lo più alla fine degli anni 1970; pseudoreplicazione nel 27% complessivamente e nel 48% di quelli che usano la statistica inferenziale), definendo la pseudoreplicazione come verifica degli effetti di trattamento con un termine d'errore inappropriato (incluse le varianti semplice, temporale e sacrificale, tutte definite nell'articolo del 1984)</td>
+                                    <td role="cell" class="col-pathology">Esamina 176 studi sperimentali tratti da 156 articoli di ecologia (dopo il 1960, per lo più alla fine degli anni 1970; pseudoreplicazione nel 27% complessivamente e nel 48% di quelli che usano la statistica inferenziale), definendo la pseudoreplicazione come verifica degli effetti di trattamento con un termine d’errore inappropriato (incluse le varianti semplice, temporale e sacrificale, tutte definite nell’articolo del 1984)</td>
                                     <td role="cell" class="col-journal"><em>Ecological Monographs</em> 54(2):187&ndash;211</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">DOI: 10.2307/<wbr>1942661</a>
@@ -250,7 +251,7 @@
                                     <td role="cell" class="col-authors">T. Blake &amp; D. Coey</td>
                                     <td role="cell" class="col-year"><time datetime="2014">2014</time></td>
                                     <td role="cell" class="col-domain">Test A/B nei mercati online</td>
-                                    <td role="cell" class="col-pathology">Usa un test A/B via email di eBay per mostrare che la randomizzazione a livello di utente viola la SUTVA quando i gruppi di test e di controllo offrono nelle stesse aste, gonfiando l'efficacia stimata della campagna di circa 2&times;</td>
+                                    <td role="cell" class="col-pathology">Usa un test A/B via email di eBay per mostrare che la randomizzazione a livello di utente viola la SUTVA quando i gruppi di test e di controllo offrono nelle stesse aste, gonfiando l’efficacia stimata della campagna di circa 2&times;</td>
                                     <td role="cell" class="col-journal"><em>ACM EC &rsquo;14</em> (Proc. 15th ACM Conf. Econ. &amp; Comput.)</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1145/2600057.2602837" target="_blank" rel="noopener noreferrer">DOI: 10.1145/<wbr>2600057.2602837</a>
@@ -266,7 +267,7 @@
                                     <td role="cell" class="col-authors">C. E. Cornwall &amp; C. L. Hurd</td>
                                     <td role="cell" class="col-year"><time datetime="2016">2016</time></td>
                                     <td role="cell" class="col-domain">Biologia marina e scienze del clima</td>
-                                    <td role="cell" class="col-pathology">Esamina 465 studi sull'acidificazione degli oceani (1993&ndash;2014); circa il 95% usava repliche di trattamento interdipendenti o non intercalate (come singole vasche di scarico condivise per ogni livello di CO<sub>2</sub>) oppure forniva dettagli insufficienti per giudicare il disegno, e il 17% teneva tutte le repliche di un trattamento separate nello spazio (ad es. in un'unica vasca)</td>
+                                    <td role="cell" class="col-pathology">Esamina 465 studi sull’acidificazione degli oceani (1993&ndash;2014); circa il 95% usava repliche di trattamento interdipendenti o non intercalate (come singole vasche di alimentazione condivise per ogni livello di CO<sub>2</sub>) oppure forniva dettagli insufficienti per giudicare il disegno, e il 17% teneva tutte le repliche di un trattamento separate nello spazio (ad es. in un’unica vasca)</td>
                                     <td role="cell" class="col-journal"><em>ICES Journal of Marine Science</em> 73(3):572&ndash;581</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">DOI: 10.1093/<wbr>icesjms/<wbr>fsv118</a>
@@ -283,6 +284,59 @@
                     </div>
                 </section>
 
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Come leggere lo pseudocodice</h2>
+                    <div class="section-body prose">
+                        <p>Le pagine degli audit scrivono anche i disegni in pseudocodice. Poche parole fisse, in inglese in tutte le lingue, dicono chi ha ricevuto che cosa, che cosa è stato osservato e a quali domande i dati possono rispondere. Tutte le parole sono spiegate nella <a href="erroneous-designs-of-experiments.it.html#pseudocode">pagina dei singoli studi</a>. Ecco un piccolo esempio. In un orto si vuole sapere se un concime rende i pomodori più pesanti:</p>
+                        <pre tabindex="0" role="region" aria-label="Il disegno dell’esperimento in pseudocodice"><code># Nomi
+<b>factor</b> fertiliser : no, yes
+<b>hidden</b> bed   # che cos’altro distingue le aiuole
+
+# Due aiuole, molti pomodori
+<b>design</b> AsRun
+    fertiliser := <b>choose</b>(bed 1: yes, bed 2: no)
+    <b>for each</b> bed:
+        <b>for each</b> of 20 tomatoes:
+            <b>observe</b> weight
+
+# Quanto diventano più pesanti i pomodori con il concime?
+<b>question</b> effect := weight(fertiliser = yes) − weight(fertiliser = no)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   il concime aggiunge 10 g; le aiuole sono uguali
+    <b>world B</b>   il concime non aggiunge nulla;
+              l’aiuola 1 ha più sole, e questo aggiunge 10 g
+    <b>data</b>      in entrambi i mondi i pomodori
+              dell’aiuola 1 pesano 10 g in più
+    <b>answer</b>    A: 10 g   B: 0 g
+
+# Otto aiuole, e il caso decide per ciascuna
+<b>design</b> Corrected
+    <b>for each</b> of 8 beds:
+        fertiliser := <b>draw</b>(4 beds: yes, 4 beds: no)
+        <b>for each</b> of 5 tomatoes:
+            <b>observe</b> weight
+        <b>keep</b> mean of weight   # un numero per ogni aiuola
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    weight[fertiliser = yes] − weight[fertiliser = no]</code></pre>
+                        <p>Entrambi i disegni usano 40 pomodori. Ma nel primo ci sono solo due aiuole, e il caso non decide nulla, perciò non si può distinguere il concime dall’aiuola. Altri pomodori dalle stesse due aiuole non aiutano. Nel secondo il caso decide per otto aiuole, e le differenze tra le aiuole con lo stesso trattamento mostrano quanto può essere grande l’errore.</p>
+                        <h3>Le tre affermazioni</h3>
+                        <ul>
+                            <li><code>estimable(design, question)</code>: i dati possono rispondere alla domanda. La ragione scritta sotto è una formula.</li>
+                            <li><code>aliased(design, question)</code>: i dati non possono rispondere alla domanda. La ragione scritta sotto è una coppia di mondi con gli stessi dati e risposte diverse.</li>
+                            <li><code>holds(event, risk)</code>: l’evento si verifica, salvo con una probabilità di al massimo questo rischio.</li>
+                        </ul>
+                        <h3>Cinque audit, una domanda: che cosa ha deciso il caso, e quante volte?</h3>
+                        <ol>
+                            <li>Nulla. Il posto nel campo determinava quale striscia ricevesse quale varietà: <a href="erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.it.html">Barbacki &amp; Fisher (1936)</a>.</li>
+                            <li>Nulla, o solo una volta, ma ogni campione è stato contato come se fosse stato sorteggiato: <a href="erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.it.html">Hurlbert (1984)</a>.</li>
+                            <li>Per ogni topo, ma i topi erano troppo pochi: <a href="erroneous-designs-of-experiments-field-audits-details/scott-als-2008.it.html">Scott et al. (2008)</a>.</li>
+                            <li>Per ogni utente, ma l’e-mail a un utente cambiava qualcosa anche per altri: <a href="erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.it.html">Blake &amp; Coey (2014)</a>.</li>
+                            <li>Al massimo una volta per ogni vasca di alimentazione, per quante vasche piccole ci fossero dietro: <a href="erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.it.html">Cornwall &amp; Hurd (2016)</a>.</li>
+                        </ol>
+                        <p>Tutte queste affermazioni riguardano i disegni degli esperimenti. Se una domanda è <code>aliased</code>, una conclusione può comunque essere vera. Significa soltanto che questi dati non possono mostrarla. Anche un audit conta disegni deboli e non risultati sbagliati. I numeri nei mondi A e B sono esempi, a meno che la pagina non dica da dove vengono.</p>
+                    </div>
+                </section>
+
                 <!--
                     Verification watchlist (held off production tables pending primary identifier verification):
                     1. Karlowski et al. (1975) JAMA 231(10):1038-1042 (DOI: 10.1001/jama.1975.03240220018013) vs. Hemilä (1996), J. Clin. Epidemiol. 49(10):1079-1084 (DOI: 10.1016/0895-4356(96)00189-8; confirm this is the intended reanalysis before adding to the tables).
@@ -290,7 +344,7 @@
                     3. Ganju & Lucas — "Bias in Test Statistics from Restrictions in Randomization" — missing year, journal, volume, pagination, and DOI.
                 -->
 
-                <p class="text article-note">L'autore offre anche <a href="../services/index.it.html#experiments">il disegno e l'analisi di esperimenti</a> come servizio.</p>
+                <p class="text article-note">L’autore offre anche <a href="../services/index.it.html#experiments">il disegno e l’analisi di esperimenti</a> come servizio.</p>
 
                 <nav class="article-footer-nav" aria-label="Navigazione del blog">
                     <a href="erroneous-designs-of-experiments.it.html">&larr; Studi empirici appaiati</a> <a href="../?lang=it">&larr; Torna alla home page</a>

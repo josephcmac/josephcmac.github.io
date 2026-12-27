@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Cornwall &amp; Hurd（2016）：海洋酸化试验 | 审查详情</title>
-    <meta name="description" content="关于 Cornwall &amp; Hurd（2016）：海洋酸化试验的审查说明、方法学批评与来源。">
+    <meta name="description" content="Cornwall &amp; Hurd（2016）：海洋酸化试验：通常的做法、审查的结果、用伪代码表示的设计以及来源。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.zh.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Cornwall &amp; Hurd（2016）：海洋酸化试验 | 审查详情">
-    <meta property="og:description" content="关于 Cornwall &amp; Hurd（2016）：海洋酸化试验的审查说明、方法学批评与来源。">
+    <meta property="og:description" content="Cornwall &amp; Hurd（2016）：海洋酸化试验：通常的做法、审查的结果、用伪代码表示的设计以及来源。">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.zh.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cornwall &amp; Hurd（2016）：海洋酸化试验 | 审查详情">
-    <meta name="twitter:description" content="关于 Cornwall &amp; Hurd（2016）：海洋酸化试验的审查说明、方法学批评与来源。">
+    <meta name="twitter:description" content="Cornwall &amp; Hurd（2016）：海洋酸化试验：通常的做法、审查的结果、用伪代码表示的设计以及来源。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.pt.html">
@@ -93,20 +93,80 @@
                 <header class="article-header">
                     <h1>Cornwall &amp; Hurd（2016）：海洋酸化试验</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-26">2026年12月26日</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="范围说明">
-                        <p>本页介绍该审查及其所记录的设计问题。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。</p>
+                        <p>本页介绍该审查及其所记录的设计问题。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。伪代码是对设计的一种解读。它说明设计能够显示什么、不能显示什么，而不说明结论是否正确。</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">审查与批评</h2>
-                    <section class="section-body prose" id="cornwall-hurd-2016">
-                        <p><strong>审查。</strong> 该综述评估了 1993 至 2014 年间发表的 465 项海洋酸化研究，重点关注处理重复之间是否相互独立，以及是否在空间上相互穿插排列。</p>
-                        <p><strong>批评。</strong> 约 95% 的研究要么使用了相互依赖或未相互穿插的处理重复，要么提供的信息过少而无法判断其设计；17% 的研究将某一处理的所有重复都在空间上隔离开来。例如，共用的总水箱会使多个实验容器实际上成为同一个处理单元。作者讨论了支持有效推断所需的设计与报告规范。</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">Cornwall &amp; Hurd (2016), ICES Journal of Marine Science</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">通常的做法</h2>
+                    <div class="section-body prose" id="cornwall-hurd-2016">
+                        <p>海洋吸收空气中的一部分二氧化碳，因而变得更酸。这对珊瑚、贻贝和藻类有什么影响？为了弄清这一点，人们把它们养在水箱里，一些水箱用今天的海水，另一些用预计未来会有的海水。</p>
+                        <p>常见的做法是：用每种海水装满一个大水箱，即总水箱（header tank），再用管道把它与许多小水箱相连。然后把小水箱当作重复来计数。但是总水箱里发生的任何事情，都会传到它后面的所有小水箱。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">审查</h2>
+                    <div class="section-body prose">
+                        <p>Cornwall 和 Hurd 阅读了 1993 年至 2014 年初发表的 465 项研究。其中 95% 的研究，或者各重复相互依赖，或者没有在空间上随机混合，或者论文说得太少而无法判断。173 项研究的设计不合适，只有 28 项合适。在 68 项研究中，一个总水箱供应某一处理的所有小水箱，而作者没有提到这个问题。正确计数的话，每种处理平均只有两个独立的单位。</p>
+                        <p>2010 年出现了一份关于这类研究良好做法的指南。此后，实验的化学方面变好了，设计却没有：有问题的研究所占的比例，之前是 94.3%，之后是 93.7%。</p>
+                        <p>Cornwall 和 Hurd 并没有说早先的工作毫无价值。有些数据可以用正确的单位重新分析，论文也说明了可行的设计。<em>Nature</em> 报道这项审查时，Hurd（2015）写道，要理解和预测这些影响，实验室实验仍然至关重要，同时还需要野外研究、模型和来自过去的证据。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">用伪代码表示的设计</h2>
+                    <div class="section-body prose">
+                        <p>伪代码说明谁得到了什么，以及观察到了什么。如果这些数据能够回答某个问题，这个问题就是 <code>estimable</code>（可估计）。如果不能，它就是 <code>aliased</code>（混杂），因为两个不同的世界 A 和 B 会给出同样的数据。其他词语的说明见<a href="../erroneous-designs-of-experiments.zh.html#pseudocode">如何阅读伪代码</a>。</p>
+                        <pre tabindex="0" role="region" aria-label="用伪代码表示的设计"><code># 名称
+<b>factor</b> water : today, future   # 其中含有多少二氧化碳
+<b>hidden</b> tank                    # 各水箱之间还有什么不同
+
+# 每种海水一个总水箱
+<b>design</b> AsRun
+    water := <b>choose</b>(header tank 1: today, header tank 2: future)
+    <b>for each</b> header tank:
+        <b>for each</b> of 10 small tanks behind it:
+            <b>observe</b> growth
+
+# 在未来的海水里，动物的生长会不同吗？
+<b>question</b> effect := growth(water = future) − growth(water = today)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   未来的海水使生长减少 1 个单位；两个总水箱相同
+    <b>world B</b>   海水没有影响；总水箱 2 里的病菌使生长减少 1 个单位
+    <b>data</b>      在两个世界里，总水箱 2 后面的动物都少长 1 个单位
+    <b>answer</b>    A: −1   B: 0
+
+# 能显示误差大小的独立比较
+2 · (1 − 1) = 0   # 每种海水一个总水箱
+2 · (3 − 1) = 4   # 每种海水三个总水箱
+
+# 六个总水箱，每个都由随机来决定
+<b>design</b> Corrected
+    <b>for each</b> of 6 header tanks, in places drawn by lot:
+        water := <b>draw</b>(3 tanks: today, 3 tanks: future)
+        <b>for each</b> small tank behind it:
+            <b>observe</b> growth
+        <b>keep</b> mean of growth   # 每个总水箱一个数字
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    growth[water = future] − growth[water = today]</code></pre>
+                        <p>总水箱就像半块田。水箱里的一种病菌，或者房间里一个较暖的地方，看起来就像海水的效应，更多的小水箱也没有帮助。重要的是总水箱的数量。每种海水一个总水箱时，没有剩下任何东西能显示误差的大小。每种三个时，剩下四个独立的比较。其他设计同样好，例如给每个小水箱配一个单独的混合水箱。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">来源</h2>
+                    <div class="section-body prose">
+                        <p>以上文字依据下列出版物。</p>
+                        <ul class="citation-list">
+                            <li><strong>审查</strong>：<a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">Cornwall &amp; Hurd (2016), <em>ICES Journal of Marine Science</em> 73:572&ndash;581</a></li>
+                            <li><strong>背景</strong>：<a href="https://doi.org/10.1038/524018a" target="_blank" rel="noopener noreferrer">Cressey (2015), <em>Nature</em> 524:18&ndash;19</a></li>
+                            <li><strong>回应</strong>：<a href="https://doi.org/10.1038/525187c" target="_blank" rel="noopener noreferrer">Hurd (2015), <em>Nature</em> 525:187</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="研究导航">

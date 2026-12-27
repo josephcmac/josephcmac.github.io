@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Hurlbert (1984): pseudoreplication in ecological field experiments | Audit Details</title>
-    <meta name="description" content="Audit description, methodological criticism, and sources for Hurlbert (1984): pseudoreplication in ecological field experiments.">
+    <meta name="description" content="Hurlbert (1984): pseudoreplication in ecological field experiments: the common practice, what the audit found, the design in pseudocode, and the sources.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Hurlbert (1984): pseudoreplication in ecological field experiments | Audit Details">
-    <meta property="og:description" content="Audit description, methodological criticism, and sources for Hurlbert (1984): pseudoreplication in ecological field experiments.">
+    <meta property="og:description" content="Hurlbert (1984): pseudoreplication in ecological field experiments: the common practice, what the audit found, the design in pseudocode, and the sources.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hurlbert (1984): pseudoreplication in ecological field experiments | Audit Details">
-    <meta name="twitter:description" content="Audit description, methodological criticism, and sources for Hurlbert (1984): pseudoreplication in ecological field experiments.">
+    <meta name="twitter:description" content="Hurlbert (1984): pseudoreplication in ecological field experiments: the common practice, what the audit found, the design in pseudocode, and the sources.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.pt.html">
@@ -94,20 +94,97 @@
                     <h1>Hurlbert (1984): pseudoreplication in ecological field experiments</h1>
                     <p class="article-meta">
                         <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Updated <time datetime="2026-12-11">11 December 2026</time></span>
+                        <span>Updated <time datetime="2026-12-26">26 December 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Scope note">
-                        <p>This page describes the audit and the design problem it documents. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion.</p>
+                        <p>This page describes the audit and the design problem it documents. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion. The pseudocode is a reading of the design. It says what the design can and cannot show, not whether the conclusion is true.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Audit and criticism</h2>
-                    <section class="section-body prose" id="hurlbert-1984">
-                        <p><strong>Audit.</strong> Hurlbert reviewed 176 experiments from 156 ecological papers, identifying how often the nominal replicates did not provide independent treatment replication.</p>
-                        <p><strong>Criticism.</strong> Pseudoreplication occurs when an analysis tests a treatment effect with an inappropriate error term—for example, treating subsamples or repeated observations from one treated unit as independent experimental units. The resulting standard errors and tests can be too optimistic. The paper distinguishes simple, temporal, and sacrificial pseudoreplication.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">Hurlbert (1984), Ecological Monographs</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">The practice</h2>
+                    <div class="section-body prose" id="hurlbert-1984">
+                        <p>Does a herbicide harm the beetles in a field? Somebody sprays one half of the field, leaves the other half as it is, and counts the beetles at many places in both halves. The many counts look like many repetitions. But the herbicide was used only once.</p>
+                        <p>In 1984 Stuart Hurlbert gave this mistake its name: pseudoreplication. An effect is tested with the wrong yardstick. The counts show how much one place differs from the next. They do not show how much one half of a field differs from the other when nobody sprays anything.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">The audit and the reply</h2>
+                    <div class="section-body prose">
+                        <p>Hurlbert read 156 papers on field experiments since 1960, with 176 experiments in all. The selection was meant to be representative, but it was not drawn by lot. Pseudoreplication was found in 48 experiments, which is 27 per cent. But only 101 of the experiments used statistical tests at all, and of these it was nearly every second one (48 per cent). Eleven students looked at further reports and found it in 50 of 191 (26 per cent).</p>
+                        <p>The paper describes several forms. In the simple one there is a single unit for each treatment, like the half of the field. In the temporal one a single unit is measured again and again. In the sacrificial one there are several units, but their counts are thrown together, and the information about how much the units differ is given away.</p>
+                        <p>Experiments with a single unit are not rejected. A whole lake can often be treated only once, and much can be learned from it. What is rejected is a statistical test that promises more than such data contain.</p>
+                        <p>Lauri Oksanen (2001) objected that the right scale matters more than repetitions, which other experiments can add later, and that the word brands useful work. Hurlbert (2004) replied that this misreads the concept, and that putting many very uncertain experiments together cannot fully make up for their uncertainty.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">The design in pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>The listing says who got what and what was observed. A question is <code>estimable</code> if these data can answer it. It is <code>aliased</code> if they cannot, because two different worlds, A and B, would give the same data. <code>holds(…, r)</code> means that something is true except with a probability of at most r. The other words are explained in <a href="../erroneous-designs-of-experiments.html#pseudocode">How to read the pseudocode</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="The design in pseudocode"><code># Names
+<b>factor</b> herbicide : no, yes
+<b>hidden</b> place   # what else differs from place to place
+
+# Two halves, many counts
+<b>design</b> AsRun
+    herbicide := <b>choose</b>(one half: yes, the other half: no)
+    <b>for each</b> half:
+        <b>for each</b> of n places:
+            <b>observe</b> beetles
+    # as if every count were a unit
+    <b>test</b> effect at 0.05 with 2 · n counts
+
+# How much does the herbicide change the number of beetles?
+<b>question</b> effect := beetles(herbicide = yes) − beetles(herbicide = no)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   the herbicide drives away 2 beetles per square metre;
+              the halves are alike
+    <b>world B</b>   the herbicide does nothing;
+              its half had 2 beetles fewer anyway
+    <b>data</b>      in both worlds 50 beetles per square
+              metre with the herbicide, 52 without
+    <b>answer</b>    A: −2   B: 0
+
+# How often this test gives a false alarm in world B
+n = 3     gives   p(false alarm) = 0.06
+n = 30    gives   p(false alarm) = 0.16
+n = 300   gives   p(false alarm) = 0.86
+
+# Many plots, and chance decides for each
+<b>design</b> Corrected
+    <b>for each</b> of 2 · g plots:
+        herbicide := <b>draw</b>(g plots: yes, g plots: no)
+        <b>for each</b> of n places:
+            <b>observe</b> beetles
+        # one number for each plot
+        <b>keep</b> mean of beetles
+    # compared with all draws that were possible
+    <b>test</b> effect at 0.05 with 2 · g means
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    beetles[herbicide = yes] − beetles[herbicide = no]
+<b>holds</b>(no false alarm, 0.05)
+
+# Each group has g plots with n counts each
+variance(mean of a group) = (b + w / n) / g
+g = 1,  n = 90,  b = 1,  w = 9   gives   1.1
+g = 10, n = 9,   b = 1,  w = 9   gives   0.2</code></pre>
+                        <p>The two halves differ a little even without any herbicide. More counts make this difference clearer, not smaller. In Hurlbert’s example the halves have 52 and 50 beetles per square metre, and the herbicide does nothing. With 3 counts in each half the test gives a false alarm in 6 per cent of the cases, with 30 counts in 16 per cent, and with 300 counts in 86 per cent (own calculation for 300).</p>
+                        <p>A coin would not help here. It would be tossed only once, and nothing would show how large its error can be. Many plots and many draws do help. In the formula, <code>b</code> is the variance between plots and <code>w</code> the variance between places in one plot. More counts only reduce the part of <code>w</code>. The same 90 counts give 1.1 in one plot, but 0.2 in ten plots.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Sources</h2>
+                    <div class="section-body prose">
+                        <p>The text above follows these publications. What is marked as own calculation was computed for this page.</p>
+                        <ul class="citation-list">
+                            <li><strong>Audit</strong>: <a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">Hurlbert (1984), <em>Ecological Monographs</em> 54:187&ndash;211</a></li>
+                            <li><strong>Criticism</strong>: <a href="https://doi.org/10.1034/j.1600-0706.2001.11311.x" target="_blank" rel="noopener noreferrer">Oksanen (2001), <em>Oikos</em> 94:27&ndash;38</a></li>
+                            <li><strong>Reply</strong>: <a href="https://doi.org/10.1111/j.0030-1299.2004.12752.x" target="_blank" rel="noopener noreferrer">Hurlbert (2004), <em>Oikos</em> 104:591&ndash;597</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Study navigation">

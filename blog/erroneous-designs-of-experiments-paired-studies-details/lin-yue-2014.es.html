@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón | Detalles del experimento</title>
-    <meta name="description" content="Descripción del experimento, crítica metodológica y fuentes sobre Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón.">
+    <meta name="description" content="Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón: el experimento, su refutación, el diseño en pseudocódigo y las fuentes.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.es.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón | Detalles del experimento">
-    <meta property="og:description" content="Descripción del experimento, crítica metodológica y fuentes sobre Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón.">
+    <meta property="og:description" content="Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón: el experimento, su refutación, el diseño en pseudocódigo y las fuentes.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.es.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón | Detalles del experimento">
-    <meta name="twitter:description" content="Descripción del experimento, crítica metodológica y fuentes sobre Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón.">
+    <meta name="twitter:description" content="Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón: el experimento, su refutación, el diseño en pseudocódigo y las fuentes.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.pt.html">
@@ -93,24 +93,80 @@
                 <header class="article-header">
                     <h1>Lin et al. (2014) y Yue et al. (2014): transcriptómica humana-ratón</h1>
                     <p class="article-meta">
-                        <span>Por <strong>José Manuel Rodríguez Caballero</strong></span> <span>Actualizado el <time datetime="2026-12-11">11 de diciembre de 2026</time></span>
+                        <span>Por <strong>José Manuel Rodríguez Caballero</strong></span> <span>Actualizado el <time datetime="2026-12-26">26 de diciembre de 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Nota de alcance">
-                        <p>Esta página describe el estudio y sus críticas publicadas. Orienta al lector hacia las publicaciones enlazadas, pero no las sustituye. El directorio refleja una recopilación personal con fines de discusión científica y pedagógica.</p>
+                        <p>Esta página describe el estudio y sus críticas publicadas. Orienta al lector hacia las publicaciones enlazadas, pero no las sustituye. El directorio refleja una recopilación personal con fines de discusión científica y pedagógica. El pseudocódigo es una lectura del diseño. Dice lo que el diseño puede y no puede mostrar, no si la conclusión es verdadera.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Experimento y crítica</h2>
-                    <section class="section-body prose" id="lin-yue-2014">
+                    <h2 id="study-details-heading" class="section-title">El experimento</h2>
+                    <div class="section-body prose" id="lin-yue-2014">
+                        <p>¿Se parece más el hígado de un ratón a un hígado humano o al cerebro de un ratón? Las comparaciones anteriores de la actividad de los genes habían hallado casi siempre que los mismos tejidos de animales distintos se parecen. En 2014, Shin Lin y sus colegas, en relación con el gran proyecto mouse ENCODE (Yue y sus colegas), compararon 15 tejidos de las dos especies y encontraron lo contrario: las muestras se agrupaban por especie, no por tejido.</p>
+                    </div>
+                </section>
 
-                        <p><strong>Experimento.</strong> Los estudios compararon los perfiles transcripcionales de tejidos humanos y de ratón para describir las semejanzas y diferencias entre especies.</p>
-                        <p><strong>Crítica.</strong> En el estudio de Lin y en los datos públicos agrupados, los lotes de secuenciación estaban muy alineados con la especie, el laboratorio o el momento de recogida. Esto dificulta distinguir los efectos de la especie de los efectos técnicos. Gilad &amp; Mizrahi-Man mostraron que, tras corregir los lotes, las muestras tendían a agruparse por tejido y no por especie, lo que cuestiona la interpretación biológica original.</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">La refutación</h2>
+                    <div class="section-body prose">
+                        <p>Yoav Gilad y Orna Mizrahi-Man (2015) usaron las etiquetas de los archivos de datos públicos para averiguar cómo se habían secuenciado 26 de estas muestras, 13 tejidos de cada especie. Había habido cinco lotes. Dos contenían solo muestras humanas y dos solo muestras de ratón. Solo un lote pequeño contenía ambas. La especie y el lote eran, por tanto, casi lo mismo, y una diferencia entre lotes parece una diferencia entre especies. Tras una corrección por los lotes, las muestras se agrupaban por tejido.</p>
+                        <p>No afirmaron haber demostrado lo contrario. En este diseño, una corrección por los lotes elimina también la mayor parte de la diferencia entre las especies. La conclusión no estaba justificada, escribieron, lo que no quiere decir que fuera errónea. En un comentario a su artículo, Lin y sus colegas informaron de que 24 de las 26 muestras se habían secuenciado de nuevo, esta vez mezcladas entre los lotes, y de que volvían a agruparse por especie. El artículo no ha sido retractado.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">El diseño en pseudocódigo</h2>
+                    <div class="section-body prose">
+                        <p>El pseudocódigo dice quién recibió qué y qué se observó. Una pregunta es <code>estimable</code> si estos datos pueden responderla. Es <code>aliased</code> (confundida, en sentido estadístico) si no pueden, porque dos mundos distintos, A y B, darían los mismos datos. Las demás palabras se explican en <a href="../erroneous-designs-of-experiments.es.html#pseudocode">Cómo leer el pseudocódigo</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="El diseño en pseudocódigo"><code># Nombres
+<b>factor</b> species : human, mouse
+<b>factor</b> tissue  : 13 tissues          # hígado, cerebro, corazón, …
+<b>factor</b> batch   : H1, H2, M1, M2, X   # secuenciados juntos
+
+# Según las etiquetas de los archivos de datos
+<b>design</b> AsRun
+    <b>observe</b> activity(human, 11 tissues, batch = H1 or H2)
+    <b>observe</b> activity(mouse, 11 tissues, batch = M1 or M2)
+    <b>observe</b> activity(human, brain and pancreas, batch = X)
+    <b>observe</b> activity(mouse, brain and spleen,   batch = X)
+
+# ¿En qué difieren las especies en el mismo tejido?
+<b>question</b> difference := activity(human, tissue) − activity(mouse, tissue)
+<b>aliased</b>(AsRun without X, difference)
+    <b>world A</b>   las especies difieren en 1 unidad;
+              todos los lotes son iguales
+    <b>world B</b>   las especies son iguales;
+              los valores de los lotes H1 y H2 son 1 unidad más altos
+    <b>data</b>      en ambos mundos, las muestras
+              humanas están 1 unidad más arriba
+    <b>answer</b>    A: 1   B: 0
+
+# Solo el cerebro se midió en las dos especies en un mismo lote
+<b>estimable</b>(AsRun, difference for the brain)
+    <b>answer</b>    activity[human, brain, X] − activity[mouse, brain, X]
+
+# Las dos especies, con los mismos tejidos, en cada lote
+<b>design</b> Corrected
+    <b>for each</b> batch:
+        tissues := <b>draw</b>(some of the 13 tissues)
+        <b>observe</b> activity(human, tissues, batch)
+        <b>observe</b> activity(mouse, tissues, batch)
+<b>estimable</b>(Corrected, difference)
+    <b>answer</b>    mean over batches of (activity[human] − activity[mouse])</code></pre>
+                        <p>En cuatro de los cinco lotes hay una sola especie, así que la diferencia entre las especies y la diferencia entre los lotes no se pueden separar. Solo el cerebro se midió en las dos especies en el mismo lote, y esa es una comparación de trece. Las comparaciones de tejidos dentro de un lote son sólidas, pero no responden a la pregunta del artículo. En el diseño corregido, cada lote contiene los mismos tejidos de las dos especies. Un lote que lee más alto sube entonces a las dos, y la diferencia se mantiene.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Fuentes</h2>
+                    <div class="section-body prose">
+                        <p>El texto anterior sigue estas publicaciones.</p>
                         <ul class="citation-list">
-                            <li><a href="https://doi.org/10.1073/pnas.1413624111" target="_blank" rel="noopener noreferrer">Lin et al. (2014), PNAS</a></li>
-                            <li><a href="https://doi.org/10.12688/f1000research.6536.1" target="_blank" rel="noopener noreferrer">Gilad &amp; Mizrahi-Man (2015), F1000Research</a></li>
+                            <li><strong>Estudio</strong>: <a href="https://doi.org/10.1073/pnas.1413624111" target="_blank" rel="noopener noreferrer">Lin et al. (2014), <em>PNAS</em> 111:17224&ndash;17229</a>; <a href="https://doi.org/10.1038/nature13992" target="_blank" rel="noopener noreferrer">Yue et al. (2014), <em>Nature</em> 515:355&ndash;364</a></li>
+                            <li><strong>Crítica</strong>: <a href="https://doi.org/10.12688/f1000research.6536.1" target="_blank" rel="noopener noreferrer">Gilad &amp; Mizrahi-Man (2015), <em>F1000Research</em> 4:121</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Navegación del estudio">

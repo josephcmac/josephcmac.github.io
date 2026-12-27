@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bem (2011): experiments on “feeling the future” | Experiment Details</title>
-    <meta name="description" content="Experiment description, methodological criticism, and sources for Bem (2011): experiments on “feeling the future”.">
+    <meta name="description" content="Bem (2011): experiments on “feeling the future”: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Bem (2011): experiments on “feeling the future” | Experiment Details">
-    <meta property="og:description" content="Experiment description, methodological criticism, and sources for Bem (2011): experiments on “feeling the future”.">
+    <meta property="og:description" content="Bem (2011): experiments on “feeling the future”: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Bem (2011): experiments on “feeling the future” | Experiment Details">
-    <meta name="twitter:description" content="Experiment description, methodological criticism, and sources for Bem (2011): experiments on “feeling the future”.">
+    <meta name="twitter:description" content="Bem (2011): experiments on “feeling the future”: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/bem-2011.pt.html">
@@ -94,25 +94,72 @@
                     <h1>Bem (2011): experiments on “feeling the future”</h1>
                     <p class="article-meta">
                         <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Updated <time datetime="2026-12-11">11 December 2026</time></span>
+                        <span>Updated <time datetime="2026-12-26">26 December 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Scope note">
-                        <p>This page describes the study and its published criticism. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion.</p>
+                        <p>This page describes the study and its published criticism. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion. The pseudocode is a reading of the design. It says what the design can and cannot show, not whether the conclusion is true.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Experiment and criticism</h2>
-                    <section class="section-body prose" id="bem-2011">
+                    <h2 id="study-details-heading" class="section-title">The experiment</h2>
+                    <div class="section-body prose" id="bem-2011">
+                        <p>Can people feel the future? Daryl Bem reported nine experiments with more than 1,000 participants in which well-known effects were turned round in time. In the first one, 100 participants saw two curtains on a screen and guessed behind which of them a picture was hidden. The computer drew the side only after the guess. For erotic pictures 53.1 per cent of the guesses were right, instead of the 50 per cent expected by chance. For the other pictures nothing of the kind was seen. Eight of the nine experiments gave a statistically significant result.</p>
+                    </div>
+                </section>
 
-                        <p><strong>Experiment.</strong> Bem reported nine psychology experiments interpreted as evidence that events occurring later could influence participants' earlier responses.</p>
-                        <p><strong>Criticism.</strong> Critics argued that flexible analyses, post-hoc subgrouping, and the mixing of exploratory with confirmatory claims could produce apparently significant findings under conventional null-hypothesis tests. Bem et al.'s 2016 meta-analysis remained contested, and a subsequent large-scale replication failed to reproduce the reported effect. The paper remains unretracted, and published responses continue to contest the interpretation.</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">The refutation</h2>
+                    <div class="section-body prose">
+                        <p>The critics did not point to one decisive mistake, but to too much freedom. The first experiment used five kinds of pictures: erotic, neutral, negative, positive, and romantic but not erotic. Only the erotic ones gave a result. Wagenmakers and colleagues pointed out that success with another kind might have led to another story, and called the analysis at least partly exploratory. With a standard Bayesian test they found the evidence weak or absent. LeBel and Peters criticised that the nine experiments varied the procedure instead of repeating one exactly.</p>
+                        <p>Then came new data. Galak and colleagues repeated experiments of this kind seven times with 3,289 participants and found an effect of practically zero. A summary of 90 experiments by Bem and others reported a small positive effect, but remains disputed. For the strictest test, 15 supporters and 14 opponents agreed on one plan for repeating the first experiment and published it in advance. In ten laboratories 2,115 participants guessed right in 49.89 per cent of 37,836 trials with erotic pictures (Kekecs and colleagues, 2023). Three further experiments with more than 2,000 participants also found nothing (Muhmenthaler and colleagues, 2024).</p>
+                        <p>Bem’s paper has not been retracted. He and others defended the effect in later publications.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">The design in pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>The listing says who got what and what was observed. <code>holds(…, r)</code> means that something is true except with a probability of at most r. The other words are explained in <a href="../erroneous-designs-of-experiments.html#pseudocode">How to read the pseudocode</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="The design in pseudocode"><code># Names
+<b>factor</b> kind : erotic, neutral, negative, positive, romantic
+
+# The first experiment as its critics read it
+<b>design</b> AsRun
+    <b>for each</b> trial:
+        <b>observe</b> guess
+        side := <b>draw</b>(left, right)   # only after the guess
+        hit := (guess = side)
+    kind := <b>choose</b>(one of the 5 kinds)   # after seeing the data
+    <b>test</b> hit[kind] &gt; 50 % at 0.05
+# the risks of the five possible tests add up
+<b>holds</b>(no false alarm, 5 · 0.05 = 0.25)
+
+# The replication of 2023, simplified
+<b>design</b> Corrected
+    # published before the first trial
+    <b>commit</b> kind = erotic, when to stop, one test
+    <b>for each</b> trial:
+        <b>observe</b> guess
+        side := <b>draw</b>(left, right)
+        hit := (guess = side)
+    <b>test</b> hit[erotic] &gt; 50 % at 0.05
+    <b>report</b> the result   # whatever it is
+<b>holds</b>(no false alarm, 0.05)</code></pre>
+                        <p>A test at 0.05 raises a false alarm in at most 5 per cent of cases in which there is nothing to find. Whoever looks at five kinds of pictures and may report any of them has five chances of a false alarm. Their risks add up to at most 25 per cent, or 23 per cent if the five tests are independent (own calculation). It does not matter whether anybody cheated. What matters is whether the choice was fixed before the data were seen, and here nobody can check it. The replication removed the doubt by publishing the choice first.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Sources</h2>
+                    <div class="section-body prose">
+                        <p>The text above follows these publications. What is marked as own calculation was computed for this page.</p>
                         <ul class="citation-list">
-                            <li><a href="https://doi.org/10.1037/a0021524" target="_blank" rel="noopener noreferrer">Bem (2011), JPSP</a></li>
-                            <li><a href="https://doi.org/10.1037/a0022790" target="_blank" rel="noopener noreferrer">Wagenmakers et al. (2011), Bayesian critique</a>; <a href="https://doi.org/10.1037/a0025172" target="_blank" rel="noopener noreferrer">LeBel &amp; Peters (2011)</a>; <a href="https://doi.org/10.1037/a0029709" target="_blank" rel="noopener noreferrer">Galak et al. (2012), replication attempts</a></li>
-                            <li><a href="https://doi.org/10.12688/f1000research.7177.2" target="_blank" rel="noopener noreferrer">Bem et al. (2016), contested meta-analysis</a>; <a href="https://doi.org/10.1037/cns0000342" target="_blank" rel="noopener noreferrer">large-scale replication</a></li>
+                            <li><strong>Study</strong>: <a href="https://doi.org/10.1037/a0021524" target="_blank" rel="noopener noreferrer">Bem (2011), <em>Journal of Personality and Social Psychology</em> 100:407&ndash;425</a></li>
+                            <li><strong>Criticism</strong>: <a href="https://doi.org/10.1037/a0022790" target="_blank" rel="noopener noreferrer">Wagenmakers et al. (2011), <em>Journal of Personality and Social Psychology</em> 100:426&ndash;432</a>; <a href="https://doi.org/10.1037/a0025172" target="_blank" rel="noopener noreferrer">LeBel &amp; Peters (2011), <em>Review of General Psychology</em> 15:371&ndash;379</a></li>
+                            <li><strong>Later work</strong>: <a href="https://doi.org/10.1037/a0029709" target="_blank" rel="noopener noreferrer">Galak et al. (2012), <em>Journal of Personality and Social Psychology</em> 103:933&ndash;948</a>; <a href="https://doi.org/10.12688/f1000research.7177.2" target="_blank" rel="noopener noreferrer">Bem et al. (2016), <em>F1000Research</em> 4:1188</a>; <a href="https://doi.org/10.1098/rsos.191375" target="_blank" rel="noopener noreferrer">Kekecs et al. (2023), <em>Royal Society Open Science</em> 10:191375</a>; <a href="https://doi.org/10.1037/cns0000342" target="_blank" rel="noopener noreferrer">Muhmenthaler, Dubravac &amp; Meier (2024), <em>Psychology of Consciousness</em> 11:461&ndash;476</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Study navigation">

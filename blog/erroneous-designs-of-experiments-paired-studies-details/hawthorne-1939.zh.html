@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Roethlisberger &amp; Dickson（1939）：霍桑工厂研究 | 实验详情</title>
-    <meta name="description" content="关于 Roethlisberger &amp; Dickson（1939）：霍桑工厂研究的实验说明、方法学批评与来源。">
+    <meta name="description" content="Roethlisberger &amp; Dickson（1939）：霍桑工厂研究：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.zh.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Roethlisberger &amp; Dickson（1939）：霍桑工厂研究 | 实验详情">
-    <meta property="og:description" content="关于 Roethlisberger &amp; Dickson（1939）：霍桑工厂研究的实验说明、方法学批评与来源。">
+    <meta property="og:description" content="Roethlisberger &amp; Dickson（1939）：霍桑工厂研究：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.zh.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Roethlisberger &amp; Dickson（1939）：霍桑工厂研究 | 实验详情">
-    <meta name="twitter:description" content="关于 Roethlisberger &amp; Dickson（1939）：霍桑工厂研究的实验说明、方法学批评与来源。">
+    <meta name="twitter:description" content="Roethlisberger &amp; Dickson（1939）：霍桑工厂研究：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.pt.html">
@@ -93,24 +93,73 @@
                 <header class="article-header">
                     <h1>Roethlisberger &amp; Dickson（1939）：霍桑工厂研究</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-26">2026年12月26日</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="范围说明">
-                        <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。</p>
+                        <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。伪代码是对设计的一种解读。它说明设计能够显示什么、不能显示什么，而不说明结论是否正确。</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">实验与批评</h2>
-                    <section class="section-body prose" id="hawthorne-1939">
+                    <h2 id="study-details-heading" class="section-title">实验</h2>
+                    <div class="section-body prose" id="hawthorne-1939">
+                        <p>1924 年至 1932 年，在芝加哥附近西方电气公司的霍桑工厂进行了多项研究。<em>Management and the Worker</em> 一书描述了这一系列研究。它并不是该书作者设计并实施的一项单独的实验。在 1927 年以前的最初几项研究中，三个部门的照明被改变。在最著名的一项研究，即继电器装配测试室（Relay Assembly Test Room）的研究中，五名女工从 1927 年 4 月到 1932 年 6 月在单独的房间里装配电话继电器，其间工间休息和较短的工时被逐一引入，又逐一取消。</p>
+                        <p>测试室的产量上升了近 30%。从这样的结果中产生了“霍桑效应”的说法：人们知道自己被观察时，会工作得更多。</p>
+                    </div>
+                </section>
 
-                        <p><strong>实验。</strong> <em>Management and the Worker</em> 汇集了西方电气公司霍桑工厂的若干工作场所研究，包括照明试验与继电器装配测试室。它是一系列研究项目，而非由本书作者设计和实施的单一实验。</p>
-                        <p><strong>批评。</strong> 产量的变化与人员调整、薪酬规则、管理纪律、经济形势及其他因素同时发生。原著并未对照明记录进行正式分析，后来的教科书对这些数据所显示内容的描述也有夸大。Levitt &amp; List 未发现即时的、统计上显著的照明反应，但指出存在某些细微的霍桑式效应。Carey、Parsons 以及 Franke &amp; Kaul 考察了继电器室的混杂因素，如操作员更换、计件奖励、纪律约束和大萧条的压力；Franke &amp; Kaul 报告称，其回归模型可解释约 90% 的产量数量与质量变异，主要通过管理纪律、经济困境和原材料质量来实现。</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">反驳</h2>
+                    <div class="section-body prose">
+                        <p>休息和工时从来不是唯一的改变。这五名女工此时按自己小组的产量领取工资，而不再按整个部门的产量。大约八个月后，其中两人因为说话太多、产量太低而被替换，新来的一人成了小组的带头人。管理更加友善，女工们每天都得知自己的产量。随后大萧条来临，也带来了对失去工作的恐惧。这些改变中的每一项都可能提高产量。</p>
+                        <p>几位作者重新查阅了原始记录。Alex Carey（1967）发现通常的结论几乎完全没有依据，并认为证据指向金钱。H. M. Parsons（1974）用每日的产量数字加上按产量计酬来解释这一上升。Franke 和 Kaul（1978）把近五年间约 90% 的变化主要归因于纪律、经济危机和原材料的质量。在第二个小组里，有新的计酬方式，但没有每日的数字，产量上升了约 12%，随后保持平稳。</p>
+                        <p>照明研究的数据曾被认为已经遗失。Levitt 和 List（2011）找到了这些数据，并表明教科书中那个著名的模式并不存在于其中，不过较弱的关注效应仍有可能存在。因此，这些研究并没有推翻“霍桑效应”。它们无法把它与工资、人员和压力分开。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">用伪代码表示的设计</h2>
+                    <div class="section-body prose">
+                        <p>伪代码说明谁得到了什么，以及观察到了什么。如果这些数据能够回答某个问题，这个问题就是 <code>estimable</code>（可估计）。如果不能，它就是 <code>aliased</code>（混杂），因为两个不同的世界 A 和 B 会给出同样的数据。其他词语的说明见<a href="../erroneous-designs-of-experiments.zh.html#pseudocode">如何阅读伪代码</a>。</p>
+                        <pre tabindex="0" role="region" aria-label="用伪代码表示的设计"><code># 名称
+<b>factor</b> conditions : old, new   # 工间休息和工时
+<b>factor</b> regime     : old, new   # 工资、人员、管理、每日的产量数字
+
+# 继电器装配测试室，归结为之前和之后
+<b>design</b> AsRun
+    <b>observe</b> output(conditions = old, regime = old)   # 之前
+    <b>observe</b> output(conditions = new, regime = new)   # 之后
+
+# 如果工作制度保持不变，休息和工时会增加多少产量？
+<b>question</b> effect := output(new, regime) − output(old, regime)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   休息和工时使产量增加 1 个单位；工作制度没有任何作用
+    <b>world B</b>   休息和工时没有任何作用；工作制度使产量增加 1 个单位
+    <b>data</b>      在两个世界里，产量都上升 1 个单位
+    <b>answer</b>    A: 1   B: 0
+
+# 全部四种组合，每种都用抽签选出的几个房间
+<b>design</b> Corrected
+    <b>for each</b> regime:
+        <b>for each</b> conditions:
+            rooms := <b>draw</b>(several rooms)
+            <b>observe</b> output(conditions, regime)
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over regimes of (output[new] − output[old])</code></pre>
+                        <p>伪代码把五年归结为两个状态，即之前和之后，并把除休息和工时之外的一切变化归入一个因素，即工作制度。由于两个因素一同变化，仅凭产量无法说明是哪一个起了作用。真实的记录涵盖许多时期，Franke 和 Kaul 使用了这些时期。但只有一个房间时，这样的分析必须假定没有别的东西发生变化。四种组合，每种都用抽签选出的几个房间，就不需要这样的假定。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">来源</h2>
+                    <div class="section-body prose">
+                        <p>以上文字依据下列出版物。</p>
                         <ul class="citation-list">
-                            <li><a href="https://archive.org/details/managementworker00roet" target="_blank" rel="noopener noreferrer">原始专著</a></li>
-                            <li><a href="https://doi.org/10.2307/2091087" target="_blank" rel="noopener noreferrer">Carey（1967），ASR</a>；<a href="https://doi.org/10.1126/science.183.4128.922" target="_blank" rel="noopener noreferrer">Parsons（1974），Science</a>；<a href="https://doi.org/10.2307/2094540" target="_blank" rel="noopener noreferrer">Franke &amp; Kaul（1978），ASR</a>；<a href="https://doi.org/10.1257/app.3.1.224" target="_blank" rel="noopener noreferrer">Levitt &amp; List（2011），AEJ: Applied Economics</a></li>
+                            <li><strong>研究</strong>：<a href="https://archive.org/details/managementworker00roet" target="_blank" rel="noopener noreferrer">Roethlisberger &amp; Dickson (1939), <em>Management and the Worker</em></a></li>
+                            <li><strong>批评</strong>：<a href="https://doi.org/10.2307/2091087" target="_blank" rel="noopener noreferrer">Carey (1967), <em>American Sociological Review</em> 32:403&ndash;416</a>；<a href="https://doi.org/10.1126/science.183.4128.922" target="_blank" rel="noopener noreferrer">Parsons (1974), <em>Science</em> 183:922&ndash;932</a>；<a href="https://doi.org/10.2307/2094540" target="_blank" rel="noopener noreferrer">Franke &amp; Kaul (1978), <em>American Sociological Review</em> 43:623&ndash;643</a>；<a href="https://doi.org/10.1257/app.3.1.224" target="_blank" rel="noopener noreferrer">Levitt &amp; List (2011), <em>American Economic Journal: Applied Economics</em> 3:224&ndash;238</a></li>
+                            <li><strong>背景</strong>：Rice (1982), The Hawthorne defect: persistence of a flawed theory, <em>Psychology Today</em></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="研究导航">

@@ -24,7 +24,7 @@
         "description": "领域范围的方法学审查与设计类别批评目录，记录了跨科学文献反复出现的试验设计问题。",
         "inLanguage": "zh-CN",
         "datePublished": "2026-12-11",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html",
         "author": {
             "@type": "Person",
@@ -119,10 +119,10 @@
                 <header class="article-header">
                     <h1>领域范围的方法学审查与设计类别批评</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>发布于 <time datetime="2026-12-11">2026年12月11日</time></span> <span>最后更新于 <time datetime="2026-12-11">2026年12月11日</time></span> <span>动态目录（持续更新）</span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>发布于 <time datetime="2026-12-11">2026年12月11日</time></span> <span>最后更新于 <time datetime="2026-12-26">2026年12月26日</time></span> <span>动态目录（持续更新）</span>
                     </p>
                     <p class="lead">
-                        这是一份领域范围的方法学审查与设计类别批评目录，记录了跨科学文献及各类试验中反复出现的试验设计问题。
+                        五篇出版物，审查的不是单项研究，而是一整类实验或整个领域的文献，并显示哪些设计错误一再出现。每项审查都有一个页面，介绍通常的做法和审查的结果，并用伪代码写出设计。<a href="erroneous-designs-of-experiments.zh.html">单项研究及其已发表的批评</a>另行列出。
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="作者声明">
                         <p>
@@ -131,7 +131,7 @@
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="AI 声明">
                         <p>
-                            <strong>AI 声明：</strong> Anthropic 公司的 AI 助手 Claude 被用于帮助对照所引用的来源核对下表中的文献信息与事实陈述，并协助编辑部分条目。AI 辅助核对仍可能遗漏或引入错误，因此在依赖任何条目之前，请查阅所链接的原始文献。研究的选择及内容的责任仍由作者承担。
+                            <strong>AI 声明：</strong>Anthropic 公司的 AI 助手 Claude 被用于帮助对照所引用的来源核对本页和各项审查的页面中的文献信息与事实陈述，帮助撰写和翻译说明文字与伪代码，并核对计算。AI 辅助的工作仍可能遗漏或引入错误，因此在依赖任何条目之前，请查阅所链接的原始文献。研究的选择及内容的责任仍由作者承担。
                         </p>
                     </aside>
                 </header>
@@ -155,7 +155,7 @@
                             <option value="all">全部失效模式</option>
                             <option value="randomisation">随机化与系统性布局失效</option>
                             <option value="confounding-batch">混杂、批次效应与运行顺序</option>
-                            <option value="implementation-protocol">方案偏离与田间实施</option>
+                            <option value="implementation-protocol">方案偏离与现场实施</option>
                             <option value="analysis-inference">S/N 准则、亚组划分与零假设显著性检验（NHST）误用</option>
                             <option value="sample-attrition">检验效能不足的样本与差异性脱落</option>
                             <option value="pseudoreplication-interference">伪重复与 SUTVA 干扰</option>
@@ -177,7 +177,7 @@
                 <section class="section" id="field-audits" aria-labelledby="field-audits-heading">
                     <h2 id="field-audits-heading" class="section-title">领域范围审查条目</h2>
                     <p class="section-body text">
-                        基础性实证审查与设计类别证明，诊断了反复出现的试验设计病理问题——包括系统性布局偏差、伪重复、临床前动物模型中的混杂，以及测试组与对照组之间的干扰——其范围涵盖整个文献或整类试验，而非针对单篇论文的反驳。请使用“详情”一列查阅每项审查及其所记录设计问题的简要概述。
+                        基础性实证审查与设计类别证明，诊断了反复出现的试验设计病理问题——包括系统性布局偏差、伪重复、临床前动物模型中的混杂，以及测试组与对照组之间的干扰——其范围涵盖整个文献或整类试验，而非针对单篇论文的反驳。“详情”一列通向每项审查的页面，其中有通常的做法、审查的结果和用伪代码表示的设计；伪代码的说明见<a href="#pseudocode">表格下方</a>。
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="领域范围方法学审查与设计类别批评的可滚动表格">
@@ -202,7 +202,7 @@
                                     <td role="cell" class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
                                     <td role="cell" class="col-year"><time datetime="1936">1936</time></td>
                                     <td role="cell" class="col-domain">农业田间试验</td>
-                                    <td role="cell" class="col-pathology">在 Wiebe 的 1,500 行小麦均匀性数据上检验系统性 ABBA 半条播带；显示真实误差约大 2.5&times;（1.745% 对比随机化标准误 0.699%），同时伴随偏低的误差估计</td>
+                                    <td role="cell" class="col-pathology">用 Wiebe 的 1,500 行小麦均匀性数据检验系统性的 ABBA 半条播带：真实误差（1.745%）约为抽签布局标准误（0.699%）的 2.5 倍，而由该布局自身算出的误差只有 0.659%；“Student”对这一比较提出了异议</td>
                                     <td role="cell" class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI：10.1111/<wbr>j.1469-1809.1936.tb02138.x</a>
@@ -217,7 +217,7 @@
                                     </td>
                                     <td role="cell" class="col-authors">S. H. Hurlbert</td>
                                     <td role="cell" class="col-year"><time datetime="1984">1984</time></td>
-                                    <td role="cell" class="col-domain">生态学与田间生物学</td>
+                                    <td role="cell" class="col-domain">生态学与野外生物学</td>
                                     <td role="cell" class="col-pathology">审查了 176 项来自 156 篇生态学论文的试验研究（1960 年以后发表，多为 1970 年代后期；总体伪重复比例为 27%；在使用推断统计的研究中为 48%），并将伪重复定义为用不恰当的误差项检验处理效应（包括简单、时间和牺牲性等变体，均在 1984 年的论文中定义）</td>
                                     <td role="cell" class="col-journal"><em>Ecological Monographs</em> 54(2):187&ndash;211</td>
                                     <td role="cell" class="col-source">
@@ -280,6 +280,57 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">如何阅读伪代码</h2>
+                    <div class="section-body prose">
+                        <p>各项审查的页面还用伪代码写出设计。少数几个固定的词（在所有语言中都用英文）说明谁得到了什么、观察到了什么，以及数据能够回答哪些问题。所有词语的说明见<a href="erroneous-designs-of-experiments.zh.html#pseudocode">单项研究的页面</a>。下面是一个小例子。一位园丁想知道某种肥料是否会使番茄更重：</p>
+                        <pre tabindex="0" role="region" aria-label="用伪代码表示的设计"><code># 名称
+<b>factor</b> fertiliser : no, yes
+<b>hidden</b> bed   # 菜畦之间还有什么不同
+
+# 两个菜畦，许多番茄
+<b>design</b> AsRun
+    fertiliser := <b>choose</b>(bed 1: yes, bed 2: no)
+    <b>for each</b> bed:
+        <b>for each</b> of 20 tomatoes:
+            <b>observe</b> weight
+
+# 用了这种肥料，番茄会重多少？
+<b>question</b> effect := weight(fertiliser = yes) − weight(fertiliser = no)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   肥料使番茄增加 10 克；两个菜畦相同
+    <b>world B</b>   肥料没有任何作用；菜畦 1 的阳光更多，使番茄增加 10 克
+    <b>data</b>      在两个世界里，菜畦 1 的番茄都重 10 克
+    <b>answer</b>    A: 10 g   B: 0 g
+
+# 八个菜畦，每个都由随机来决定
+<b>design</b> Corrected
+    <b>for each</b> of 8 beds:
+        fertiliser := <b>draw</b>(4 beds: yes, 4 beds: no)
+        <b>for each</b> of 5 tomatoes:
+            <b>observe</b> weight
+        <b>keep</b> mean of weight   # 每个菜畦一个数字
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    weight[fertiliser = yes] − weight[fertiliser = no]</code></pre>
+                        <p>两个设计都用 40 个番茄。但是第一个设计里只有两个菜畦，随机没有决定任何事情，因此无法把肥料的影响与菜畦的影响区分开来。从同样的两个菜畦里取更多番茄也没有帮助。在第二个设计里，由随机为八个菜畦作出决定，而处理相同的菜畦之间的差异显示误差可能有多大。</p>
+                        <h3>三种陈述</h3>
+                        <ul>
+                            <li><code>estimable(design, question)</code>：数据能够回答这个问题。写在下面的理由是一个公式。</li>
+                            <li><code>aliased(design, question)</code>：数据不能回答这个问题。写在下面的理由是一对世界，它们的数据相同而答案不同。</li>
+                            <li><code>holds(event, risk)</code>：这件事会发生，不发生的概率至多为这个风险。</li>
+                        </ul>
+                        <h3>五项审查，一个问题：随机决定了什么，决定了多少次？</h3>
+                        <ol>
+                            <li>什么也没有决定。哪一条带种哪个品种，取决于它在田里的位置：<a href="erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.zh.html">Barbacki &amp; Fisher（1936）</a>。</li>
+                            <li>什么也没有决定，或者只决定了一次，但每个样本都被当作抽签得来的来计数：<a href="erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.zh.html">Hurlbert（1984）</a>。</li>
+                            <li>为每只小鼠作了决定，但小鼠太少：<a href="erroneous-designs-of-experiments-field-audits-details/scott-als-2008.zh.html">Scott et al.（2008）</a>。</li>
+                            <li>为每个用户作了决定，但发给一个用户的电子邮件也改变了其他用户的情况：<a href="erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.zh.html">Blake &amp; Coey（2014）</a>。</li>
+                            <li>为每个总水箱至多决定一次，不管它后面有多少个小水箱：<a href="erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.zh.html">Cornwall &amp; Hurd（2016）</a>。</li>
+                        </ol>
+                        <p>所有这些陈述说的都是设计。如果一个问题是 <code>aliased</code>，结论仍然可能是对的。这只表示这些数据无法证明它。审查所统计的也是薄弱的设计，而不是错误的结果。世界 A 和 B 中的数字是举例，除非页面说明了它们的来源。</p>
                     </div>
                 </section>
 

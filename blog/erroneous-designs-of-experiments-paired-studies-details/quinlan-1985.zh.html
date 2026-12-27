@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Quinlan（1985）：田口方法案例研究 | 实验详情</title>
-    <meta name="description" content="关于 Quinlan（1985）：田口方法案例研究的实验说明、方法学批评与来源。">
+    <meta name="description" content="Quinlan（1985）：田口方法案例研究：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.zh.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Quinlan（1985）：田口方法案例研究 | 实验详情">
-    <meta property="og:description" content="关于 Quinlan（1985）：田口方法案例研究的实验说明、方法学批评与来源。">
+    <meta property="og:description" content="Quinlan（1985）：田口方法案例研究：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.zh.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Quinlan（1985）：田口方法案例研究 | 实验详情">
-    <meta name="twitter:description" content="关于 Quinlan（1985）：田口方法案例研究的实验说明、方法学批评与来源。">
+    <meta name="twitter:description" content="Quinlan（1985）：田口方法案例研究：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.pt.html">
@@ -93,24 +93,81 @@
                 <header class="article-header">
                     <h1>Quinlan（1985）：田口方法案例研究</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-26">2026年12月26日</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="范围说明">
-                        <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。</p>
+                        <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。伪代码是对设计的一种解读。它说明设计能够显示什么、不能显示什么，而不说明结论是否正确。</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">实验与批评</h2>
-                    <section class="section-body prose" id="quinlan-1985">
+                    <h2 id="study-details-heading" class="section-title">实验</h2>
+                    <div class="section-body prose" id="quinlan-1985">
+                        <p>车速表线缆的护套受热时不能收缩，否则线缆会发出噪声。Jim Quinlan 在 1985 年的一篇论文中描述了俄亥俄州米德韦尔 Flex Products 公司的一个团队如何用日本工程师田口玄一的方法，为自己的工艺寻找更好的设置。该团队只用 16 次运行就试验了 15 项设置，每项设置有两个水平。每次运行生产 3,000 英尺（约 900 米）护套，并测量四个样品在高温中放置两小时后收缩了多少。</p>
+                        <p>然后，团队把每次运行的四个数值归结为一个数，即“越小越好”信噪比，并且只分析这个数。采用新的设置后，生产中的平均收缩率从 0.26% 降到 0.05%。</p>
+                    </div>
+                </section>
 
-                        <p><strong>实验。</strong> Quinlan 的工业案例研究采用一项 15 因子的车速表线缆实验来考察产品改进，每次运行包括四项收缩测试。该研究被收录为田口方法的一个示例。</p>
-                        <p><strong>批评。</strong> Box 的重新分析以该研究来说明图形化数据分析，并质疑田口方法中僵化、预先选定的信噪比准则。“越小越好”与“越大越好”准则可能是位置度量的低效指标。当标准差与均值成比例时，“望目”准则是适当的；此时对对数变换后的数据进行分析，可以更简便地得到相同结果。Box 倾向于图形诊断以及适合数据本身的直接变换。他的批评针对的是固定的分析规则，同时承认田口质量工程思想的贡献。</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">批评</h2>
+                    <div class="section-body prose">
+                        <p>这里的批评针对的不是产品，产品确实变好了。George Box（1988）批评的是数据的分析方式。信噪比的公式在任何人看到数据之前就已固定，而且它把工程师想要分别了解的两件事混在一起：护套平均收缩多少，以及收缩的波动有多大。作为平均值的度量，它可能浪费很大一部分信息。</p>
+                        <p>Quinlan 自己的数据就显示了这个问题。在第 6 次运行中，四个样品分别收缩了 0.16%、0.17%、0.13% 和 0.12%，在第 10 次运行中分别收缩了 0.07%、0.04%、0.19% 和 0.18%。信噪比偏向第 10 次运行（17.3 对 16.7），尽管它的数值波动大约是前者的三倍（为本页计算）。</p>
+                        <p>Box 建议先看简单的图形，然后在适合数据的尺度上（例如对数尺度）分别研究平均值和波动。在第二篇论文中，Box、Bisgaard 和 Fung 称赞了田口的工程思想，并要求使用更简单、更有效的统计方法。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">用伪代码表示的设计</h2>
+                    <div class="section-body prose">
+                        <p>伪代码说明谁得到了什么，以及观察到了什么。如果这些数据能够回答某个问题，这个问题就是 <code>estimable</code>（可估计）。如果不能，它就是 <code>aliased</code>（混杂），因为两个不同的世界 A 和 B 会给出同样的数据。其他词语的说明见<a href="../erroneous-designs-of-experiments.zh.html#pseudocode">如何阅读伪代码</a>。</p>
+                        <pre tabindex="0" role="region" aria-label="用伪代码表示的设计"><code># 名称
+<b>factor</b> A, B, C, …, O : 1, 2   # 工艺的十五项设置
+
+# 实验
+<b>design</b> AsRun
+    <b>for each</b> of 16 runs:         # 尽可能按随机顺序
+        set A, B, C, …, O        # 按照计划
+        <b>observe</b> y1, y2, y3, y4   # 四个样品的收缩
+
+# 被分析的是什么
+<b>design</b> Summary
+    <b>for each</b> run of AsRun:
+        <b>keep</b> SN := −10 · log10((y1² + y2² + y3² + y4²) / 4)
+
+# 汇总数字能区分平均值和波动吗？
+<b>question</b> level  := mean of y1, y2, y3, y4
+<b>question</b> spread := variance of y1, y2, y3, y4
+<b>aliased</b>(Summary, level)
+<b>aliased</b>(Summary, spread)
+    <b>world A</b>   y = 2, 2, 2, 2
+    <b>world B</b>   y = 0, 0, 0, 4
+    <b>data</b>      在两个世界里 SN = −6.02
+    <b>answer</b>    level    A: 2   B: 1
+              spread   A: 0   B: 3
+
+# 用四个数值本身，两者都能回答
+<b>estimable</b>(AsRun, level)
+    <b>answer</b>    (y1 + y2 + y3 + y4) / 4
+<b>estimable</b>(AsRun, spread)
+    <b>answer</b>    mean of (y − level)²
+
+# 单项设置的效应，如果各项设置互不影响
+<b>estimable</b>(AsRun, effect of A on level)
+    <b>answer</b>    level[A = 2] − level[A = 1]</code></pre>
+                        <p>只看到信噪比的人，无法区分一次总是略有偏差的运行和一次大多完美、但有时很差的运行。保留四个数值的人就能区分。一般的规律是：汇总数字绝不会比数据显示得更多，而往往显示得更少。设计本身，即用 16 次运行试验 15 项设置，是可靠的，只要各项设置互不影响，而这里正是这样假定的。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">来源</h2>
+                    <div class="section-body prose">
+                        <p>以上文字依据下列出版物。标明“为本页计算”的内容不是取自这些出版物。</p>
                         <ul class="citation-list">
-                            <li><a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">Quinlan 案例研究（修订再印本）</a></li>
-                            <li><a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">Box（1988），Technometrics</a>；<a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">Box, Bisgaard &amp; Fung (1988), Quality and Reliability Engineering International</a></li>
+                            <li><strong>研究</strong>：<a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">Quinlan (1985), Product improvement by application of Taguchi methods</a></li>
+                            <li><strong>批评</strong>：<a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">Box (1988), <em>Technometrics</em> 30:1&ndash;17</a>；<a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">Box, Bisgaard &amp; Fung (1988), <em>Quality and Reliability Engineering International</em> 4:123&ndash;131</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="研究导航">

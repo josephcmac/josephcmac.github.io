@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能 | 审查详情</title>
-    <meta name="description" content="关于 Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能的审查说明、方法学批评与来源。">
+    <meta name="description" content="Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能：通常的做法、审查的结果、用伪代码表示的设计以及来源。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.zh.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能 | 审查详情">
-    <meta property="og:description" content="关于 Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能的审查说明、方法学批评与来源。">
+    <meta property="og:description" content="Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能：通常的做法、审查的结果、用伪代码表示的设计以及来源。">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.zh.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能 | 审查详情">
-    <meta name="twitter:description" content="关于 Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能的审查说明、方法学批评与来源。">
+    <meta name="twitter:description" content="Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能：通常的做法、审查的结果、用伪代码表示的设计以及来源。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html">
@@ -93,20 +93,84 @@
                 <header class="article-header">
                     <h1>Scott et al.（2008）：ALS 小鼠研究中的设计与检验效能</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-26">2026年12月26日</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="范围说明">
-                        <p>本页介绍该审查及其所记录的设计问题。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。</p>
+                        <p>本页介绍该审查及其所记录的设计问题。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。伪代码是对设计的一种解读。它说明设计能够显示什么、不能显示什么，而不说明结论是否正确。</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">审查与批评</h2>
-                    <section class="section-body prose" id="scott-als-2008">
-                        <p><strong>审查。</strong> 作者分析了标准临床前 ALS 模型中使用的 5,429 只 SOD1<sup>G93A</sup> 小鼠，评估了变异来源以及所报告生存获益的可靠性。</p>
-                        <p><strong>批评。</strong> 未排除的非 ALS 死亡、低转基因拷贝数、未经区组化处理的窝效应以及小样本量，都可能产生虚假的生存差异。作者对先前报告的八种化合物（包括利鲁唑）进行了复验，均未发现生存获益。该文说明了为何分组分配、区组化、排除标准与检验效能都需要事先规划并予以报告。</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">Scott et al. (2008), Amyotrophic Lateral Sclerosis</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">通常的做法</h2>
+                    <div class="section-body prose" id="scott-als-2008">
+                        <p>ALS（肌萎缩侧索硬化）破坏使肌肉活动的神经细胞。新药首先在小鼠身上试用，这些小鼠带有一个有缺陷的人类基因的许多拷贝，大约 134 天后死于这种病。一些小鼠得到药物，另一些没有，然后比较它们活了多久。</p>
+                        <p>此前至少有 50 篇论文报告过能使这些小鼠活得更久的药物。除利鲁唑外，没有一种对患者有帮助。约 60% 的研究每组只有 5 至 10 只小鼠。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">审查</h2>
+                    <div class="section-body prose">
+                        <p>Scott 和同事所在的研究所自己就在 18,000 只这样的小鼠身上测试过 70 多种药物，却没有一次明确的成功。于是作者们问：随机的结果有多常看起来像成功？他们掌握 2,000 多只从未得到药物的小鼠的寿命。计算机一次又一次地从中抽出四只作为“治疗”组、四只作为对照组。在这些没有药物的研究中，有 58% 两组相差超过 5%。</p>
+                        <p>这种噪声有很大一部分原因是已知的。每十只小鼠中有一只早早死于其他原因。每一百只中有近三只带有较少的基因拷贝，多活了约两个月。而且同窝的小鼠寿命相近。去掉前两类小鼠，并让两组都有同窝小鼠之后，这一比例降到 30%。每组有 24 只或更多小鼠时，它几乎消失。在 81 个已发表的效应中，有 69 个不大于这样的噪声。</p>
+                        <p>随后，该小组用多得多的小鼠重新测试了八种已知的药物，其中包括利鲁唑。没有一种使小鼠活得更久。作者的结论是：已发表的效应大多可能是噪声。2014 年，同一研究所的 Steve Perrin 报告说，那里已经测试了 100 多种药物，没有一种成功。其中八种在有数千人参加的临床试验中也失败了。</p>
+                        <p>所有这些都是在一种小鼠身上发现的。这种小鼠是不是这种病的好模型，则是另一个问题。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">用伪代码表示的设计</h2>
+                    <div class="section-body prose">
+                        <p>伪代码说明谁得到了什么，以及观察到了什么。如果这些数据能够回答某个问题，这个问题就是 <code>estimable</code>（可估计）。其他词语的说明见<a href="../erroneous-designs-of-experiments.zh.html#pseudocode">如何阅读伪代码</a>。</p>
+                        <pre tabindex="0" role="region" aria-label="用伪代码表示的设计"><code># 名称
+<b>factor</b> drug : no, yes
+<b>hidden</b> litter   # 同窝小鼠的寿命相近
+<b>hidden</b> copies   # 缺陷基因的拷贝数
+<b>hidden</b> cause    # 小鼠死于什么
+
+# 计算机所模拟的一项小型研究
+<b>design</b> AsRun
+    <b>for each</b> of 8 mice:
+        drug := <b>draw</b>(4 mice: yes, 4 mice: no)
+        <b>observe</b> days   # 小鼠活了多久
+
+# 用了药物，小鼠多活多久？
+<b>question</b> effect := days(drug = yes) − days(drug = no)
+<b>estimable</b>(AsRun, effect)
+    <b>answer</b>    days[drug = yes] − days[drug = no]
+
+# 所有小鼠都没有得到药物：两组相差超过 5% 的频率
+p(more than 5 %) = 0.58   # 不去掉任何小鼠
+p(more than 5 %) = 0.54   # 去掉拷贝过少的小鼠
+p(more than 5 %) = 0.36   # 再去掉死于其他原因的小鼠
+p(more than 5 %) = 0.30   # 再让两组都有同窝小鼠
+
+# 同样的问题，更小的误差
+<b>design</b> Corrected
+    # 在第一只小鼠之前
+    <b>commit</b> what is measured, which mice are left out
+    <b>for each</b> of 24 pairs from one litter, of the same sex:
+        drug := <b>draw</b>(one mouse: yes, the other: no)
+        <b>observe</b> days, copies, cause   # 由不知道抽签结果的人来做
+        <b>drop</b> the pair if one mouse has too few copies
+        <b>drop</b> the pair if one mouse died of another cause
+    <b>report</b> how many pairs were dropped, and why
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over pairs of (days[yes] − days[no])</code></pre>
+                        <p>这里由随机来决定谁得到药物，所以比较平均而言是正确的。但这还不够。每组四只小鼠时，随机误差往往比人们所寻找的效应更大。第二个设计提出同样的问题，但它的误差更小：它有更多的小鼠，而且把兄弟与兄弟比较、把姐妹与姐妹比较。</p>
+                        <p>每一对之内的抽签以及事先写下的规则，是本页补充的。作者要求各组保持平衡，并要求报告被去掉的小鼠。这样的规则很重要，因为药物也可能致死。那时，被去掉的小鼠就是答案的一部分。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">来源</h2>
+                    <div class="section-body prose">
+                        <p>以上文字依据下列出版物。</p>
+                        <ul class="citation-list">
+                            <li><strong>审查</strong>：<a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">Scott et al. (2008), <em>Amyotrophic Lateral Sclerosis</em> 9:4&ndash;15</a></li>
+                            <li><strong>后续研究</strong>：<a href="https://doi.org/10.1038/507423a" target="_blank" rel="noopener noreferrer">Perrin (2014), <em>Nature</em> 507:423&ndash;425</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="研究导航">

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Scott et al. (2008): Design und Power in ALS-Mausstudien | Audit-Details</title>
-    <meta name="description" content="Audit-Beschreibung, methodische Kritik und Quellen zu Scott et al. (2008): Design und Power in ALS-Mausstudien.">
+    <meta name="description" content="Scott et al. (2008): Design und Power in ALS-Mausstudien: die übliche Praxis, das Ergebnis des Audits, der Versuchsplan in Pseudocode und die Quellen.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.de.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Scott et al. (2008): Design und Power in ALS-Mausstudien | Audit-Details">
-    <meta property="og:description" content="Audit-Beschreibung, methodische Kritik und Quellen zu Scott et al. (2008): Design und Power in ALS-Mausstudien.">
+    <meta property="og:description" content="Scott et al. (2008): Design und Power in ALS-Mausstudien: die übliche Praxis, das Ergebnis des Audits, der Versuchsplan in Pseudocode und die Quellen.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.de.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Scott et al. (2008): Design und Power in ALS-Mausstudien | Audit-Details">
-    <meta name="twitter:description" content="Audit-Beschreibung, methodische Kritik und Quellen zu Scott et al. (2008): Design und Power in ALS-Mausstudien.">
+    <meta name="twitter:description" content="Scott et al. (2008): Design und Power in ALS-Mausstudien: die übliche Praxis, das Ergebnis des Audits, der Versuchsplan in Pseudocode und die Quellen.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html">
@@ -93,20 +93,86 @@
                 <header class="article-header">
                     <h1>Scott et al. (2008): Design und Power in ALS-Mausstudien</h1>
                     <p class="article-meta">
-                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aktualisiert am <time datetime="2026-12-11">11. Dezember 2026</time></span>
+                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aktualisiert am <time datetime="2026-12-26">26. Dezember 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Hinweis zum Umfang">
-                        <p>Diese Seite beschreibt das Audit und das Versuchsplanungsproblem, das es dokumentiert. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion.</p>
+                        <p>Diese Seite beschreibt das Audit und das Versuchsplanungsproblem, das es dokumentiert. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion. Der Pseudocode ist eine Lesart des Versuchsplans. Er sagt, was der Plan zeigen kann und was nicht, aber nicht, ob die Schlussfolgerung wahr ist.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Audit und Kritik</h2>
-                    <section class="section-body prose" id="scott-als-2008">
-                        <p><strong>Audit.</strong> Die Autoren analysierten 5.429 SOD1<sup>G93A</sup>-Mäuse, wie sie im standardisierten präklinischen ALS-Modell verwendet werden, und bewerteten Variationsquellen sowie die Verlässlichkeit berichteter Überlebensvorteile.</p>
-                        <p><strong>Kritik.</strong> Nicht ausgeschlossene Todesfälle ohne ALS, eine niedrige Transgenkopienzahl, nicht blockierte Wurfeffekte und kleine Stichproben könnten scheinbare Überlebensunterschiede erzeugen. In Nachtests an acht zuvor berichteten Wirkstoffen, darunter Riluzol, fanden die Autoren keinen Überlebensvorteil. Die Arbeit zeigt, warum Zuteilung, Blockbildung, Ausschlüsse und Power im Voraus geplant und berichtet werden müssen.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">Scott et al. (2008), Amyotrophic Lateral Sclerosis</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">Die übliche Praxis</h2>
+                    <div class="section-body prose" id="scott-als-2008">
+                        <p>ALS zerstört die Nervenzellen, die unsere Muskeln bewegen. Neue Wirkstoffe werden zuerst an Mäusen erprobt, die viele Kopien eines fehlerhaften menschlichen Gens tragen und nach etwa 134 Tagen an der Krankheit sterben. Einige Mäuse bekommen den Wirkstoff, andere nicht, und man vergleicht, wie lange sie leben.</p>
+                        <p>Mindestens 50 Arbeiten hatten über Wirkstoffe berichtet, die diese Mäuse länger leben lassen. Mit Ausnahme von Riluzol hatte keiner davon Patienten geholfen. Etwa 60 % der Studien hatten nur 5 bis 10 Mäuse in jeder Gruppe.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">Das Audit</h2>
+                    <div class="section-body prose">
+                        <p>Scott und Kollegen arbeiten an einem Institut, das selbst mehr als 70 Wirkstoffe an 18.000 dieser Mäuse getestet hatte, ohne einen einzigen klaren Erfolg. Deshalb fragten sie, wie oft der Zufall wie ein Erfolg aussieht. Sie kannten die Lebensdauer von mehr als 2.000 Mäusen, die nie einen Wirkstoff bekommen hatten. Ein Computer loste immer wieder vier davon als „behandelte“ Gruppe aus und vier als Kontrollgruppe. In 58 % dieser Studien ohne Wirkstoff unterschieden sich die Gruppen um mehr als 5 %.</p>
+                        <p>Vieles an diesem Rauschen hatte bekannte Ursachen. Jede zehnte Maus war früh an etwas anderem gestorben. Knapp drei von hundert trugen weniger Kopien des Gens und lebten etwa zwei Monate länger. Und Geschwister leben ähnlich lang. Ohne die ersten beiden Arten von Mäusen und mit Wurfgeschwistern in beiden Gruppen sank der Anteil auf 30 %. Mit 24 oder mehr Mäusen in jeder Gruppe verschwand er fast ganz. Von 81 veröffentlichten Wirkungen waren 69 nicht größer als solches Rauschen.</p>
+                        <p>Dann testete die Gruppe acht bekannte Wirkstoffe noch einmal, darunter Riluzol, mit viel mehr Mäusen. Keiner ließ die Mäuse länger leben. Die Autoren schlossen daraus, dass die meisten veröffentlichten Wirkungen wahrscheinlich Rauschen waren. 2014 berichtete Steve Perrin vom selben Institut, dort seien nun mehr als 100 Wirkstoffe getestet worden, keiner mit Erfolg. Acht davon waren auch in klinischen Studien mit Tausenden von Menschen gescheitert.</p>
+                        <p>All das wurde an einer einzigen Art von Mäusen gefunden. Ob diese Maus ein gutes Modell der Krankheit ist, ist eine andere Frage.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Der Versuchsplan in Pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>Der Pseudocode sagt, wer was bekam und was beobachtet wurde. Eine Frage ist <code>estimable</code> (schätzbar), wenn diese Daten sie beantworten können. Die übrigen Wörter erklärt der Abschnitt <a href="../erroneous-designs-of-experiments.de.html#pseudocode">Wie man den Pseudocode liest</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="Der Versuchsplan in Pseudocode"><code># Namen
+<b>factor</b> drug : no, yes
+<b>hidden</b> litter   # Geschwister leben ähnlich lang
+<b>hidden</b> copies   # Zahl der Kopien des fehlerhaften Gens
+<b>hidden</b> cause    # woran die Maus stirbt
+
+# Eine kleine Studie, wie der Computer sie nachahmte
+<b>design</b> AsRun
+    <b>for each</b> of 8 mice:
+        drug := <b>draw</b>(4 mice: yes, 4 mice: no)
+        <b>observe</b> days   # wie lange die Maus lebt
+
+# Wie viel länger leben die Mäuse mit dem Wirkstoff?
+<b>question</b> effect := days(drug = yes) − days(drug = no)
+<b>estimable</b>(AsRun, effect)
+    <b>answer</b>    days[drug = yes] − days[drug = no]
+
+# Mäuse, die alle keinen Wirkstoff bekamen:
+# wie oft sich die Gruppen um mehr als 5 % unterscheiden
+p(more than 5 %) = 0.58   # keine Maus wird weggelassen
+p(more than 5 %) = 0.54   # ohne Mäuse mit zu wenigen Kopien
+p(more than 5 %) = 0.36   # auch ohne andere Todesursachen
+p(more than 5 %) = 0.30   # auch mit Wurfgeschwistern in beiden Gruppen
+
+# Dieselbe Frage mit einem kleineren Fehler
+<b>design</b> Corrected
+    # vor der ersten Maus
+    <b>commit</b> what is measured, which mice are left out
+    <b>for each</b> of 24 pairs from one litter, of the same sex:
+        drug := <b>draw</b>(one mouse: yes, the other: no)
+        # von jemandem, der die Auslosung nicht kennt
+        <b>observe</b> days, copies, cause
+        <b>drop</b> the pair if one mouse has too few copies
+        <b>drop</b> the pair if one mouse died of another cause
+    <b>report</b> how many pairs were dropped, and why
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over pairs of (days[yes] − days[no])</code></pre>
+                        <p>Hier entscheidet der Zufall, wer den Wirkstoff bekommt, also stimmt der Vergleich im Mittel. Das genügt nicht. Mit vier Mäusen in jeder Gruppe ist der Fehler des Zufalls oft größer als die Wirkungen, nach denen man sucht. Der zweite Plan stellt dieselbe Frage, aber sein Fehler ist kleiner: Er hat mehr Mäuse, und er vergleicht Brüder mit Brüdern und Schwestern mit Schwestern.</p>
+                        <p>Die Auslosung in jedem Paar und die vorher aufgeschriebenen Regeln sind Ergänzungen dieser Seite. Die Autoren verlangen ausgewogene Gruppen und einen Bericht über die weggelassenen Mäuse. Solche Regeln sind wichtig, weil ein Wirkstoff auch töten kann. Dann gehören die weggelassenen Mäuse zur Antwort.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Quellen</h2>
+                    <div class="section-body prose">
+                        <p>Der Text oben folgt diesen Veröffentlichungen.</p>
+                        <ul class="citation-list">
+                            <li><strong>Audit</strong>: <a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">Scott et al. (2008), <em>Amyotrophic Lateral Sclerosis</em> 9:4&ndash;15</a></li>
+                            <li><strong>Spätere Arbeiten</strong>: <a href="https://doi.org/10.1038/507423a" target="_blank" rel="noopener noreferrer">Perrin (2014), <em>Nature</em> 507:423&ndash;425</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Studien-Navigation">

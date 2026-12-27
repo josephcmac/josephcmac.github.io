@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Spielman et al. (2007): gene expression among ethnic groups | Experiment Details</title>
-    <meta name="description" content="Experiment description, methodological criticism, and sources for Spielman et al. (2007): gene expression among ethnic groups.">
+    <meta name="description" content="Spielman et al. (2007): gene expression among ethnic groups: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Spielman et al. (2007): gene expression among ethnic groups | Experiment Details">
-    <meta property="og:description" content="Experiment description, methodological criticism, and sources for Spielman et al. (2007): gene expression among ethnic groups.">
+    <meta property="og:description" content="Spielman et al. (2007): gene expression among ethnic groups: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Spielman et al. (2007): gene expression among ethnic groups | Experiment Details">
-    <meta name="twitter:description" content="Experiment description, methodological criticism, and sources for Spielman et al. (2007): gene expression among ethnic groups.">
+    <meta name="twitter:description" content="Spielman et al. (2007): gene expression among ethnic groups: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.pt.html">
@@ -94,24 +94,87 @@
                     <h1>Spielman et al. (2007): gene expression among ethnic groups</h1>
                     <p class="article-meta">
                         <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Updated <time datetime="2026-12-11">11 December 2026</time></span>
+                        <span>Updated <time datetime="2026-12-26">26 December 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Scope note">
-                        <p>This page describes the study and its published criticism. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion.</p>
+                        <p>This page describes the study and its published criticism. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion. The pseudocode is a reading of the design. It says what the design can and cannot show, not whether the conclusion is true.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Experiment and criticism</h2>
-                    <section class="section-body prose" id="spielman-2007">
+                    <h2 id="study-details-heading" class="section-title">The experiment</h2>
+                    <div class="section-body prose" id="spielman-2007">
+                        <p>Are the same genes equally active in different groups of people? In 2007 Richard Spielman and colleagues compared cell lines from people of European and of Asian descent. Of 4,197 genes, 1,097 differed in their mean activity between the two groups, about one in four. For some of these genes the authors traced the difference to common genetic variants.</p>
+                    </div>
+                </section>
 
-                        <p><strong>Experiment.</strong> The study compared gene-expression measurements across population groups and related observed differences to common genetic variation.</p>
-                        <p><strong>Criticism.</strong> Most expression data for one group were produced separately from the comparison samples. Since group and processing batch were strongly aligned, technical batch effects could be mistaken for biological differences. Akey et al. highlighted this confounding; the original authors published a reply, so the exchange should be read as a methodological dispute rather than a settled retraction.</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">The refutation</h2>
+                    <div class="section-body prose">
+                        <p>Joshua Akey and colleagues looked at when the arrays, the small plates on which the activity is measured, had been processed. Most arrays of the European group dated from 2003 and 2004, all arrays of the Asian group from 2005 and 2006. Such measurements shift from one batch to the next, because reagents, instruments and hands change. So the difference between the groups was largely also a difference between years. When Akey and colleagues took the date into account, no evidence of a difference between the groups remained.</p>
+                        <p>In 2010 Jeffrey Leek and colleagues showed how strong the dates were. They kept the group fixed and compared two dates of processing. More genes differed between the dates than between the groups.</p>
+                        <p>The authors replied in the same issue, and the paper was not retracted. The criticism does not say that the two groups are equal. It says that the published comparison cannot show how much they differ.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">The design in pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>The listing says who got what and what was observed. A question is <code>estimable</code> if these data can answer it. It is <code>aliased</code> if they cannot, because two different worlds, A and B, would give the same data. The other words are explained in <a href="../erroneous-designs-of-experiments.html#pseudocode">How to read the pseudocode</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="The design in pseudocode"><code># Names
+<b>factor</b> group : European, Asian
+# when the arrays were processed: 2003–2004, 2005–2006
+<b>factor</b> years : early, late
+
+# The arrays that were compared
+<b>design</b> AsRun
+    <b>observe</b> activity(group = European, years = early)   # most arrays
+    <b>observe</b> activity(group = European, years = late)    # a few
+    <b>observe</b> activity(group = Asian,    years = late)    # all arrays
+
+# Two questions
+<b>question</b> difference := activity(Asian, late) − activity(European, late)
+<b>question</b> drift := activity(European, late) − activity(European, early)
+
+# What was compared: one mean for each group
+<b>design</b> Published
+    <b>for each</b> group of AsRun:
+        # the years are forgotten
+        <b>keep</b> mean of activity
+# s = share of early arrays in the European group
+activity[Asian] − activity[European] = difference + s · drift
+<b>aliased</b>(Published, difference)
+    <b>world A</b>   difference = s, drift = 0
+    <b>world B</b>   difference = 0, drift = 1
+    <b>data</b>      in both worlds the Asian mean is higher by s
+    <b>answer</b>    A: s   B: 0
+
+# With the years kept, the two can be separated
+# larger than the difference between the groups
+<b>estimable</b>(AsRun, drift)
+    <b>answer</b>    activity[European, late] − activity[European, early]
+<b>estimable</b>(AsRun, difference)   # rests on the few late European arrays
+    <b>answer</b>    activity[Asian, late] − activity[European, late]
+
+# Both groups in every batch
+<b>design</b> Corrected
+    <b>for each</b> batch:
+        <b>observe</b> activity(European, batch), activity(Asian, batch)</code></pre>
+                        <p>The published comparison contains the effect of the years almost in full, because s, the share of the early arrays in the European group, is large. Two honest questions remain. How much changed between the years within the European group? A great deal. And how do the groups differ in the late years? This can be calculated, but only from the few late European arrays. No analysis can say how Asian arrays would have looked in the early years, because there were none.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Sources</h2>
+                    <div class="section-body prose">
+                        <p>The text above follows these publications.</p>
                         <ul class="citation-list">
-                            <li><a href="https://doi.org/10.1038/ng1955" target="_blank" rel="noopener noreferrer">Original study</a></li>
-                            <li><a href="https://doi.org/10.1038/ng0707-807" target="_blank" rel="noopener noreferrer">Akey et al. (2007), Nature Genetics</a></li>
+                            <li><strong>Study</strong>: <a href="https://doi.org/10.1038/ng1955" target="_blank" rel="noopener noreferrer">Spielman et al. (2007), <em>Nature Genetics</em> 39:226&ndash;231</a></li>
+                            <li><strong>Criticism</strong>: <a href="https://doi.org/10.1038/ng0707-807" target="_blank" rel="noopener noreferrer">Akey et al. (2007), <em>Nature Genetics</em> 39:807&ndash;808</a></li>
+                            <li><strong>Reply</strong>: <a href="https://doi.org/10.1038/ng0707-808" target="_blank" rel="noopener noreferrer">Spielman &amp; Cheung (2007), <em>Nature Genetics</em> 39:808&ndash;809</a></li>
+                            <li><strong>Later work</strong>: <a href="https://doi.org/10.1038/nrg2825" target="_blank" rel="noopener noreferrer">Leek et al. (2010), <em>Nature Reviews Genetics</em> 11:733&ndash;739</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Study navigation">

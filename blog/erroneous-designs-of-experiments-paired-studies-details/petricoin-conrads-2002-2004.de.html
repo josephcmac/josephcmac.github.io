@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs | Experiment-Details</title>
-    <meta name="description" content="Experiment-Beschreibung, methodische Kritik und Quellen zu Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs.">
+    <meta name="description" content="Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs: das Experiment, seine Widerlegung, der Versuchsplan in Pseudocode und die Quellen.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.de.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs | Experiment-Details">
-    <meta property="og:description" content="Experiment-Beschreibung, methodische Kritik und Quellen zu Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs.">
+    <meta property="og:description" content="Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs: das Experiment, seine Widerlegung, der Versuchsplan in Pseudocode und die Quellen.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.de.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs | Experiment-Details">
-    <meta name="twitter:description" content="Experiment-Beschreibung, methodische Kritik und Quellen zu Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs.">
+    <meta name="twitter:description" content="Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs: das Experiment, seine Widerlegung, der Versuchsplan in Pseudocode und die Quellen.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.pt.html">
@@ -93,24 +93,74 @@
                 <header class="article-header">
                     <h1>Petricoin et al. (2002) und Conrads et al. (2004): Proteomik beim Eierstockkrebs</h1>
                     <p class="article-meta">
-                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aktualisiert am <time datetime="2026-12-11">11. Dezember 2026</time></span>
+                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aktualisiert am <time datetime="2026-12-26">26. Dezember 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Hinweis zum Umfang">
-                        <p>Diese Seite beschreibt die Studie und ihre veröffentlichte Kritik. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion.</p>
+                        <p>Diese Seite beschreibt die Studie und ihre veröffentlichte Kritik. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion. Der Pseudocode ist eine Lesart des Versuchsplans. Er sagt, was der Plan zeigen kann und was nicht, aber nicht, ob die Schlussfolgerung wahr ist.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Experiment und Kritik</h2>
-                    <section class="section-body prose" id="petricoin-conrads-2002-2004">
+                    <h2 id="study-details-heading" class="section-title">Das Experiment</h2>
+                    <div class="section-body prose" id="petricoin-conrads-2002-2004">
+                        <p>Kann ein Tropfen Blut Eierstockkrebs verraten? 2002 maßen Emanuel Petricoin und Kollegen Blutserum mit einem Massenspektrometer, das jede Probe in eine Kurve aus 15.154 Punkten verwandelt. Ein Computerprogramm lernte an 50 Frauen mit Krebs und 50 ohne, die beiden Gruppen zu unterscheiden. In einem Test mit neuen Proben erkannte es alle 50 Krebsfälle und 63 von 66 Frauen ohne Krebs.</p>
+                        <p>2004 wiederholten Conrads und Kollegen die Arbeit mit einem Gerät, das feiner misst. Von 248 Kurven bestanden 216 die Qualitätskontrolle. Die besten Muster ordneten jede der 111 Testproben richtig zu.</p>
+                    </div>
+                </section>
 
-                        <p><strong>Experiment.</strong> Diese Studien nutzten mittels Massenspektrometrie gemessene Muster von Serumproteinen, um Eierstockkrebsfälle von Kontrollen zu unterscheiden und einen diagnostischen Klassifikator zu entwickeln.</p>
-                        <p><strong>Kritik.</strong> Neuanalysen warfen Bedenken hinsichtlich nicht biologischer Strukturen und der Massenkalibrierung in den Daten von Petricoin auf. In der Nachfolgestudie von Conrads wurden die Kontrollen vor den Krebsproben gemessen, dazwischen gab es einen Geräteausfall. Da Durchlaufreihenfolge und Krankheitsstatus übereinstimmten, konnte eine Gerätedrift wie ein Krankheitssignal erscheinen, sodass sich die berichtete Trennung kaum als biologisch deuten lässt.</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">Die Widerlegung</h2>
+                    <div class="section-body prose">
+                        <p>Keith Baggerly, Jeffrey Morris und Kevin Coombes nahmen sich die veröffentlichten Daten vor und fragten, was das Programm wirklich gelernt hatte. Die Muster aus einem Datensatz funktionierten im nächsten nicht. James Sorace und Min Zhan trennten die Gruppen mit nur zwei Punkten der Kurve, beide in einem Bereich, der oft als Rauschen verworfen wird. Sie sahen darin ein Zeichen, dass die beiden Gruppen unterschiedlich behandelt oder gemessen worden waren.</p>
+                        <p>Bei den Daten von 2004 lag der Grund in der Reihenfolge der Messungen. Alle Proben von Frauen ohne Krebs waren vor allen Proben von Frauen mit Krebs gemessen worden, und ein Ausfall des Geräts betraf vor allem die späteren Kurven. Nahe einem der wichtigen Punkte sah die erste Hälfte der Krebsproben aus wie die gesunden. Die Autoren antworteten, diese Reihenfolge sei geplant gewesen, und sie hätten nie behauptet, die Proben zufällig gemischt zu haben.</p>
+                        <p>Keiner der beiden Aufsätze wurde zurückgezogen. Die Kritik beweist nicht, dass das Blut kein Zeichen der Krankheit enthält. Sie zeigt, dass diese Daten ein solches Zeichen nicht von einer Veränderung des Geräts unterscheiden können.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Der Versuchsplan in Pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>Der Pseudocode sagt, wer was bekam und was beobachtet wurde. Eine Frage ist <code>estimable</code> (schätzbar), wenn diese Daten sie beantworten können. Sie ist <code>aliased</code> (vermengt), wenn sie es nicht können, weil zwei verschiedene Welten, A und B, dieselben Daten liefern würden. Die übrigen Wörter erklärt der Abschnitt <a href="../erroneous-designs-of-experiments.de.html#pseudocode">Wie man den Pseudocode liest</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="Der Versuchsplan in Pseudocode"><code># Namen
+<b>factor</b> group  : control, cancer
+<b>factor</b> period : first, second   # Platz in der Schlange vor dem Gerät
+
+# Die Messungen von 2004
+<b>design</b> AsRun
+    <b>observe</b> curve(group = control, period = first)
+    <b>observe</b> curve(group = cancer,  period = second)
+
+# Verändert Krebs die Kurve, gemessen im selben Zeitabschnitt?
+<b>question</b> marker := curve(cancer, period) − curve(control, period)
+<b>aliased</b>(AsRun, marker)
+    <b>world A</b>   der Krebs hebt die Kurve um 1 Einheit;
+              das Gerät ist stabil
+    <b>world B</b>   der Krebs ändert nichts;
+              das Gerät verschiebt sich um 1 Einheit
+    <b>data</b>      in beiden Welten liegen die Kurven
+              der Krebsproben 1 Einheit höher
+    <b>answer</b>    A: 1   B: 0
+
+# Beide Gruppen in jedem Zeitabschnitt, in zufälliger Reihenfolge
+<b>design</b> Corrected
+    <b>for each</b> period:
+        order := <b>draw</b>(control samples and cancer samples)
+        <b>observe</b> curve(group, period)
+<b>estimable</b>(Corrected, marker)
+    <b>answer</b>    mean over periods of (curve[cancer] − curve[control])</code></pre>
+                        <p>Gruppe und Platz in der Warteschlange änderten sich gemeinsam, deshalb kann der Sprung in der Kurve vom Krebs oder vom Gerät kommen. Mehr Proben würden nicht helfen, weil sich beide weiterhin gemeinsam ändern würden. Im verbesserten Plan enthält jeder Zeitabschnitt beide Gruppen in zufälliger Reihenfolge. Die ganze Schlange einmal zu mischen ist auch gut, kann aber in einer kleinen Studie misslingen: Bei zwei Proben je Gruppe sind 2 der 6 möglichen Reihenfolgen wieder nach Gruppen sortiert.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Quellen</h2>
+                    <div class="section-body prose">
+                        <p>Der Text oben folgt diesen Veröffentlichungen.</p>
                         <ul class="citation-list">
-                            <li><a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">Petricoin et al. (2002), The Lancet</a></li>
-                            <li><a href="https://doi.org/10.1093/bioinformatics/btg484" target="_blank" rel="noopener noreferrer">Baggerly, Morris &amp; Coombes (2004), Bioinformatics</a>; <a href="https://doi.org/10.1186/1471-2105-4-24" target="_blank" rel="noopener noreferrer">Sorace &amp; Zhan (2003), BMC Bioinformatics</a></li>
+                            <li><strong>Studie</strong>: <a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">Petricoin et al. (2002), <em>The Lancet</em> 359:572&ndash;577</a>; <a href="https://doi.org/10.1677/erc.0.0110163" target="_blank" rel="noopener noreferrer">Conrads et al. (2004), <em>Endocrine-Related Cancer</em> 11:163&ndash;178</a></li>
+                            <li><strong>Kritik</strong>: <a href="https://doi.org/10.1186/1471-2105-4-24" target="_blank" rel="noopener noreferrer">Sorace &amp; Zhan (2003), <em>BMC Bioinformatics</em> 4:24</a>; <a href="https://doi.org/10.1093/bioinformatics/btg484" target="_blank" rel="noopener noreferrer">Baggerly, Morris &amp; Coombes (2004), <em>Bioinformatics</em> 20:777&ndash;785</a>; <a href="https://doi.org/10.1677/erc.1.00868" target="_blank" rel="noopener noreferrer">Baggerly et al. (2004), <em>Endocrine-Related Cancer</em> 11:583&ndash;584</a>; <a href="https://doi.org/10.1093/jnci/dji008" target="_blank" rel="noopener noreferrer">Baggerly et al. (2005), <em>Journal of the National Cancer Institute</em> 97:307&ndash;309</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2657654/" target="_blank" rel="noopener noreferrer">Baggerly, Coombes &amp; Morris (2005), <em>Cancer Informatics</em> 1:9&ndash;14</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Studien-Navigation">

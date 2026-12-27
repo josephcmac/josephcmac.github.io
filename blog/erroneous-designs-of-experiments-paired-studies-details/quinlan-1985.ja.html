@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Quinlan (1985): タグチ法のケーススタディ | 実験の詳細</title>
-    <meta name="description" content="Quinlan (1985): タグチ法のケーススタディに関する実験の説明、方法論的批判、および出典。">
+    <meta name="description" content="Quinlan (1985): タグチ法のケーススタディ: 実験、それに対する反論、疑似コードで表した計画、出典。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.ja.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Quinlan (1985): タグチ法のケーススタディ | 実験の詳細">
-    <meta property="og:description" content="Quinlan (1985): タグチ法のケーススタディに関する実験の説明、方法論的批判、および出典。">
+    <meta property="og:description" content="Quinlan (1985): タグチ法のケーススタディ: 実験、それに対する反論、疑似コードで表した計画、出典。">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.ja.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Quinlan (1985): タグチ法のケーススタディ | 実験の詳細">
-    <meta name="twitter:description" content="Quinlan (1985): タグチ法のケーススタディに関する実験の説明、方法論的批判、および出典。">
+    <meta name="twitter:description" content="Quinlan (1985): タグチ法のケーススタディ: 実験、それに対する反論、疑似コードで表した計画、出典。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.pt.html">
@@ -93,24 +93,81 @@
                 <header class="article-header">
                     <h1>Quinlan (1985): タグチ法のケーススタディ</h1>
                     <p class="article-meta">
-                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span>更新日: <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span>更新日: <time datetime="2026-12-26">2026年12月26日</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="適用範囲について">
-                        <p>このページでは、研究とそれに対して公表された批判を説明します。リンクされた出版物の代わりにはならず、読者をそれらへ案内するものです。このディレクトリは、科学的・教育的な議論のための個人的な取りまとめです。</p>
+                        <p>このページでは、研究とそれに対して公表された批判を説明します。リンクされた出版物の代わりにはならず、読者をそれらへ案内するものです。このディレクトリは、科学的・教育的な議論のための個人的な取りまとめです。疑似コードは、計画の一つの読み方です。その計画で何を示せて何を示せないかを述べるもので、結論が正しいかどうかを述べるものではありません。</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">実験と批判</h2>
-                    <section class="section-body prose" id="quinlan-1985">
+                    <h2 id="study-details-heading" class="section-title">実験</h2>
+                    <div class="section-body prose" id="quinlan-1985">
+                        <p>スピードメーター・ケーブルの外被は、熱くなっても縮んではいけません。縮むと、ケーブルが音を立てるようになります。Jim Quinlan は1985年の論文で、オハイオ州ミッドベールの Flex Products のチームが、日本の技術者である田口玄一の方法を使って、自社の工程のよりよい設定をどのように探したかを述べました。チームは、15の設定をそれぞれ二つの水準で、わずか16回の実行で試しました。実行ごとに3,000フィート（約900メートル）の外被を作り、四つの試料が高温の中で二時間後にどれだけ縮んだかを測りました。</p>
+                        <p>その後チームは、各実行の四つの値を、望小特性のS/N比という一つの数にまとめ、この数だけを解析しました。新しい設定では、生産における平均の収縮率が0.26%から0.05%に下がりました。</p>
+                    </div>
+                </section>
 
-                        <p><strong>実験。</strong> Quinlan の産業界のケーススタディは、製品の改良を調べるために、15因子のスピードメーター・ケーブルの実験を用いました。各実行につき4回の収縮試験を含みます。これは、タグチ法の実例として取り上げられています。</p>
-                        <p><strong>批判。</strong> Box の再解析は、Quinlan の研究を、グラフによるデータ分析の例として用いました。そして、タグチの硬直した、事前に選択されたS/N基準に異議を唱えました。望小特性と望大特性の基準は、位置の尺度としては非効率となりうります。望目特性の基準は、標準偏差が平均に比例する場合に適切です。その場合、対数変換したデータを分析すると、より単純に同じ結果が得られます。Box は、データに適したグラフによる診断と直接的な変換を好みました。彼の批判は、タグチの品質工学の考え方の貢献を認めつつ、固定された分析ルールを対象としています。</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">批判</h2>
+                    <div class="section-body prose">
+                        <p>批判の対象は製品ではありません。製品はよくなりました。George Box (1988) が批判したのは、データの解析の仕方です。S/N比の式は、誰もデータを見ないうちに決められており、技術者が別々に知りたい二つのことを混ぜてしまいます。外被が平均してどれだけ縮むかと、その収縮がどれだけばらつくかです。平均の尺度としては、情報の大きな部分を無駄にすることがあります。</p>
+                        <p>Quinlan 自身のデータに、この問題が表れています。実行6では四つの試料が0.16%、0.17%、0.13%、0.12%縮み、実行10では0.07%、0.04%、0.19%、0.18%縮みました。S/N比は実行10のほうをよいとしますが（17.3対16.7）、その値のばらつきは約三倍です（このページのための計算）。</p>
+                        <p>Box は、まず簡単なグラフを見て、それからデータに合った尺度（たとえば対数）の上で、平均とばらつきを別々に調べることを提案しました。二つ目の論文で Box、Bisgaard、Fung は、田口の工学的な考え方を称賛し、より簡単で効率のよい統計手法を求めました。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">疑似コードで表した計画</h2>
+                    <div class="section-body prose">
+                        <p>疑似コードは、誰が何を受けたか、何が観察されたかを示します。これらのデータで答えられる問いは <code>estimable</code>（推定可能）です。答えられない問いは <code>aliased</code>（交絡）です。二つの異なる世界 A と B が同じデータを与えるからです。そのほかの語は<a href="../erroneous-designs-of-experiments.ja.html#pseudocode">疑似コードの読み方</a>で説明しています。</p>
+                        <pre tabindex="0" role="region" aria-label="疑似コードで表した計画"><code># 名前
+<b>factor</b> A, B, C, …, O : 1, 2   # 工程の十五の設定
+
+# 実験
+<b>design</b> AsRun
+    <b>for each</b> of 16 runs:         # できる限り無作為な順序で
+        set A, B, C, …, O        # 計画のとおり
+        <b>observe</b> y1, y2, y3, y4   # 四つの試料の収縮
+
+# 何が解析されたか
+<b>design</b> Summary
+    <b>for each</b> run of AsRun:
+        <b>keep</b> SN := −10 · log10((y1² + y2² + y3² + y4²) / 4)
+
+# 要約は平均とばらつきを区別できるか？
+<b>question</b> level  := mean of y1, y2, y3, y4
+<b>question</b> spread := variance of y1, y2, y3, y4
+<b>aliased</b>(Summary, level)
+<b>aliased</b>(Summary, spread)
+    <b>world A</b>   y = 2, 2, 2, 2
+    <b>world B</b>   y = 0, 0, 0, 4
+    <b>data</b>      どちらの世界でも SN = −6.02
+    <b>answer</b>    level    A: 2   B: 1
+              spread   A: 0   B: 3
+
+# 四つの値そのものがあれば、両方に答えられる
+<b>estimable</b>(AsRun, level)
+    <b>answer</b>    (y1 + y2 + y3 + y4) / 4
+<b>estimable</b>(AsRun, spread)
+    <b>answer</b>    mean of (y − level)²
+
+# 一つの設定の効果（設定が互いに影響しない場合）
+<b>estimable</b>(AsRun, effect of A on level)
+    <b>answer</b>    level[A = 2] − level[A = 1]</code></pre>
+                        <p>S/N比だけを見る人は、いつも少しだけずれている実行と、たいていは完璧だが時々悪い実行とを区別できません。四つの値を残しておく人には区別できます。一般に、要約がデータより多くを示すことは決してなく、示すものが少なくなることはよくあります。計画そのもの、つまり15の設定に対する16回の実行は、設定が互いに影響しない限り問題ありません。ここでは、そう仮定されていました。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">出典</h2>
+                    <div class="section-body prose">
+                        <p>上の文章は、次の出版物に基づいています。「このページのための計算」と記したものは、これらの出版物から取ったものではありません。</p>
                         <ul class="citation-list">
-                            <li><a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">Quinlan のケーススタディ（改訂版の再版）</a></li>
-                            <li><a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">Box (1988), Technometrics</a>; <a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">Box, Bisgaard &amp; Fung (1988), Quality and Reliability Engineering International</a></li>
+                            <li><strong>研究</strong>: <a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">Quinlan (1985), Product improvement by application of Taguchi methods</a></li>
+                            <li><strong>批判</strong>: <a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">Box (1988), <em>Technometrics</em> 30:1&ndash;17</a>; <a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">Box, Bisgaard &amp; Fung (1988), <em>Quality and Reliability Engineering International</em> 4:123&ndash;131</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="研究のナビゲーション">

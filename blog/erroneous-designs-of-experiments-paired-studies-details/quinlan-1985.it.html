@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Quinlan (1985): caso di studio sui metodi Taguchi | Dettagli dell'esperimento</title>
-    <meta name="description" content="Descrizione dell'esperimento, critica metodologica e fonti per Quinlan (1985): caso di studio sui metodi Taguchi.">
+    <meta name="description" content="Quinlan (1985): caso di studio sui metodi Taguchi: l’esperimento, la sua confutazione, il disegno in pseudocodice e le fonti.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.it.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Quinlan (1985): caso di studio sui metodi Taguchi | Dettagli dell'esperimento">
-    <meta property="og:description" content="Descrizione dell'esperimento, critica metodologica e fonti per Quinlan (1985): caso di studio sui metodi Taguchi.">
+    <meta property="og:description" content="Quinlan (1985): caso di studio sui metodi Taguchi: l’esperimento, la sua confutazione, il disegno in pseudocodice e le fonti.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.it.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Quinlan (1985): caso di studio sui metodi Taguchi | Dettagli dell'esperimento">
-    <meta name="twitter:description" content="Descrizione dell'esperimento, critica metodologica e fonti per Quinlan (1985): caso di studio sui metodi Taguchi.">
+    <meta name="twitter:description" content="Quinlan (1985): caso di studio sui metodi Taguchi: l’esperimento, la sua confutazione, il disegno in pseudocodice e le fonti.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.pt.html">
@@ -93,24 +93,84 @@
                 <header class="article-header">
                     <h1>Quinlan (1985): caso di studio sui metodi Taguchi</h1>
                     <p class="article-meta">
-                        <span>Di <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aggiornato l'<time datetime="2026-12-11">11 dicembre 2026</time></span>
+                        <span>Di <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aggiornato l’<time datetime="2026-12-26">26 dicembre 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Nota di ambito">
-                        <p>Questa pagina descrive lo studio e la critica pubblicata. Guida i lettori alle pubblicazioni collegate, ma non le sostituisce. L'elenco riflette una raccolta personale a fini di discussione scientifica e didattica.</p>
+                        <p>Questa pagina descrive lo studio e la critica pubblicata. Guida i lettori alle pubblicazioni collegate, ma non le sostituisce. L’elenco riflette una raccolta personale a fini di discussione scientifica e didattica. Lo pseudocodice è una lettura del disegno dell’esperimento. Dice che cosa il disegno può e non può mostrare, non se la conclusione è vera.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Esperimento e critica</h2>
-                    <section class="section-body prose" id="quinlan-1985">
+                    <h2 id="study-details-heading" class="section-title">L’esperimento</h2>
+                    <div class="section-body prose" id="quinlan-1985">
+                        <p>La guaina del cavo di un tachimetro non deve restringersi con il calore, altrimenti il cavo diventa rumoroso. In un articolo del 1985 Jim Quinlan descrisse come un gruppo della Flex Products di Midvale, nell’Ohio, cercò impostazioni migliori per il proprio processo con i metodi dell’ingegnere giapponese Genichi Taguchi. Il gruppo provò 15 impostazioni, a due livelli ciascuna, in sole 16 prove. In ogni prova produsse 3.000 piedi (circa 900 metri) di guaina e misurò di quanto si restringevano quattro campioni dopo due ore al calore.</p>
+                        <p>Poi il gruppo ridusse i quattro valori di ogni prova a un solo numero, il rapporto segnale-rumore “più piccolo è, meglio è”, e analizzò solo quel numero. Con le nuove impostazioni il ritiro medio in produzione scese da 0,26 a 0,05%.</p>
+                    </div>
+                </section>
 
-                        <p><strong>Esperimento.</strong> Il caso industriale di Quinlan ha usato un esperimento a 15 fattori su un cavo per tachimetro per studiare il miglioramento del prodotto, includendo quattro prove di ritiro per ogni combinazione sperimentale. È incluso come esempio svolto dei metodi Taguchi.</p>
-                        <p><strong>Critica.</strong> La rianalisi di Box ha usato lo studio di Quinlan per illustrare l'analisi grafica dei dati e ha contestato i criteri rigidi e preselezionati del rapporto segnale-rumore di Taguchi. I criteri «più piccolo è meglio» e «più grande è meglio» possono essere misure inefficienti della posizione. Il criterio «nominale è migliore» è appropriato quando la deviazione standard è proporzionale alla media; in tal caso l'analisi dei dati trasformati logaritmicamente dà lo stesso risultato in modo più semplice. Box preferiva diagnostiche grafiche e trasformazioni dirette adatte ai dati. La sua critica ha riguardato le regole fisse di analisi, pur riconoscendo il contributo delle idee di ingegneria della qualità di Taguchi.</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">La critica</h2>
+                    <div class="section-body prose">
+                        <p>La critica non riguarda il prodotto, che è migliorato. George Box (1988) criticò il modo in cui i dati furono analizzati. La formula del rapporto segnale-rumore è fissata prima che qualcuno abbia visto i dati, e mescola due cose che un ingegnere vuole conoscere separatamente: quanto si restringe in media la guaina e quanto varia questo ritiro. Come misura della media può sprecare una gran parte dell’informazione.</p>
+                        <p>Gli stessi dati di Quinlan mostrano il problema. Nella prova 6 i quattro campioni si restrinsero di 0,16, 0,17, 0,13 e 0,12%, nella prova 10 di 0,07, 0,04, 0,19 e 0,18%. Il rapporto segnale-rumore preferisce la prova 10 (17,3 contro 16,7), anche se i suoi valori variano circa tre volte di più (calcolo proprio).</p>
+                        <p>Box propose di guardare prima semplici grafici e di studiare poi separatamente la media e la variazione, su una scala adatta ai dati, per esempio il logaritmo. In un secondo articolo Box, Bisgaard e Fung lodarono le idee di Taguchi sull’ingegneria e chiesero una statistica più semplice e più efficiente.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Il disegno dell’esperimento in pseudocodice</h2>
+                    <div class="section-body prose">
+                        <p>Lo pseudocodice dice chi ha ricevuto che cosa e che cosa è stato osservato. Una domanda è <code>estimable</code> (stimabile) se questi dati possono rispondere. È <code>aliased</code> (confusa, in senso statistico) se non possono, perché due mondi diversi, A e B, darebbero gli stessi dati. Le altre parole sono spiegate in <a href="../erroneous-designs-of-experiments.it.html#pseudocode">Come leggere lo pseudocodice</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="Il disegno dell’esperimento in pseudocodice"><code># Nomi
+<b>factor</b> A, B, C, …, O : 1, 2   # quindici impostazioni del processo
+
+# L’esperimento
+<b>design</b> AsRun
+    # in ordine casuale, per quanto possibile
+    <b>for each</b> of 16 runs:
+        # come dice il piano
+        set A, B, C, …, O
+        # ritiro di quattro campioni
+        <b>observe</b> y1, y2, y3, y4
+
+# Che cosa è stato analizzato
+<b>design</b> Summary
+    <b>for each</b> run of AsRun:
+        <b>keep</b> SN := −10 · log10((y1² + y2² + y3² + y4²) / 4)
+
+# Il riassunto può distinguere la media dalla variazione?
+<b>question</b> level  := mean of y1, y2, y3, y4
+<b>question</b> spread := variance of y1, y2, y3, y4
+<b>aliased</b>(Summary, level)
+<b>aliased</b>(Summary, spread)
+    <b>world A</b>   y = 2, 2, 2, 2
+    <b>world B</b>   y = 0, 0, 0, 4
+    <b>data</b>      SN = −6.02 in entrambi i mondi
+    <b>answer</b>    level    A: 2   B: 1
+              spread   A: 0   B: 3
+
+# Con i quattro valori stessi, entrambe hanno una risposta
+<b>estimable</b>(AsRun, level)
+    <b>answer</b>    (y1 + y2 + y3 + y4) / 4
+<b>estimable</b>(AsRun, spread)
+    <b>answer</b>    mean of (y − level)²
+
+# L’effetto di un’impostazione, se le impostazioni non si influenzano
+<b>estimable</b>(AsRun, effect of A on level)
+    <b>answer</b>    level[A = 2] − level[A = 1]</code></pre>
+                        <p>Chi vede solo il rapporto segnale-rumore non può distinguere una prova che è sempre un po’ fuori da una prova quasi sempre perfetta e a volte cattiva. Chi conserva i quattro valori può farlo. La regola generale è che un riassunto non mostra mai più dei dati, e spesso meno. Il disegno in sé, 16 prove per 15 impostazioni, è solido finché le impostazioni non si influenzano a vicenda, come qui si è supposto.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Fonti</h2>
+                    <div class="section-body prose">
+                        <p>Il testo qui sopra segue queste pubblicazioni. Ciò che è indicato come calcolo proprio è stato calcolato per questa pagina.</p>
                         <ul class="citation-list">
-                            <li><a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">Caso di studio di Quinlan (ristampa riveduta)</a></li>
-                            <li><a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">Box (1988), Technometrics</a>; <a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">Box, Bisgaard &amp; Fung (1988), Quality and Reliability Engineering International</a></li>
+                            <li><strong>Studio</strong>: <a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">Quinlan (1985), Product improvement by application of Taguchi methods</a></li>
+                            <li><strong>Critica</strong>: <a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">Box (1988), <em>Technometrics</em> 30:1&ndash;17</a>; <a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">Box, Bisgaard &amp; Fung (1988), <em>Quality and Reliability Engineering International</em> 4:123&ndash;131</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Navigazione dello studio">

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクス | 実験の詳細</title>
-    <meta name="description" content="Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクスに関する実験の説明、方法論的批判、および出典。">
+    <meta name="description" content="Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクス: 実験、それに対する反論、疑似コードで表した計画、出典。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.ja.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクス | 実験の詳細">
-    <meta property="og:description" content="Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクスに関する実験の説明、方法論的批判、および出典。">
+    <meta property="og:description" content="Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクス: 実験、それに対する反論、疑似コードで表した計画、出典。">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.ja.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクス | 実験の詳細">
-    <meta name="twitter:description" content="Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクスに関する実験の説明、方法論的批判、および出典。">
+    <meta name="twitter:description" content="Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクス: 実験、それに対する反論、疑似コードで表した計画、出典。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.pt.html">
@@ -93,24 +93,71 @@
                 <header class="article-header">
                     <h1>Petricoin et al. (2002) および Conrads et al. (2004): 卵巣がんのプロテオミクス</h1>
                     <p class="article-meta">
-                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span>更新日: <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span>更新日: <time datetime="2026-12-26">2026年12月26日</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="適用範囲について">
-                        <p>このページでは、研究とそれに対して公表された批判を説明します。リンクされた出版物の代わりにはならず、読者をそれらへ案内するものです。このディレクトリは、科学的・教育的な議論のための個人的な取りまとめです。</p>
+                        <p>このページでは、研究とそれに対して公表された批判を説明します。リンクされた出版物の代わりにはならず、読者をそれらへ案内するものです。このディレクトリは、科学的・教育的な議論のための個人的な取りまとめです。疑似コードは、計画の一つの読み方です。その計画で何を示せて何を示せないかを述べるもので、結論が正しいかどうかを述べるものではありません。</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">実験と批判</h2>
-                    <section class="section-body prose" id="petricoin-conrads-2002-2004">
+                    <h2 id="study-details-heading" class="section-title">実験</h2>
+                    <div class="section-body prose" id="petricoin-conrads-2002-2004">
+                        <p>一滴の血液で卵巣がんが分かるでしょうか。2002年に Emanuel Petricoin らは、血清を質量分析計で測定しました。この装置は、それぞれの試料を15,154個の点からなる曲線に変えます。コンピューター・プログラムは、がんのある女性50人とがんのない女性50人の試料から、二つの群の見分け方を学びました。新しい試料による試験では、50例のがんすべてと、がんのない女性66人のうち63人を正しく見分けました。</p>
+                        <p>2004年に Conrads らは、より細かく測定できる装置で、この研究を繰り返しました。248本の曲線のうち216本が品質管理を通過しました。最もよいパターンは、試験用の111個の試料をすべて正しく分類しました。</p>
+                    </div>
+                </section>
 
-                        <p><strong>実験。</strong> これらの研究は、質量分析法で測定した血清タンパク質のパターンを用いて、卵巣がんの症例と対照を区別し、診断用の分類器を開発しました。</p>
-                        <p><strong>批判。</strong> 再解析では、Petricoin のデータにおける非生物学的な構造と、質量の較正について懸念が示されました。Conrads の追跡調査では、対照が、がんの試料より先に測定され、その間に装置の故障がありました。実施順序と疾患の状態が一致していたため、装置のドリフトが疾患のシグナルのように見える可能性があり、報告された分離を生物学的なものとして解釈することは困難です。</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">反論</h2>
+                    <div class="section-body prose">
+                        <p>Keith Baggerly、Jeffrey Morris、Kevin Coombes は、公開されたデータを使い、プログラムが本当は何を学んだのかを問いました。あるデータで見つかったパターンは、次のデータでは通用しませんでした。James Sorace と Min Zhan は、曲線のたった二つの点だけで、二つの群を分けました。どちらの点も、しばしばノイズとして捨てられる領域にありました。二人はこれを、二つの群の扱い方か測定の仕方が違っていたしるしと見ました。</p>
+                        <p>2004年のデータでは、原因は測定の順序でした。がんのない女性の試料はすべて、がんのある女性のどの試料よりも先に測定され、装置の故障は主に後のほうの曲線に影響しました。重要な点の一つの近くでは、がんの試料の前半が、健康な人の試料のように見えました。著者らは、この順序は計画されたものであり、試料を無作為に混ぜたと主張したことは一度もない、と答えました。</p>
+                        <p>どちらの論文も撤回されていません。この批判は、血液に病気のしるしがないことを証明するものではありません。このデータでは、そのようなしるしと装置の変化を区別できないことを示しています。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">疑似コードで表した計画</h2>
+                    <div class="section-body prose">
+                        <p>疑似コードは、誰が何を受けたか、何が観察されたかを示します。これらのデータで答えられる問いは <code>estimable</code>（推定可能）です。答えられない問いは <code>aliased</code>（交絡）です。二つの異なる世界 A と B が同じデータを与えるからです。そのほかの語は<a href="../erroneous-designs-of-experiments.ja.html#pseudocode">疑似コードの読み方</a>で説明しています。</p>
+                        <pre tabindex="0" role="region" aria-label="疑似コードで表した計画"><code># 名前
+<b>factor</b> group  : control, cancer
+<b>factor</b> period : first, second   # 装置で測定される順番
+
+# 2004年の測定
+<b>design</b> AsRun
+    <b>observe</b> curve(group = control, period = first)
+    <b>observe</b> curve(group = cancer,  period = second)
+
+# 同じ期間に測定したとき、がんは曲線を変えるか？
+<b>question</b> marker := curve(cancer, period) − curve(control, period)
+<b>aliased</b>(AsRun, marker)
+    <b>world A</b>   がんが曲線を1単位上げる。装置は安定している
+    <b>world B</b>   がんは何も変えない。装置が1単位ずれる
+    <b>data</b>      どちらの世界でも、がんの曲線が1単位高い
+    <b>answer</b>    A: 1   B: 0
+
+# どの期間にも両方の群を、無作為な順序で
+<b>design</b> Corrected
+    <b>for each</b> period:
+        order := <b>draw</b>(control samples and cancer samples)
+        <b>observe</b> curve(group, period)
+<b>estimable</b>(Corrected, marker)
+    <b>answer</b>    mean over periods of (curve[cancer] − curve[control])</code></pre>
+                        <p>群と測定の順番が一緒に変わったので、曲線の跳び上がりは、がんによるものかもしれず、装置によるものかもしれません。試料を増やしても、二つはやはり一緒に変わるので、役に立ちません。正した計画では、どの期間にも両方の群が無作為な順序で含まれます。順番全体を一度に混ぜるのもよい方法ですが、小さな研究では失敗することがあります。各群の試料が二つずつなら、ありうる6通りの順序のうち2通りは、また群ごとに並んでしまいます。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">出典</h2>
+                    <div class="section-body prose">
+                        <p>上の文章は、次の出版物に基づいています。</p>
                         <ul class="citation-list">
-                            <li><a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">Petricoin et al. (2002), The Lancet</a></li>
-                            <li><a href="https://doi.org/10.1093/bioinformatics/btg484" target="_blank" rel="noopener noreferrer">Baggerly, Morris &amp; Coombes (2004), Bioinformatics</a>; <a href="https://doi.org/10.1186/1471-2105-4-24" target="_blank" rel="noopener noreferrer">Sorace &amp; Zhan (2003), BMC Bioinformatics</a></li>
+                            <li><strong>研究</strong>: <a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">Petricoin et al. (2002), <em>The Lancet</em> 359:572&ndash;577</a>; <a href="https://doi.org/10.1677/erc.0.0110163" target="_blank" rel="noopener noreferrer">Conrads et al. (2004), <em>Endocrine-Related Cancer</em> 11:163&ndash;178</a></li>
+                            <li><strong>批判</strong>: <a href="https://doi.org/10.1186/1471-2105-4-24" target="_blank" rel="noopener noreferrer">Sorace &amp; Zhan (2003), <em>BMC Bioinformatics</em> 4:24</a>; <a href="https://doi.org/10.1093/bioinformatics/btg484" target="_blank" rel="noopener noreferrer">Baggerly, Morris &amp; Coombes (2004), <em>Bioinformatics</em> 20:777&ndash;785</a>; <a href="https://doi.org/10.1677/erc.1.00868" target="_blank" rel="noopener noreferrer">Baggerly et al. (2004), <em>Endocrine-Related Cancer</em> 11:583&ndash;584</a>; <a href="https://doi.org/10.1093/jnci/dji008" target="_blank" rel="noopener noreferrer">Baggerly et al. (2005), <em>Journal of the National Cancer Institute</em> 97:307&ndash;309</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2657654/" target="_blank" rel="noopener noreferrer">Baggerly, Coombes &amp; Morris (2005), <em>Cancer Informatics</em> 1:9&ndash;14</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="研究のナビゲーション">

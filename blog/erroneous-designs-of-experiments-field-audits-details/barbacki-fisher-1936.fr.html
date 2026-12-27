@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ | Détails de l’audit</title>
-    <meta name="description" content="Description de l’audit, critique méthodologique et sources pour Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ.">
+    <meta name="description" content="Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ : la pratique courante, le résultat de l’audit, le plan d’expérience en pseudo-code et les sources.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.fr.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -19,7 +19,7 @@
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ | Détails de l’audit">
-    <meta property="og:description" content="Description de l’audit, critique méthodologique et sources pour Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ.">
+    <meta property="og:description" content="Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ : la pratique courante, le résultat de l’audit, le plan d’expérience en pseudo-code et les sources.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.fr.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -27,7 +27,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ | Détails de l’audit">
-    <meta name="twitter:description" content="Description de l’audit, critique méthodologique et sources pour Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ.">
+    <meta name="twitter:description" content="Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ : la pratique courante, le résultat de l’audit, le plan d’expérience en pseudo-code et les sources.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.pt.html">
@@ -89,32 +89,102 @@
         <main id="main-content" class="content-container" tabindex="-1">
             <article>
                 <nav class="article-breadcrumb" aria-label="Fil d’Ariane">
-                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits de terrain</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits</a>
                 </nav>
                 <header class="article-header">
                     <h1>Barbacki &amp; Fisher (1936)&nbsp;: dispositions systématiques en plein champ</h1>
                     <p class="article-meta">
                         <span>Par <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
+                        <span>Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Note de portée">
-                        <p>Cette page décrit l’audit et le problème de plan d’expériences qu’il documente. Elle oriente le lecteur vers les publications citées sans les remplacer. Ce répertoire constitue une compilation personnelle destinée à la discussion scientifique et pédagogique.</p>
+                        <p>Cette page décrit l’audit et le problème de plan d’expériences qu’il documente. Elle oriente le lecteur vers les publications citées sans les remplacer. Ce répertoire constitue une compilation personnelle destinée à la discussion scientifique et pédagogique. Le pseudo-code est une lecture du plan d’expérience. Il dit ce que ce plan peut et ne peut pas montrer, et non si la conclusion est vraie.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Audit et critique</h2>
-                    <section class="section-body prose" id="barbacki-fisher-1936">
-                        <p><strong>Audit.</strong> Les auteurs ont testé des dispositifs systématiques ABBA en demi-bandes de semis, à partir des données d’uniformité du blé de Wiebe (1,500 lignes), en comparant leur précision apparente à celle d’un dispositif randomisé.</p>
-                        <p><strong>Critique.</strong> La variation du sol qui suit la disposition systématique peut s’aligner sur l’ordre des traitements. L’article a constaté une erreur réelle plus importante que ne le suggérait l’estimation issue de la disposition systématique, soit environ 1.745&nbsp;% contre une erreur standard randomisée de 0.699&nbsp;%, ce qui montre comment une disposition régulière peut sous-estimer l’incertitude.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">Barbacki &amp; Fisher (1936), Annals of Eugenics</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">La pratique courante</h2>
+                    <div class="section-body prose" id="barbacki-fisher-1936">
+                        <p>Laquelle de deux variétés de blé donne le plus de grain ? Pour de tels essais, « Student » recommandait la méthode des bandes d’un demi-semoir (half-drill strip method) d’E. S. Beaven. On remplit une moitié du semoir avec la variété A et l’autre moitié avec la variété B. La machine monte le champ, fait demi-tour et revient. Les bandes se suivent donc toujours dans le même ordre : ABBA, ABBA et ainsi de suite.</p>
+                        <p>Cet ordre est ingénieux. Si le sol s’améliore régulièrement d’un côté du champ à l’autre, cela s’annule dans chaque groupe de quatre bandes. « Student » soutenait qu’une telle disposition est plus précise qu’une disposition où le hasard décide de la place de chaque variété.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">Le test et les réponses</h2>
+                    <div class="section-body prose">
+                        <p>Barbacki et Fisher ont essayé cela sur un champ où une seule variété avait poussé. G. A. Wiebe avait publié les rendements de 1 500 rangs courts du même blé. Ils ont réuni ces rangs en 192 bandes d’un demi-semoir et les ont appelées A et B dans l’ordre ABBA. Comme tout était le même blé, chaque différence entre A et B était une erreur.</p>
+                        <p>Les bandes appelées A avaient donné 1,745 % de plus que celles appelées B. Si le hasard avait décidé entre ABBA et BAAB dans chaque groupe, une erreur de 0,699 % aurait été habituelle (l’erreur type). L’erreur de l’ordre fixe était donc deux fois et demie plus grande. Et l’essai lui-même n’avertissait de rien : calculée à partir des différences entre ses propres groupes, l’erreur semblait n’être que de 0,659 %.</p>
+                        <p>« Student » a répondu dans <em>Nature</em> la même année, Fisher y a répliqué, et une longue réponse de « Student » a paru en 1938, après la mort de son auteur. Selon J. O. Irwin, l’essentiel en était que l’on n’avait pas comparé des choses comparables. Irwin était du même avis et a ajouté que ce champ se prêtait mal au test de toute façon, parce qu’un semoir défectueux avait laissé une ondulation régulière dans les rendements. Un ordre équilibré peut en effet rendre l’erreur réelle plus petite. Mais alors l’erreur calculée est trop grande, et de petites différences échappent plus souvent. Les plans plus récents réunissent les deux idées : l’équilibre dans de petits groupes, et le hasard au sein de chaque groupe.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Le plan d’expérience en pseudo-code</h2>
+                    <div class="section-body prose">
+                        <p>Le pseudo-code dit qui a reçu quoi et ce qui a été observé. Une question est <code>estimable</code> si ces données peuvent y répondre. Elle est <code>aliased</code> (confondue, au sens statistique) si elles ne le peuvent pas, parce que deux mondes différents, A et B, donneraient les mêmes données. <code>holds(…, r)</code> signifie que quelque chose est vrai, sauf avec une probabilité d’au plus r. Les autres mots sont expliqués dans <a href="../erroneous-designs-of-experiments.fr.html#pseudocode">Comment lire le pseudo-code</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="Le plan d’expérience en pseudo-code"><code># Noms
+<b>factor</b> variety : A, B
+<b>hidden</b> soil   # la qualité du sol d’une bande
+
+# L’ordre fixe
+<b>design</b> AsRun
+    <b>for each</b> group of 4 strips side by side:
+        variety := A, B, B, A
+        <b>observe</b> yield
+
+# Ce que l’ordre laisse des différences du sol :
+# A moins B dans un groupe
+soil 1, 2, 3, 4:  (1 + 4) − (2 + 3) = 0   # une pente régulière
+soil 0, 1, 4, 9:  (0 + 9) − (1 + 4) = 4   # une courbe
+
+# La variété A donne-t-elle plus de grain que la variété B ?
+<b>question</b> difference := yield(variety = A) − yield(variety = B)
+<b>aliased</b>(AsRun, difference)
+    <b>world A</b>   la variété A donne 1,745 % de plus ;
+              le sol n’avantage aucune des deux
+    <b>world B</b>   les variétés se valent ;
+              les bandes de A ont le meilleur sol
+    <b>data</b>      dans les deux mondes, les bandes
+              de A donnent 1,745 % de plus
+    <b>answer</b>    A: 1.745 %   B: 0 %
+
+# Le hasard décide dans chaque groupe
+<b>design</b> Corrected
+    <b>for each</b> group of 4 strips side by side:
+        variety := <b>draw</b>(ABBA, BAAB)
+        <b>observe</b> yield
+    # comparé à tous les ordres que le sort pouvait donner
+    <b>test</b> difference at 0.05
+<b>estimable</b>(Corrected, difference)
+    <b>answer</b>    yield[variety = A] − yield[variety = B]
+<b>holds</b>(no false alarm, 0.05)
+
+# Les erreurs dans le champ du test
+error(AsRun)     = 1.745 %   # l’erreur réelle
+claimed(AsRun)   = 0.659 %   # l’erreur que l’essai lui-même indique
+error(Corrected) = 0.699 %   # l’erreur habituelle si le hasard décide</code></pre>
+                        <p>Dans le premier plan, une bande reçoit sa variété d’après sa place, si bien que le sol peut aller de pair avec la variété. L’ordre ABBA annule une pente régulière, mais une courbe ou une ondulation peut rester. Dans le champ du test, le monde vrai était le monde B. Dans le second plan, le hasard décide dans chaque groupe. Les deux ordres annulent toujours une pente régulière et, quelle que soit la forme des variations du sol, le test donne une fausse alerte dans 5 % des cas au plus.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Sources</h2>
+                    <div class="section-body prose">
+                        <p>Le texte ci-dessus suit l’article et le texte d’Irwin, qui rapporte la réponse de « Student ».</p>
+                        <ul class="citation-list">
+                            <li><strong>Audit</strong> : <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">Barbacki &amp; Fisher (1936), <em>Annals of Eugenics</em> 7:189&ndash;193</a></li>
+                            <li><strong>Données</strong> : Wiebe (1935), <em>Journal of Agricultural Research</em> 50:331&ndash;357</li>
+                            <li><strong>Réponse</strong> : <a href="https://doi.org/10.1038/138971b0" target="_blank" rel="noopener noreferrer">« Student » (1936), <em>Nature</em> 138:971&ndash;972</a> ; <a href="https://doi.org/10.1038/1381101a0" target="_blank" rel="noopener noreferrer">Fisher (1936), <em>Nature</em> 138:1101</a> ; <a href="https://doi.org/10.1093/biomet/29.3-4.363" target="_blank" rel="noopener noreferrer">« Student » (1938), <em>Biometrika</em> 29:363&ndash;379</a></li>
+                            <li><strong>Contexte</strong> : <a href="https://www.encyclopedia.com/people/social-sciences-and-law/sociology-biographies/william-sealy-gosset" target="_blank" rel="noopener noreferrer">Irwin, Gosset, William Sealy, <em>International Encyclopedia of the Social Sciences</em></a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Navigation de l’étude">
-                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits de terrain</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits</a>
                     <a href="hurlbert-1984.fr.html">Étude suivante &rarr;</a>
-                    <a href="../../?lang=fr">&larr; Retour à l'accueil</a>
+                    <a href="../../?lang=fr">&larr; Retour à l’accueil</a>
                 </nav>
             </article>
         </main>

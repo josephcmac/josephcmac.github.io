@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Barbacki &amp; Fisher (1936): systematic field arrangements | Audit Details</title>
-    <meta name="description" content="Audit description, methodological criticism, and sources for Barbacki &amp; Fisher (1936): systematic field arrangements.">
+    <meta name="description" content="Barbacki &amp; Fisher (1936): systematic field arrangements: the common practice, what the audit found, the design in pseudocode, and the sources.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Barbacki &amp; Fisher (1936): systematic field arrangements | Audit Details">
-    <meta property="og:description" content="Audit description, methodological criticism, and sources for Barbacki &amp; Fisher (1936): systematic field arrangements.">
+    <meta property="og:description" content="Barbacki &amp; Fisher (1936): systematic field arrangements: the common practice, what the audit found, the design in pseudocode, and the sources.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Barbacki &amp; Fisher (1936): systematic field arrangements | Audit Details">
-    <meta name="twitter:description" content="Audit description, methodological criticism, and sources for Barbacki &amp; Fisher (1936): systematic field arrangements.">
+    <meta name="twitter:description" content="Barbacki &amp; Fisher (1936): systematic field arrangements: the common practice, what the audit found, the design in pseudocode, and the sources.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.pt.html">
@@ -94,20 +94,88 @@
                     <h1>Barbacki &amp; Fisher (1936): systematic field arrangements</h1>
                     <p class="article-meta">
                         <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Updated <time datetime="2026-12-11">11 December 2026</time></span>
+                        <span>Updated <time datetime="2026-12-26">26 December 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Scope note">
-                        <p>This page describes the audit and the design problem it documents. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion.</p>
+                        <p>This page describes the audit and the design problem it documents. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion. The pseudocode is a reading of the design. It says what the design can and cannot show, not whether the conclusion is true.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Audit and criticism</h2>
-                    <section class="section-body prose" id="barbacki-fisher-1936">
-                        <p><strong>Audit.</strong> The authors tested systematic ABBA half-drill-strip arrangements using Wiebe's 1,500-row wheat uniformity data, comparing their apparent precision with a randomised design.</p>
-                        <p><strong>Criticism.</strong> Soil variation that follows the systematic layout can align with treatment order. The paper found a larger true error than the systematic arrangement's estimate suggested—about 1.745% versus a 0.699% randomised standard error—showing how a regular layout can understate uncertainty.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">Barbacki &amp; Fisher (1936), Annals of Eugenics</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">The practice</h2>
+                    <div class="section-body prose" id="barbacki-fisher-1936">
+                        <p>Which of two kinds of wheat gives more grain? For such trials “Student” recommended the half-drill strip method of E. S. Beaven. One half of the seed drill is filled with variety A, the other half with variety B. The drill goes up the field, turns round and comes back. So the strips always lie in the same order: ABBA, ABBA and so on.</p>
+                        <p>The order is clever. If the soil gets better evenly from one side of the field to the other, this cancels out in every group of four strips. “Student” held that such a layout is more precise than one in which chance decides where each variety goes.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">The test and the replies</h2>
+                    <div class="section-body prose">
+                        <p>Barbacki and Fisher tried this out on a field where only one variety had grown. G. A. Wiebe had published the yields of 1,500 short rows of the same wheat. They put these rows together into 192 half-drill strips and called them A and B in the order ABBA. Since all of it was the same wheat, every difference between A and B was an error.</p>
+                        <p>The strips called A had yielded 1.745 per cent more than those called B. If chance had decided between ABBA and BAAB in every group, an error of 0.699 per cent would have been usual (the standard error). So the error of the fixed order was two and a half times as large. And the trial itself gave no warning: calculated from the differences between its own groups, the error seemed to be only 0.659 per cent.</p>
+                        <p>“Student” answered in <em>Nature</em> in the same year, Fisher replied there, and a long answer by “Student” appeared in 1938, after the author’s death. According to J. O. Irwin its point was that like had not been compared with like. Irwin agreed, and added that the field was a poor test in any case, because a faulty drill had left a regular wave in the yields. A balanced order can indeed make the real error smaller. But then the calculated error is too large, and small differences are missed more often. Later designs combine both ideas: balance in small groups, and chance within each group.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">The design in pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>The listing says who got what and what was observed. A question is <code>estimable</code> if these data can answer it. It is <code>aliased</code> if they cannot, because two different worlds, A and B, would give the same data. <code>holds(…, r)</code> means that something is true except with a probability of at most r. The other words are explained in <a href="../erroneous-designs-of-experiments.html#pseudocode">How to read the pseudocode</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="The design in pseudocode"><code># Names
+<b>factor</b> variety : A, B
+<b>hidden</b> soil   # how good the soil of a strip is
+
+# The fixed order
+<b>design</b> AsRun
+    <b>for each</b> group of 4 strips side by side:
+        variety := A, B, B, A
+        <b>observe</b> yield
+
+# What the order leaves of the differences in the soil:
+# A minus B in one group
+soil 1, 2, 3, 4:  (1 + 4) − (2 + 3) = 0   # an even slope
+soil 0, 1, 4, 9:  (0 + 9) − (1 + 4) = 4   # a curve
+
+# Does variety A give more grain than variety B?
+<b>question</b> difference := yield(variety = A) − yield(variety = B)
+<b>aliased</b>(AsRun, difference)
+    <b>world A</b>   variety A gives 1.745 % more; the soil favours neither
+    <b>world B</b>   the varieties are alike;
+              the strips of A have the better soil
+    <b>data</b>      in both worlds the strips of A give 1.745 % more
+    <b>answer</b>    A: 1.745 %   B: 0 %
+
+# Chance decides in every group
+<b>design</b> Corrected
+    <b>for each</b> group of 4 strips side by side:
+        variety := <b>draw</b>(ABBA, BAAB)
+        <b>observe</b> yield
+    # compared with all orders that could have been drawn
+    <b>test</b> difference at 0.05
+<b>estimable</b>(Corrected, difference)
+    <b>answer</b>    yield[variety = A] − yield[variety = B]
+<b>holds</b>(no false alarm, 0.05)
+
+# The errors in the field of the test
+error(AsRun)     = 1.745 %   # the real error
+claimed(AsRun)   = 0.659 %   # the error that the trial itself reports
+error(Corrected) = 0.699 %   # the usual error if chance decides</code></pre>
+                        <p>In the first design a strip gets its variety from its place, so the soil can go with the variety. The order ABBA cancels an even slope, but a curve or a wave can remain. In the test field, world B was the true one. In the second design chance decides in every group. Both orders still cancel an even slope, and whatever pattern the soil has, the test gives a false alarm in at most 5 per cent of the cases.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Sources</h2>
+                    <div class="section-body prose">
+                        <p>The text above follows the paper and Irwin’s article, which reports the answer of “Student”.</p>
+                        <ul class="citation-list">
+                            <li><strong>Audit</strong>: <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">Barbacki &amp; Fisher (1936), <em>Annals of Eugenics</em> 7:189&ndash;193</a></li>
+                            <li><strong>Data</strong>: Wiebe (1935), <em>Journal of Agricultural Research</em> 50:331&ndash;357</li>
+                            <li><strong>Reply</strong>: <a href="https://doi.org/10.1038/138971b0" target="_blank" rel="noopener noreferrer">“Student” (1936), <em>Nature</em> 138:971&ndash;972</a>; <a href="https://doi.org/10.1038/1381101a0" target="_blank" rel="noopener noreferrer">Fisher (1936), <em>Nature</em> 138:1101</a>; <a href="https://doi.org/10.1093/biomet/29.3-4.363" target="_blank" rel="noopener noreferrer">“Student” (1938), <em>Biometrika</em> 29:363&ndash;379</a></li>
+                            <li><strong>Background</strong>: <a href="https://www.encyclopedia.com/people/social-sciences-and-law/sociology-biographies/william-sealy-gosset" target="_blank" rel="noopener noreferrer">Irwin, Gosset, William Sealy, <em>International Encyclopedia of the Social Sciences</em></a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Study navigation">

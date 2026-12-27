@@ -24,7 +24,7 @@
         "description": "A directory of published empirical studies with documented design of experiments flaws, paired with published methodological critiques, corrections, and retraction notices.",
         "inLanguage": "en-GB",
         "datePublished": "2026-11-28",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
         "author": {
             "@type": "Person",
@@ -42,7 +42,7 @@
             "isAccessibleForFree": true,
             "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
             "datePublished": "2026-11-28",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-26",
             "creator": {
                 "@id": "https://josephcmac.github.io/#person"
             },
@@ -399,14 +399,11 @@
                     <p class="article-meta">
                         <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
                         <span>Published <time datetime="2026-11-28">28 November 2026</time></span>
-                        <span>Last updated <time datetime="2026-12-11">11 December 2026</time></span>
+                        <span>Last updated <time datetime="2026-12-26">26 December 2026</time></span>
                         <span>Living directory (continuously updated)</span>
                     </p>
                     <p class="lead">
-                        A directory of published empirical studies with documented flaws in their statistical design of
-                        experiments, paired with each original source and published critiques, corrections or retraction
-                        notices. <a href="erroneous-designs-of-experiments-field-audits.html">Field-wide methodological audits</a>
-                        are listed on a separate page.
+                        Eleven published studies with documented flaws in the design of their experiments, each with its source and with the published critiques, corrections or retraction notices. A page for every study describes the experiment and its refutation and writes the design in pseudocode. <a href="erroneous-designs-of-experiments-field-audits.html">Field-wide methodological audits</a> are listed separately.
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Author's disclaimer">
                         <p>
@@ -418,11 +415,7 @@
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="AI declaration">
                         <p>
-                            <strong>AI declaration:</strong> Anthropic&rsquo;s AI assistant Claude was used to help check
-                            the bibliographic details and factual statements in the table below against the cited
-                            sources and to help edit some entries. AI-assisted checking can still miss errors or
-                            introduce them, so please consult the linked primary sources before relying on any entry.
-                            The selection of studies and responsibility for the content remain the author&rsquo;s.
+                            <strong>AI declaration:</strong> Anthropic’s AI assistant Claude was used to help check the bibliographic details and factual statements below and on the pages of the studies against the cited sources, to help write and translate the descriptions and the pseudocode, and to check the calculations. AI-assisted work can still miss errors or introduce them, so please consult the linked primary sources before relying on any entry. The selection of studies and responsibility for the content remain the author’s.
                         </p>
                     </aside>
                 </header>
@@ -475,7 +468,7 @@
                         Individual empirical studies (1930&ndash;2020) paired with published reanalyses, formal
                         corrections or retraction notices. Entries span both fatal design failures and cases where
                         substantive conclusions survived once implementation or randomisation flaws were addressed.
-                        Use the Details column for a concise description of each study and its criticism.
+                        The Details column leads to a page for each study with the experiment, its refutation and the design in pseudocode, which is explained <a href="#pseudocode">below the table</a>.
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Scrollable table of paired empirical studies and published critiques">
@@ -609,7 +602,7 @@
                                     <td role="cell" class="col-authors">E. F. Petricoin III, A. M. Ardekani, B. A. Hitt, et al.</td>
                                     <td role="cell" class="col-year"><time datetime="2002">2002</time></td>
                                     <td role="cell" class="col-domain">Clinical Proteomics &amp; Mass Spectrometry</td>
-                                    <td role="cell" class="col-flaw">Systematic non-biological bias and suspect mass calibration in Petricoin datasets; unrandomised run order in Conrads et al. (2004) ran all controls before cancers across a machine breakdown</td>
+                                    <td role="cell" class="col-flaw">Systematic non-biological bias and suspect mass calibration in Petricoin datasets; unrandomised run order in Conrads et al. (2004): all controls were run before all cancers, and a machine breakdown affected mostly the later spectra</td>
                                     <td role="cell" class="col-journal"><em>The Lancet</em> 359(9306):572&ndash;577</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>S0140-6736(02)07746-2</a>
@@ -770,6 +763,66 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">How to read the pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>The pages of the studies also write each design in pseudocode. A few fixed words say who got what, what was observed, and which questions the data can answer. No knowledge of programming is needed. Here is a small example. A baker tries a new flour:</p>
+                        <pre tabindex="0" role="region" aria-label="The design in pseudocode"><code># Names
+<b>factor</b> flour : old, new
+<b>factor</b> day   : Monday, Tuesday
+
+# Old flour on Monday, new flour on Tuesday
+<b>design</b> AsRun
+    <b>observe</b> height(flour = old, day = Monday)
+    <b>observe</b> height(flour = new, day = Tuesday)
+
+# Does the bread rise higher with the new flour?
+<b>question</b> effect := height(new, day) − height(old, day)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   the new flour adds 1 cm; the days are alike
+    <b>world B</b>   the flours are alike;
+              the oven is hotter on Tuesday and adds 1 cm
+    <b>data</b>      in both worlds the loaves of Tuesday are 1 cm higher
+    <b>answer</b>    A: 1   B: 0
+
+# Both flours on both days
+<b>design</b> Corrected
+    <b>for each</b> day:
+        <b>for each</b> loaf:
+            flour := <b>draw</b>(old, new)
+            <b>observe</b> height(flour, day)
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over days of (height[new] − height[old])</code></pre>
+                        <p>The baker cannot tell the flour from the day, however many loaves come out of the oven. With both flours on both days the question can be answered, and not one loaf more is needed.</p>
+                        <h3>The words</h3>
+                        <ul>
+                            <li><code>factor</code> names something that can differ from one observation to the next, with its possible values. <code>hidden</code> names something that also acts on the result but was not recorded.</li>
+                            <li><code>design</code> says what is done. <code>draw(…)</code> means that chance decides, for example with a coin. <code>choose(…)</code> means that a person or the circumstances decide, so that what is hidden may have a part in it.</li>
+                            <li><code>observe</code> is what is written down, <code>keep</code> and <code>drop</code> are what is later kept or left out, and <code>commit</code> is what is fixed before the first observation.</li>
+                            <li><code>question</code> says what is to be found out, usually a difference. Round brackets stand for what would happen: <code>height(new)</code> is the height with the new flour, even where it was not used. Square brackets stand for what was seen: <code>height[new]</code> is the mean of the loaves that were baked with it.</li>
+                            <li><code>:=</code> gives something a name, and <code>#</code> begins a remark.</li>
+                        </ul>
+                        <h3>The three statements</h3>
+                        <p>Under each statement stands its reason, so that everybody can check it.</p>
+                        <ul>
+                            <li><code>estimable(design, question)</code>: the data can answer the question. The reason is a formula that uses only observed values and is right in every possible world. Where chance decides, it is right on average, and the size of the remaining error can be calculated.</li>
+                            <li><code>aliased(design, question)</code>: the data cannot answer the question. The reason is a pair of worlds with the same data and different answers. More data of the same kind do not help. For one design and one question, the first two statements are never both true.</li>
+                            <li><code>holds(event, risk)</code>: the event happens, except with a probability of at most this risk. If several things can go wrong, their risks add up.</li>
+                        </ul>
+                        <h3>Eleven studies, seven reasons</h3>
+                        <ol>
+                            <li>Chance must decide who gets what: <a href="erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.html">Leighton &amp; McKinlay (1930)</a>, <a href="erroneous-designs-of-experiments-paired-studies-details/gautret-2020.html">Gautret et al. (2020)</a> and, if the objection is right, <a href="erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html">Gerber &amp; Green (2000)</a>.</li>
+                            <li>What changes together cannot be told apart: <a href="erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.html">Hawthorne (1939)</a>, <a href="erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html">Conrads et al. (2004)</a>, <a href="erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html">Lin et al. (2014)</a>.</li>
+                            <li>A comparison needs every group that it compares: <a href="erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html">Spielman et al. (2007)</a>.</li>
+                            <li>A summary can hide what the data show: <a href="erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html">Quinlan (1985)</a>.</li>
+                            <li>What counts is the number of draws, not of people: <a href="erroneous-designs-of-experiments-paired-studies-details/predimed-2013.html">PREDIMED (2013)</a>.</li>
+                            <li>Every look at the data uses up part of the permitted risk: <a href="erroneous-designs-of-experiments-paired-studies-details/bem-2011.html">Bem (2011)</a>, <a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html">Séralini et al. (2012)</a>.</li>
+                            <li>Small groups reveal only very large differences: <a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.html">Séralini et al. (2012)</a>.</li>
+                        </ol>
+                        <p>All these statements are about designs. If a question is <code>aliased</code>, the conclusion of the study may still be true. It only means that these data cannot show it. The numbers in the worlds A and B are examples, unless they come from the study itself.</p>
                     </div>
                 </section>
 

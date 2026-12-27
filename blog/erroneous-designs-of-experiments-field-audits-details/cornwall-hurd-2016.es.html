@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica | Detalles de la auditoría</title>
-    <meta name="description" content="Descripción de la auditoría, crítica metodológica y fuentes sobre Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica.">
+    <meta name="description" content="Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica: la práctica habitual, el resultado de la auditoría, el diseño en pseudocódigo y las fuentes.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.es.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica | Detalles de la auditoría">
-    <meta property="og:description" content="Descripción de la auditoría, crítica metodológica y fuentes sobre Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica.">
+    <meta property="og:description" content="Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica: la práctica habitual, el resultado de la auditoría, el diseño en pseudocódigo y las fuentes.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.es.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica | Detalles de la auditoría">
-    <meta name="twitter:description" content="Descripción de la auditoría, crítica metodológica y fuentes sobre Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica.">
+    <meta name="twitter:description" content="Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica: la práctica habitual, el resultado de la auditoría, el diseño en pseudocódigo y las fuentes.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.pt.html">
@@ -93,20 +93,83 @@
                 <header class="article-header">
                     <h1>Cornwall &amp; Hurd (2016): experimentos de acidificación oceánica</h1>
                     <p class="article-meta">
-                        <span>Por <strong>José Manuel Rodríguez Caballero</strong></span> <span>Actualizado el <time datetime="2026-12-11">11 de diciembre de 2026</time></span>
+                        <span>Por <strong>José Manuel Rodríguez Caballero</strong></span> <span>Actualizado el <time datetime="2026-12-26">26 de diciembre de 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Nota de alcance">
-                        <p>Esta página describe la auditoría y el problema de diseño que documenta. Orienta al lector hacia las publicaciones enlazadas, pero no las sustituye. El directorio refleja una recopilación personal con fines de discusión científica y pedagógica.</p>
+                        <p>Esta página describe la auditoría y el problema de diseño que documenta. Orienta al lector hacia las publicaciones enlazadas, pero no las sustituye. El directorio refleja una recopilación personal con fines de discusión científica y pedagógica. El pseudocódigo es una lectura del diseño. Dice lo que el diseño puede y no puede mostrar, no si la conclusión es verdadera.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Auditoría y crítica</h2>
-                    <section class="section-body prose" id="cornwall-hurd-2016">
-                        <p><strong>Auditoría.</strong> La revisión evaluó 465 estudios de acidificación oceánica publicados entre 1993 y 2014, centrándose en si las réplicas de tratamiento eran independientes y estaban intercaladas espacialmente.</p>
-                        <p><strong>Crítica.</strong> Alrededor del 95 % utilizaba réplicas de tratamiento interdependientes o no intercaladas, o informaba de muy poca información como para juzgar el diseño; el 17 % mantuvo todas las réplicas de un tratamiento segregadas espacialmente. Por ejemplo, los tanques de cabecera compartidos pueden hacer que varios recipientes experimentales funcionen como una sola unidad de tratamiento. Los autores analizan las prácticas de diseño y de presentación de informes necesarias para respaldar una inferencia válida.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">Cornwall &amp; Hurd (2016), ICES Journal of Marine Science</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">La práctica habitual</h2>
+                    <div class="section-body prose" id="cornwall-hurd-2016">
+                        <p>El mar absorbe parte del dióxido de carbono del aire y se vuelve más ácido. ¿Qué supone esto para los corales, los mejillones y las algas? Para averiguarlo, se los mantiene en tanques, unos con el agua de hoy y otros con el agua que se espera en el futuro.</p>
+                        <p>A menudo se llena un tanque grande con cada clase de agua, el tanque de cabecera (header tank), y de él salen tuberías hacia muchos tanques pequeños. Los tanques pequeños se cuentan después como repeticiones. Pero todo lo que ocurre en el tanque de cabecera llega a todos los tanques pequeños que hay detrás.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">La auditoría</h2>
+                    <div class="section-body prose">
+                        <p>Cornwall y Hurd leyeron 465 estudios aparecidos entre 1993 y comienzos de 2014. En el 95 % de ellos, las repeticiones dependían unas de otras, o no estaban mezcladas al azar en el espacio, o el artículo decía demasiado poco para decidirlo. Encontraron un diseño inadecuado en 173 estudios, y uno adecuado en solo 28. En 68 estudios, un solo tanque de cabecera alimentaba todos los tanques pequeños de un tratamiento, y los autores no mencionaban el problema. Contando correctamente, cada tratamiento tenía en promedio solo dos unidades independientes.</p>
+                        <p>En 2010 apareció una guía de buenas prácticas para esta investigación. Después mejoró la química de los experimentos, pero no su diseño: la proporción de estudios problemáticos era del 94,3 % antes y del 93,7 % después.</p>
+                        <p>Cornwall y Hurd no dicen que el trabajo anterior carezca de valor. Algunos de los datos se pueden analizar de nuevo con la unidad correcta, y el artículo explica diseños que funcionan. Cuando <em>Nature</em> informó sobre la auditoría, Hurd (2015) escribió que los experimentos de laboratorio siguen siendo cruciales para comprender y prever los efectos, junto con los estudios de campo, los modelos y los testimonios del pasado.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">El diseño en pseudocódigo</h2>
+                    <div class="section-body prose">
+                        <p>El pseudocódigo dice quién recibió qué y qué se observó. Una pregunta es <code>estimable</code> si estos datos pueden responderla. Es <code>aliased</code> (confundida, en sentido estadístico) si no pueden, porque dos mundos distintos, A y B, darían los mismos datos. Las demás palabras se explican en <a href="../erroneous-designs-of-experiments.es.html#pseudocode">Cómo leer el pseudocódigo</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="El diseño en pseudocódigo"><code># Nombres
+<b>factor</b> water : today, future   # cuánto dióxido de carbono contiene
+<b>hidden</b> tank                    # qué más cambia de un tanque a otro
+
+# Un tanque de cabecera para cada clase de agua
+<b>design</b> AsRun
+    water := <b>choose</b>(header tank 1: today, header tank 2: future)
+    <b>for each</b> header tank:
+        <b>for each</b> of 10 small tanks behind it:
+            <b>observe</b> growth
+
+# ¿Crecen los animales de otra manera en el agua del futuro?
+<b>question</b> effect := growth(water = future) − growth(water = today)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   el agua del futuro reduce el crecimiento en 1 unidad;
+              los tanques de cabecera son iguales
+    <b>world B</b>   el agua no cambia nada; un germen en el tanque
+              de cabecera 2 reduce el crecimiento en 1 unidad
+    <b>data</b>      en ambos mundos, los animales detrás del
+              tanque de cabecera 2 crecen 1 unidad menos
+    <b>answer</b>    A: −1   B: 0
+
+# Comparaciones independientes que muestran el tamaño del error
+2 · (1 − 1) = 0   # un tanque de cabecera para cada clase de agua
+2 · (3 − 1) = 4   # tres tanques de cabecera para cada clase de agua
+
+# Seis tanques de cabecera, y el azar decide para cada uno
+<b>design</b> Corrected
+    <b>for each</b> of 6 header tanks, in places drawn by lot:
+        water := <b>draw</b>(3 tanks: today, 3 tanks: future)
+        <b>for each</b> small tank behind it:
+            <b>observe</b> growth
+        <b>keep</b> mean of growth   # un número para cada tanque de cabecera
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    growth[water = future] − growth[water = today]</code></pre>
+                        <p>Un tanque de cabecera es como la mitad de un campo. Un germen en él, o un lugar cálido de la sala, parece el efecto del agua, y más tanques pequeños no ayudan. Lo que cuenta es el número de tanques de cabecera. Con uno para cada clase de agua, no queda nada que muestre el tamaño del error. Con tres para cada una, quedan cuatro comparaciones independientes. Otros diseños son igual de buenos, por ejemplo un tanque de mezcla propio para cada tanque pequeño.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Fuentes</h2>
+                    <div class="section-body prose">
+                        <p>El texto anterior sigue estas publicaciones.</p>
+                        <ul class="citation-list">
+                            <li><strong>Auditoría</strong>: <a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">Cornwall &amp; Hurd (2016), <em>ICES Journal of Marine Science</em> 73:572&ndash;581</a></li>
+                            <li><strong>Contexto</strong>: <a href="https://doi.org/10.1038/524018a" target="_blank" rel="noopener noreferrer">Cressey (2015), <em>Nature</em> 524:18&ndash;19</a></li>
+                            <li><strong>Respuesta</strong>: <a href="https://doi.org/10.1038/525187c" target="_blank" rel="noopener noreferrer">Hurd (2015), <em>Nature</em> 525:187</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Navegación del estudio">

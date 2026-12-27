@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Scott et al. (2008) : plan et puissance dans les études murines sur la SLA | Détails de l'audit</title>
-    <meta name="description" content="Description de l'audit, critique méthodologique et sources pour Scott et al. (2008) : plan et puissance dans les études murines sur la SLA.">
+    <meta name="description" content="Scott et al. (2008) : plan et puissance dans les études murines sur la SLA : la pratique courante, le résultat de l’audit, le plan d’expérience en pseudo-code et les sources.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.fr.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -19,7 +19,7 @@
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="Scott et al. (2008) : plan et puissance dans les études murines sur la SLA | Détails de l'audit">
-    <meta property="og:description" content="Description de l'audit, critique méthodologique et sources pour Scott et al. (2008) : plan et puissance dans les études murines sur la SLA.">
+    <meta property="og:description" content="Scott et al. (2008) : plan et puissance dans les études murines sur la SLA : la pratique courante, le résultat de l’audit, le plan d’expérience en pseudo-code et les sources.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.fr.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -27,7 +27,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Scott et al. (2008) : plan et puissance dans les études murines sur la SLA | Détails de l'audit">
-    <meta name="twitter:description" content="Description de l'audit, critique méthodologique et sources pour Scott et al. (2008) : plan et puissance dans les études murines sur la SLA.">
+    <meta name="twitter:description" content="Scott et al. (2008) : plan et puissance dans les études murines sur la SLA : la pratique courante, le résultat de l’audit, le plan d’expérience en pseudo-code et les sources.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html">
@@ -89,33 +89,99 @@
         <main id="main-content" class="content-container" tabindex="-1">
             <article>
                 <nav class="article-breadcrumb" aria-label="Fil d'Ariane">
-                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits de terrain</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits</a>
                 </nav>
                 <header class="article-header">
                     <h1>Scott et al. (2008)&nbsp;: plan et puissance dans les études murines sur la SLA</h1>
                     <p class="article-meta">
                         <span>Par <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
+                        <span>Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Note de portée">
-                        <p>Cette page décrit l'audit et le problème de plan qu'il documente. Elle oriente le lecteur vers les publications liées, sans les remplacer. Ce répertoire est une compilation personnelle destinée à la discussion scientifique et pédagogique.</p>
+                        <p>Cette page décrit l’audit et le problème de plan qu’il documente. Elle oriente le lecteur vers les publications liées, sans les remplacer. Ce répertoire est une compilation personnelle destinée à la discussion scientifique et pédagogique. Le pseudo-code est une lecture du plan d’expérience. Il dit ce que ce plan peut et ne peut pas montrer, et non si la conclusion est vraie.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Audit et critique</h2>
-                    <section class="section-body prose" id="scott-als-2008">
-                        <p><strong>Audit.</strong> Les auteurs ont analysé 5&nbsp;429 souris SOD1<sup>G93A</sup> utilisées dans le modèle préclinique standard de la SLA, en évaluant les sources de variation et la fiabilité des bénéfices de survie rapportés.</p>
-                        <p><strong>Critique.</strong> Les décès non liés à la SLA non exclus, le faible nombre de copies du transgène, les effets de portée non bloqués et les petits effectifs pourraient générer de fausses différences de survie. Lors de nouveaux tests sur huit composés précédemment rapportés, dont le riluzole, les auteurs n'ont constaté aucun bénéfice de survie. L'article illustre pourquoi l'allocation, le blocage, les exclusions et la puissance doivent être planifiés et rapportés.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">Scott et al. (2008), Amyotrophic Lateral Sclerosis</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">La pratique courante</h2>
+                    <div class="section-body prose" id="scott-als-2008">
+                        <p>La SLA détruit les cellules nerveuses qui font bouger nos muscles. Les nouveaux médicaments sont d’abord essayés sur des souris qui portent de nombreuses copies d’un gène humain défectueux et meurent de la maladie au bout d’environ 134 jours. Certaines souris reçoivent le médicament, d’autres non, et l’on compare combien de temps elles vivent.</p>
+                        <p>Au moins 50 articles avaient présenté des médicaments qui font vivre ces souris plus longtemps. À l’exception du riluzole, aucun n’avait aidé les patients. Environ 60 % des études n’avaient que 5 à 10 souris dans chaque groupe.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">L’audit</h2>
+                    <div class="section-body prose">
+                        <p>Scott et ses collègues travaillent dans un institut qui avait lui-même testé plus de 70 médicaments sur 18 000 de ces souris, sans un seul succès clair. Ils se sont donc demandé à quelle fréquence le hasard ressemble à un succès. Ils connaissaient la durée de vie de plus de 2 000 souris qui n’avaient jamais reçu de médicament. Un ordinateur en a tiré au sort, encore et encore, quatre comme groupe « traité » et quatre comme groupe témoin. Dans 58 % de ces études sans médicament, les groupes différaient de plus de 5 %.</p>
+                        <p>Une grande partie de ce bruit avait des causes connues. Une souris sur dix était morte tôt d’autre chose. Près de trois sur cent portaient moins de copies du gène et vivaient environ deux mois de plus. Et les frères et sœurs vivent à peu près aussi longtemps. Sans les deux premières sortes de souris, et avec des souris de la même portée dans les deux groupes, la part est tombée à 30 %. Avec 24 souris ou plus dans chaque groupe, elle a presque disparu. Sur 81 effets publiés, 69 n’étaient pas plus grands qu’un tel bruit.</p>
+                        <p>Le groupe a ensuite testé de nouveau huit médicaments connus, dont le riluzole, avec beaucoup plus de souris. Aucun n’a fait vivre les souris plus longtemps. Les auteurs en ont conclu que la plupart des effets publiés étaient probablement du bruit. En 2014, Steve Perrin, du même institut, a rapporté que plus de 100 médicaments y avaient désormais été testés, tous sans succès. Huit d’entre eux avaient aussi échoué dans des essais cliniques portant sur des milliers de personnes.</p>
+                        <p>Tout cela a été trouvé avec une seule sorte de souris. Que cette souris soit ou non un bon modèle de la maladie est une autre question.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Le plan d’expérience en pseudo-code</h2>
+                    <div class="section-body prose">
+                        <p>Le pseudo-code dit qui a reçu quoi et ce qui a été observé. Une question est <code>estimable</code> si ces données peuvent y répondre. Les autres mots sont expliqués dans <a href="../erroneous-designs-of-experiments.fr.html#pseudocode">Comment lire le pseudo-code</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="Le plan d’expérience en pseudo-code"><code># Noms
+<b>factor</b> drug : no, yes
+<b>hidden</b> litter   # les frères et sœurs vivent à peu près aussi longtemps
+<b>hidden</b> copies   # nombre de copies du gène défectueux
+<b>hidden</b> cause    # de quoi meurt la souris
+
+# Une petite étude, telle que l’ordinateur l’a imitée
+<b>design</b> AsRun
+    <b>for each</b> of 8 mice:
+        drug := <b>draw</b>(4 mice: yes, 4 mice: no)
+        <b>observe</b> days   # combien de temps vit la souris
+
+# Combien de temps de plus les souris vivent-elles avec le médicament ?
+<b>question</b> effect := days(drug = yes) − days(drug = no)
+<b>estimable</b>(AsRun, effect)
+    <b>answer</b>    days[drug = yes] − days[drug = no]
+
+# Des souris toutes sans médicament :
+# à quelle fréquence les groupes diffèrent de plus de 5 %
+p(more than 5 %) = 0.58   # aucune souris n’est laissée de côté
+p(more than 5 %) = 0.54   # sans les souris qui ont trop peu de copies
+p(more than 5 %) = 0.36   # sans les autres causes de mort non plus
+p(more than 5 %) = 0.30   # avec la même portée dans les deux groupes
+
+# La même question avec une erreur plus petite
+<b>design</b> Corrected
+    # avant la première souris
+    <b>commit</b> what is measured, which mice are left out
+    <b>for each</b> of 24 pairs from one litter, of the same sex:
+        drug := <b>draw</b>(one mouse: yes, the other: no)
+        # par quelqu’un qui ne connaît pas le tirage
+        <b>observe</b> days, copies, cause
+        <b>drop</b> the pair if one mouse has too few copies
+        <b>drop</b> the pair if one mouse died of another cause
+    <b>report</b> how many pairs were dropped, and why
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over pairs of (days[yes] − days[no])</code></pre>
+                        <p>Ici, le hasard décide qui reçoit le médicament, et la comparaison est donc juste en moyenne. Cela ne suffit pas. Avec quatre souris dans chaque groupe, l’erreur due au hasard est souvent plus grande que les effets que l’on cherche. Le second plan pose la même question, mais son erreur est plus petite : il a plus de souris, et il compare les frères avec les frères et les sœurs avec les sœurs.</p>
+                        <p>Le tirage au sein de chaque paire et les règles écrites à l’avance sont des ajouts de cette page. Les auteurs demandent des groupes équilibrés et un compte rendu sur les souris laissées de côté. De telles règles sont importantes, car un médicament peut aussi tuer. Les souris laissées de côté font alors partie de la réponse.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Sources</h2>
+                    <div class="section-body prose">
+                        <p>Le texte ci-dessus suit ces publications.</p>
+                        <ul class="citation-list">
+                            <li><strong>Audit</strong> : <a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">Scott et al. (2008), <em>Amyotrophic Lateral Sclerosis</em> 9:4&ndash;15</a></li>
+                            <li><strong>Travaux ultérieurs</strong> : <a href="https://doi.org/10.1038/507423a" target="_blank" rel="noopener noreferrer">Perrin (2014), <em>Nature</em> 507:423&ndash;425</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Navigation entre les études">
-                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits de terrain</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits</a>
                     <a href="hurlbert-1984.fr.html">&larr; Étude précédente</a>
                     <a href="blake-coey-2014.fr.html">Étude suivante &rarr;</a>
-                    <a href="../../?lang=fr">&larr; Retour à l'accueil</a>
+                    <a href="../../?lang=fr">&larr; Retour à l’accueil</a>
                 </nav>
             </article>
         </main>

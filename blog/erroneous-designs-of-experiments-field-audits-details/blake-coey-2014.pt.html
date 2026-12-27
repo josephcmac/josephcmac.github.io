@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Blake &amp; Coey (2014): interferência em testes de mercado | Detalhes da auditoria</title>
-    <meta name="description" content="Descrição da auditoria, crítica metodológica e fontes de Blake &amp; Coey (2014): interferência em testes de mercado.">
+    <title>Blake &amp; Coey (2014): interferência em testes num mercado online | Detalhes da auditoria</title>
+    <meta name="description" content="Blake &amp; Coey (2014): interferência em testes num mercado online: a prática habitual, o resultado da auditoria, o desenho em pseudocódigo e as fontes.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.pt.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,16 +18,16 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:locale" content="pt_PT">
-    <meta property="og:title" content="Blake &amp; Coey (2014): interferência em testes de mercado | Detalhes da auditoria">
-    <meta property="og:description" content="Descrição da auditoria, crítica metodológica e fontes de Blake &amp; Coey (2014): interferência em testes de mercado.">
+    <meta property="og:title" content="Blake &amp; Coey (2014): interferência em testes num mercado online | Detalhes da auditoria">
+    <meta property="og:description" content="Blake &amp; Coey (2014): interferência em testes num mercado online: a prática habitual, o resultado da auditoria, o desenho em pseudocódigo e as fontes.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.pt.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Blake &amp; Coey (2014): interferência em testes de mercado | Detalhes da auditoria">
-    <meta name="twitter:description" content="Descrição da auditoria, crítica metodológica e fontes de Blake &amp; Coey (2014): interferência em testes de mercado.">
+    <meta name="twitter:title" content="Blake &amp; Coey (2014): interferência em testes num mercado online | Detalhes da auditoria">
+    <meta name="twitter:description" content="Blake &amp; Coey (2014): interferência em testes num mercado online: a prática habitual, o resultado da auditoria, o desenho em pseudocódigo e as fontes.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.pt.html">
@@ -89,30 +89,93 @@
         <main id="main-content" class="content-container" tabindex="-1">
             <article>
                 <nav class="article-breadcrumb" aria-label="Percurso de navegação">
-                    <a href="../erroneous-designs-of-experiments-field-audits.pt.html">&larr; Voltar à tabela das auditorias de campo</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.pt.html">&larr; Voltar à tabela das auditorias</a>
                 </nav>
                 <header class="article-header">
-                    <h1>Blake &amp; Coey (2014): interferência em testes de mercado</h1>
+                    <h1>Blake &amp; Coey (2014): interferência em testes num mercado online</h1>
                     <p class="article-meta">
                         <span>Por <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Atualizado a <time datetime="2026-12-11">11 de dezembro de 2026</time></span>
+                        <span>Atualizado a <time datetime="2026-12-26">26 de dezembro de 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Nota de âmbito">
-                        <p>Esta página descreve a auditoria e o problema de desenho que documenta. Orienta os leitores para as publicações ligadas, mas não as substitui. O diretório reflete uma compilação pessoal para discussão científica e pedagógica.</p>
+                        <p>Esta página descreve a auditoria e o problema de desenho que documenta. Orienta os leitores para as publicações ligadas, mas não as substitui. O diretório reflete uma compilação pessoal para discussão científica e pedagógica. O pseudocódigo é uma leitura do desenho da experiência. Diz o que esse desenho pode e não pode mostrar, não se a conclusão é verdadeira.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Auditoria e crítica</h2>
-                    <section class="section-body prose" id="blake-coey-2014">
-                        <p><strong>Auditoria.</strong> Usando como exemplo uma campanha de correio eletrónico do eBay, os autores examinaram testes A/B ao nível do utilizador num mercado em que os utilizadores do grupo de teste e do grupo de controlo competem nos mesmos leilões.</p>
-                        <p><strong>Crítica.</strong> O pressuposto habitual de ausência de interferência é implausível quando o tratamento de um utilizador pode alterar as licitações, os preços ou a probabilidade de outro utilizador ganhar. O artigo mostra que este efeito de transbordamento pode fazer com que uma estimativa obtida por aleatorização ao nível do utilizador sobrestime substancialmente a eficácia da campanha — cerca do dobro no exemplo — e motiva desenhos que tenham em conta as interações ao nível do mercado.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1145/2600057.2602837" target="_blank" rel="noopener noreferrer">Blake &amp; Coey (2014), ACM EC</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">A prática habitual</h2>
+                    <div class="section-body prose" id="blake-coey-2014">
+                        <p>Uma campanha de e-mail traz mais vendas a um mercado online? A forma habitual de o descobrir é um teste A/B. Para cada utilizador, o acaso decide se o e-mail é enviado. Depois comparam-se as compras dos dois grupos.</p>
+                        <p>É um bom método, com uma condição: o e-mail enviado a um utilizador não pode mudar nada para os outros. Num leilão, muda. Muitas vezes há um só artigo, e quando um licitante ganha, os outros perdem.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">A auditoria</h2>
+                    <div class="section-body prose">
+                        <p>Blake e Coey estudaram isto com uma campanha de e-mail do eBay. Quando o e-mail leva alguém a um leilão, essa pessoa pode tirar o artigo a um utilizador que não recebeu o e-mail. O primeiro grupo compra então mais, mas o segundo também compra menos do que teria comprado sem a campanha. A comparação conta as duas coisas. No exemplo dos autores, isto fez a campanha parecer cerca de duas vezes mais eficaz do que era. O erro é maior onde a oferta não pode crescer com a procura.</p>
+                        <p>Segundo a descrição de Holtz e Aral, os autores compararam depois leilões inteiros: aqueles em que a maioria dos licitantes tinha recebido o e-mail com aqueles em que a maioria não o tinha recebido. Isto elimina a influência dos utilizadores uns sobre os outros dentro de um leilão, mas não de um leilão para outro.</p>
+                        <p>O problema não diz respeito apenas ao eBay. No Airbnb, Holtz e colegas (2025) estudaram uma taxa mais alta. Deixaram o acaso decidir para anúncios individuais e também para grupos inteiros de anúncios semelhantes. Pelo menos 20% do efeito medido com anúncios individuais era apenas a influência dos anúncios uns sobre os outros.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">O desenho da experiência em pseudocódigo</h2>
+                    <div class="section-body prose">
+                        <p>O pseudocódigo diz quem recebeu o quê e o que foi observado. Uma pergunta é <code>estimable</code> (estimável) se estes dados lhe podem responder. É <code>aliased</code> (confundida, no sentido estatístico) se não podem, porque dois mundos diferentes, A e B, dariam os mesmos dados. As outras palavras são explicadas em <a href="../erroneous-designs-of-experiments.pt.html#pseudocode">Como ler o pseudocódigo</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="O desenho da experiência em pseudocódigo"><code># Nomes
+<b>factor</b> mail : no, yes   # se o utilizador recebe o e-mail
+<b>hidden</b> rivals           # quem mais licita pelo mesmo artigo
+
+# O acaso decide para cada utilizador
+<b>design</b> AsRun
+    <b>for each</b> user:
+        mail := <b>draw</b>(no, yes)
+        <b>observe</b> purchase
+
+# O que acrescenta a campanha se todos
+# receberem o e-mail em vez de ninguém?
+<b>question</b> effect := purchase(all: yes) − purchase(all: no)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   há artigos suficientes para todos;
+              o e-mail aumenta a probabilidade de compra de 1/4 para 3/4
+    <b>world B</b>   dois utilizadores licitam por cada artigo;
+              quem tem o e-mail ganha sempre a quem não o tem
+    <b>data</b>      nos dois mundos, em média, compram 3/4 dos
+              utilizadores com e-mail e 1/4 dos outros
+    <b>answer</b>    A: 1/2   B: 0
+
+# Os números do mundo B: metade dos rivais tem o e-mail
+# e, entre iguais, cada lado ganha com probabilidade 1/2
+purchase[mail = yes] = 1/2 · 1/2 + 1/2 · 1   = 3/4
+purchase[mail = no]  = 1/2 · 0   + 1/2 · 1/2 = 1/4
+
+# O acaso decide para grupos inteiros
+<b>design</b> Corrected
+    <b>for each</b> group of users who bid in the same auctions:
+        mail := <b>draw</b>(all: no, all: yes)
+        <b>for each</b> user of the group:
+            <b>observe</b> purchase
+        <b>keep</b> mean of purchase   # um número para cada grupo
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    purchase[all: yes] − purchase[all: no]</code></pre>
+                        <p>Aqui o acaso faz bem o seu trabalho. O problema está na pergunta. Ela compara um mundo em que todos recebem o e-mail com um mundo em que ninguém o recebe, e a experiência não mostra nenhum dos dois. O mundo B é um exemplo extremo: o e-mail só decide quem fica com o artigo, e não se vende nem mais um. Ainda assim, os números são os mesmos que no mundo A. No eBay, a verdade estava no meio, e cerca de metade do efeito medido era real. Se o acaso decide para grupos inteiros de utilizadores que se encontram nos mesmos leilões, cada grupo é uma pequena imagem de um dos dois mundos.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Fontes</h2>
+                    <div class="section-body prose">
+                        <p>O texto acima segue o resumo dos autores e os dois trabalhos posteriores.</p>
+                        <ul class="citation-list">
+                            <li><strong>Auditoria</strong>: <a href="https://doi.org/10.1145/2600057.2602837" target="_blank" rel="noopener noreferrer">Blake &amp; Coey (2014), <em>Proceedings of the 15th ACM Conference on Economics and Computation</em>, 567&ndash;582</a></li>
+                            <li><strong>Trabalhos posteriores</strong>: <a href="https://arxiv.org/abs/2004.12162" target="_blank" rel="noopener noreferrer">Holtz &amp; Aral (2020), <em>arXiv</em> 2004.12162</a>; <a href="https://doi.org/10.1287/mnsc.2020.01157" target="_blank" rel="noopener noreferrer">Holtz et al. (2025), <em>Management Science</em> 71:390&ndash;406</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Navegação do estudo">
-                    <a href="../erroneous-designs-of-experiments-field-audits.pt.html">&larr; Voltar à tabela das auditorias de campo</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.pt.html">&larr; Voltar à tabela das auditorias</a>
                     <a href="scott-als-2008.pt.html">&larr; Estudo anterior</a>
                     <a href="cornwall-hurd-2016.pt.html">Próximo estudo &rarr;</a>
                     <a href="../../?lang=pt">&larr; Voltar à página inicial</a>

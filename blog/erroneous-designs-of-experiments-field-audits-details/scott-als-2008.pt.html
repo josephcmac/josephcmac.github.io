@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA | Detalhes da auditoria</title>
-    <meta name="description" content="Descrição da auditoria, crítica metodológica e fontes para Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA.">
+    <meta name="description" content="Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA: a prática habitual, o resultado da auditoria, o desenho em pseudocódigo e as fontes.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -19,7 +19,7 @@
     <meta property="og:locale" content="pt_PT">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA | Detalhes da auditoria">
-    <meta property="og:description" content="Descrição da auditoria, crítica metodológica e fontes para Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA.">
+    <meta property="og:description" content="Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA: a prática habitual, o resultado da auditoria, o desenho em pseudocódigo e as fontes.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -27,7 +27,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA | Detalhes da auditoria">
-    <meta name="twitter:description" content="Descrição da auditoria, crítica metodológica e fontes para Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA.">
+    <meta name="twitter:description" content="Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA: a prática habitual, o resultado da auditoria, o desenho em pseudocódigo e as fontes.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html">
@@ -89,30 +89,96 @@
         <main id="main-content" class="content-container" tabindex="-1">
             <article>
                 <nav class="article-breadcrumb" aria-label="Percurso de navegação">
-                    <a href="../erroneous-designs-of-experiments-field-audits.pt.html">&larr; Voltar à tabela das auditorias de campo</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.pt.html">&larr; Voltar à tabela das auditorias</a>
                 </nav>
                 <header class="article-header">
                     <h1>Scott et al. (2008): desenho e potência estatística em estudos com ratinhos com ELA</h1>
                     <p class="article-meta">
                         <span>Por <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Atualizado em <time datetime="2026-12-11">11 de dezembro de 2026</time></span>
+                        <span>Atualizado em <time datetime="2026-12-26">26 de dezembro de 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Nota de âmbito">
-                        <p>Esta página descreve a auditoria e o problema de desenho que documenta. Orienta o leitor para as publicações associadas, mas não as substitui. O diretório reflete uma compilação pessoal para discussão científica e pedagógica.</p>
+                        <p>Esta página descreve a auditoria e o problema de desenho que documenta. Orienta o leitor para as publicações associadas, mas não as substitui. O diretório reflete uma compilação pessoal para discussão científica e pedagógica. O pseudocódigo é uma leitura do desenho da experiência. Diz o que esse desenho pode e não pode mostrar, não se a conclusão é verdadeira.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Auditoria e crítica</h2>
-                    <section class="section-body prose" id="scott-als-2008">
-                        <p><strong>Auditoria.</strong> Os autores analisaram 5429 ratinhos SOD1<sup>G93A</sup> usados no modelo pré-clínico padrão de ELA, avaliando as fontes de variação e a fiabilidade dos benefícios de sobrevivência reportados.</p>
-                        <p><strong>Crítica.</strong> Mortes não causadas por ELA que não foram excluídas, número baixo de cópias do transgene, efeitos de ninhada que não foram blocados e amostras pequenas podiam gerar diferenças espúrias na sobrevivência. No reteste de oito compostos reportados anteriormente, incluindo o riluzol, os autores não encontraram qualquer benefício na sobrevivência. O artigo ilustra porque é que a alocação, a blocagem, as exclusões e a potência estatística devem ser planeadas e reportadas.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">Scott et al. (2008), Amyotrophic Lateral Sclerosis</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">A prática habitual</h2>
+                    <div class="section-body prose" id="scott-als-2008">
+                        <p>A ELA destrói as células nervosas que movem os nossos músculos. Os novos fármacos são testados primeiro em ratinhos que têm muitas cópias de um gene humano defeituoso e morrem da doença ao fim de cerca de 134 dias. Alguns ratinhos recebem o fármaco, outros não, e compara-se quanto tempo vivem.</p>
+                        <p>Pelo menos 50 artigos tinham descrito fármacos que fazem estes ratinhos viver mais. Com exceção do riluzol, nenhum deles tinha ajudado os doentes. Cerca de 60% dos estudos tinham apenas 5 a 10 ratinhos em cada grupo.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">A auditoria</h2>
+                    <div class="section-body prose">
+                        <p>Scott e colegas trabalham num instituto que tinha testado mais de 70 fármacos em 18.000 destes ratinhos, sem um único êxito claro. Perguntaram então com que frequência o acaso se parece com um êxito. Tinham os tempos de vida de mais de 2.000 ratinhos que nunca tinham recebido um fármaco. Um computador sorteou, uma e outra vez, quatro deles como grupo “tratado” e quatro como grupo de controlo. Em 58% destes estudos sem fármaco, os grupos diferiam em mais de 5%.</p>
+                        <p>Grande parte deste ruído tinha causas conhecidas. Um em cada dez ratinhos tinha morrido cedo de outra coisa. Quase três em cada cem tinham menos cópias do gene e viviam mais cerca de dois meses. E os irmãos vivem tempos parecidos. Sem os dois primeiros tipos de ratinhos, e com irmãos de ninhada nos dois grupos, a proporção desceu para 30%. Com 24 ou mais ratinhos em cada grupo, quase desapareceu. De 81 efeitos publicados, 69 não eram maiores do que este ruído.</p>
+                        <p>O grupo testou depois de novo oito fármacos conhecidos, entre eles o riluzol, com muito mais ratinhos. Nenhum fez os ratinhos viver mais. Os autores concluíram que a maior parte dos efeitos publicados era provavelmente ruído. Em 2014, Steve Perrin, do mesmo instituto, relatou que já ali tinham sido testados mais de 100 fármacos, nenhum com êxito. Oito deles tinham também falhado em ensaios clínicos com milhares de pessoas.</p>
+                        <p>Tudo isto foi encontrado com um só tipo de ratinho. Se este ratinho é um bom modelo da doença é outra questão.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">O desenho da experiência em pseudocódigo</h2>
+                    <div class="section-body prose">
+                        <p>O pseudocódigo diz quem recebeu o quê e o que foi observado. Uma pergunta é <code>estimable</code> (estimável) se estes dados lhe podem responder. As outras palavras são explicadas em <a href="../erroneous-designs-of-experiments.pt.html#pseudocode">Como ler o pseudocódigo</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="O desenho da experiência em pseudocódigo"><code># Nomes
+<b>factor</b> drug : no, yes
+<b>hidden</b> litter   # os irmãos vivem tempos parecidos
+<b>hidden</b> copies   # número de cópias do gene defeituoso
+<b>hidden</b> cause    # de que morre o ratinho
+
+# Um estudo pequeno, tal como o computador o imitou
+<b>design</b> AsRun
+    <b>for each</b> of 8 mice:
+        drug := <b>draw</b>(4 mice: yes, 4 mice: no)
+        <b>observe</b> days   # quanto tempo vive o ratinho
+
+# Quanto mais vivem os ratinhos com o fármaco?
+<b>question</b> effect := days(drug = yes) − days(drug = no)
+<b>estimable</b>(AsRun, effect)
+    <b>answer</b>    days[drug = yes] − days[drug = no]
+
+# Ratinhos que não receberam nenhum fármaco:
+# com que frequência os grupos diferem em mais de 5%
+p(more than 5 %) = 0.58   # nenhum ratinho é deixado de fora
+p(more than 5 %) = 0.54   # sem ratinhos com cópias a menos
+p(more than 5 %) = 0.36   # também sem outras causas de morte
+p(more than 5 %) = 0.30   # e com irmãos de ninhada nos dois grupos
+
+# A mesma pergunta com um erro menor
+<b>design</b> Corrected
+    # antes do primeiro ratinho
+    <b>commit</b> what is measured, which mice are left out
+    <b>for each</b> of 24 pairs from one litter, of the same sex:
+        drug := <b>draw</b>(one mouse: yes, the other: no)
+        # por alguém que não conhece o sorteio
+        <b>observe</b> days, copies, cause
+        <b>drop</b> the pair if one mouse has too few copies
+        <b>drop</b> the pair if one mouse died of another cause
+    <b>report</b> how many pairs were dropped, and why
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over pairs of (days[yes] − days[no])</code></pre>
+                        <p>Aqui o acaso decide quem recebe o fármaco, pelo que a comparação está certa em média. Isso não basta. Com quatro ratinhos em cada grupo, o erro do acaso é muitas vezes maior do que os efeitos que se procuram. O segundo desenho faz a mesma pergunta, mas o seu erro é menor: tem mais ratinhos e compara irmãos com irmãos e irmãs com irmãs.</p>
+                        <p>O sorteio dentro de cada par e as regras escritas de antemão são acrescentos desta página. Os autores pedem grupos equilibrados e um relato sobre os ratinhos deixados de fora. Essas regras são importantes, porque um fármaco também pode matar. Nesse caso, os ratinhos deixados de fora fazem parte da resposta.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Fontes</h2>
+                    <div class="section-body prose">
+                        <p>O texto acima segue estas publicações.</p>
+                        <ul class="citation-list">
+                            <li><strong>Auditoria</strong>: <a href="https://doi.org/10.1080/17482960701856300" target="_blank" rel="noopener noreferrer">Scott et al. (2008), <em>Amyotrophic Lateral Sclerosis</em> 9:4&ndash;15</a></li>
+                            <li><strong>Trabalhos posteriores</strong>: <a href="https://doi.org/10.1038/507423a" target="_blank" rel="noopener noreferrer">Perrin (2014), <em>Nature</em> 507:423&ndash;425</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Navegação do estudo">
-                    <a href="../erroneous-designs-of-experiments-field-audits.pt.html">&larr; Voltar à tabela das auditorias de campo</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.pt.html">&larr; Voltar à tabela das auditorias</a>
                     <a href="hurlbert-1984.pt.html">&larr; Estudo anterior</a>
                     <a href="blake-coey-2014.pt.html">Estudo seguinte &rarr;</a>
                     <a href="../../?lang=pt">&larr; Voltar à página inicial</a>

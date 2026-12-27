@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung | Audit-Details</title>
-    <meta name="description" content="Audit-Beschreibung, methodische Kritik und Quellen zu Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung.">
+    <meta name="description" content="Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung: die übliche Praxis, das Ergebnis des Audits, der Versuchsplan in Pseudocode und die Quellen.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.de.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung | Audit-Details">
-    <meta property="og:description" content="Audit-Beschreibung, methodische Kritik und Quellen zu Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung.">
+    <meta property="og:description" content="Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung: die übliche Praxis, das Ergebnis des Audits, der Versuchsplan in Pseudocode und die Quellen.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.de.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung | Audit-Details">
-    <meta name="twitter:description" content="Audit-Beschreibung, methodische Kritik und Quellen zu Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung.">
+    <meta name="twitter:description" content="Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung: die übliche Praxis, das Ergebnis des Audits, der Versuchsplan in Pseudocode und die Quellen.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.pt.html">
@@ -93,20 +93,83 @@
                 <header class="article-header">
                     <h1>Cornwall &amp; Hurd (2016): Experimente zur Meeresversauerung</h1>
                     <p class="article-meta">
-                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aktualisiert am <time datetime="2026-12-11">11. Dezember 2026</time></span>
+                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aktualisiert am <time datetime="2026-12-26">26. Dezember 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Hinweis zum Umfang">
-                        <p>Diese Seite beschreibt das Audit und das Versuchsplanungsproblem, das es dokumentiert. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion.</p>
+                        <p>Diese Seite beschreibt das Audit und das Versuchsplanungsproblem, das es dokumentiert. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion. Der Pseudocode ist eine Lesart des Versuchsplans. Er sagt, was der Plan zeigen kann und was nicht, aber nicht, ob die Schlussfolgerung wahr ist.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Audit und Kritik</h2>
-                    <section class="section-body prose" id="cornwall-hurd-2016">
-                        <p><strong>Audit.</strong> Der Übersichtsartikel bewertete 465 Studien zur Meeresversauerung aus den Jahren 1993 bis 2014 und prüfte, ob die Behandlungswiederholungen unabhängig und räumlich durchmischt waren.</p>
-                        <p><strong>Kritik.</strong> Rund 95 % verwendeten entweder voneinander abhängige oder nicht durchmischte Behandlungswiederholungen oder berichteten zu wenig Information, um das Design zu beurteilen; 17 % hielten alle Wiederholungen einer Behandlung räumlich getrennt. Gemeinsam genutzte Vorlagetanks können zum Beispiel dazu führen, dass mehrere Versuchsbehälter wie eine einzige Behandlungseinheit wirken. Die Autoren erörtern Design- und Berichtspraktiken, die für gültige Schlussfolgerungen nötig sind.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">Cornwall &amp; Hurd (2016), ICES Journal of Marine Science</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">Die übliche Praxis</h2>
+                    <div class="section-body prose" id="cornwall-hurd-2016">
+                        <p>Das Meer nimmt einen Teil des Kohlendioxids aus der Luft auf und wird saurer. Was bedeutet das für Korallen, Muscheln und Algen? Um das herauszufinden, hält man sie in Becken, manche mit dem Wasser von heute und manche mit dem Wasser, das für die Zukunft erwartet wird.</p>
+                        <p>Oft wird für jede Art von Wasser ein großer Tank gefüllt, der Vorlagetank (header tank), und Rohre führen von ihm zu vielen kleinen Becken. Die kleinen Becken werden dann als Wiederholungen gezählt. Aber was immer im Vorlagetank geschieht, erreicht alle kleinen Becken dahinter.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">Das Audit</h2>
+                    <div class="section-body prose">
+                        <p>Cornwall und Hurd lasen 465 Studien, die zwischen 1993 und Anfang 2014 erschienen waren. In 95 % davon hingen die Wiederholungen voneinander ab, oder sie waren nicht zufällig im Raum gemischt, oder die Arbeit sagte zu wenig, um es zu entscheiden. Einen ungeeigneten Versuchsplan fanden sie in 173 Studien, einen geeigneten nur in 28. In 68 Studien versorgte ein einziger Vorlagetank alle kleinen Becken einer Behandlung, und die Autoren erwähnten das Problem nicht. Richtig gezählt hatte jede Behandlung im Mittel nur zwei unabhängige Einheiten.</p>
+                        <p>2010 erschien ein Leitfaden für gute Praxis in dieser Forschung. Danach wurde die Chemie der Experimente besser, nicht aber ihre Planung: Der Anteil der problematischen Studien betrug vorher 94,3 % und danach 93,7 %.</p>
+                        <p>Cornwall und Hurd nennen die früheren Arbeiten nicht wertlos. Manche Daten lassen sich mit der richtigen Einheit noch einmal auswerten, und der Artikel erklärt Versuchspläne, die funktionieren. Als <em>Nature</em> über das Audit berichtete, schrieb Hurd (2015), dass Laborexperimente entscheidend bleiben, um die Folgen zu verstehen und vorherzusagen, zusammen mit Feldstudien, Modellen und Zeugnissen aus der Vergangenheit.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Der Versuchsplan in Pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>Der Pseudocode sagt, wer was bekam und was beobachtet wurde. Eine Frage ist <code>estimable</code> (schätzbar), wenn diese Daten sie beantworten können. Sie ist <code>aliased</code> (vermengt), wenn sie es nicht können, weil zwei verschiedene Welten, A und B, dieselben Daten liefern würden. Die übrigen Wörter erklärt der Abschnitt <a href="../erroneous-designs-of-experiments.de.html#pseudocode">Wie man den Pseudocode liest</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="Der Versuchsplan in Pseudocode"><code># Namen
+<b>factor</b> water : today, future   # wie viel Kohlendioxid es enthält
+<b>hidden</b> tank                    # was von Tank zu Tank verschieden ist
+
+# Ein Vorlagetank für jede Art von Wasser
+<b>design</b> AsRun
+    water := <b>choose</b>(header tank 1: today, header tank 2: future)
+    <b>for each</b> header tank:
+        <b>for each</b> of 10 small tanks behind it:
+            <b>observe</b> growth
+
+# Wachsen die Tiere im Wasser der Zukunft anders?
+<b>question</b> effect := growth(water = future) − growth(water = today)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   das Wasser der Zukunft verringert das Wachstum
+              um 1 Einheit; die Vorlagetanks sind gleich
+    <b>world B</b>   das Wasser macht keinen Unterschied; ein Keim in
+              Vorlagetank 2 verringert das Wachstum um 1 Einheit
+    <b>data</b>      in beiden Welten wachsen die Tiere hinter
+              Vorlagetank 2 um 1 Einheit weniger
+    <b>answer</b>    A: −1   B: 0
+
+# Unabhängige Vergleiche, die die Größe des Fehlers zeigen
+2 · (1 − 1) = 0   # ein Vorlagetank für jede Art von Wasser
+2 · (3 − 1) = 4   # drei Vorlagetanks für jede Art von Wasser
+
+# Sechs Vorlagetanks, und der Zufall entscheidet für jeden
+<b>design</b> Corrected
+    <b>for each</b> of 6 header tanks, in places drawn by lot:
+        water := <b>draw</b>(3 tanks: today, 3 tanks: future)
+        <b>for each</b> small tank behind it:
+            <b>observe</b> growth
+        <b>keep</b> mean of growth   # eine Zahl für jeden Vorlagetank
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    growth[water = future] − growth[water = today]</code></pre>
+                        <p>Ein Vorlagetank ist wie die Hälfte eines Feldes. Ein Keim darin oder eine warme Stelle im Raum sieht aus wie die Wirkung des Wassers, und mehr kleine Becken helfen nicht. Es zählt die Zahl der Vorlagetanks. Mit einem für jede Art von Wasser bleibt nichts übrig, was die Größe des Fehlers zeigt. Mit dreien für jede Art bleiben vier unabhängige Vergleiche. Andere Versuchspläne sind genauso gut, zum Beispiel ein eigener Mischtank für jedes kleine Becken.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Quellen</h2>
+                    <div class="section-body prose">
+                        <p>Der Text oben folgt diesen Veröffentlichungen.</p>
+                        <ul class="citation-list">
+                            <li><strong>Audit</strong>: <a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">Cornwall &amp; Hurd (2016), <em>ICES Journal of Marine Science</em> 73:572&ndash;581</a></li>
+                            <li><strong>Hintergrund</strong>: <a href="https://doi.org/10.1038/524018a" target="_blank" rel="noopener noreferrer">Cressey (2015), <em>Nature</em> 524:18&ndash;19</a></li>
+                            <li><strong>Antwort</strong>: <a href="https://doi.org/10.1038/525187c" target="_blank" rel="noopener noreferrer">Hurd (2015), <em>Nature</em> 525:187</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Studien-Navigation">

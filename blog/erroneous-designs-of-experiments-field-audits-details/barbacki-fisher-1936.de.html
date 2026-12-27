@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Barbacki &amp; Fisher (1936): systematische Feldanordnungen | Audit-Details</title>
-    <meta name="description" content="Audit-Beschreibung, methodische Kritik und Quellen zu Barbacki &amp; Fisher (1936): systematische Feldanordnungen.">
+    <meta name="description" content="Barbacki &amp; Fisher (1936): systematische Feldanordnungen: die übliche Praxis, das Ergebnis des Audits, der Versuchsplan in Pseudocode und die Quellen.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.de.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Barbacki &amp; Fisher (1936): systematische Feldanordnungen | Audit-Details">
-    <meta property="og:description" content="Audit-Beschreibung, methodische Kritik und Quellen zu Barbacki &amp; Fisher (1936): systematische Feldanordnungen.">
+    <meta property="og:description" content="Barbacki &amp; Fisher (1936): systematische Feldanordnungen: die übliche Praxis, das Ergebnis des Audits, der Versuchsplan in Pseudocode und die Quellen.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.de.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Barbacki &amp; Fisher (1936): systematische Feldanordnungen | Audit-Details">
-    <meta name="twitter:description" content="Audit-Beschreibung, methodische Kritik und Quellen zu Barbacki &amp; Fisher (1936): systematische Feldanordnungen.">
+    <meta name="twitter:description" content="Barbacki &amp; Fisher (1936): systematische Feldanordnungen: die übliche Praxis, das Ergebnis des Audits, der Versuchsplan in Pseudocode und die Quellen.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.pt.html">
@@ -93,20 +93,88 @@
                 <header class="article-header">
                     <h1>Barbacki &amp; Fisher (1936): systematische Feldanordnungen</h1>
                     <p class="article-meta">
-                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aktualisiert am <time datetime="2026-12-11">11. Dezember 2026</time></span>
+                        <span>Von <strong>José Manuel Rodríguez Caballero</strong></span> <span>Aktualisiert am <time datetime="2026-12-26">26. Dezember 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Hinweis zum Umfang">
-                        <p>Diese Seite beschreibt das Audit und das Versuchsplanungsproblem, das es dokumentiert. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion.</p>
+                        <p>Diese Seite beschreibt das Audit und das Versuchsplanungsproblem, das es dokumentiert. Sie verweist auf die verlinkten Publikationen, ersetzt sie aber nicht. Das Verzeichnis ist eine persönliche Zusammenstellung für die wissenschaftliche und didaktische Diskussion. Der Pseudocode ist eine Lesart des Versuchsplans. Er sagt, was der Plan zeigen kann und was nicht, aber nicht, ob die Schlussfolgerung wahr ist.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Audit und Kritik</h2>
-                    <section class="section-body prose" id="barbacki-fisher-1936">
-                        <p><strong>Audit.</strong> Die Autoren prüften systematische ABBA-Anordnungen mit halben Saatstreifen anhand von Wiebes Gleichmäßigkeitsdaten zu Weizen mit 1.500 Zeilen und verglichen deren scheinbare Präzision mit einem randomisierten Versuchsplan.</p>
-                        <p><strong>Kritik.</strong> Bodenunterschiede, die dem systematischen Layout folgen, können sich mit der Reihenfolge der Behandlungen decken. Die Arbeit fand einen größeren tatsächlichen Fehler, als die Schätzung der systematischen Anordnung nahelegte – etwa 1,745 % gegenüber einem randomisierten Standardfehler von 0,699 % –, was zeigt, wie ein regelmäßiges Layout die Unsicherheit unterschätzen kann.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">Barbacki &amp; Fisher (1936), Annals of Eugenics</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">Die übliche Praxis</h2>
+                    <div class="section-body prose" id="barbacki-fisher-1936">
+                        <p>Welche von zwei Weizensorten bringt mehr Korn? Für solche Versuche empfahl „Student“ die Methode der halben Drillstreifen (half-drill strip method) von E. S. Beaven. Die eine Hälfte der Sämaschine wird mit der Sorte A gefüllt, die andere mit der Sorte B. Die Maschine fährt das Feld hinauf, wendet und kommt zurück. So liegen die Streifen immer in derselben Reihenfolge: ABBA, ABBA und so weiter.</p>
+                        <p>Die Reihenfolge ist geschickt. Wenn der Boden von einer Seite des Feldes zur anderen gleichmäßig besser wird, hebt sich das in jeder Gruppe von vier Streifen auf. „Student“ hielt eine solche Anordnung für genauer als eine, in der der Zufall entscheidet, wo welche Sorte wächst.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">Der Test und die Antworten</h2>
+                    <div class="section-body prose">
+                        <p>Barbacki und Fisher probierten das an einem Feld aus, auf dem nur eine einzige Sorte gewachsen war. G. A. Wiebe hatte die Erträge von 1.500 kurzen Reihen desselben Weizens veröffentlicht. Sie fassten diese Reihen zu 192 halben Drillstreifen zusammen und nannten sie in der Reihenfolge ABBA entweder A oder B. Da alles derselbe Weizen war, war jeder Unterschied zwischen A und B ein Fehler.</p>
+                        <p>Die Streifen mit dem Namen A hatten 1,745 % mehr gebracht als die mit dem Namen B. Hätte in jeder Gruppe der Zufall zwischen ABBA und BAAB entschieden, wäre ein Fehler von 0,699 % üblich gewesen (der Standardfehler). Der Fehler der festen Reihenfolge war also zweieinhalbmal so groß. Und der Versuch selbst warnte nicht davor: Aus den Unterschieden zwischen seinen eigenen Gruppen berechnet, schien der Fehler nur 0,659 % zu betragen.</p>
+                        <p>„Student“ antwortete noch im selben Jahr in <em>Nature</em>, Fisher erwiderte dort, und 1938 erschien, nach dem Tod des Autors, eine lange Antwort von „Student“. Nach J. O. Irwin war ihr Kern, dass nicht Gleiches mit Gleichem verglichen worden war. Irwin stimmte dem zu und ergänzte, dass sich das Feld ohnehin schlecht für den Test eignete, weil eine defekte Sämaschine eine regelmäßige Welle in den Erträgen hinterlassen hatte. Eine ausgewogene Reihenfolge kann den tatsächlichen Fehler durchaus verkleinern. Dann ist aber der berechnete Fehler zu groß, und kleine Unterschiede werden öfter übersehen. Spätere Versuchspläne verbinden beide Gedanken: Ausgewogenheit in kleinen Gruppen und Zufall in jeder Gruppe.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Der Versuchsplan in Pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>Der Pseudocode sagt, wer was bekam und was beobachtet wurde. Eine Frage ist <code>estimable</code> (schätzbar), wenn diese Daten sie beantworten können. Sie ist <code>aliased</code> (vermengt), wenn sie es nicht können, weil zwei verschiedene Welten, A und B, dieselben Daten liefern würden. <code>holds(…, r)</code> bedeutet, dass etwas wahr ist, außer mit einer Wahrscheinlichkeit von höchstens r. Die übrigen Wörter erklärt der Abschnitt <a href="../erroneous-designs-of-experiments.de.html#pseudocode">Wie man den Pseudocode liest</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="Der Versuchsplan in Pseudocode"><code># Namen
+<b>factor</b> variety : A, B
+<b>hidden</b> soil   # wie gut der Boden eines Streifens ist
+
+# Die feste Reihenfolge
+<b>design</b> AsRun
+    <b>for each</b> group of 4 strips side by side:
+        variety := A, B, B, A
+        <b>observe</b> yield
+
+# Was die Reihenfolge von den Unterschieden im Boden übrig lässt:
+# A minus B in einer Gruppe
+soil 1, 2, 3, 4:  (1 + 4) − (2 + 3) = 0   # gleichmäßiges Gefälle
+soil 0, 1, 4, 9:  (0 + 9) − (1 + 4) = 4   # eine Kurve
+
+# Bringt die Sorte A mehr Korn als die Sorte B?
+<b>question</b> difference := yield(variety = A) − yield(variety = B)
+<b>aliased</b>(AsRun, difference)
+    <b>world A</b>   Sorte A bringt 1,745 % mehr; der Boden begünstigt keine
+    <b>world B</b>   die Sorten sind gleich;
+              die Streifen von A haben den besseren Boden
+    <b>data</b>      in beiden Welten bringen die Streifen von A 1,745 % mehr
+    <b>answer</b>    A: 1.745 %   B: 0 %
+
+# Der Zufall entscheidet in jeder Gruppe
+<b>design</b> Corrected
+    <b>for each</b> group of 4 strips side by side:
+        variety := <b>draw</b>(ABBA, BAAB)
+        <b>observe</b> yield
+    # verglichen mit allen Reihenfolgen, die ausgelost werden konnten
+    <b>test</b> difference at 0.05
+<b>estimable</b>(Corrected, difference)
+    <b>answer</b>    yield[variety = A] − yield[variety = B]
+<b>holds</b>(no false alarm, 0.05)
+
+# Die Fehler im Feld des Tests
+error(AsRun)     = 1.745 %   # der tatsächliche Fehler
+claimed(AsRun)   = 0.659 %   # der Fehler, den der Versuch selbst angibt
+error(Corrected) = 0.699 %   # der übliche Fehler bei einer Auslosung</code></pre>
+                        <p>Im ersten Plan bekommt ein Streifen seine Sorte durch seinen Platz, deshalb kann der Boden mit der Sorte zusammengehen. Die Reihenfolge ABBA hebt ein gleichmäßiges Gefälle auf, aber eine Kurve oder eine Welle kann bleiben. Im Feld des Tests war Welt B die wahre. Im zweiten Plan entscheidet in jeder Gruppe der Zufall. Beide Reihenfolgen heben ein gleichmäßiges Gefälle weiterhin auf, und welches Muster der Boden auch hat, der Test gibt in höchstens 5 % der Fälle einen Fehlalarm.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Quellen</h2>
+                    <div class="section-body prose">
+                        <p>Der Text oben folgt dem Artikel und dem Beitrag von Irwin, der die Antwort von „Student“ wiedergibt.</p>
+                        <ul class="citation-list">
+                            <li><strong>Audit</strong>: <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">Barbacki &amp; Fisher (1936), <em>Annals of Eugenics</em> 7:189&ndash;193</a></li>
+                            <li><strong>Daten</strong>: Wiebe (1935), <em>Journal of Agricultural Research</em> 50:331&ndash;357</li>
+                            <li><strong>Antwort</strong>: <a href="https://doi.org/10.1038/138971b0" target="_blank" rel="noopener noreferrer">„Student“ (1936), <em>Nature</em> 138:971&ndash;972</a>; <a href="https://doi.org/10.1038/1381101a0" target="_blank" rel="noopener noreferrer">Fisher (1936), <em>Nature</em> 138:1101</a>; <a href="https://doi.org/10.1093/biomet/29.3-4.363" target="_blank" rel="noopener noreferrer">„Student“ (1938), <em>Biometrika</em> 29:363&ndash;379</a></li>
+                            <li><strong>Hintergrund</strong>: <a href="https://www.encyclopedia.com/people/social-sciences-and-law/sociology-biographies/william-sealy-gosset" target="_blank" rel="noopener noreferrer">Irwin, Gosset, William Sealy, <em>International Encyclopedia of the Social Sciences</em></a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Studien-Navigation">

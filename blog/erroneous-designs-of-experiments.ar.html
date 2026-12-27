@@ -24,7 +24,7 @@
         "description": "دليل للدراسات التجريبية المنشورة التي يُوثَّق فيها خلل في تصميم التجارب، مقترنةً بالانتقادات المنهجية المنشورة والتصحيحات وإشعارات السحب.",
         "inLanguage": "ar",
         "datePublished": "2026-11-28",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
         "author": {
             "@type": "Person",
@@ -42,7 +42,7 @@
             "isAccessibleForFree": true,
             "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
             "datePublished": "2026-11-28",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-26",
             "creator": {
                 "@id": "https://josephcmac.github.io/#person"
             },
@@ -397,10 +397,10 @@
                 <header class="article-header">
                     <h1>الدراسات التجريبية المقترنة والانتقادات المنشورة</h1>
                     <p class="article-meta">
-                        <span>بقلم <strong>José Manuel Rodríguez Caballero</strong></span> <span>نُشر في <time datetime="2026-11-28">28 نوفمبر 2026</time></span> <span>آخر تحديث في <time datetime="2026-12-11">11 ديسمبر 2026</time></span> <span>دليل حي (يُحدَّث باستمرار)</span>
+                        <span>بقلم <strong>José Manuel Rodríguez Caballero</strong></span> <span>نُشر في <time datetime="2026-11-28">28 نوفمبر 2026</time></span> <span>آخر تحديث في <time datetime="2026-12-26">26 ديسمبر 2026</time></span> <span>دليل حي (يُحدَّث باستمرار)</span>
                     </p>
                     <p class="lead">
-                        دليل للدراسات التجريبية المنشورة التي يُوثَّق فيها خلل في تصميمها الإحصائي للتجارب، مقترنةً بكل مصدر أصلي وبالانتقادات المنشورة أو التصحيحات أو إشعارات السحب. <a href="erroneous-designs-of-experiments-field-audits.ar.html">التدقيقات المنهجية على مستوى المجال</a> مدرجة في صفحة منفصلة.
+                        إحدى عشرة دراسة منشورة وُثِّق خلل في تصميم تجاربها، كل منها مع مصدرها ومع ما نُشر من نقد أو تصحيح أو إشعار سحب. ولكل دراسة صفحة تصف التجربة وتفنيدها وتكتب التصميم بالشيفرة الزائفة. أما <a href="erroneous-designs-of-experiments-field-audits.ar.html">التدقيقات المنهجية على مستوى المجال</a> فمدرجة على حدة.
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="إخلاء مسؤولية المؤلف">
                         <p>
@@ -409,7 +409,7 @@
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="إقرار استخدام الذكاء الاصطناعي">
                         <p>
-                            <strong>إقرار استخدام الذكاء الاصطناعي:</strong> استُعين بالمساعد الذكي Claude من شركة Anthropic للمساعدة في التحقق من التفاصيل الببليوغرافية والعبارات الواقعية في الجدول أدناه مقابل المصادر المستشهد بها، وللمساعدة في تحرير بعض الإدخالات. وقد لا يلتقط التحقق بمساعدة الذكاء الاصطناعي كل الأخطاء، بل قد يُدخل أخطاء أيضاً، لذا يُرجى الرجوع إلى المصادر الأولية المرتبطة قبل الاعتماد على أي إدخال. ويبقى اختيار الدراسات والمسؤولية عن المحتوى على عاتق المؤلف.
+                            <strong>إقرار استخدام الذكاء الاصطناعي:</strong> استُعين بالمساعد الذكي <bdi>Claude</bdi> من شركة <bdi>Anthropic</bdi> للمساعدة في التحقق من التفاصيل الببليوغرافية والعبارات الواقعية في هذه الصفحة وفي صفحات الدراسات مقابل المصادر المستشهد بها، وللمساعدة في كتابة الأوصاف والشيفرة الزائفة وترجمتها، وللتحقق من الحسابات. وقد لا يلتقط العمل بمساعدة الذكاء الاصطناعي كل الأخطاء، بل قد يُدخل أخطاء أيضاً، لذا يُرجى الرجوع إلى المصادر الأولية المرتبطة قبل الاعتماد على أي إدخال. ويبقى اختيار الدراسات والمسؤولية عن المحتوى على عاتق المؤلف.
                         </p>
                     </aside>
                 </header>
@@ -459,7 +459,8 @@
                 <section class="section" id="paired-studies" aria-labelledby="paired-studies-heading">
                     <h2 id="paired-studies-heading" class="section-title">الدراسات المقترنة</h2>
                     <p class="section-body text">
-                        دراسات تجريبية فردية (1930&ndash;2020) مقترنة بإعادات تحليل منشورة أو تصحيحات رسمية أو إشعارات سحب. وتشمل المدخلات أخطاء تصميم قاتلة، كما تشمل حالات بقيت فيها الاستنتاجات الجوهرية قائمة بعد معالجة أخطاء التنفيذ أو التعشية. استخدم عمود «التفاصيل» للحصول على وصف موجز لكل دراسة ولنقدها.
+                        دراسات تجريبية فردية (1930&ndash;2020) مقترنة بإعادات تحليل منشورة أو تصحيحات رسمية أو إشعارات سحب. وتشمل المدخلات أخطاء تصميم قاتلة، كما تشمل حالات بقيت فيها الاستنتاجات الجوهرية قائمة بعد معالجة أخطاء التنفيذ أو التعشية.
+                        يقود عمود «التفاصيل» إلى صفحة لكل دراسة، فيها التجربة وتفنيدها والتصميم بالشيفرة الزائفة، وهي مشروحة <a href="#pseudocode">أسفل الجدول</a>.
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="جدول قابل للتمرير للدراسات التجريبية المقترنة والانتقادات المنشورة">
@@ -586,7 +587,7 @@
                                     <td role="cell" class="col-authors">E. F. Petricoin III, A. M. Ardekani, B. A. Hitt, et al.</td>
                                     <td role="cell" class="col-year"><time datetime="2002">2002</time></td>
                                     <td role="cell" class="col-domain">البروتيوميات السريرية ومطيافية الكتلة</td>
-                                    <td role="cell" class="col-flaw">انحياز منهجي غير بيولوجي ومعايرة كتلية مشكوك فيها في مجموعات بيانات Petricoin؛ ترتيب تشغيل غير معشّى في دراسة Conrads وآخرين (2004) شغّل جميع الضوابط قبل السرطانات، عبر عطل في الجهاز</td>
+                                    <td role="cell" class="col-flaw">انحياز منهجي غير بيولوجي ومعايرة كتلية مشكوك فيها في مجموعات بيانات <bdi>Petricoin</bdi>؛ وترتيب قياس غير معشّى في دراسة <bdi>Conrads</bdi> وآخرين (2004): قيست جميع عينات الضبط قبل جميع عينات السرطان، وأثّر عطل في الجهاز في الأطياف التي قيست لاحقاً خصوصاً</td>
                                     <td role="cell" class="col-journal"><em>The Lancet</em> 359(9306):572&ndash;577</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>S0140-6736(02)07746-2</a>
@@ -741,6 +742,65 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">كيف تُقرأ الشيفرة الزائفة</h2>
+                    <div class="section-body prose">
+                        <p>تكتب صفحات الدراسات كل تصميم بالشيفرة الزائفة (<bdi>pseudocode</bdi>) أيضاً. وتقول بضع كلمات ثابتة، بالإنجليزية في كل اللغات، مَن تلقّى ماذا، وما الذي لوحظ، وعن أي أسئلة تستطيع البيانات أن تجيب. ولا حاجة إلى معرفة البرمجة. وهذا مثال صغير. خبّاز يجرّب طحيناً جديداً:</p>
+                        <pre tabindex="0" role="region" aria-label="تصميم التجربة بالشيفرة الزائفة"><code># <bdi dir="rtl">أسماء</bdi>
+<b>factor</b> flour : old, new
+<b>factor</b> day   : Monday, Tuesday
+
+# <bdi dir="rtl">الطحين القديم يوم الاثنين والجديد يوم الثلاثاء</bdi>
+<b>design</b> AsRun
+    <b>observe</b> height(flour = old, day = Monday)
+    <b>observe</b> height(flour = new, day = Tuesday)
+
+# <bdi dir="rtl">هل يرتفع الخبز أكثر بالطحين الجديد؟</bdi>
+<b>question</b> effect := height(new, day) − height(old, day)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   <bdi dir="rtl">الطحين الجديد يضيف 1 سم؛ واليومان متماثلان</bdi>
+    <b>world B</b>   <bdi dir="rtl">نوعا الطحين متماثلان؛ والفرن يوم الثلاثاء أسخن ويضيف 1 سم</bdi>
+    <b>data</b>      <bdi dir="rtl">في العالمين أرغفة الثلاثاء أعلى بمقدار 1 سم</bdi>
+    <b>answer</b>    A: 1   B: 0
+
+# <bdi dir="rtl">نوعا الطحين في اليومين كليهما</bdi>
+<b>design</b> Corrected
+    <b>for each</b> day:
+        <b>for each</b> loaf:
+            flour := <b>draw</b>(old, new)
+            <b>observe</b> height(flour, day)
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over days of (height[new] − height[old])</code></pre>
+                        <p>لا يستطيع الخبّاز أن يميّز أثر الطحين من أثر اليوم، مهما كثرت الأرغفة التي تخرج من الفرن. أما إذا خُبز بالنوعين في اليومين كليهما فتمكن الإجابة عن السؤال، من دون حاجة إلى رغيف إضافي واحد.</p>
+                        <h3>الكلمات</h3>
+                        <ul>
+                            <li><code>factor</code> يسمّي شيئاً يمكن أن يختلف من ملاحظة إلى أخرى، مع قيمه الممكنة. و<code>hidden</code> يسمّي شيئاً يؤثر هو أيضاً في النتيجة لكنه لم يُدوَّن.</li>
+                            <li><code>design</code> يقول ما الذي يُفعل. و<code>draw(…)</code> يعني أن المصادفة تقرّر، مثلاً بقطعة نقود. و<code>choose(…)</code> يعني أن شخصاً أو الظروف تقرّر، فقد يكون لما هو خفيّ دور في ذلك.</li>
+                            <li><code>observe</code> هو ما يُدوَّن، و<code>keep</code> و<code>drop</code> هما ما يُحتفظ به أو يُترك لاحقاً، و<code>commit</code> هو ما يُحدَّد قبل الملاحظة الأولى.</li>
+                            <li><code>question</code> يقول ما المراد معرفته، وهو في العادة فرق. الأقواس المستديرة تدل على ما كان سيحدث: <code>height(new)</code> هو الارتفاع بالطحين الجديد، حتى حيث لم يُستعمل. والأقواس المربعة تدل على ما شوهد: <code>height[new]</code> هو متوسط الأرغفة التي خُبزت به.</li>
+                            <li><code>:=</code> يعطي شيئاً اسماً، و<code>#</code> يبدأ تعليقاً.</li>
+                        </ul>
+                        <h3>العبارات الثلاث</h3>
+                        <p>تحت كل عبارة سببها، ليستطيع كل شخص أن يتحقق منه.</p>
+                        <ul>
+                            <li><code>estimable(design, question)</code>: تستطيع البيانات أن تجيب عن السؤال. والسبب صيغة لا تستعمل إلا قيماً ملحوظة، وهي صحيحة في كل عالم ممكن. وحيث تقرّر المصادفة تكون صحيحة في المتوسط، ويمكن حساب حجم الخطأ المتبقي.</li>
+                            <li><code>aliased(design, question)</code>: لا تستطيع البيانات أن تجيب عن السؤال. والسبب عالمان لهما البيانات نفسها وإجابتان مختلفتان. ولا يفيد المزيد من البيانات من النوع نفسه. وللتصميم نفسه والسؤال نفسه لا تصحّ العبارتان الأوليان معاً أبداً.</li>
+                            <li><code>holds(event, risk)</code>: يقع الحدث، إلا باحتمال لا يزيد على هذه المخاطرة. وإذا أمكن أن تفشل أشياء عدة فإن مخاطرها تُجمع.</li>
+                        </ul>
+                        <h3>إحدى عشرة دراسة، سبعة أسباب</h3>
+                        <ol>
+                            <li>يجب أن تقرّر المصادفة مَن يتلقّى ماذا: <a href="erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.ar.html"><bdi dir="ltr">Leighton &amp; McKinlay (1930)</bdi></a>، <a href="erroneous-designs-of-experiments-paired-studies-details/gautret-2020.ar.html"><bdi dir="ltr">Gautret et al. (2020)</bdi></a>، وكذلك <a href="erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.ar.html"><bdi dir="ltr">Gerber &amp; Green (2000)</bdi></a> إن صحّ الاعتراض.</li>
+                            <li>ما يتغيّر معاً لا يمكن التمييز بينه: <a href="erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.ar.html"><bdi dir="ltr">Hawthorne (1939)</bdi></a>، <a href="erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.ar.html"><bdi dir="ltr">Conrads et al. (2004)</bdi></a>، <a href="erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.ar.html"><bdi dir="ltr">Lin et al. (2014)</bdi></a>.</li>
+                            <li>تحتاج المقارنة إلى كل مجموعة تقارنها: <a href="erroneous-designs-of-experiments-paired-studies-details/spielman-2007.ar.html"><bdi dir="ltr">Spielman et al. (2007)</bdi></a>.</li>
+                            <li>قد يُخفي الملخّص ما تُظهره البيانات: <a href="erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.ar.html"><bdi dir="ltr">Quinlan (1985)</bdi></a>.</li>
+                            <li>المهم هو عدد القرعات لا عدد الأشخاص: <a href="erroneous-designs-of-experiments-paired-studies-details/predimed-2013.ar.html"><bdi dir="ltr">PREDIMED (2013)</bdi></a>.</li>
+                            <li>كل نظرة إلى البيانات تستهلك جزءاً من المخاطرة المسموح بها: <a href="erroneous-designs-of-experiments-paired-studies-details/bem-2011.ar.html"><bdi dir="ltr">Bem (2011)</bdi></a>، <a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.ar.html"><bdi dir="ltr">Séralini et al. (2012)</bdi></a>.</li>
+                            <li>المجموعات الصغيرة لا تكشف إلا الفروق الكبيرة جداً: <a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.ar.html"><bdi dir="ltr">Séralini et al. (2012)</bdi></a>.</li>
+                        </ol>
+                        <p>كل هذه العبارات عن تصاميم التجارب. فإذا كان السؤال <code>aliased</code> فقد يكون استنتاج الدراسة صحيحاً مع ذلك. والمعنى فقط أن هذه البيانات لا تستطيع أن تُظهره. والأرقام في العالمين <bdi>A</bdi> و<bdi>B</bdi> أمثلة، ما لم تكن مأخوذة من الدراسة نفسها.</p>
                     </div>
                 </section>
 

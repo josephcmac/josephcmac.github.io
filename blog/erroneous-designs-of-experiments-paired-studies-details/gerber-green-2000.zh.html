@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Gerber &amp; Green（2000）：选民投票率田间实验 | 实验详情</title>
-    <meta name="description" content="关于 Gerber &amp; Green（2000）：选民投票率田间实验的实验说明、方法学批评与来源。">
+    <title>Gerber &amp; Green（2000）：选民投票率实地实验 | 实验详情</title>
+    <meta name="description" content="Gerber &amp; Green（2000）：选民投票率实地实验：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.zh.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -17,16 +17,16 @@
     <!-- Open Graph and social sharing -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
-    <meta property="og:title" content="Gerber &amp; Green（2000）：选民投票率田间实验 | 实验详情">
-    <meta property="og:description" content="关于 Gerber &amp; Green（2000）：选民投票率田间实验的实验说明、方法学批评与来源。">
+    <meta property="og:title" content="Gerber &amp; Green（2000）：选民投票率实地实验 | 实验详情">
+    <meta property="og:description" content="Gerber &amp; Green（2000）：选民投票率实地实验：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.zh.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Gerber &amp; Green（2000）：选民投票率田间实验 | 实验详情">
-    <meta name="twitter:description" content="关于 Gerber &amp; Green（2000）：选民投票率田间实验的实验说明、方法学批评与来源。">
+    <meta name="twitter:title" content="Gerber &amp; Green（2000）：选民投票率实地实验 | 实验详情">
+    <meta name="twitter:description" content="Gerber &amp; Green（2000）：选民投票率实地实验：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.pt.html">
@@ -91,26 +91,96 @@
                     <a href="../erroneous-designs-of-experiments.zh.html">&larr; 返回配对研究表</a>
                 </nav>
                 <header class="article-header">
-                    <h1>Gerber &amp; Green（2000）：选民投票率田间实验</h1>
+                    <h1>Gerber &amp; Green（2000）：选民投票率实地实验</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-26">2026年12月26日</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="范围说明">
-                        <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。</p>
+                        <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。伪代码是对设计的一种解读。它说明设计能够显示什么、不能显示什么，而不说明结论是否正确。</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">实验与批评</h2>
-                    <section class="section-body prose" id="gerber-green-2000">
+                    <h2 id="study-details-heading" class="section-title">实验</h2>
+                    <div class="section-body prose" id="gerber-green-2000">
+                        <p>1998 年 11 月 3 日选举之前，Alan Gerber 和 Donald Green 在康涅狄格州纽黑文试验了三种动员选民投票的方法：上门拜访、打电话，以及最多三封信。约 22,000 个住户、共 29,380 名选民会得到其中的哪些，由随机决定。之后，两位作者查明了谁投了票。</p>
+                        <p>上门拜访使见到的人的投票率提高约 9 个百分点，每封信使投票率提高约半个百分点。电话没有提高投票率。其估计效应甚至是负的，约为 −5 个百分点。</p>
+                    </div>
+                </section>
 
-                        <p><strong>实验。</strong> 这项田间实验比较了上门游说、电话呼吁和直邮三种提高选民投票率的方式。</p>
-                        <p><strong>批评与更正。</strong> Imai（2005）发现电话组名单存在差异，并认为电话处理的随机化已经失败。Gerber &amp; Green 2005 年的更正将问题追溯至数据处理，并报告了不显著的随机化检验结果（直邮为 <em>p</em> = 0.95，电话为 0.78，上门游说为 0.39）。两位作者总结认为，在更正之后，核心的投票率结论依然成立。</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">批评与回应</h2>
+                    <div class="section-body prose">
+                        <p>2005 年，Kosuke Imai 对电话部分提出质疑。交给电话公司的名单与另一项实验的名单混在了一起，应当接到电话的住户与其他住户的差别，超过了公平抽签所应允许的范围。因此他没有依赖抽签。他把电话中联系上的人与没有被打过电话的相似的人作比较，发现一次电话使投票率提高约 5 个百分点。</p>
+                        <p>Gerber 和 Green 在同一期上作了回应。他们发现了数据处理中的错误并加以更正。他们还指出，抽签的对象是住户而不是单个选民，检查时必须考虑这一点。这样检查之后，各组看起来就像公平抽签的结果，主要结论仍然成立。Hansen 和 Bowers（2008）也发现电话名单相当均衡。</p>
+                        <p>对联系上的人所作的比较本身也有问题。接电话的人平均比其他人年长九岁，而且其中在 1996 年投过票的人要多得多。这会造成多大的误导，由一项规模大得多的实验显示出来（Arceneaux、Gerber 和 Green，2006）。抽签没有发现电话有任何效应，而匹配相似的人却得出了一个并不存在的很大的效应。因此，这个案例是一篇经过更正的论文和一场尚无定论的争论，而不是一个被推翻的结果。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">用伪代码表示的设计</h2>
+                    <div class="section-body prose">
+                        <p>伪代码说明谁得到了什么，以及观察到了什么。如果这些数据能够回答某个问题，这个问题就是 <code>estimable</code>（可估计）。如果不能，它就是 <code>aliased</code>（混杂），因为两个不同的世界 A 和 B 会给出同样的数据。其他词语的说明见<a href="../erroneous-designs-of-experiments.zh.html#pseudocode">如何阅读伪代码</a>。</p>
+                        <pre tabindex="0" role="region" aria-label="用伪代码表示的设计"><code># 名称
+<b>factor</b> list : no, yes   # 应当给该住户打电话
+<b>factor</b> talk : no, yes   # 电话中联系上了某人
+<b>hidden</b> habit            # 这些人平时投票有多频繁
+
+# 1998 年的计划（拜访和信件也以同样方式抽签）
+<b>design</b> AsPlanned
+    <b>for each</b> household:
+        list := <b>draw</b>(no, yes)                     # 由随机决定
+        talk := list = yes and somebody answers   # 取决于 habit
+        <b>observe</b> list, talk, turnout
+
+# 列入名单会改变什么？
+<b>question</b> ofList := turnout(list = yes) − turnout(list = no)
+<b>estimable</b>(AsPlanned, ofList)
+    <b>answer</b>    turnout[list = yes] − turnout[list = no]
+
+# 接到电话又会改变什么？（如果名单只通过电话起作用）
+<b>question</b> ofTalk := turnout(talk = yes) − turnout(talk = no)
+<b>estimable</b>(AsPlanned, ofTalk)
+    <b>answer</b>    (turnout[list = yes] − turnout[list = no])
+              / share of the list that was reached
+
+# 很诱人，但是错误的做法：去掉没有联系上的人
+<b>design</b> Reached
+    <b>for each</b> household of AsPlanned:
+        <b>drop</b> if list = yes and talk = no
+<b>aliased</b>(Reached, ofTalk)
+    <b>world A</b>   电话没有任何作用；接电话的人投票率本来就高 15.2 个百分点
+    <b>world B</b>   电话使投票率提高 15.2 个百分点；接电话的人与其他人一样
+    <b>data</b>      在两个世界里，联系上的人有 60.7% 投票，
+              名单之外的人有 45.5% 投票
+    <b>answer</b>    A: 0   B: 15.2
+
+# Imai 的异议：名单不是抽签产生的
+<b>design</b> InDoubt
+    <b>for each</b> household:
+        list := <b>choose</b>(no, yes)
+        <b>observe</b> list, turnout
+<b>aliased</b>(InDoubt, ofList)
+    <b>world A</b>   电话没有改变什么；名单上的人投票率本来就低 1 个百分点
+    <b>world B</b>   电话使投票率降低 1 个百分点；两组本来相似
+    <b>data</b>      在两个世界里，名单上的人有 44.5% 投票，
+              名单之外的人有 45.5% 投票
+    <b>answer</b>    A: 0   B: −1.0</code></pre>
+                        <p>一切都取决于一个词：<code>draw</code>。如果名单是抽签产生的，前两个问题就能回答，尽管人们自己决定是否接电话。根据已发表的数字，列入名单使投票率变化 −1.0 个百分点，一次通话约变化 −3 个百分点（为本页计算；作者的估计使用了更多信息，为 −4.7）。如果去掉没有联系上的人，抽签的作用就失去了，结果符合两个世界。如果 Imai 是对的，名单并非抽签产生，那么连第一个问题也没有答案。伪代码并不判定谁是对的。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">来源</h2>
+                    <div class="section-body prose">
+                        <p>以上文字依据下列出版物。标明“为本页计算”的内容不是取自这些出版物。</p>
                         <ul class="citation-list">
-                            <li><a href="https://doi.org/10.2307/2585837" target="_blank" rel="noopener noreferrer">原始研究</a></li>
-                            <li><a href="https://doi.org/10.1017/S0003055405051658" target="_blank" rel="noopener noreferrer">Imai（2005），APSR</a>；<a href="https://doi.org/10.1017/S000305540505166X" target="_blank" rel="noopener noreferrer">Gerber &amp; Green（2005），更正与回复</a></li>
+                            <li><strong>研究</strong>：<a href="https://doi.org/10.2307/2585837" target="_blank" rel="noopener noreferrer">Gerber &amp; Green (2000), <em>American Political Science Review</em> 94:653&ndash;663</a></li>
+                            <li><strong>批评</strong>：<a href="https://doi.org/10.1017/S0003055405051658" target="_blank" rel="noopener noreferrer">Imai (2005), <em>American Political Science Review</em> 99:283&ndash;300</a></li>
+                            <li><strong>回应</strong>：<a href="https://doi.org/10.1017/S000305540505166X" target="_blank" rel="noopener noreferrer">Gerber &amp; Green (2005), <em>American Political Science Review</em> 99:301&ndash;313</a></li>
+                            <li><strong>后续研究</strong>：<a href="https://doi.org/10.1093/pan/mpj001" target="_blank" rel="noopener noreferrer">Arceneaux, Gerber &amp; Green (2006), <em>Political Analysis</em> 14:37&ndash;62</a>；<a href="https://doi.org/10.1214/08-STS254" target="_blank" rel="noopener noreferrer">Hansen &amp; Bowers (2008), <em>Statistical Science</em> 23:219&ndash;236</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="研究导航">

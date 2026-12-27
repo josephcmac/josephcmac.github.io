@@ -24,7 +24,7 @@
         "description": "Um diretório de estudos empíricos publicados com falhas documentadas no planeamento de experiências, emparelhados com críticas metodológicas publicadas, correções e notas de retratação.",
         "inLanguage": "pt-PT",
         "datePublished": "2026-11-28",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
         "author": {
             "@type": "Person",
@@ -42,7 +42,7 @@
             "isAccessibleForFree": true,
             "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
             "datePublished": "2026-11-28",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-26",
             "creator": {
                 "@id": "https://josephcmac.github.io/#person"
             },
@@ -400,14 +400,11 @@
                     <p class="article-meta">
                         <span>Por <strong>José Manuel Rodríguez Caballero</strong></span>
                         <span>Publicado a <time datetime="2026-11-28">28 de novembro de 2026</time></span>
-                        <span>Última atualização a <time datetime="2026-12-11">11 de dezembro de 2026</time></span>
+                        <span>Última atualização a <time datetime="2026-12-26">26 de dezembro de 2026</time></span>
                         <span>Diretório vivo (atualizado continuamente)</span>
                     </p>
                     <p class="lead">
-                        Um diretório de estudos empíricos publicados com falhas documentadas no seu planeamento estatístico
-                        de experiências, emparelhados com cada fonte original e com críticas publicadas, correções ou notas
-                        de retratação. As <a href="erroneous-designs-of-experiments-field-audits.pt.html">auditorias metodológicas de âmbito geral</a>
-                        estão listadas numa página separada.
+                        Onze estudos publicados com falhas documentadas no desenho das suas experiências, cada um com a sua fonte e com as críticas, correções ou notas de retratação publicadas. Uma página para cada estudo descreve a experiência e a sua refutação e escreve o desenho em pseudocódigo. As <a href="erroneous-designs-of-experiments-field-audits.pt.html">auditorias metodológicas de âmbito geral</a> estão listadas à parte.
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Aviso do autor">
                         <p>
@@ -418,12 +415,7 @@
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="Declaração sobre IA">
                         <p>
-                            <strong>Declaração sobre IA:</strong> O assistente de IA Claude, da Anthropic, foi utilizado para
-                            ajudar a verificar os dados bibliográficos e as afirmações factuais da tabela abaixo em relação
-                            às fontes citadas e para ajudar a editar algumas entradas. A verificação assistida por IA pode
-                            ainda deixar passar erros ou introduzi-los, pelo que deve consultar as fontes primárias ligadas
-                            antes de confiar em qualquer entrada. A seleção de estudos e a responsabilidade pelo conteúdo
-                            continuam a ser do autor.
+                            <strong>Declaração sobre IA:</strong> O assistente de IA Claude, da Anthropic, foi utilizado para ajudar a verificar os dados bibliográficos e as afirmações factuais desta página e das páginas dos estudos em relação às fontes citadas, para ajudar a escrever e traduzir as descrições e o pseudocódigo, e para verificar os cálculos. O trabalho assistido por IA pode ainda deixar passar erros ou introduzi-los, pelo que deve consultar as fontes primárias ligadas antes de confiar em qualquer entrada. A seleção de estudos e a responsabilidade pelo conteúdo continuam a ser do autor.
                         </p>
                     </aside>
                 </header>
@@ -476,7 +468,8 @@
                         Estudos empíricos individuais (1930&ndash;2020) emparelhados com reanálises publicadas, correções
                         formais ou notas de retratação. As entradas incluem tanto falhas de planeamento fatais como casos
                         em que as conclusões substantivas sobreviveram depois de resolvidos os problemas de implementação
-                        ou de aleatorização. Use a coluna Detalhes para uma descrição concisa de cada estudo e da sua crítica.
+                        ou de aleatorização.
+                        A coluna Detalhes leva a uma página para cada estudo, com a experiência, a sua refutação e o desenho em pseudocódigo, que é explicado <a href="#pseudocode">abaixo da tabela</a>.
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Tabela deslocável de estudos empíricos emparelhados e críticas publicadas">
@@ -610,7 +603,7 @@
                                     <td role="cell" class="col-authors">E. F. Petricoin III, A. M. Ardekani, B. A. Hitt, et al.</td>
                                     <td role="cell" class="col-year"><time datetime="2002">2002</time></td>
                                     <td role="cell" class="col-domain">Proteómica Clínica e Espetrometria de Massa</td>
-                                    <td role="cell" class="col-flaw">Viés sistemático não biológico e calibração de massa suspeita nos conjuntos de dados de Petricoin; ordem de execução não aleatorizada em Conrads et al. (2004), que executou todos os controlos antes dos casos de cancro durante uma avaria da máquina</td>
+                                    <td role="cell" class="col-flaw">Viés sistemático não biológico e calibração de massa suspeita nos conjuntos de dados de Petricoin; ordem de medição não aleatorizada em Conrads et al. (2004): todos os controlos foram medidos antes de todos os casos de cancro, e uma avaria do aparelho afetou sobretudo os espetros medidos mais tarde</td>
                                     <td role="cell" class="col-journal"><em>The Lancet</em> 359(9306):572&ndash;577</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>S0140-6736(02)07746-2</a>
@@ -771,6 +764,66 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Como ler o pseudocódigo</h2>
+                    <div class="section-body prose">
+                        <p>As páginas dos estudos escrevem também cada desenho em pseudocódigo. Algumas palavras fixas, em inglês em todas as línguas, dizem quem recebeu o quê, o que foi observado e a que perguntas os dados podem responder. Não é preciso saber programar. Eis um pequeno exemplo. Um padeiro experimenta uma farinha nova:</p>
+                        <pre tabindex="0" role="region" aria-label="O desenho da experiência em pseudocódigo"><code># Nomes
+<b>factor</b> flour : old, new
+<b>factor</b> day   : Monday, Tuesday
+
+# Farinha velha na segunda-feira, farinha nova na terça-feira
+<b>design</b> AsRun
+    <b>observe</b> height(flour = old, day = Monday)
+    <b>observe</b> height(flour = new, day = Tuesday)
+
+# O pão cresce mais com a farinha nova?
+<b>question</b> effect := height(new, day) − height(old, day)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   a farinha nova acrescenta 1 cm; os dias são iguais
+    <b>world B</b>   as farinhas são iguais;
+              na terça o forno está mais quente e acrescenta 1 cm
+    <b>data</b>      nos dois mundos, os pães de terça são 1 cm mais altos
+    <b>answer</b>    A: 1   B: 0
+
+# As duas farinhas nos dois dias
+<b>design</b> Corrected
+    <b>for each</b> day:
+        <b>for each</b> loaf:
+            flour := <b>draw</b>(old, new)
+            <b>observe</b> height(flour, day)
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over days of (height[new] − height[old])</code></pre>
+                        <p>O padeiro não consegue distinguir a farinha do dia, por mais pães que saiam do forno. Com as duas farinhas nos dois dias, a pergunta já tem resposta, e não é preciso nem mais um pão.</p>
+                        <h3>As palavras</h3>
+                        <ul>
+                            <li><code>factor</code> dá nome a algo que pode mudar de uma observação para outra, com os seus valores possíveis. <code>hidden</code> dá nome a algo que também influencia o resultado, mas que não foi registado.</li>
+                            <li><code>design</code> diz o que é feito. <code>draw(…)</code> significa que é o acaso que decide, por exemplo com uma moeda. <code>choose(…)</code> significa que decide uma pessoa ou as circunstâncias, de modo que o que está oculto pode ter influência.</li>
+                            <li><code>observe</code> é o que se regista, <code>keep</code> e <code>drop</code> são o que depois se guarda ou se deixa de fora, e <code>commit</code> é o que se fixa antes da primeira observação.</li>
+                            <li><code>question</code> diz o que se quer saber, em geral uma diferença. Os parênteses curvos indicam o que aconteceria: <code>height(new)</code> é a altura com a farinha nova, mesmo onde esta não foi usada. Os parênteses retos indicam o que se viu: <code>height[new]</code> é a média dos pães feitos com ela.</li>
+                            <li><code>:=</code> dá um nome a algo, e <code>#</code> inicia um comentário. No código, os números têm ponto decimal.</li>
+                        </ul>
+                        <h3>As três afirmações</h3>
+                        <p>Por baixo de cada afirmação está a sua razão, para que qualquer pessoa a possa verificar.</p>
+                        <ul>
+                            <li><code>estimable(design, question)</code>: os dados podem responder à pergunta. A razão é uma fórmula que usa apenas valores observados e que está certa em todos os mundos possíveis. Quando é o acaso que decide, está certa em média, e a dimensão do erro que resta pode ser calculada.</li>
+                            <li><code>aliased(design, question)</code>: os dados não podem responder à pergunta. A razão é um par de mundos com os mesmos dados e respostas diferentes. Mais dados do mesmo tipo não ajudam. Para o mesmo desenho e a mesma pergunta, as duas primeiras afirmações nunca são ambas verdadeiras.</li>
+                            <li><code>holds(event, risk)</code>: o acontecimento dá-se, exceto com uma probabilidade de no máximo este risco. Se várias coisas podem falhar, os seus riscos somam-se.</li>
+                        </ul>
+                        <h3>Onze estudos, sete razões</h3>
+                        <ol>
+                            <li>É o acaso que deve decidir quem recebe o quê: <a href="erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.pt.html">Leighton &amp; McKinlay (1930)</a>, <a href="erroneous-designs-of-experiments-paired-studies-details/gautret-2020.pt.html">Gautret et al. (2020)</a> e, se a objeção for correta, <a href="erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.pt.html">Gerber &amp; Green (2000)</a>.</li>
+                            <li>O que muda ao mesmo tempo não se pode distinguir: <a href="erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.pt.html">Hawthorne (1939)</a>, <a href="erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.pt.html">Conrads et al. (2004)</a>, <a href="erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.pt.html">Lin et al. (2014)</a>.</li>
+                            <li>Uma comparação precisa de todos os grupos que compara: <a href="erroneous-designs-of-experiments-paired-studies-details/spielman-2007.pt.html">Spielman et al. (2007)</a>.</li>
+                            <li>Um resumo pode esconder o que os dados mostram: <a href="erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.pt.html">Quinlan (1985)</a>.</li>
+                            <li>O que conta é o número de sorteios, não o de pessoas: <a href="erroneous-designs-of-experiments-paired-studies-details/predimed-2013.pt.html">PREDIMED (2013)</a>.</li>
+                            <li>Cada olhar para os dados gasta uma parte do risco permitido: <a href="erroneous-designs-of-experiments-paired-studies-details/bem-2011.pt.html">Bem (2011)</a>, <a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.pt.html">Séralini et al. (2012)</a>.</li>
+                            <li>Grupos pequenos só revelam diferenças muito grandes: <a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.pt.html">Séralini et al. (2012)</a>.</li>
+                        </ol>
+                        <p>Todas estas afirmações são sobre desenhos de experiências. Se uma pergunta é <code>aliased</code>, a conclusão do estudo pode ainda ser verdadeira. Significa apenas que estes dados não a podem mostrar. Os números nos mundos A e B são exemplos, a não ser que venham do próprio estudo.</p>
                     </div>
                 </section>
 

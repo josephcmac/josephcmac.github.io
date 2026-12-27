@@ -24,7 +24,7 @@
         "description": "已发表实证研究的目录，记录了试验设计缺陷，并与已发表的方法学批评、更正及撤稿声明配对列出。",
         "inLanguage": "zh-CN",
         "datePublished": "2026-11-28",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
         "author": {
             "@type": "Person",
@@ -42,7 +42,7 @@
             "isAccessibleForFree": true,
             "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
             "datePublished": "2026-11-28",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-26",
             "creator": {
                 "@id": "https://josephcmac.github.io/#person"
             },
@@ -397,10 +397,10 @@
                 <header class="article-header">
                     <h1>配对实证研究与已发表批评</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>发布于 <time datetime="2026-11-28">2026年11月28日</time></span> <span>最后更新于 <time datetime="2026-12-11">2026年12月11日</time></span> <span>动态目录（持续更新）</span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>发布于 <time datetime="2026-11-28">2026年11月28日</time></span> <span>最后更新于 <time datetime="2026-12-26">2026年12月26日</time></span> <span>动态目录（持续更新）</span>
                     </p>
                     <p class="lead">
-                        这是一份已发表实证研究的目录，记录了其统计试验设计中的缺陷，并与每个原始来源及已发表的批评、更正或撤稿声明配对列出。<a href="erroneous-designs-of-experiments-field-audits.zh.html">领域范围的方法学审查</a>另列于单独页面。
+                        十一项已发表的研究，其实验设计都有记录在案的缺陷；每项研究都附有原始来源以及已发表的批评、更正或撤稿声明。每项研究都有一个页面，介绍实验和对它的反驳，并用伪代码写出设计。<a href="erroneous-designs-of-experiments-field-audits.zh.html">领域范围的方法学审查</a>另行列出。
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="作者声明">
                         <p>
@@ -409,7 +409,7 @@
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="AI 声明">
                         <p>
-                            <strong>AI 声明：</strong> Anthropic 公司的 AI 助手 Claude 被用于帮助对照所引用的来源核对下表中的文献信息与事实陈述，并协助编辑部分条目。AI 辅助核对仍可能遗漏或引入错误，因此在依赖任何条目之前，请查阅所链接的原始文献。研究的选择及内容的责任仍由作者承担。
+                            <strong>AI 声明：</strong>Anthropic 公司的 AI 助手 Claude 被用于帮助对照所引用的来源核对本页和各研究页面中的文献信息与事实陈述，帮助撰写和翻译说明文字与伪代码，并核对计算。AI 辅助的工作仍可能遗漏或引入错误，因此在依赖任何条目之前，请查阅所链接的原始文献。研究的选择及内容的责任仍由作者承担。
                         </p>
                     </aside>
                 </header>
@@ -433,7 +433,7 @@
                             <option value="all">全部失效模式</option>
                             <option value="randomisation">随机化与系统性布局失效</option>
                             <option value="confounding-batch">混杂、批次效应与运行顺序</option>
-                            <option value="implementation-protocol">方案偏离与田间实施</option>
+                            <option value="implementation-protocol">方案偏离与现场实施</option>
                             <option value="analysis-inference">S/N 准则、亚组划分与零假设显著性检验（NHST）误用</option>
                             <option value="sample-attrition">检验效能不足的样本与差异性脱落</option>
                             <option value="pseudoreplication-interference">伪重复与 SUTVA 干扰</option>
@@ -459,7 +459,7 @@
                 <section class="section" id="paired-studies" aria-labelledby="paired-studies-heading">
                     <h2 id="paired-studies-heading" class="section-title">配对研究</h2>
                     <p class="section-body text">
-                        单项实证研究（1930&ndash;2020 年）与已发表的重新分析、正式更正或撤稿声明配对列出。条目既包括致命的设计失误，也包括在实施或随机化缺陷得到处理后实质性结论依然成立的情形。请使用“详情”一列查阅每项研究及其批评的简要说明。
+                        单项实证研究（1930&ndash;2020 年）与已发表的重新分析、正式更正或撤稿声明配对列出。条目既包括致命的设计失误，也包括在实施或随机化缺陷得到处理后实质性结论依然成立的情形。“详情”一列通向每项研究的页面，其中有实验、对它的反驳和用伪代码表示的设计；伪代码的说明见<a href="#pseudocode">表格下方</a>。
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="配对实证研究与已发表批评的可滚动表格">
@@ -586,7 +586,7 @@
                                     <td role="cell" class="col-authors">E. F. Petricoin III, A. M. Ardekani, B. A. Hitt, et al.</td>
                                     <td role="cell" class="col-year"><time datetime="2002">2002</time></td>
                                     <td role="cell" class="col-domain">临床蛋白质组学与质谱</td>
-                                    <td role="cell" class="col-flaw">Petricoin 数据集中存在系统性非生物学偏差以及可疑的质量校准；Conrads et al.（2004）中未随机化的运行顺序，使所有对照在仪器故障前先于癌症样本运行</td>
+                                    <td role="cell" class="col-flaw">Petricoin 数据集中存在系统性非生物学偏差以及可疑的质量校准；Conrads et al.（2004）的测量顺序未随机化：所有对照样本都先于所有癌症样本测量，而一次仪器故障主要影响了较晚测得的谱图</td>
                                     <td role="cell" class="col-journal"><em>The Lancet</em> 359(9306):572&ndash;577</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">DOI：10.1016/<wbr>S0140-6736(02)07746-2</a>
@@ -720,7 +720,7 @@
                                     </td>
                                     <td role="cell" class="col-authors">P. Gautret, J.-C. Lagier, P. Parola, V. T. Hoang, L. Meddeb, M. Mailhe, et al.</td>
                                     <td role="cell" class="col-year"><time datetime="2020">2020</time></td>
-                                    <td role="cell" class="col-domain">Clinical Infectious Disease</td>
+                                    <td role="cell" class="col-domain">临床传染病学</td>
                                     <td role="cell" class="col-flaw">未随机化的外部／被排除的对照、开放标签且未设盲的设计、检验效能不足的样本、患者人数不一致，以及差异性脱落（治疗组中转入重症监护及死亡的损失被剔除）</td>
                                     <td role="cell" class="col-journal"><em>International Journal of Antimicrobial Agents</em> 56(1):105949</td>
                                     <td role="cell" class="col-source">
@@ -741,6 +741,65 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">如何阅读伪代码</h2>
+                    <div class="section-body prose">
+                        <p>各研究的页面还用伪代码写出每个设计。少数几个固定的词（在所有语言中都用英文）说明谁得到了什么、观察到了什么，以及数据能够回答哪些问题。不需要懂编程。下面是一个小例子。一位面包师试用一种新面粉：</p>
+                        <pre tabindex="0" role="region" aria-label="用伪代码表示的设计"><code># 名称
+<b>factor</b> flour : old, new
+<b>factor</b> day   : Monday, Tuesday
+
+# 星期一用旧面粉，星期二用新面粉
+<b>design</b> AsRun
+    <b>observe</b> height(flour = old, day = Monday)
+    <b>observe</b> height(flour = new, day = Tuesday)
+
+# 用新面粉，面包会发得更高吗？
+<b>question</b> effect := height(new, day) − height(old, day)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   新面粉使高度增加 1 厘米；两天的情况相同
+    <b>world B</b>   两种面粉相同；星期二烤箱更热，使高度增加 1 厘米
+    <b>data</b>      在两个世界里，星期二的面包都高 1 厘米
+    <b>answer</b>    A: 1   B: 0
+
+# 两天都用两种面粉
+<b>design</b> Corrected
+    <b>for each</b> day:
+        <b>for each</b> loaf:
+            flour := <b>draw</b>(old, new)
+            <b>observe</b> height(flour, day)
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over days of (height[new] − height[old])</code></pre>
+                        <p>无论烤箱里烤出多少个面包，面包师都无法把面粉的影响与日子的影响区分开来。如果两天都用两种面粉，这个问题就能回答，而且一个面包也不必多烤。</p>
+                        <h3>词语</h3>
+                        <ul>
+                            <li><code>factor</code> 命名在各次观察之间可以不同的东西，并列出它可能的取值。<code>hidden</code> 命名同样影响结果、但没有被记录的东西。</li>
+                            <li><code>design</code> 说明做了什么。<code>draw(…)</code> 表示由随机来决定，例如抛硬币。<code>choose(…)</code> 表示由某个人或当时的情况来决定，因此隐藏的东西可能在其中起作用。</li>
+                            <li><code>observe</code> 是记录下来的内容，<code>keep</code> 和 <code>drop</code> 是之后保留或去掉的内容，<code>commit</code> 是在第一次观察之前就定下来的内容。</li>
+                            <li><code>question</code> 说明想要弄清什么，通常是一个差异。圆括号表示会发生什么：<code>height(new)</code> 是用新面粉时的高度，即使在没有用它的地方也是如此。方括号表示看到了什么：<code>height[new]</code> 是用它烤出的面包的平均高度。</li>
+                            <li><code>:=</code> 给某个东西取名，<code>#</code> 开始一条注释。</li>
+                        </ul>
+                        <h3>三种陈述</h3>
+                        <p>每条陈述下面都写有理由，因此人人都可以核对。</p>
+                        <ul>
+                            <li><code>estimable(design, question)</code>：数据能够回答这个问题。理由是一个公式，它只使用观察到的数值，并且在每个可能的世界里都正确。在由随机决定的地方，它平均而言是正确的，剩余误差的大小也可以计算。</li>
+                            <li><code>aliased(design, question)</code>：数据不能回答这个问题。理由是一对世界，它们的数据相同而答案不同。再多的同类数据也没有帮助。对同一个设计和同一个问题，前两种陈述绝不会同时成立。</li>
+                            <li><code>holds(event, risk)</code>：这件事会发生，不发生的概率至多为这个风险。如果有几件事都可能出错，它们的风险要相加。</li>
+                        </ul>
+                        <h3>十一项研究，七个原因</h3>
+                        <ol>
+                            <li>必须由随机来决定谁得到什么：<a href="erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.zh.html">Leighton &amp; McKinlay（1930）</a>、<a href="erroneous-designs-of-experiments-paired-studies-details/gautret-2020.zh.html">Gautret et al.（2020）</a>；如果那项异议成立，还有 <a href="erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.zh.html">Gerber &amp; Green（2000）</a>。</li>
+                            <li>一同变化的东西无法区分开来：<a href="erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.zh.html">Hawthorne（1939）</a>、<a href="erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.zh.html">Conrads et al.（2004）</a>、<a href="erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.zh.html">Lin et al.（2014）</a>。</li>
+                            <li>比较需要它所比较的每一个组：<a href="erroneous-designs-of-experiments-paired-studies-details/spielman-2007.zh.html">Spielman et al.（2007）</a>。</li>
+                            <li>汇总数字可能掩盖数据所显示的内容：<a href="erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.zh.html">Quinlan（1985）</a>。</li>
+                            <li>重要的是抽签的次数，而不是人数：<a href="erroneous-designs-of-experiments-paired-studies-details/predimed-2013.zh.html">PREDIMED（2013）</a>。</li>
+                            <li>每看一次数据，就用掉一部分允许的风险：<a href="erroneous-designs-of-experiments-paired-studies-details/bem-2011.zh.html">Bem（2011）</a>、<a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.zh.html">Séralini et al.（2012）</a>。</li>
+                            <li>小的组只能显示出非常大的差异：<a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.zh.html">Séralini et al.（2012）</a>。</li>
+                        </ol>
+                        <p>所有这些陈述说的都是设计。如果一个问题是 <code>aliased</code>，研究的结论仍然可能是对的。这只表示这些数据无法证明它。世界 A 和 B 中的数字是举例，除非它们取自研究本身。</p>
                     </div>
                 </section>
 

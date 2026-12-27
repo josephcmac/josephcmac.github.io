@@ -24,7 +24,7 @@
         "description": "さまざまな科学文献にわたって繰り返し生じる実験計画上の問題を記録する、分野全体の方法論的監査と実験計画クラスの批判の一覧です。",
         "inLanguage": "ja-JP",
         "datePublished": "2026-12-11",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html",
         "author": {
             "@type": "Person",
@@ -119,10 +119,10 @@
                 <header class="article-header">
                     <h1>分野全体の方法論的監査と実験計画クラスの批判</h1>
                     <p class="article-meta">
-                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span>公開日: <time datetime="2026-12-11">2026年12月11日</time></span> <span>最終更新: <time datetime="2026-12-11">2026年12月11日</time></span> <span>随時更新される一覧</span>
+                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span>公開日: <time datetime="2026-12-11">2026年12月11日</time></span> <span>最終更新: <time datetime="2026-12-26">2026年12月26日</time></span> <span>随時更新される一覧</span>
                     </p>
                     <p class="lead">
-                        分野全体の方法論的監査と、研究の種類・クラスにわたって繰り返し生じる実験計画上の問題を記録した実験計画クラスの批判の一覧。
+                        一つの研究ではなく、実験の種類全体や、ある分野の文献全体を調べ、計画のどのような誤りが繰り返し現れるかを示した五つの出版物です。監査ごとのページでは、通常のやり方と監査の結果を説明し、計画を疑似コードで書き表しています。<a href="erroneous-designs-of-experiments.ja.html">個々の研究と、それに対して公表された批判</a>は、別のページに掲載しています。
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="著者の免責事項">
                         <p>
@@ -131,7 +131,7 @@
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="AI の利用に関する声明">
                         <p>
-                            <strong>AI の利用に関する声明：</strong> Anthropic の AI アシスタント Claude を、下の表に掲載された文献情報と事実に関する記述を引用元と照合するため、また一部の項目を編集するために利用しました。AIを用いた照合でも誤りを見落としたり、誤りを新たに生じさせたりすることがあるため、どの項目を頼りにする前にも、リンクされた一次資料を確認してください。研究の選定と内容に関する責任は、著者にあります。
+                            <strong>AI の利用に関する声明：</strong>Anthropic の AI アシスタント Claude を、このページと各監査のページにある文献情報と事実に関する記述を引用元と照合する作業の補助、説明文と疑似コードの執筆と翻訳の補助、そして計算の確認に利用しました。AIを用いた作業でも誤りを見落としたり、誤りを新たに生じさせたりすることがあるため、どの項目を頼りにする前にも、リンクされた一次資料を確認してください。研究の選定と内容に関する責任は、著者にあります。
                         </p>
                     </aside>
                 </header>
@@ -155,7 +155,7 @@
                             <option value="all">すべての失敗類型</option>
                             <option value="randomisation">無作為化と系統的配置の失敗</option>
                             <option value="confounding-batch">交絡、バッチ効果、実施順序</option>
-                            <option value="implementation-protocol">プロトコルからの逸脱と圃場での実施</option>
+                            <option value="implementation-protocol">プロトコルからの逸脱と現場での実施</option>
                             <option value="analysis-inference">S/N基準、サブグループ化、NHST の誤用</option>
                             <option value="sample-attrition">検出力不足の標本と群間で異なる脱落</option>
                             <option value="pseudoreplication-interference">擬似反復と SUTVA の干渉</option>
@@ -177,14 +177,14 @@
                 <section class="section" id="field-audits" aria-labelledby="field-audits-heading">
                     <h2 id="field-audits-heading" class="section-title">分野全体の監査の項目</h2>
                     <p class="section-body text">
-                        分野全体、あるいは実験の種類全体にわたる、繰り返し生じる実験計画上の病理を診断する、基礎的な実証的監査と実験計画クラスの証明です。対象には、系統的配置の偏り、擬似反復、前臨床の動物モデルにおける交絡、処置群と対照群の間の干渉が含まれます。単一論文への反論ではありません。各監査と、それが記録する実験計画上の問題の簡潔な要約については、「詳細」列をご覧ください。
+                        分野全体、あるいは実験の種類全体にわたる、繰り返し生じる実験計画上の病理を診断する、基礎的な実証的監査と実験計画クラスの証明です。対象には、系統的配置の偏り、擬似反復、前臨床の動物モデルにおける交絡、処置群と対照群の間の干渉が含まれます。単一論文への反論ではありません。「詳細」列から各監査のページに移動できます。そこには、通常のやり方、監査の結果、疑似コードで表した計画があります。疑似コードの読み方は<a href="#pseudocode">表の下</a>で説明しています。
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="分野全体の方法論的監査と実験計画クラスの批判の表（横スクロール可能）">
                         <table class="data-table directory-table audits-table" id="field-audits-table" aria-labelledby="field-audits-heading" role="table" style="--label-authors: '著者'; --label-year: '年'; --label-domain: '分野'; --label-pathology: '監査対象の計画上の病理と範囲'; --label-journal: '雑誌・掲載先'; --label-source: '出典 / DOI'; --label-details: '詳細'">
                             <thead role="rowgroup">
                                 <tr role="row">
-                                    <th role="columnheader" scope="col" class="col-paper">研究 / 監査対象の論文</th>
+                                    <th role="columnheader" scope="col" class="col-paper">研究 / 監査論文</th>
                                     <th role="columnheader" scope="col" class="col-authors">著者</th>
                                     <th role="columnheader" scope="col" class="col-year">年</th>
                                     <th role="columnheader" scope="col" class="col-domain">分野</th>
@@ -202,7 +202,7 @@
                                     <td role="cell" class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
                                     <td role="cell" class="col-year"><time datetime="1936">1936</time></td>
                                     <td role="cell" class="col-domain">農業圃場試験</td>
-                                    <td role="cell" class="col-pathology">Wiebe の1,500行の小麦の均一性データに対して系統的な ABBA の半ドリル帯を検証する。真の誤差は約2.5&times;大きく（1.745%対、無作為化した標準誤差0.699%）、誤差の推定値は下方に偏っている。</td>
+                                    <td role="cell" class="col-pathology">系統的な ABBA の半ドリル条播を、Wiebe の1,500行の小麦の均一性データで検証する。実際の誤差（1.745%）は、くじで決めた配置の標準誤差（0.699%）の約2.5倍だったが、その配置自体から計算した誤差は0.659%にすぎなかった。「Student」はこの比較に異議を唱えた。</td>
                                     <td role="cell" class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI: 10.1111/<wbr>j.1469-1809.1936.tb02138.x</a>
@@ -217,7 +217,7 @@
                                     </td>
                                     <td role="cell" class="col-authors">S. H. Hurlbert</td>
                                     <td role="cell" class="col-year"><time datetime="1984">1984</time></td>
-                                    <td role="cell" class="col-domain">生態学・圃場生物学</td>
+                                    <td role="cell" class="col-domain">生態学・野外生物学</td>
                                     <td role="cell" class="col-pathology">156件の生態学論文に含まれる176件の実験研究を監査する（1960年以降、大半は1970年代後半。全体の27%で擬似反復が見られ、推測統計を用いた研究の48%で見られた）。擬似反復を、不適切な誤差項で処置効果を検定することと定義する（単純、時間的、犠牲的な変種を含み、いずれも1984年の論文で定義されている）。</td>
                                     <td role="cell" class="col-journal"><em>Ecological Monographs</em> 54(2):187&ndash;211</td>
                                     <td role="cell" class="col-source">
@@ -280,6 +280,58 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">疑似コードの読み方</h2>
+                    <div class="section-body prose">
+                        <p>各監査のページでは、計画を疑似コードでも書き表しています。いくつかの決まった語（どの言語のページでも英語です）が、誰が何を受けたか、何が観察されたか、そしてデータがどの問いに答えられるかを示します。すべての語は<a href="erroneous-designs-of-experiments.ja.html#pseudocode">個々の研究のページ</a>で説明しています。小さな例を挙げます。ある菜園で、肥料によってトマトが重くなるかどうかを知りたいとします。</p>
+                        <pre tabindex="0" role="region" aria-label="疑似コードで表した計画"><code># 名前
+<b>factor</b> fertiliser : no, yes
+<b>hidden</b> bed   # 畝によってほかに異なること
+
+# 二つの畝、たくさんのトマト
+<b>design</b> AsRun
+    fertiliser := <b>choose</b>(bed 1: yes, bed 2: no)
+    <b>for each</b> bed:
+        <b>for each</b> of 20 tomatoes:
+            <b>observe</b> weight
+
+# この肥料で、トマトはどれだけ重くなるか？
+<b>question</b> effect := weight(fertiliser = yes) − weight(fertiliser = no)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   肥料が10グラム増やす。二つの畝は同じ
+    <b>world B</b>   肥料は何も加えない。
+              畝1は日当たりがよく、それが10グラム増やす
+    <b>data</b>      どちらの世界でも、畝1のトマトのほうが10グラム重い
+    <b>answer</b>    A: 10 g   B: 0 g
+
+# 八つの畝、それぞれについて偶然が決める
+<b>design</b> Corrected
+    <b>for each</b> of 8 beds:
+        fertiliser := <b>draw</b>(4 beds: yes, 4 beds: no)
+        <b>for each</b> of 5 tomatoes:
+            <b>observe</b> weight
+        <b>keep</b> mean of weight   # 畝ごとに一つの数値
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    weight[fertiliser = yes] − weight[fertiliser = no]</code></pre>
+                        <p>どちらの計画でも40個のトマトを使います。しかし、最初の計画には畝が二つしかなく、偶然は何も決めないので、肥料の影響と畝の影響を区別できません。同じ二つの畝からトマトを増やしても役に立ちません。二番目の計画では、八つの畝について偶然が決めます。そして、同じ処置を受けた畝どうしの差が、誤差がどれくらい大きくなりうるかを示します。</p>
+                        <h3>三つの判定</h3>
+                        <ul>
+                            <li><code>estimable(design, question)</code>: データはこの問いに答えられます。その下に書かれた理由は、一つの式です。</li>
+                            <li><code>aliased(design, question)</code>: データはこの問いに答えられません。その下に書かれた理由は、データが同じで答えが異なる二つの世界です。</li>
+                            <li><code>holds(event, risk)</code>: その事象は起こり、起こらない確率は最大でもこの危険率です。</li>
+                        </ul>
+                        <h3>五つの監査、一つの問い: 偶然は何を、何回決めたか</h3>
+                        <ol>
+                            <li>何も決めていません。どの帯がどの品種になるかは、畑の中の位置で決まりました: <a href="erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.ja.html">Barbacki &amp; Fisher (1936)</a>。</li>
+                            <li>何も決めていないか、一回だけ決めました。それなのに、どの標本もくじで選ばれたかのように数えられました: <a href="erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.ja.html">Hurlbert (1984)</a>。</li>
+                            <li>すべてのマウスについて決めました。しかし、マウスが少なすぎました: <a href="erroneous-designs-of-experiments-field-audits-details/scott-als-2008.ja.html">Scott et al. (2008)</a>。</li>
+                            <li>すべてのユーザーについて決めました。しかし、一人のユーザーへのメールが、ほかのユーザーにも影響を与えました: <a href="erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.ja.html">Blake &amp; Coey (2014)</a>。</li>
+                            <li>ヘッダータンクごとに、最大でも一回しか決めていません。その後ろに小さなタンクがいくつあっても同じです: <a href="erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.ja.html">Cornwall &amp; Hurd (2016)</a>。</li>
+                        </ol>
+                        <p>これらの判定はすべて、計画についてのものです。ある問いが <code>aliased</code> であっても、結論は正しいかもしれません。このデータではそれを示せない、という意味にすぎません。監査もまた、誤った結果ではなく、弱い計画を数えています。世界 A と B の数値は、ページに出所が書かれている場合を除き、例です。</p>
                     </div>
                 </section>
 

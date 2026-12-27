@@ -24,7 +24,7 @@
         "description": "Um diretório de auditorias metodológicas de âmbito geral e de críticas a classes de desenho que documenta problemas recorrentes de desenho experimental em literaturas científicas.",
         "inLanguage": "pt-PT",
         "datePublished": "2026-12-11",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits.html",
         "author": {
             "@type": "Person",
@@ -122,13 +122,11 @@
                     <p class="article-meta">
                         <span>Por <strong>José Manuel Rodríguez Caballero</strong></span>
                         <span>Publicado a <time datetime="2026-12-11">11 de dezembro de 2026</time></span>
-                        <span>Última atualização a <time datetime="2026-12-11">11 de dezembro de 2026</time></span>
+                        <span>Última atualização a <time datetime="2026-12-26">26 de dezembro de 2026</time></span>
                         <span>Diretório vivo (atualizado continuamente)</span>
                     </p>
                     <p class="lead">
-                        Um diretório de auditorias metodológicas de âmbito geral e de críticas a classes de desenho, que
-                        documenta problemas recorrentes de planeamento de experiências em literaturas científicas e em
-                        classes de experiências.
+                        Cinco publicações que não examinam um único estudo, mas toda uma classe de experiências ou a literatura de toda uma área, e que mostram que erros de desenho se repetem uma e outra vez. Uma página para cada auditoria descreve a prática habitual e o que a auditoria encontrou, e escreve os desenhos em pseudocódigo. Os <a href="erroneous-designs-of-experiments.pt.html">estudos individuais e as suas críticas publicadas</a> estão listados à parte.
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Aviso do autor">
                         <p>
@@ -139,11 +137,7 @@
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="Declaração sobre IA">
                         <p>
-                            <strong>Declaração sobre IA:</strong> O assistente de IA Claude, da Anthropic, foi usado
-                            para ajudar a verificar os dados bibliográficos e as afirmações factuais da tabela abaixo face às
-                            fontes citadas e para ajudar a editar algumas entradas. A verificação assistida por IA pode ainda
-                            falhar ou introduzir erros; por isso, consulte as fontes primárias ligadas antes de confiar em
-                            qualquer entrada. A seleção dos estudos e a responsabilidade pelo conteúdo continuam a ser do autor.
+                            <strong>Declaração sobre IA:</strong> O assistente de IA Claude, da Anthropic, foi utilizado para ajudar a verificar os dados bibliográficos e as afirmações factuais desta página e das páginas das auditorias em relação às fontes citadas, para ajudar a escrever e traduzir as descrições e o pseudocódigo, e para verificar os cálculos. O trabalho assistido por IA pode ainda deixar passar erros ou introduzi-los, pelo que deve consultar as fontes primárias ligadas antes de confiar em qualquer entrada. A seleção de estudos e a responsabilidade pelo conteúdo continuam a ser do autor.
                         </p>
                     </aside>
                 </header>
@@ -193,8 +187,8 @@
                         patologias recorrentes de desenho experimental&mdash;viés sistemático de disposição,
                         pseudorreplicação, confundimento em modelos animais pré-clínicos e interferência entre teste e
                         controlo&mdash;em literaturas inteiras ou em classes de experiências, e não como refutações de
-                        artigos isolados. Use a coluna Detalhes para um resumo conciso de cada auditoria e do problema de
-                        desenho que documenta.
+                        artigos isolados.
+                        A coluna Detalhes leva a uma página para cada auditoria, com a prática habitual, os resultados e os desenhos em pseudocódigo, que é explicado <a href="#pseudocode">abaixo da tabela</a>.
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="Tabela deslizável de auditorias metodológicas de âmbito geral e de críticas a classes de desenho">
@@ -219,7 +213,7 @@
                                     <td role="cell" class="col-authors">S. Barbacki &amp; R. A. Fisher</td>
                                     <td role="cell" class="col-year"><time datetime="1936">1936</time></td>
                                     <td role="cell" class="col-domain">Ensaios agrícolas de campo</td>
-                                    <td role="cell" class="col-pathology">Testa faixas sistemáticas ABBA de meia-perfuração nos dados de uniformidade de trigo de 1.500 linhas de Wiebe; mostra um erro verdadeiro cerca de 2,5&times; maior (1,745% vs. 0,699% de erro-padrão aleatorizado), acompanhado de estimativas de erro com viés descendente</td>
+                                    <td role="cell" class="col-pathology">Testa faixas sistemáticas ABBA de meia semeadora nos dados de uniformidade de trigo de Wiebe, com 1.500 linhas: o erro real (1,745%) foi cerca de 2,5 vezes o erro-padrão de uma disposição sorteada (0,699%), enquanto o erro calculado a partir da própria disposição era de apenas 0,659%; “Student” contestou a comparação</td>
                                     <td role="cell" class="col-journal"><em>Annals of Eugenics</em> 7(2):189&ndash;193</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02138.x" target="_blank" rel="noopener noreferrer">DOI: 10.1111/<wbr>j.1469-1809.1936.tb02138.x</a>
@@ -283,7 +277,7 @@
                                     <td role="cell" class="col-authors">C. E. Cornwall &amp; C. L. Hurd</td>
                                     <td role="cell" class="col-year"><time datetime="2016">2016</time></td>
                                     <td role="cell" class="col-domain">Biologia marinha e ciência do clima</td>
-                                    <td role="cell" class="col-pathology">Analisa 465 estudos sobre acidificação oceânica (1993&ndash;2014); conclui que cerca de 95% usaram réplicas de tratamento interdependentes ou não intercaladas (como tanques de cabeçalho únicos partilhados por nível de CO<sub>2</sub>) ou forneceram detalhes insuficientes para avaliar o desenho, e 17% mantiveram todas as réplicas de um tratamento espacialmente segregadas (por exemplo, num único tanque)</td>
+                                    <td role="cell" class="col-pathology">Analisa 465 estudos sobre acidificação oceânica (1993&ndash;2014); conclui que cerca de 95% usaram réplicas de tratamento interdependentes ou não intercaladas (como tanques de alimentação únicos partilhados por nível de CO<sub>2</sub>) ou forneceram detalhes insuficientes para avaliar o desenho, e 17% mantiveram todas as réplicas de um tratamento espacialmente segregadas (por exemplo, num único tanque)</td>
                                     <td role="cell" class="col-journal"><em>ICES Journal of Marine Science</em> 73(3):572&ndash;581</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1093/icesjms/fsv118" target="_blank" rel="noopener noreferrer">DOI: 10.1093/<wbr>icesjms/<wbr>fsv118</a>
@@ -297,6 +291,58 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Como ler o pseudocódigo</h2>
+                    <div class="section-body prose">
+                        <p>As páginas das auditorias escrevem também os desenhos em pseudocódigo. Algumas palavras fixas, em inglês em todas as línguas, dizem quem recebeu o quê, o que foi observado e a que perguntas os dados podem responder. Todas as palavras são explicadas na <a href="erroneous-designs-of-experiments.pt.html#pseudocode">página dos estudos individuais</a>. Eis um pequeno exemplo. Numa horta, quer-se saber se um adubo torna os tomates mais pesados:</p>
+                        <pre tabindex="0" role="region" aria-label="O desenho da experiência em pseudocódigo"><code># Nomes
+<b>factor</b> fertiliser : no, yes
+<b>hidden</b> bed   # o que mais difere entre os canteiros
+
+# Dois canteiros, muitos tomates
+<b>design</b> AsRun
+    fertiliser := <b>choose</b>(bed 1: yes, bed 2: no)
+    <b>for each</b> bed:
+        <b>for each</b> of 20 tomatoes:
+            <b>observe</b> weight
+
+# Quanto mais pesados ficam os tomates com o adubo?
+<b>question</b> effect := weight(fertiliser = yes) − weight(fertiliser = no)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   o adubo acrescenta 10 g; os canteiros são iguais
+    <b>world B</b>   o adubo não acrescenta nada;
+              o canteiro 1 tem mais sol, o que acrescenta 10 g
+    <b>data</b>      nos dois mundos, os tomates do canteiro 1 pesam mais 10 g
+    <b>answer</b>    A: 10 g   B: 0 g
+
+# Oito canteiros, e o acaso decide para cada um
+<b>design</b> Corrected
+    <b>for each</b> of 8 beds:
+        fertiliser := <b>draw</b>(4 beds: yes, 4 beds: no)
+        <b>for each</b> of 5 tomatoes:
+            <b>observe</b> weight
+        <b>keep</b> mean of weight   # um número para cada canteiro
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    weight[fertiliser = yes] − weight[fertiliser = no]</code></pre>
+                        <p>Os dois desenhos usam 40 tomates. Mas no primeiro há apenas dois canteiros, e o acaso não decide nada, pelo que não se pode distinguir o adubo do canteiro. Mais tomates dos mesmos dois canteiros não ajudam. No segundo, o acaso decide para oito canteiros, e as diferenças entre canteiros com o mesmo tratamento mostram quão grande pode ser o erro.</p>
+                        <h3>As três afirmações</h3>
+                        <ul>
+                            <li><code>estimable(design, question)</code>: os dados podem responder à pergunta. A razão, escrita por baixo, é uma fórmula.</li>
+                            <li><code>aliased(design, question)</code>: os dados não podem responder à pergunta. A razão, escrita por baixo, é um par de mundos com os mesmos dados e respostas diferentes.</li>
+                            <li><code>holds(event, risk)</code>: o acontecimento dá-se, exceto com uma probabilidade de no máximo este risco.</li>
+                        </ul>
+                        <h3>Cinco auditorias, uma pergunta: o que decidiu o acaso, e quantas vezes?</h3>
+                        <ol>
+                            <li>Nada. O lugar no campo determinou que faixa recebeu que variedade: <a href="erroneous-designs-of-experiments-field-audits-details/barbacki-fisher-1936.pt.html">Barbacki &amp; Fisher (1936)</a>.</li>
+                            <li>Nada, ou apenas uma vez, mas cada amostra foi contada como se tivesse sido sorteada: <a href="erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.pt.html">Hurlbert (1984)</a>.</li>
+                            <li>Para cada ratinho, mas havia poucos ratinhos: <a href="erroneous-designs-of-experiments-field-audits-details/scott-als-2008.pt.html">Scott et al. (2008)</a>.</li>
+                            <li>Para cada utilizador, mas o e-mail enviado a um utilizador também mudava algo para outros: <a href="erroneous-designs-of-experiments-field-audits-details/blake-coey-2014.pt.html">Blake &amp; Coey (2014)</a>.</li>
+                            <li>No máximo uma vez para cada tanque de alimentação, por mais tanques pequenos que houvesse atrás dele: <a href="erroneous-designs-of-experiments-field-audits-details/cornwall-hurd-2016.pt.html">Cornwall &amp; Hurd (2016)</a>.</li>
+                        </ol>
+                        <p>Todas estas afirmações são sobre desenhos de experiências. Se uma pergunta é <code>aliased</code>, uma conclusão pode ainda ser verdadeira. Significa apenas que estes dados não a podem mostrar. Também uma auditoria conta desenhos fracos, e não resultados errados. Os números nos mundos A e B são exemplos, a não ser que a página diga de onde vêm.</p>
                     </div>
                 </section>
 

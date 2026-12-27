@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Quinlan (1985): Taguchi methods case study | Experiment Details</title>
-    <meta name="description" content="Experiment description, methodological criticism, and sources for Quinlan (1985): Taguchi methods case study.">
+    <meta name="description" content="Quinlan (1985): Taguchi methods case study: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Quinlan (1985): Taguchi methods case study | Experiment Details">
-    <meta property="og:description" content="Experiment description, methodological criticism, and sources for Quinlan (1985): Taguchi methods case study.">
+    <meta property="og:description" content="Quinlan (1985): Taguchi methods case study: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Quinlan (1985): Taguchi methods case study | Experiment Details">
-    <meta name="twitter:description" content="Experiment description, methodological criticism, and sources for Quinlan (1985): Taguchi methods case study.">
+    <meta name="twitter:description" content="Quinlan (1985): Taguchi methods case study: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.pt.html">
@@ -94,24 +94,81 @@
                     <h1>Quinlan (1985): Taguchi methods case study</h1>
                     <p class="article-meta">
                         <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Updated <time datetime="2026-12-11">11 December 2026</time></span>
+                        <span>Updated <time datetime="2026-12-26">26 December 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Scope note">
-                        <p>This page describes the study and its published criticism. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion.</p>
+                        <p>This page describes the study and its published criticism. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion. The pseudocode is a reading of the design. It says what the design can and cannot show, not whether the conclusion is true.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Experiment and criticism</h2>
-                    <section class="section-body prose" id="quinlan-1985">
+                    <h2 id="study-details-heading" class="section-title">The experiment</h2>
+                    <div class="section-body prose" id="quinlan-1985">
+                        <p>The casing of a speedometer cable must not shrink when it gets hot, or the cable becomes noisy. In a paper of 1985 Jim Quinlan described how a team at Flex Products in Midvale, Ohio, looked for better settings of its process with the methods of the Japanese engineer Genichi Taguchi. The team tested 15 settings at two levels each in only 16 runs. In every run it made 3,000 feet of casing and measured how much four samples shrank after two hours in the heat.</p>
+                        <p>The team then reduced the four values of a run to one number, the signal-to-noise ratio “smaller is better”, and analysed only this number. With the new settings the mean shrinkage in production fell from 0.26 to 0.05 per cent.</p>
+                    </div>
+                </section>
 
-                        <p><strong>Experiment.</strong> Quinlan's industrial case study used a 15-factor speedometer-cable experiment to investigate product improvement, including four shrinkage tests per run. It is included as a worked example of Taguchi methods.</p>
-                        <p><strong>Criticism.</strong> Box's reanalysis used Quinlan's study to illustrate graphical data analysis and challenged Taguchi's rigid, preselected signal-to-noise criteria. The smaller- and larger-is-better criteria can be inefficient measures of location. The nominal-is-best criterion is appropriate when the standard deviation is proportional to the mean; in that case, analysing log-transformed data gives the same result more simply. Box favoured graphical diagnostics and direct transformations suited to the data. His critique targeted the fixed analysis rules while recognising the contribution of Taguchi's quality-engineering ideas.</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">The criticism</h2>
+                    <div class="section-body prose">
+                        <p>The criticism is not about the product, which became better. George Box (1988) criticised how the data were analysed. The formula for the signal-to-noise ratio is fixed before anyone has seen the data, and it mixes two things that an engineer wants to know separately: how much the casing shrinks on average, and how much the shrinkage varies. As a measure of the average it can waste a large part of the information.</p>
+                        <p>Quinlan’s own data show the problem. In run 6 the four samples shrank by 0.16, 0.17, 0.13 and 0.12 per cent, in run 10 by 0.07, 0.04, 0.19 and 0.18 per cent. The signal-to-noise ratio prefers run 10 (17.3 against 16.7), although its values vary about three times as much (own calculation).</p>
+                        <p>Box proposed to look at simple graphs first, and then to study the average and the variation separately, on a scale that suits the data, for example the logarithm. In a second paper Box, Bisgaard and Fung praised Taguchi’s ideas about engineering and asked for simpler and more efficient statistics.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">The design in pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>The listing says who got what and what was observed. A question is <code>estimable</code> if these data can answer it. It is <code>aliased</code> if they cannot, because two different worlds, A and B, would give the same data. The other words are explained in <a href="../erroneous-designs-of-experiments.html#pseudocode">How to read the pseudocode</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="The design in pseudocode"><code># Names
+<b>factor</b> A, B, C, …, O : 1, 2   # fifteen settings of the process
+
+# The experiment
+<b>design</b> AsRun
+    <b>for each</b> of 16 runs:         # in random order as far as possible
+        set A, B, C, …, O        # as the plan says
+        <b>observe</b> y1, y2, y3, y4   # shrinkage of four samples
+
+# What was analysed
+<b>design</b> Summary
+    <b>for each</b> run of AsRun:
+        <b>keep</b> SN := −10 · log10((y1² + y2² + y3² + y4²) / 4)
+
+# Can the summary tell average and variation apart?
+<b>question</b> level  := mean of y1, y2, y3, y4
+<b>question</b> spread := variance of y1, y2, y3, y4
+<b>aliased</b>(Summary, level)
+<b>aliased</b>(Summary, spread)
+    <b>world A</b>   y = 2, 2, 2, 2
+    <b>world B</b>   y = 0, 0, 0, 4
+    <b>data</b>      SN = −6.02 in both worlds
+    <b>answer</b>    level    A: 2   B: 1
+              spread   A: 0   B: 3
+
+# With the four values themselves both can be answered
+<b>estimable</b>(AsRun, level)
+    <b>answer</b>    (y1 + y2 + y3 + y4) / 4
+<b>estimable</b>(AsRun, spread)
+    <b>answer</b>    mean of (y − level)²
+
+# The effect of one setting, if the settings do not influence each other
+<b>estimable</b>(AsRun, effect of A on level)
+    <b>answer</b>    level[A = 2] − level[A = 1]</code></pre>
+                        <p>Whoever sees only the signal-to-noise ratio cannot tell a run that is always a little off from a run that is mostly perfect and sometimes bad. Whoever keeps the four values can. The general rule is that a summary never shows more than the data, and often less. The design itself, 16 runs for 15 settings, is sound as long as the settings do not influence each other, which was assumed here.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Sources</h2>
+                    <div class="section-body prose">
+                        <p>The text above follows these publications. What is marked as own calculation was computed for this page.</p>
                         <ul class="citation-list">
-                            <li><a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">Quinlan case study (revised reprint)</a></li>
-                            <li><a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">Box (1988), Technometrics</a>; <a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">Box, Bisgaard &amp; Fung (1988), Quality and Reliability Engineering International</a></li>
+                            <li><strong>Study</strong>: <a href="https://dmrocke.ucdavis.edu/Class/BIM283.2026.Winter/Quinlan1985.pdf" target="_blank" rel="noopener noreferrer">Quinlan (1985), Product improvement by application of Taguchi methods</a></li>
+                            <li><strong>Criticism</strong>: <a href="https://doi.org/10.1080/00401706.1988.10488313" target="_blank" rel="noopener noreferrer">Box (1988), <em>Technometrics</em> 30:1&ndash;17</a>; <a href="https://doi.org/10.1002/qre.4680040207" target="_blank" rel="noopener noreferrer">Box, Bisgaard &amp; Fung (1988), <em>Quality and Reliability Engineering International</em> 4:123&ndash;131</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Study navigation">

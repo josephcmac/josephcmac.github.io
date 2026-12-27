@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics | Experiment Details</title>
-    <meta name="description" content="Experiment description, methodological criticism, and sources for Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics.">
+    <meta name="description" content="Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics | Experiment Details">
-    <meta property="og:description" content="Experiment description, methodological criticism, and sources for Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics.">
+    <meta property="og:description" content="Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics | Experiment Details">
-    <meta name="twitter:description" content="Experiment description, methodological criticism, and sources for Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics.">
+    <meta name="twitter:description" content="Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics: the experiment, its refutation, the design in pseudocode, and the sources.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.pt.html">
@@ -94,24 +94,78 @@
                     <h1>Lin et al. (2014) and Yue et al. (2014): human–mouse transcriptomics</h1>
                     <p class="article-meta">
                         <span>By <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Updated <time datetime="2026-12-11">11 December 2026</time></span>
+                        <span>Updated <time datetime="2026-12-26">26 December 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Scope note">
-                        <p>This page describes the study and its published criticism. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion.</p>
+                        <p>This page describes the study and its published criticism. It guides readers to the linked publications but does not replace them. The directory reflects a personal compilation for scientific and pedagogical discussion. The pseudocode is a reading of the design. It says what the design can and cannot show, not whether the conclusion is true.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Experiment and criticism</h2>
-                    <section class="section-body prose" id="lin-yue-2014">
+                    <h2 id="study-details-heading" class="section-title">The experiment</h2>
+                    <div class="section-body prose" id="lin-yue-2014">
+                        <p>Is the liver of a mouse more like a human liver or more like the brain of a mouse? Earlier comparisons of gene activity had mostly found that the same tissues of different animals resemble each other. In 2014 Shin Lin and colleagues, in connection with the large mouse ENCODE project (Yue and colleagues), compared 15 tissues of both species and found the opposite: the samples grouped by species, not by tissue.</p>
+                    </div>
+                </section>
 
-                        <p><strong>Experiment.</strong> The studies compared transcriptional profiles across human and mouse tissues to describe similarities and differences between species.</p>
-                        <p><strong>Criticism.</strong> In the Lin study and pooled public data, sequencing batches were closely aligned with species, laboratory, or collection time. This makes species effects hard to distinguish from technical effects. Gilad &amp; Mizrahi-Man showed that after batch correction, samples tended to group by tissue rather than species, challenging the original biological interpretation.</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">The refutation</h2>
+                    <div class="section-body prose">
+                        <p>Yoav Gilad and Orna Mizrahi-Man (2015) used the labels in the public data files to find out how 26 of these samples, 13 tissues of each species, had been sequenced. There had been five batches. Two contained only human samples and two only mouse samples. Only one small batch contained both. Species and batch were therefore almost the same thing, and a difference between batches looks like a difference between species. After a correction for the batches, the samples grouped by tissue.</p>
+                        <p>They did not claim to have proved the opposite. In this design a correction for the batches also removes most of the difference between the species. The conclusion was unwarranted, they wrote, which does not mean that it was wrong. In a comment on their article Lin and colleagues reported that 24 of the 26 samples had been sequenced again, this time mixed over the batches, and that they grouped by species once more. The paper has not been retracted.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">The design in pseudocode</h2>
+                    <div class="section-body prose">
+                        <p>The listing says who got what and what was observed. A question is <code>estimable</code> if these data can answer it. It is <code>aliased</code> if they cannot, because two different worlds, A and B, would give the same data. The other words are explained in <a href="../erroneous-designs-of-experiments.html#pseudocode">How to read the pseudocode</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="The design in pseudocode"><code># Names
+<b>factor</b> species : human, mouse
+<b>factor</b> tissue  : 13 tissues          # liver, brain, heart, …
+<b>factor</b> batch   : H1, H2, M1, M2, X   # sequenced together
+
+# As found in the labels of the data files
+<b>design</b> AsRun
+    <b>observe</b> activity(human, 11 tissues, batch = H1 or H2)
+    <b>observe</b> activity(mouse, 11 tissues, batch = M1 or M2)
+    <b>observe</b> activity(human, brain and pancreas, batch = X)
+    <b>observe</b> activity(mouse, brain and spleen,   batch = X)
+
+# How do the species differ in the same tissue?
+<b>question</b> difference := activity(human, tissue) − activity(mouse, tissue)
+<b>aliased</b>(AsRun without X, difference)
+    <b>world A</b>   the species differ by 1 unit; the batches are alike
+    <b>world B</b>   the species are alike;
+              the values of batches H1 and H2 are 1 unit higher
+    <b>data</b>      in both worlds the human samples are 1 unit higher
+    <b>answer</b>    A: 1   B: 0
+
+# Only the brain was measured from both species in one batch
+<b>estimable</b>(AsRun, difference for the brain)
+    <b>answer</b>    activity[human, brain, X] − activity[mouse, brain, X]
+
+# Both species, with the same tissues, in every batch
+<b>design</b> Corrected
+    <b>for each</b> batch:
+        tissues := <b>draw</b>(some of the 13 tissues)
+        <b>observe</b> activity(human, tissues, batch)
+        <b>observe</b> activity(mouse, tissues, batch)
+<b>estimable</b>(Corrected, difference)
+    <b>answer</b>    mean over batches of (activity[human] − activity[mouse])</code></pre>
+                        <p>In four of the five batches there is only one species, so the difference between the species and the difference between the batches cannot be separated. Only the brain was measured from both species in the same batch, and this is one comparison out of thirteen. Comparisons of tissues within one batch are sound, but they do not answer the question of the paper. In the corrected design every batch contains the same tissues of both species. A batch that reads higher then raises both, and the difference stays.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Sources</h2>
+                    <div class="section-body prose">
+                        <p>The text above follows these publications.</p>
                         <ul class="citation-list">
-                            <li><a href="https://doi.org/10.1073/pnas.1413624111" target="_blank" rel="noopener noreferrer">Lin et al. (2014), PNAS</a></li>
-                            <li><a href="https://doi.org/10.12688/f1000research.6536.1" target="_blank" rel="noopener noreferrer">Gilad &amp; Mizrahi-Man (2015), F1000Research</a></li>
+                            <li><strong>Study</strong>: <a href="https://doi.org/10.1073/pnas.1413624111" target="_blank" rel="noopener noreferrer">Lin et al. (2014), <em>PNAS</em> 111:17224&ndash;17229</a>; <a href="https://doi.org/10.1038/nature13992" target="_blank" rel="noopener noreferrer">Yue et al. (2014), <em>Nature</em> 515:355&ndash;364</a></li>
+                            <li><strong>Criticism</strong>: <a href="https://doi.org/10.12688/f1000research.6536.1" target="_blank" rel="noopener noreferrer">Gilad &amp; Mizrahi-Man (2015), <em>F1000Research</em> 4:121</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Study navigation">

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie | Détails de l'audit</title>
-    <meta name="description" content="Description de l'audit, critique méthodologique et sources pour Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie.">
+    <meta name="description" content="Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie : la pratique courante, le résultat de l’audit, le plan d’expérience en pseudo-code et les sources.">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.fr.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -19,7 +19,7 @@
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie | Détails de l'audit">
-    <meta property="og:description" content="Description de l'audit, critique méthodologique et sources pour Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie.">
+    <meta property="og:description" content="Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie : la pratique courante, le résultat de l’audit, le plan d’expérience en pseudo-code et les sources.">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.fr.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -27,7 +27,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie | Détails de l'audit">
-    <meta name="twitter:description" content="Description de l'audit, critique méthodologique et sources pour Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie.">
+    <meta name="twitter:description" content="Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie : la pratique courante, le résultat de l’audit, le plan d’expérience en pseudo-code et les sources.">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-field-audits-details/hurlbert-1984.pt.html">
@@ -89,33 +89,110 @@
         <main id="main-content" class="content-container" tabindex="-1">
             <article>
                 <nav class="article-breadcrumb" aria-label="Fil d'Ariane">
-                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits de terrain</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits</a>
                 </nav>
                 <header class="article-header">
                     <h1>Hurlbert (1984)&nbsp;: pseudoréplication dans les expériences de terrain en écologie</h1>
                     <p class="article-meta">
                         <span>Par <strong>José Manuel Rodríguez Caballero</strong></span>
-                        <span>Mis à jour le <time datetime="2026-12-11">11 décembre 2026</time></span>
+                        <span>Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="Note sur la portée">
-                        <p>Cette page décrit l'audit et le problème de conception qu'il documente. Elle oriente les lecteurs vers les publications liées, sans les remplacer. Le répertoire constitue une compilation personnelle destinée à la discussion scientifique et pédagogique.</p>
+                        <p>Cette page décrit l’audit et le problème de conception qu’il documente. Elle oriente les lecteurs vers les publications liées, sans les remplacer. Le répertoire constitue une compilation personnelle destinée à la discussion scientifique et pédagogique. Le pseudo-code est une lecture du plan d’expérience. Il dit ce que ce plan peut et ne peut pas montrer, et non si la conclusion est vraie.</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">Audit et critique</h2>
-                    <section class="section-body prose" id="hurlbert-1984">
-                        <p><strong>Audit.</strong> Hurlbert a examiné 176 expériences issues de 156 articles d'écologie, en identifiant la fréquence à laquelle les réplicats nominaux ne fournissaient pas une réplication indépendante des traitements.</p>
-                        <p><strong>Critique.</strong> La pseudoréplication survient lorsqu'une analyse teste un effet de traitement à l'aide d'un terme d'erreur inapproprié, par exemple lorsqu'on traite comme unités expérimentales indépendantes des sous-échantillons ou des observations répétées provenant d'une même unité traitée. Les erreurs types et les tests qui en résultent peuvent être trop optimistes. L'article distingue la pseudoréplication simple, temporelle et sacrificielle.</p>
-                        <ul class="citation-list"><li><a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">Hurlbert (1984), Ecological Monographs</a></li></ul>
-                    </section>
+                    <h2 id="study-details-heading" class="section-title">La pratique courante</h2>
+                    <div class="section-body prose" id="hurlbert-1984">
+                        <p>Un herbicide nuit-il aux coléoptères d’un champ ? Quelqu’un traite une moitié du champ, laisse l’autre moitié telle quelle et compte les coléoptères à de nombreux endroits des deux moitiés. Ces nombreux comptages ressemblent à de nombreuses répétitions. Mais l’herbicide n’a été utilisé qu’une seule fois.</p>
+                        <p>En 1984, Stuart Hurlbert a donné son nom à cette erreur : la pseudoréplication. On teste un effet avec la mauvaise mesure. Les comptages montrent de combien un endroit diffère du suivant. Ils ne montrent pas de combien une moitié d’un champ diffère de l’autre quand personne ne traite rien.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="audit" aria-labelledby="audit-heading">
+                    <h2 id="audit-heading" class="section-title">L’audit et la réponse</h2>
+                    <div class="section-body prose">
+                        <p>Hurlbert a lu 156 articles sur des expériences de terrain parus depuis 1960, avec 176 expériences en tout. La sélection se voulait représentative, mais elle n’a pas été tirée au sort. Il y avait pseudoréplication dans 48 expériences, soit 27 %. Mais 101 expériences seulement utilisaient des tests statistiques, et parmi elles c’était presque une sur deux (48 %). Onze étudiants ont examiné d’autres rapports et ont trouvé l’erreur dans 50 sur 191 (26 %).</p>
+                        <p>L’article décrit plusieurs formes. Dans la forme simple, il n’y a qu’une unité pour chaque traitement, comme la moitié du champ. Dans la forme temporelle, une seule unité est mesurée encore et encore. Dans la forme sacrificielle, il y a plusieurs unités, mais leurs comptages sont mélangés, et l’on perd ce qui montrait de combien les unités diffèrent.</p>
+                        <p>Les expériences avec une seule unité ne sont pas rejetées. Souvent, un lac entier ne peut être traité qu’une fois, et l’on peut en apprendre beaucoup. Ce qui est rejeté, c’est un test statistique qui promet plus que ce que de telles données contiennent.</p>
+                        <p>Lauri Oksanen (2001) a objecté que la bonne échelle importe plus que les répétitions, que d’autres expériences peuvent ajouter plus tard, et que le mot stigmatise des travaux utiles. Hurlbert (2004) a répondu que c’est mal comprendre la notion, et que réunir de nombreuses expériences très incertaines ne peut pas compenser entièrement leur incertitude.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">Le plan d’expérience en pseudo-code</h2>
+                    <div class="section-body prose">
+                        <p>Le pseudo-code dit qui a reçu quoi et ce qui a été observé. Une question est <code>estimable</code> si ces données peuvent y répondre. Elle est <code>aliased</code> (confondue, au sens statistique) si elles ne le peuvent pas, parce que deux mondes différents, A et B, donneraient les mêmes données. <code>holds(…, r)</code> signifie que quelque chose est vrai, sauf avec une probabilité d’au plus r. Les autres mots sont expliqués dans <a href="../erroneous-designs-of-experiments.fr.html#pseudocode">Comment lire le pseudo-code</a>.</p>
+                        <pre tabindex="0" role="region" aria-label="Le plan d’expérience en pseudo-code"><code># Noms
+<b>factor</b> herbicide : no, yes
+<b>hidden</b> place   # ce qui diffère encore d’un endroit à l’autre
+
+# Deux moitiés, beaucoup de comptages
+<b>design</b> AsRun
+    herbicide := <b>choose</b>(one half: yes, the other half: no)
+    <b>for each</b> half:
+        <b>for each</b> of n places:
+            <b>observe</b> beetles
+    # comme si chaque comptage était une unité
+    <b>test</b> effect at 0.05 with 2 · n counts
+
+# De combien l’herbicide change-t-il le nombre de coléoptères ?
+<b>question</b> effect := beetles(herbicide = yes) − beetles(herbicide = no)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   l’herbicide chasse 2 coléoptères par mètre carré ;
+              les moitiés se valent
+    <b>world B</b>   l’herbicide ne fait rien ;
+              sa moitié avait de toute façon 2 coléoptères de moins
+    <b>data</b>      dans les deux mondes, 50 coléoptères par
+              mètre carré avec l’herbicide, 52 sans lui
+    <b>answer</b>    A: −2   B: 0
+
+# À quelle fréquence ce test donne une fausse alerte dans le monde B
+n = 3     gives   p(false alarm) = 0.06
+n = 30    gives   p(false alarm) = 0.16
+n = 300   gives   p(false alarm) = 0.86
+
+# Beaucoup de parcelles, et le hasard décide pour chacune
+<b>design</b> Corrected
+    <b>for each</b> of 2 · g plots:
+        herbicide := <b>draw</b>(g plots: yes, g plots: no)
+        <b>for each</b> of n places:
+            <b>observe</b> beetles
+        # un nombre par parcelle
+        <b>keep</b> mean of beetles
+    # comparé à tous les tirages qui étaient possibles
+    <b>test</b> effect at 0.05 with 2 · g means
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    beetles[herbicide = yes] − beetles[herbicide = no]
+<b>holds</b>(no false alarm, 0.05)
+
+# Chaque groupe a g parcelles avec n comptages chacune
+variance(mean of a group) = (b + w / n) / g
+g = 1,  n = 90,  b = 1,  w = 9   gives   1.1
+g = 10, n = 9,   b = 1,  w = 9   gives   0.2</code></pre>
+                        <p>Les deux moitiés diffèrent un peu même sans aucun herbicide. Davantage de comptages rendent cette différence plus nette, et non plus petite. Dans l’exemple de Hurlbert, les moitiés ont 52 et 50 coléoptères par mètre carré, et l’herbicide ne fait rien. Avec 3 comptages dans chaque moitié, le test donne une fausse alerte dans 6 % des cas, avec 30 comptages dans 16 %, et avec 300 comptages dans 86 % (pour 300, calcul fait pour cette page).</p>
+                        <p>Une pièce de monnaie n’aiderait pas ici. Elle ne serait lancée qu’une fois, et rien ne montrerait quelle peut être la taille de son erreur. Ce qui aide, ce sont beaucoup de parcelles et beaucoup de tirages. Dans la formule, <code>b</code> est la variance entre les parcelles et <code>w</code> la variance entre les endroits d’une même parcelle. Davantage de comptages ne réduisent que la part de <code>w</code>. Les 90 mêmes comptages donnent 1,1 dans une seule parcelle, mais 0,2 dans dix parcelles.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">Sources</h2>
+                    <div class="section-body prose">
+                        <p>Le texte ci-dessus suit ces publications. Les calculs signalés comme faits pour cette page ne viennent pas de ces publications.</p>
+                        <ul class="citation-list">
+                            <li><strong>Audit</strong> : <a href="https://doi.org/10.2307/1942661" target="_blank" rel="noopener noreferrer">Hurlbert (1984), <em>Ecological Monographs</em> 54:187&ndash;211</a></li>
+                            <li><strong>Critique</strong> : <a href="https://doi.org/10.1034/j.1600-0706.2001.11311.x" target="_blank" rel="noopener noreferrer">Oksanen (2001), <em>Oikos</em> 94:27&ndash;38</a></li>
+                            <li><strong>Réponse</strong> : <a href="https://doi.org/10.1111/j.0030-1299.2004.12752.x" target="_blank" rel="noopener noreferrer">Hurlbert (2004), <em>Oikos</em> 104:591&ndash;597</a></li>
+                        </ul>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="Navigation entre les études">
-                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits de terrain</a>
+                    <a href="../erroneous-designs-of-experiments-field-audits.fr.html">&larr; Retour au tableau des audits</a>
                     <a href="barbacki-fisher-1936.fr.html">&larr; Étude précédente</a>
                     <a href="scott-als-2008.fr.html">Étude suivante &rarr;</a>
-                    <a href="../../?lang=fr">&larr; Retour à l'accueil</a>
+                    <a href="../../?lang=fr">&larr; Retour à l’accueil</a>
                 </nav>
             </article>
         </main>

@@ -24,7 +24,7 @@
         "description": "実験計画上の欠陥が文書化された、公表済みの実証研究の一覧です。公表された方法論的批判、訂正、撤回通知と対応づけています。",
         "inLanguage": "ja-JP",
         "datePublished": "2026-11-28",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-26",
         "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
         "author": {
             "@type": "Person",
@@ -42,7 +42,7 @@
             "isAccessibleForFree": true,
             "url": "https://josephcmac.github.io/blog/erroneous-designs-of-experiments.html",
             "datePublished": "2026-11-28",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-26",
             "creator": {
                 "@id": "https://josephcmac.github.io/#person"
             },
@@ -397,10 +397,10 @@
                 <header class="article-header">
                     <h1>対になった実証研究と公表された批判</h1>
                     <p class="article-meta">
-                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span>公開日: <time datetime="2026-11-28">2026年11月28日</time></span> <span>最終更新: <time datetime="2026-12-11">2026年12月11日</time></span> <span>随時更新される一覧</span>
+                        <span>著者: <strong>José Manuel Rodríguez Caballero</strong></span> <span>公開日: <time datetime="2026-11-28">2026年11月28日</time></span> <span>最終更新: <time datetime="2026-12-26">2026年12月26日</time></span> <span>随時更新される一覧</span>
                     </p>
                     <p class="lead">
-                        統計的な実験計画に文書化された欠陥がある、公表済みの実証研究の一覧です。各元の出典、公表された批判、訂正、撤回通知と対応づけています。<a href="erroneous-designs-of-experiments-field-audits.ja.html">分野全体の方法論的監査</a>は、別のページに掲載しています。
+                        実験の計画に文書化された欠陥がある、公表済みの十一の研究です。それぞれに元の出典と、公表された批判、訂正、撤回通知を添えています。研究ごとのページでは、実験とそれに対する反論を説明し、計画を疑似コードで書き表しています。<a href="erroneous-designs-of-experiments-field-audits.ja.html">分野全体の方法論的監査</a>は、別のページに掲載しています。
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="著者の免責事項">
                         <p>
@@ -409,7 +409,7 @@
                     </aside>
                     <aside class="disclaimer-box" role="note" aria-label="AI の利用に関する声明">
                         <p>
-                            <strong>AI の利用に関する声明：</strong> Anthropic の AI アシスタント Claude を、下の表に掲載された文献情報と事実に関する記述を引用元と照合するため、また一部の項目を編集するために利用しました。AIを用いた照合でも誤りを見落としたり、誤りを新たに生じさせたりすることがあるため、どの項目を頼りにする前にも、リンクされた一次資料を確認してください。研究の選定と内容に関する責任は、著者にあります。
+                            <strong>AI の利用に関する声明：</strong>Anthropic の AI アシスタント Claude を、このページと各研究のページにある文献情報と事実に関する記述を引用元と照合する作業の補助、説明文と疑似コードの執筆と翻訳の補助、そして計算の確認に利用しました。AIを用いた作業でも誤りを見落としたり、誤りを新たに生じさせたりすることがあるため、どの項目を頼りにする前にも、リンクされた一次資料を確認してください。研究の選定と内容に関する責任は、著者にあります。
                         </p>
                     </aside>
                 </header>
@@ -433,7 +433,7 @@
                             <option value="all">すべての失敗類型</option>
                             <option value="randomisation">無作為化と系統的配置の失敗</option>
                             <option value="confounding-batch">交絡、バッチ効果、実施順序</option>
-                            <option value="implementation-protocol">プロトコルからの逸脱と圃場での実施</option>
+                            <option value="implementation-protocol">プロトコルからの逸脱と現場での実施</option>
                             <option value="analysis-inference">S/N基準、サブグループ化、NHST の誤用</option>
                             <option value="sample-attrition">検出力不足の標本と群間で異なる脱落</option>
                             <option value="pseudoreplication-interference">擬似反復と SUTVA の干渉</option>
@@ -459,7 +459,7 @@
                 <section class="section" id="paired-studies" aria-labelledby="paired-studies-heading">
                     <h2 id="paired-studies-heading" class="section-title">対になった研究</h2>
                     <p class="section-body text">
-                        1930&ndash;2020年に発表された個別の実証研究を、公表された再解析、正式な訂正、撤回通知と対応づけています。項目には、致命的な計画上の欠陥の例と、実施上または無作為化上の欠陥に対処した後も主要な結論が残った例の両方が含まれます。各研究とその批判の簡潔な説明については、「詳細」列をご覧ください。
+                        1930&ndash;2020年に発表された個別の実証研究を、公表された再解析、正式な訂正、撤回通知と対応づけています。項目には、致命的な計画上の欠陥の例と、実施上または無作為化上の欠陥に対処した後も主要な結論が残った例の両方が含まれます。「詳細」列から各研究のページに移動できます。そこには、実験、それに対する反論、疑似コードで表した計画があります。疑似コードの読み方は<a href="#pseudocode">表の下</a>で説明しています。
                     </p>
 
                     <div class="table-wrap directory-table-wrap" tabindex="0" role="region" aria-label="対になった実証研究と公表された批判の表（横スクロール可能）">
@@ -484,7 +484,7 @@
                                     </td>
                                     <td role="cell" class="col-authors">G. Leighton &amp; P. L. McKinlay</td>
                                     <td role="cell" class="col-year"><time datetime="1930">1930</time></td>
-                                    <td role="cell" class="col-domain">Public Health &amp; Nutrition</td>
+                                    <td role="cell" class="col-domain">公衆衛生・栄養</td>
                                     <td role="cell" class="col-flaw">大規模な人を対象とする栄養介入における、適切な無作為化の欠如</td>
                                     <td role="cell" class="col-journal">Department of Health for Scotland (HMSO)</td>
                                     <td role="cell" class="col-source">
@@ -586,7 +586,7 @@
                                     <td role="cell" class="col-authors">E. F. Petricoin III, A. M. Ardekani, B. A. Hitt, et al.</td>
                                     <td role="cell" class="col-year"><time datetime="2002">2002</time></td>
                                     <td role="cell" class="col-domain">臨床プロテオミクス・質量分析</td>
-                                    <td role="cell" class="col-flaw">Petricoin のデータセットにおける系統的な非生物学的バイアスと、疑わしい質量の較正。Conrads et al. (2004) では、非無作為化の実施順序のため、装置の故障をまたいで、すべての対照をがんの試料より先に測定していた</td>
+                                    <td role="cell" class="col-flaw">Petricoin のデータセットにおける系統的な非生物学的バイアスと、疑わしい質量の較正。Conrads et al. (2004) では測定の順序が無作為化されておらず、すべての対照の試料が、すべてのがんの試料より先に測定され、装置の故障は主に後のほうのスペクトルに影響した</td>
                                     <td role="cell" class="col-journal"><em>The Lancet</em> 359(9306):572&ndash;577</td>
                                     <td role="cell" class="col-source">
                                         <a href="https://doi.org/10.1016/S0140-6736(02)07746-2" target="_blank" rel="noopener noreferrer">DOI: 10.1016/<wbr>S0140-6736(02)07746-2</a>
@@ -720,7 +720,7 @@
                                     </td>
                                     <td role="cell" class="col-authors">P. Gautret, J.-C. Lagier, P. Parola, V. T. Hoang, L. Meddeb, M. Mailhe, et al.</td>
                                     <td role="cell" class="col-year"><time datetime="2020">2020</time></td>
-                                    <td role="cell" class="col-domain">Clinical Infectious Disease</td>
+                                    <td role="cell" class="col-domain">臨床感染症学</td>
                                     <td role="cell" class="col-flaw">非無作為化の外部対照や除外された対照、盲検化されていない非盲検デザイン、検出力不足の標本、患者数の不一致、群間で異なる脱落（処置群での集中治療室への移動や死亡による損失を除外）</td>
                                     <td role="cell" class="col-journal"><em>International Journal of Antimicrobial Agents</em> 56(1):105949</td>
                                     <td role="cell" class="col-source">
@@ -741,6 +741,66 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">疑似コードの読み方</h2>
+                    <div class="section-body prose">
+                        <p>各研究のページでは、それぞれの計画を疑似コードでも書き表しています。いくつかの決まった語（どの言語のページでも英語です）が、誰が何を受けたか、何が観察されたか、そしてデータがどの問いに答えられるかを示します。プログラミングの知識は必要ありません。小さな例を挙げます。あるパン職人が新しい小麦粉を試します。</p>
+                        <pre tabindex="0" role="region" aria-label="疑似コードで表した計画"><code># 名前
+<b>factor</b> flour : old, new
+<b>factor</b> day   : Monday, Tuesday
+
+# 月曜日は古い小麦粉、火曜日は新しい小麦粉
+<b>design</b> AsRun
+    <b>observe</b> height(flour = old, day = Monday)
+    <b>observe</b> height(flour = new, day = Tuesday)
+
+# 新しい小麦粉を使うと、パンはより高く膨らむか？
+<b>question</b> effect := height(new, day) − height(old, day)
+<b>aliased</b>(AsRun, effect)
+    <b>world A</b>   新しい小麦粉が高さを1センチ増やす。二つの日の条件は同じ
+    <b>world B</b>   小麦粉は同じ。
+              火曜日はオーブンがより熱く、高さを1センチ増やす
+    <b>data</b>      どちらの世界でも、火曜日のパンのほうが1センチ高い
+    <b>answer</b>    A: 1   B: 0
+
+# 両方の小麦粉を両方の日に使う
+<b>design</b> Corrected
+    <b>for each</b> day:
+        <b>for each</b> loaf:
+            flour := <b>draw</b>(old, new)
+            <b>observe</b> height(flour, day)
+<b>estimable</b>(Corrected, effect)
+    <b>answer</b>    mean over days of (height[new] − height[old])</code></pre>
+                        <p>オーブンからどれだけ多くのパンが出てきても、パン職人は小麦粉の影響と曜日の影響を区別できません。両方の小麦粉を両方の日に使えば、この問いに答えられます。しかも、パンを一つも余分に焼く必要はありません。</p>
+                        <h3>語</h3>
+                        <ul>
+                            <li><code>factor</code> は、観察ごとに異なりうるものに名前を付け、取りうる値を並べます。<code>hidden</code> は、同じように結果に影響するのに記録されなかったものに名前を付けます。</li>
+                            <li><code>design</code> は、何をするかを示します。<code>draw(…)</code> は、たとえば硬貨投げのように、偶然が決めることを表します。<code>choose(…)</code> は、人や状況が決めることを表します。そのため、隠れたものがその決定に関わっている可能性があります。</li>
+                            <li><code>observe</code> は記録されるもの、<code>keep</code> と <code>drop</code> は後で残すものと除くもの、<code>commit</code> は最初の観察の前に決めておくものです。</li>
+                            <li><code>question</code> は、何を知りたいかを示します。たいていは差です。丸括弧は、起こるはずのことを表します。<code>height(new)</code> は新しい小麦粉を使った場合の高さで、実際には使わなかったところについても考えます。角括弧は、実際に見られたことを表します。<code>height[new]</code> は、それを使って焼いたパンの高さの平均です。</li>
+                            <li><code>:=</code> は何かに名前を付け、<code>#</code> は注釈の始まりを表します。</li>
+                        </ul>
+                        <h3>三つの判定</h3>
+                        <p>それぞれの判定の下にその理由を書いてあるので、誰でも確かめられます。</p>
+                        <ul>
+                            <li><code>estimable(design, question)</code>: データはこの問いに答えられます。理由は、観察された値だけを使い、ありうるすべての世界で正しい式です。偶然が決めるところでは平均として正しく、残る誤差の大きさも計算できます。</li>
+                            <li><code>aliased(design, question)</code>: データはこの問いに答えられません。理由は、データが同じで答えが異なる二つの世界です。同じ種類のデータを増やしても役に立ちません。一つの計画と一つの問いについて、最初の二つの判定が両方とも成り立つことは決してありません。</li>
+                            <li><code>holds(event, risk)</code>: その事象は起こり、起こらない確率は最大でもこの危険率です。うまくいかない可能性のあるものが複数ある場合、それらの危険率は足し合わされます。</li>
+                        </ul>
+                        <h3>十一の研究、七つの理由</h3>
+                        <ol>
+                            <li>誰が何を受けるかは、偶然が決めなければなりません: <a href="erroneous-designs-of-experiments-paired-studies-details/leighton-mckinlay-1930.ja.html">Leighton &amp; McKinlay (1930)</a>、<a href="erroneous-designs-of-experiments-paired-studies-details/gautret-2020.ja.html">Gautret et al. (2020)</a>、そして異議が正しければ <a href="erroneous-designs-of-experiments-paired-studies-details/gerber-green-2000.ja.html">Gerber &amp; Green (2000)</a>。</li>
+                            <li>一緒に変わるものは区別できません: <a href="erroneous-designs-of-experiments-paired-studies-details/hawthorne-1939.ja.html">Hawthorne (1939)</a>、<a href="erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.ja.html">Conrads et al. (2004)</a>、<a href="erroneous-designs-of-experiments-paired-studies-details/lin-yue-2014.ja.html">Lin et al. (2014)</a>。</li>
+                            <li>比較には、比べるすべての群が必要です: <a href="erroneous-designs-of-experiments-paired-studies-details/spielman-2007.ja.html">Spielman et al. (2007)</a>。</li>
+                            <li>要約は、データが示すものを隠すことがあります: <a href="erroneous-designs-of-experiments-paired-studies-details/quinlan-1985.ja.html">Quinlan (1985)</a>。</li>
+                            <li>大切なのは人数ではなく、くじを引いた回数です: <a href="erroneous-designs-of-experiments-paired-studies-details/predimed-2013.ja.html">PREDIMED (2013)</a>。</li>
+                            <li>データを見るたびに、許された危険率の一部を使います: <a href="erroneous-designs-of-experiments-paired-studies-details/bem-2011.ja.html">Bem (2011)</a>、<a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.ja.html">Séralini et al. (2012)</a>。</li>
+                            <li>小さな群で分かるのは、非常に大きな差だけです: <a href="erroneous-designs-of-experiments-paired-studies-details/seralini-2012.ja.html">Séralini et al. (2012)</a>。</li>
+                        </ol>
+                        <p>これらの判定はすべて、計画についてのものです。ある問いが <code>aliased</code> であっても、その研究の結論は正しいかもしれません。このデータではそれを示せない、という意味にすぎません。世界 A と B の数値は、研究そのものから取ったものを除き、例です。</p>
                     </div>
                 </section>
 

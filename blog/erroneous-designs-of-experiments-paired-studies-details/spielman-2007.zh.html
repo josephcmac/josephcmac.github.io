@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Spielman et al.（2007）：不同族群间的基因表达 | 实验详情</title>
-    <meta name="description" content="关于 Spielman et al.（2007）：不同族群间基因表达的实验说明、方法学批评与来源。">
+    <meta name="description" content="Spielman et al.（2007）：不同族群间的基因表达：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta name="author" content="José Manuel Rodríguez Caballero">
     <link rel="canonical" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.zh.html">
     <link rel="icon" href="../../assets/images/favicon.png" type="image/png" sizes="96x96">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
     <meta property="og:title" content="Spielman et al.（2007）：不同族群间的基因表达 | 实验详情">
-    <meta property="og:description" content="关于 Spielman et al.（2007）：不同族群间基因表达的实验说明、方法学批评与来源。">
+    <meta property="og:description" content="Spielman et al.（2007）：不同族群间的基因表达：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta property="og:url" content="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.zh.html">
     <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Spielman et al.（2007）：不同族群间的基因表达 | 实验详情">
-    <meta name="twitter:description" content="关于 Spielman et al.（2007）：不同族群间基因表达的实验说明、方法学批评与来源。">
+    <meta name="twitter:description" content="Spielman et al.（2007）：不同族群间的基因表达：实验、对它的反驳、用伪代码表示的设计以及来源。">
     <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.html">
     <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/blog/erroneous-designs-of-experiments-paired-studies-details/spielman-2007.pt.html">
@@ -93,24 +93,85 @@
                 <header class="article-header">
                     <h1>Spielman et al.（2007）：不同族群间的基因表达</h1>
                     <p class="article-meta">
-                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-11">2026年12月11日</time></span>
+                        <span>作者：<strong>José Manuel Rodríguez Caballero</strong></span> <span>更新于 <time datetime="2026-12-26">2026年12月26日</time></span>
                     </p>
                     <aside class="disclaimer-box" role="note" aria-label="范围说明">
-                        <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。</p>
+                        <p>本页介绍该研究及其已发表的批评。它引导读者查阅所链接的出版物，但不能替代这些出版物。本目录是作者为科学与教学讨论而整理的个人汇编。伪代码是对设计的一种解读。它说明设计能够显示什么、不能显示什么，而不说明结论是否正确。</p>
                     </aside>
                 </header>
 
                 <section class="section" id="study-details" aria-labelledby="study-details-heading">
-                    <h2 id="study-details-heading" class="section-title">实验与批评</h2>
-                    <section class="section-body prose" id="spielman-2007">
+                    <h2 id="study-details-heading" class="section-title">实验</h2>
+                    <div class="section-body prose" id="spielman-2007">
+                        <p>同样的基因在不同人群中是否同样活跃？2007 年，Richard Spielman 等人比较了欧洲血统者和亚洲血统者的细胞系。在 4,197 个基因中，有 1,097 个的平均活性在两组之间不同，约占四分之一。对于其中一些基因，作者把差异归因于常见的遗传变异。</p>
+                    </div>
+                </section>
 
-                        <p><strong>实验。</strong> 该研究比较了不同人群的基因表达测量结果，并将观察到的差异与常见的遗传变异相联系。</p>
-                        <p><strong>批评。</strong> 一个群体的大部分表达数据是与比较样本分开生成的。由于群体与处理批次高度对应，技术性批次效应可能被误认为生物学差异。Akey et al. 强调了这种混杂；原作者发表了回复，因此应将这场交流视为方法学争论，而非已经确定的撤稿。</p>
+                <section class="section" id="refutation" aria-labelledby="refutation-heading">
+                    <h2 id="refutation-heading" class="section-title">反驳</h2>
+                    <div class="section-body prose">
+                        <p>Joshua Akey 等人查看了各芯片是什么时候处理的；芯片是用来测量活性的小片。欧洲组的大多数芯片来自 2003 年和 2004 年，亚洲组的所有芯片来自 2005 年和 2006 年。这类测量会随批次发生偏移，因为试剂、仪器和操作人员都会变化。因此，两组之间的差异在很大程度上也是年份之间的差异。当 Akey 等人把日期考虑进去之后，就不再有两组之间存在差异的证据。</p>
+                        <p>2010 年，Jeffrey Leek 等人显示了日期的影响有多大。他们固定组别，比较两个处理日期。在两个日期之间有差异的基因，比两组之间的还要多。</p>
+                        <p>作者在同一期上作了回应，论文没有被撤回。批评并没有说两组相同，而是说已发表的比较无法显示它们相差多少。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pseudocode" aria-labelledby="pseudocode-heading">
+                    <h2 id="pseudocode-heading" class="section-title">用伪代码表示的设计</h2>
+                    <div class="section-body prose">
+                        <p>伪代码说明谁得到了什么，以及观察到了什么。如果这些数据能够回答某个问题，这个问题就是 <code>estimable</code>（可估计）。如果不能，它就是 <code>aliased</code>（混杂），因为两个不同的世界 A 和 B 会给出同样的数据。其他词语的说明见<a href="../erroneous-designs-of-experiments.zh.html#pseudocode">如何阅读伪代码</a>。</p>
+                        <pre tabindex="0" role="region" aria-label="用伪代码表示的设计"><code># 名称
+<b>factor</b> group : European, Asian
+<b>factor</b> years : early, late   # 芯片处理的时间：2003–2004、2005–2006
+
+# 被比较的芯片
+<b>design</b> AsRun
+    <b>observe</b> activity(group = European, years = early)   # 大多数芯片
+    <b>observe</b> activity(group = European, years = late)    # 少数
+    <b>observe</b> activity(group = Asian,    years = late)    # 所有芯片
+
+# 两个问题
+<b>question</b> difference := activity(Asian, late) − activity(European, late)
+<b>question</b> drift := activity(European, late) − activity(European, early)
+
+# 比较的是什么：每组一个平均值
+<b>design</b> Published
+    <b>for each</b> group of AsRun:
+        # 年份被忘掉了
+        <b>keep</b> mean of activity
+# s = 早期芯片在欧洲组中所占的比例
+activity[Asian] − activity[European] = difference + s · drift
+<b>aliased</b>(Published, difference)
+    <b>world A</b>   difference = s, drift = 0
+    <b>world B</b>   difference = 0, drift = 1
+    <b>data</b>      在两个世界里，亚洲组的平均值都高出 s
+    <b>answer</b>    A: s   B: 0
+
+# 保留年份，就能把两者分开
+<b>estimable</b>(AsRun, drift)   # 比两组之间的差异更大
+    <b>answer</b>    activity[European, late] − activity[European, early]
+<b>estimable</b>(AsRun, difference)   # 依靠少数后期的欧洲芯片
+    <b>answer</b>    activity[Asian, late] − activity[European, late]
+
+# 每个批次都有两组
+<b>design</b> Corrected
+    <b>for each</b> batch:
+        <b>observe</b> activity(European, batch), activity(Asian, batch)</code></pre>
+                        <p>已发表的比较几乎包含了年份的全部影响，因为 s，即早期芯片在欧洲组中所占的比例，很大。还剩下两个可以如实回答的问题。在欧洲组内部，不同年份之间变化了多少？变化非常大。那么两组在后期年份相差多少？这可以计算，但只能依靠为数不多的后期欧洲芯片。任何分析都无法说出亚洲芯片在早期年份会是什么样子，因为那时根本没有。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="sources" aria-labelledby="sources-heading">
+                    <h2 id="sources-heading" class="section-title">来源</h2>
+                    <div class="section-body prose">
+                        <p>以上文字依据下列出版物。</p>
                         <ul class="citation-list">
-                            <li><a href="https://doi.org/10.1038/ng1955" target="_blank" rel="noopener noreferrer">原始研究</a></li>
-                            <li><a href="https://doi.org/10.1038/ng0707-807" target="_blank" rel="noopener noreferrer">Akey et al. (2007), Nature Genetics</a></li>
+                            <li><strong>研究</strong>：<a href="https://doi.org/10.1038/ng1955" target="_blank" rel="noopener noreferrer">Spielman et al. (2007), <em>Nature Genetics</em> 39:226&ndash;231</a></li>
+                            <li><strong>批评</strong>：<a href="https://doi.org/10.1038/ng0707-807" target="_blank" rel="noopener noreferrer">Akey et al. (2007), <em>Nature Genetics</em> 39:807&ndash;808</a></li>
+                            <li><strong>回应</strong>：<a href="https://doi.org/10.1038/ng0707-808" target="_blank" rel="noopener noreferrer">Spielman &amp; Cheung (2007), <em>Nature Genetics</em> 39:808&ndash;809</a></li>
+                            <li><strong>后续研究</strong>：<a href="https://doi.org/10.1038/nrg2825" target="_blank" rel="noopener noreferrer">Leek et al. (2010), <em>Nature Reviews Genetics</em> 11:733&ndash;739</a></li>
                         </ul>
-                    </section>
+                    </div>
                 </section>
 
                 <nav class="article-footer-nav" aria-label="研究导航">
