@@ -20,6 +20,8 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `assets/js/sound.js` | The sound of the three games Sperner's Curse, Tucker's Curse and Bus Stop Game: calculated tones, no recordings. The `sound.js` of each game makes its music from the position of the game, so no melody is stored. Test all of it with `node assets/js/sound.verify.js` |
 | `assets/fonts/`, `assets/images/` | Fonts with their licences, icon, portrait and the picture for social sharing |
 | `blog/` | Scientific blog entries and their detail pages |
+| `blog/lectures/` | Lecture script placeholders in Markdown and their generated English web pages for Statistics in the Age of AI |
+| `tools/build-lecture-pages.py` | Generates the lecture pages and updates the English course index and sitemap from the lecture README |
 | `portfolio/` | Software development portfolio: one folder for each project |
 | `portfolio/rainproof/` | Rainproof, a planner for money and decisions, with its sources in `source/` (Apache-2.0) |
 | `portfolio/sperners-curse/` | Sperner's Curse, a browser game; the texts that its program shows are in `strings.js`. It has the same option with fog as Tucker's Curse, with its own `fog.js`. Test it with `node portfolio/sperners-curse/verify.js` |
@@ -35,6 +37,17 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `tools/version-marks.mjs` | Updates the version marks in the pages (see [Version marks](#version-marks)) |
 
 Outside Rainproof and The Cat on the Scales, every script is plain JavaScript, and the pages load it as it is.
+
+## Lecture pages
+
+The course index follows the six parts and 46 lectures in `blog/lectures/README.md`. The English scripts contain TODO placeholders for human authors. The earlier AI-assisted drafts are preserved in `blog/lectures/_drafts/` and are excluded from the generated pages. To regenerate the static pages after editing the scripts or index, use Python 3 and Pandoc 3:
+
+```bash
+python3 tools/build-lecture-pages.py --pandoc pandoc
+node tools/version-marks.mjs
+```
+
+The generated pages work without a build step on GitHub Pages. A lecture remains marked in construction while its Markdown contains a standalone `TODO` line.
 
 ## Version marks
 

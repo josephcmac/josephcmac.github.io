@@ -1,0 +1,78 @@
+/* Course outlines use the same grid and rules as the other blog pages. */
+.course-outline .prose > ol {
+    gap: 0;
+}
+
+.course-outline a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+}
+
+.prose .course-lectures {
+    gap: 0;
+    padding-inline-start: 0;
+}
+
+.course-lectures > li {
+    padding-block: 0.75rem;
+    border-block-end: 1px solid var(--hairline);
+}
+
+.course-lectures > li:last-child {
+    border-block-end: 0;
+}
+
+.course-lectures .text {
+    font-size: var(--size-note);
+    white-space: nowrap;
+}
+
+.course-outline .prose > ol {
+    padding-inline-start: 0;
+    list-style: none;
+}
+
+.lecture-sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-block-end: 2rem;
+    padding-block: 0.25rem;
+    border-block: 1px solid var(--ink);
+    font-size: var(--size-note);
+}
+
+.lecture-sections a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+}
+
+.lecture-prose {
+    max-width: var(--measure);
+}
+
+.lecture-prose h2 {
+    margin-block-start: 3rem;
+    padding-block-start: 1rem;
+    border-block-start: 3px solid var(--ink);
+    font-size: var(--size-title);
+    line-height: var(--leading-title);
+}
+
+.lecture-prose blockquote {
+    padding-inline-start: 1rem;
+    border-inline-start: 1px solid var(--ink);
+    color: var(--ink-soft);
+}
+
+.lecture-prose .data-table {
+    font-size: var(--size-note);
+}
+
+.lecture-language {
+    align-self: center;
+    color: var(--ink-soft);
+    font-size: var(--size-note);
+}
