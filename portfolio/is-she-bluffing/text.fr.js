@@ -79,14 +79,14 @@ const TEXT = {
         unseen: 'pas encore examiné',
         cup: 'Tasse {n} sur 8',
         said: 'Elle dit « {kind} » : {verdict}.',
-        claim: '« Huit sur huit, mon ange. Serait-ce un don ? »',
+        claim: '« Huit sur huit. Serait-ce un don ? »',
         lost: 'Elle s’est jouée de vous.',
         lostNumber: 'Avec cette aide, une bluffeuse nomme les huit tasses tous les soirs. Sans aucune aide, cela lui arrive un soir sur 70.',
         closed: 'Façons de tricher bloquées : {n} sur 3. Une seule lui suffit.',
         wasted: 'Votre changement « {name} » n’a rien changé. {why}',
         won: 'Vous ne lui avez laissé que le thé.',
         wonSay: '« {n} sur 8. Quel ennui, avec vous. »',
-        wonLuck: '« Les huit, par chance. Cela arrive un soir sur 70, mon ange. »',
+        wonLuck: '« Les huit, par chance. Cela arrive un soir sur 70. »',
         wonNumber: 'Désormais, une bluffeuse ne nomme les huit tasses qu’un soir sur 70.',
         next: 'Nuit 2 : Le seuil',
         things: {
@@ -124,7 +124,7 @@ const TEXT = {
                 leak: 'Les quatre tasses avec le lait d’abord ont été préparées dix minutes plus tôt. Elles ne fument plus.',
                 fine: 'Les huit tasses ont été préparées en même temps, et toutes fument.',
                 change: 'Les huit tasses sont préparées en même temps.',
-                confess: '« Quatre tasses étaient froides, mon ange. Je n’ai même pas eu à boire. »',
+                confess: '« Quatre tasses étaient froides. Je n’ai même pas eu à boire. »',
                 why: 'Les deux sortes doivent être préparées en même temps. Sinon, elle juge la chaleur, et non le lait.',
                 waste: 'Les tasses étaient déjà aussi chaudes les unes que les autres.',
                 twin: ['Dans cette recherche d’un test de dépistage du cancer, tous les échantillons sains ont été mesurés avant ceux des malades.', 'Conrads et al. (2004)', 'erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.fr.html'],
@@ -171,7 +171,7 @@ const TEXT = {
     },
 
     bar: {
-        say: '« J’ai raison 8 fois sur 10, mon ange. Nul n’est parfait. »',
+        say: '« J’ai raison 8 fois sur 10. Nul n’est parfait. »',
         brief: 'Ce soir, personne ne peut l’aider. La moitié des tasses reçoit le lait d’abord, et elle doit les trouver. Vous décidez combien de tasses on lui sert et combien elle doit en trouver. La cuisine peut en préparer 20.',
         goal: 'Le club veut une épreuve équitable.',
         goalBluff: 'Au plus 5 bluffeuses sur 100 peuvent réussir.',
@@ -229,7 +229,7 @@ const TEXT = {
     },
 
     pots: {
-        say: '« Six théières, mon ange ? Quelle générosité. »',
+        say: '« Six théières ? Quelle générosité. »',
         brief: 'La cuisine a maintenant six théières, et chacune remplit six tasses. Il n’y en a pas deux qui aient le même goût : l’une est corsée, la suivante est légère. La cuisine peut préparer 24 tasses. Vous décidez comment le lait arrive, combien de tasses on lui sert et combien elle doit en trouver.',
         goal: 'Le club veut la même épreuve équitable qu’hier soir.',
         goalBluff: 'Au plus 5 bluffeuses sur 100 peuvent réussir.',
@@ -253,7 +253,7 @@ const TEXT = {
         askGift: 'Une dame douée réussit-elle souvent ?',
         named: 'Tasse {n} : elle dit lait d’abord, {verdict}.',
         whole: 'Une théière, un seul secret.',
-        wholeSay: '« Six tasses d’une même théière n’en font qu’une, mon ange. Je n’avais qu’à deviner les théières. »',
+        wholeSay: '« Six tasses d’une même théière n’en font qu’une. Je n’avais qu’à deviner les théières. »',
         wholeNumber: 'Sur 1 000 bluffeuses, {n} réussissent. Toutes les tasses d’une théière sont identiques : {pots} théières ne font que {pots} réponses, quel que soit le nombre de tasses versées.',
         wholeMissed: 'La moitié des théières reçoit le lait d’abord.',
         wholeWould: 'Compter ce que le sort décide. S’il décide entre des théières, compter les théières et non les tasses. Mieux : laisser le sort décider entre les tasses.',
@@ -277,7 +277,7 @@ const TEXT = {
     },
 
     charm: {
-        say: '« Une épreuve parfaite, mon ange. Je n’ai que six tout petits souhaits. »',
+        say: '« Une épreuve parfaite. Je n’ai que six tout petits souhaits. »',
         brief: 'Votre épreuve est prête : 18 tasses, et elle doit en trouver 7 sur 9. Puis Lady Renard se met à demander des choses, et il est très difficile de lui dire non. Certains de ses souhaits sabotent l’épreuve. D’autres sont honnêtes, et un vrai don en a besoin.',
         goal: 'Accordez tous les souhaits honnêtes. Refusez les autres.',
         wish: 'Souhait {n} sur 6',
@@ -292,7 +292,7 @@ const TEXT = {
             again: {
                 name: 'Une dernière manche',
                 says: '« Et si la soirée tourne mal, une petite revanche ? Une seule ? »',
-                yes: '« Vous ne le regretterez pas. Je pourrais en avoir besoin. »', no: '« Sans cœur. J’aime cela chez quelqu’un. »',
+                yes: '« Vous ne le regretterez pas. Je pourrais en avoir besoin. »', no: '« Ferme. J’apprécie cette qualité chez quelqu’un. »',
                 why: 'Deux essais, ce sont deux occasions d’avoir de la chance. Le nombre d’essais fait partie du plan, et il est fixé avant la première tasse.',
                 number: 'Avec ce seul souhait, 56 bluffeuses sur 1 000 réussissent au lieu de 28.',
                 twin: ['Selon les critiques, des choix faits après avoir vu les résultats ont changé la chance en découverte.', 'Bem (2011)', 'erroneous-designs-of-experiments-paired-studies-details/bem-2011.fr.html'],
@@ -329,7 +329,7 @@ const TEXT = {
             almost: {
                 name: 'À une près',
                 says: '« S’il m’en manque une, c’est tout comme, non ? »',
-                yes: '« Six, sept, qui compte ? À part vous. »', no: '« Vous et vos petits chiffres. »',
+                yes: '« Six, sept, qui compte ? À part vous. »', no: '« Vous tenez beaucoup à ces chiffres. »',
                 why: 'Le seuil est alors à 6 et non à 7. Un seuil qui bouge après la soirée n’est pas un seuil.',
                 number: 'Avec ce seul souhait, 173 bluffeuses sur 1 000 réussissent au lieu de 28.',
             },
@@ -438,7 +438,7 @@ const TEXT = {
         wallGift: '1 000 dames douées',
         wallGiftNumber: 'Réussites : {n}. Requises : 800.',
         lost: 'Il vous faut un statisticien.',
-        lostSay: '« Onze décisions, mon ange. Il me suffisait d’une erreur. »',
+        lostSay: '« Onze décisions. Il me suffisait d’une erreur. »',
         found: ['Il y a une erreur dans ce plan.', 'Il y a {n} erreurs dans ce plan.'],
         more: ['Et encore une erreur.', 'Et encore {n} erreurs.'],
         would: 'Un plan solide pour ce club : soirées : {evenings} ; théières par soirée : {pots} ; tasses par théière : {cups} ; tirage au sort {draw} ; seuil : {bar} tasses justes sur {n}. Il coûte {cost} livres.',

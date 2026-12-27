@@ -79,14 +79,14 @@ const TEXT = {
         unseen: 'not looked at yet',
         cup: 'Cup {n} of 8',
         said: 'She says {kind}: {verdict}.',
-        claim: '“Eight of eight, darling. Is it a gift?”',
+        claim: '“Eight of eight. Is it a gift?”',
         lost: 'She fooled you.',
         lostNumber: 'With this help, a bluffer names all eight cups every evening. Without any help, she does it once in 70 evenings.',
         closed: 'You closed {n} of 3 ways to cheat. One is enough for her.',
         wasted: 'Your change to “{name}” made no difference. {why}',
         won: 'You left her nothing but the tea.',
         wonSay: '“{n} of 8. How dull of you.”',
-        wonLuck: '“All eight, by luck. It happens once in 70 evenings, darling.”',
+        wonLuck: '“All eight, by luck. It happens once in 70 evenings.”',
         wonNumber: 'Now a bluffer names all eight cups only once in 70 evenings.',
         next: 'Night 2: The Bar',
         things: {
@@ -124,7 +124,7 @@ const TEXT = {
                 leak: 'The four cups with the milk first were made ten minutes earlier. They no longer steam.',
                 fine: 'All eight cups were made at the same time, and all of them steam.',
                 change: 'All eight cups are made at the same time.',
-                confess: '“Four of the cups were cold, darling. I did not even have to drink.”',
+                confess: '“Four of the cups were cold. I did not even have to drink.”',
                 why: 'Both kinds must be made at the same time. Otherwise she judges the heat, not the milk.',
                 waste: 'The cups were equally hot already.',
                 twin: ['In this search for a cancer test, the healthy samples were all measured before the ill ones.', 'Conrads et al. (2004)', 'erroneous-designs-of-experiments-paired-studies-details/petricoin-conrads-2002-2004.html'],
@@ -171,7 +171,7 @@ const TEXT = {
     },
 
     bar: {
-        say: '“I am right 8 times in 10, darling. Nobody is perfect.”',
+        say: '“I am right 8 times in 10. Nobody is perfect.”',
         brief: 'Nobody can help her tonight. Half of the cups get the milk first, and she must find them. You decide how many cups she gets, and how many she must find. The kitchen can make 20.',
         goal: 'The club wants a fair test.',
         goalBluff: 'At most 5 of 100 bluffers may pass.',
@@ -229,7 +229,7 @@ const TEXT = {
     },
 
     pots: {
-        say: '“Six pots, darling? How generous.”',
+        say: '“Six pots? How generous.”',
         brief: 'The kitchen now has six teapots, and each fills six cups. No two pots taste alike: one is strong, the next is weak. It can make 24 cups. You decide how the milk gets in, how many cups she gets, and how many she must find.',
         goal: 'The club wants the same fair test as last night.',
         goalBluff: 'At most 5 of 100 bluffers may pass.',
@@ -253,7 +253,7 @@ const TEXT = {
         askGift: 'How often does a lady with a gift pass?',
         named: 'Cup {n}: she says milk first, {verdict}.',
         whole: 'One pot, one secret.',
-        wholeSay: '“Six cups from one pot are one cup, darling. I only had to guess the pots.”',
+        wholeSay: '“Six cups from one pot are one cup. I only had to guess the pots.”',
         wholeNumber: '{n} of 1,000 bluffers pass. All cups from one pot are the same, so {pots} pots are only {pots} answers, however many cups you pour.',
         wholeMissed: 'Half of the pots get the milk first.',
         wholeWould: 'Count what the lots decide. If lots decide over pots, count pots and not cups. Better: let lots decide over the cups.',
@@ -277,7 +277,7 @@ const TEXT = {
     },
 
     charm: {
-        say: '“A perfect test, darling. I have only six tiny wishes.”',
+        say: '“A perfect test. I have only six tiny wishes.”',
         brief: 'Your test is ready: 18 cups, and she must find 7 of 9. Then Lady Renard starts to ask for things, and she is very hard to refuse. Some of her wishes break the test. Others are fair, and a real gift needs them.',
         goal: 'Allow every fair wish. Refuse the others.',
         wish: 'Wish {n} of 6',
@@ -292,7 +292,7 @@ const TEXT = {
             again: {
                 name: 'One more round',
                 says: '“And if tonight goes badly, one more round? Just one?”',
-                yes: '“You will not regret it. I might need it.”', no: '“Heartless. I like that in a person.”',
+                yes: '“You will not regret it. I might need it.”', no: '“Firm. I appreciate that in a person.”',
                 why: 'Two attempts are two chances to be lucky. The number of attempts is part of the plan, and it is fixed before the first cup.',
                 number: 'With this wish alone, 56 of 1,000 bluffers pass instead of 28.',
                 twin: ['Critics argued that choices made after the results had turned luck into a discovery.', 'Bem (2011)', 'erroneous-designs-of-experiments-paired-studies-details/bem-2011.html'],
@@ -329,7 +329,7 @@ const TEXT = {
             almost: {
                 name: 'Near enough',
                 says: '“If I find one too few, that is near enough, is it not?”',
-                yes: '“Six, seven, who counts? Apart from you.”', no: '“You and your little numbers.”',
+                yes: '“Six, seven, who counts? Apart from you.”', no: '“You are so particular about those numbers.”',
                 why: 'Then the bar is 6 and not 7. A bar that moves after the evening is no bar.',
                 number: 'With this wish alone, 173 of 1,000 bluffers pass instead of 28.',
             },
@@ -438,7 +438,7 @@ const TEXT = {
         wallGift: '1,000 ladies with a gift',
         wallGiftNumber: '{n} pass. Needed: 800.',
         lost: 'You need a statistician.',
-        lostSay: '“Eleven decisions, darling. I only needed one mistake.”',
+        lostSay: '“Eleven decisions. I only needed one mistake.”',
         found: ['There is one mistake in this plan.', 'There are {n} mistakes in this plan.'],
         more: ['And one more mistake.', 'And {n} more mistakes.'],
         would: 'A sound plan for this club: evenings: {evenings}; pots each evening: {pots}; cups from each pot: {cups}; lots {draw}; bar: {bar} of {n} cups right. It costs {cost} pounds.',
