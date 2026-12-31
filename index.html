@@ -35,10 +35,10 @@
     <link rel="preload" href="assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/headline-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/style.css?v=3dbef8974e">
-    <noscript><style>.quantum-chaos { display: none; }</style></noscript>
+    <link rel="stylesheet" href="assets/css/style.css?v=6136dcaa6b">
+    <noscript><style>.acute-triangle { display: none; }</style></noscript>
     <script src="assets/js/sections.js?v=c0e703048b" defer></script>
-    <script src="assets/js/quantum-chaos.js?v=411368b0c7" data-states="assets/js/quantum-chaos.states.js?v=0b5483baaf" defer onerror="document.documentElement.dataset.noFigure = ''"></script>
+    <script src="assets/js/acute-triangle.js?v=4aa174d130" defer onerror="document.documentElement.dataset.noFigure = ''"></script>
 
     <!-- Structured data for the site and academic profile -->
     <script type="application/ld+json">
@@ -360,23 +360,92 @@
                 </div>
             </header>
 
-            <!-- The figure "Quantum chaos", drawn by assets/js/quantum-chaos.js and explained in quantum-chaos/. Screen readers get its description, not the canvas. -->
-            <figure class="quantum-chaos" id="quantum-chaos">
-                <figcaption class="quantum-chaos-caption" data-i18n="chaos.caption">
-                    Quantum chaos in a stadium billiard. Red: 40 detections, one in each run, and the posterior distribution of the direction in which the particle started.
+            <!-- The figure "Is the triangle acute?", drawn by assets/js/acute-triangle.js and explained in acute-triangle/. Screen readers get its description, not the canvas. -->
+            <figure class="acute-triangle" id="acute-triangle">
+                <figcaption class="acute-triangle-caption" data-i18n="triangle.caption">
+                    Can a test find out whether a hidden triangle is acute? The null hypothesis H₀ says that it is not. First comes the decision, and then the triangle.
                 </figcaption>
-                <p class="visually-hidden" data-i18n="chaos.aria">
-                    A stadium: a square between two half discs. Grey shows where a quantum particle is likely to be found. It starts as a round spot at the centre, meets the walls and breaks into an irregular grain. The experiment is run 40 times on the computer, and each run leaves a red dot where the particle was detected. A red ring outside the wall shows the posterior distribution of the direction in which the particle started. As the dots come, the ring shrinks to a small peak near the true direction.
+                <p class="visually-hidden" data-i18n="triangle.aria">
+                    A hypothesis test in three steps. First, a triangle in a circle is hidden, and 40 random points fall close to the centre. A row of marks shows for each point only whether it is inside the triangle. Then the test decides: with 26 points or more inside, the null hypothesis is rejected. At last the triangle appears, and the decision is compared with it. The table below counts the four possible cases. Each experiment has a new random triangle.
                 </p>
-                <div class="quantum-chaos-controls">
-                    <button type="button" class="button-plain quantum-chaos-pause" id="quantum-chaos-pause" hidden>
-                        <span data-i18n="chaos.pause">Pause</span>
-                        <span data-i18n="chaos.play">Play</span>
+                <div class="acute-triangle-controls">
+                    <button type="button" class="button-plain acute-triangle-pause" id="acute-triangle-pause" hidden>
+                        <span data-i18n="triangle.pause">Pause</span>
+                        <span data-i18n="triangle.play">Play</span>
                     </button>
-                    <button type="button" class="button-plain" id="quantum-chaos-repeat" data-i18n="chaos.repeat" hidden>Repeat</button>
-                    <a class="button-plain" href="quantum-chaos/" data-i18n="chaos.explain">Explanation →</a>
+                    <button type="button" class="button-plain" id="acute-triangle-restart" data-i18n="triangle.restart" hidden>Restart</button>
+                    <a class="button-plain" href="acute-triangle/" data-i18n="triangle.explain">Explanation →</a>
                 </div>
-                <canvas class="quantum-chaos-canvas" id="quantum-chaos-canvas" aria-hidden="true"></canvas>
+                <ol class="acute-triangle-steps" id="acute-triangle-steps">
+                    <li>
+                        <strong data-i18n="triangle.step1">1. The data</strong>
+                        <span>
+                            <span data-if="data" data-i18n="triangle.data">The triangle is hidden. For each of the 40 points, the observer learns only this: inside (green) or outside.</span>
+                        </span>
+                    </li>
+                    <li>
+                        <strong data-i18n="triangle.step2">2. The decision</strong>
+                        <span>
+                            <span data-if="pending" data-i18n="triangle.pending">If 26 points or more are inside, H₀ will be rejected.</span>
+                            <span data-if="rejected" data-i18n="triangle.rejected">H₀ is rejected in favour of H₁. The observer concludes: the triangle is acute.</span>
+                            <span data-if="kept" data-i18n="triangle.kept">H₀ is not rejected. The observer has not shown that the triangle is acute.</span>
+                        </span>
+                    </li>
+                    <li>
+                        <strong data-i18n="triangle.step3">3. The reality</strong>
+                        <span>
+                            <span data-if="wait" data-i18n="triangle.wait">The triangle appears after the decision.</span>
+                            <span data-if="hit" data-i18n="triangle.hit">The triangle is acute. The decision was correct: H₀ was rejected in favour of H₁.</span>
+                            <span data-if="miss" data-i18n="triangle.miss">The triangle is acute. This is a type II error: H₀ was not rejected.</span>
+                            <span data-if="alarm" data-i18n="triangle.alarm">The triangle is not acute. This is a type I error: H₀ was rejected in favour of H₁.</span>
+                            <span data-if="pass" data-i18n="triangle.pass">The triangle is not acute. The decision was correct: H₀ was not rejected.</span>
+                        </span>
+                    </li>
+                </ol>
+                <div class="acute-triangle-hypotheses" id="acute-triangle-hypotheses">
+                    <dl>
+                        <div><dt><b>H<sub>0</sub></b> <span data-i18n="triangle.null">Null hypothesis</span> <span class="acute-triangle-verdict"><span data-if="rejected" data-i18n="triangle.inFavour">Rejected in favour of H₁</span><span data-if="kept" data-i18n="triangle.notRejected">Not rejected</span></span></dt><dd data-i18n="triangle.h0">The triangle is not acute: it is right or obtuse.</dd></div>
+                        <div><dt><b>H<sub>1</sub></b> <span data-i18n="triangle.alternative">Alternative hypothesis</span> </dt><dd data-i18n="triangle.h1">The triangle is acute.</dd></div>
+                    </dl>
+                    <p class="acute-triangle-result"><bdi dir="ltr" id="acute-triangle-result"></bdi></p>
+                </div>
+                <canvas class="acute-triangle-canvas" id="acute-triangle-canvas" aria-hidden="true"></canvas>
+                <table class="acute-triangle-tally" id="acute-triangle-tally">
+                    <caption data-i18n="triangle.tally">Decision and reality in the experiments so far</caption>
+                    <thead>
+                        <tr><td></td><th scope="col" data-i18n="triangle.isRejected">H₀ rejected</th><th scope="col" data-i18n="triangle.isKept">H₀ not rejected</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row" data-i18n="triangle.acute">Acute</th><td data-case="hit"><span data-i18n="triangle.correct">Correct</span> <strong data-count>0</strong></td><td data-case="miss"><span data-i18n="triangle.type2">Type II error</span> <strong data-count>0</strong></td></tr>
+                        <tr><th scope="row" data-i18n="triangle.obtuse">Not acute</th><td data-case="alarm"><span data-i18n="triangle.type1">Type I error</span> <strong data-count>0</strong></td><td data-case="pass"><span data-i18n="triangle.correct">Correct</span> <strong data-count>0</strong></td></tr>
+                    </tbody>
+                </table>
+                <div class="acute-triangle-measure">
+                    <div>
+                        <label><span data-i18n="triangle.measure">A measure from the four counts</span>
+                            <select id="acute-triangle-measure">
+                                <option value="prevalence" data-i18n="triangle.prevalence">Prevalence</option>
+                                <option value="accuracy" selected data-i18n="triangle.accuracy">Accuracy</option>
+                                <option value="sensitivity" data-i18n="triangle.sensitivity">Sensitivity (recall)</option>
+                                <option value="specificity" data-i18n="triangle.specificity">Specificity</option>
+                                <option value="precision" data-i18n="triangle.precision">Precision</option>
+                                <option value="negative" data-i18n="triangle.negative">Negative predictive value</option>
+                                <option value="falsePositive" data-i18n="triangle.falsePositive">False positive rate</option>
+                                <option value="falseNegative" data-i18n="triangle.falseNegative">False negative rate</option>
+                                <option value="f1" data-i18n="triangle.f1">F1 score</option>
+                                <option value="mcc" data-i18n="triangle.mcc">Matthews correlation</option>
+                            </select>
+                        </label>
+                        <p class="acute-triangle-value"><bdi dir="ltr" id="acute-triangle-value"></bdi></p>
+                        <p class="acute-triangle-calculation"><bdi dir="ltr" id="acute-triangle-calculation"></bdi></p>
+                        <p class="acute-triangle-long-run"><span data-i18n="triangle.longRun">In the long run:</span> <bdi dir="ltr" id="acute-triangle-long-run"></bdi></p>
+                        <button type="button" class="button-plain" id="acute-triangle-more" data-i18n="triangle.more">+100 experiments</button>
+                    </div>
+                    <div class="acute-triangle-plot">
+                        <svg id="acute-triangle-plot" aria-hidden="true"></svg>
+                        <p data-i18n="triangle.experiments">Experiments</p>
+                    </div>
+                </div>
             </figure>
 
             <dl class="facts" aria-label="Research summary" data-i18n-attr="aria-label:metrics.aria">
@@ -1451,7 +1520,7 @@
             </ul>
         </footer>
     </div>
-    <script src="assets/js/messages.js?v=f0941f1400"></script>
-    <script src="assets/js/i18n.js?v=5be55c79d6"></script>
+    <script src="assets/js/messages.js?v=39d5f042bb"></script>
+    <script src="assets/js/i18n.js?v=87ae2ea28e"></script>
 </body>
 </html>

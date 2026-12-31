@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>هل المثلث حاد الزوايا؟ | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="ما يعرضه الشكل في الصفحة الرئيسية: اختبار فرضيات حول مثلث مجهول في دائرة، انطلاقًا من عدد النقاط العشوائية التي تقع داخله.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/acute-triangle/index.ar.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="هل المثلث حاد الزوايا؟ | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="ما يعرضه الشكل في الصفحة الرئيسية: اختبار فرضيات حول مثلث مجهول في دائرة، انطلاقًا من عدد النقاط العشوائية التي تقع داخله.">
+    <meta property="og:url" content="https://josephcmac.github.io/acute-triangle/index.ar.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. استشارات إحصائية: تصميم التجارب والدراسات الرصدية وتحليلها.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="هل المثلث حاد الزوايا؟ | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="ما يعرضه الشكل في الصفحة الرئيسية: اختبار فرضيات حول مثلث مجهول في دائرة، انطلاقًا من عدد النقاط العشوائية التي تقع داخله.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. استشارات إحصائية: تصميم التجارب والدراسات الرصدية وتحليلها.">
+    <meta name="theme-color" content="#ffffff">
+    <script src="../assets/js/theme.js?v=26e131e7f1"></script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=6136dcaa6b">
+    <noscript><style>.acute-triangle { display: none; }</style></noscript>
+    <script src="../assets/js/acute-triangle.js?v=4aa174d130" defer onerror="document.documentElement.dataset.noFigure = ''"></script>
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/acute-triangle/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/acute-triangle/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/acute-triangle/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/acute-triangle/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/acute-triangle/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/acute-triangle/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/acute-triangle/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/acute-triangle/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/acute-triangle/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/acute-triangle/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/acute-triangle/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=ar" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="التنقل الرئيسي">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=ar#services">الخدمات</a></li>
+                        <li><a href="../?lang=ar#experience">الخبرة</a></li>
+                        <li><a href="../?lang=ar#portfolio">البرمجيات</a></li>
+                        <li><a href="../?lang=ar#blog">المدونة</a></li>
+                        <li><a href="../?lang=ar#publications">المنشورات</a></li>
+                        <li><a href="../?lang=ar#contact">التواصل</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="إعدادات الموقع">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">السمة</label>
+                        <select id="theme-select">
+                            <option value="light">فاتح</option>
+                            <option value="dark">داكن</option>
+                            <option value="system" selected>النظام</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">اللغة</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="مسار التنقل">
+                    <a href="../?lang=ar#acute-triangle">&rarr; العودة إلى الصفحة الرئيسية</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>هل المثلث حاد الزوايا؟</h1>
+                    <p class="lead">ثلاث نقاط مجهولة على دائرة تشكّل مثلثًا. تسقط نقاط عشوائية حول المركز، ولا يعرف المراقب إلا كم منها يقع داخل المثلث. فهل يكفي هذا لإثبات أن المثلث حاد الزوايا؟</p>
+                    <noscript><p class="text">يحتاج الشكل إلى JavaScript. ومن دون JavaScript، لا تعرض هذه الصفحة إلا نصها.</p></noscript>
+                </header>
+
+                <!-- Drawn by ../assets/js/acute-triangle.js. Screen readers get its description, not the canvas. -->
+                <figure class="acute-triangle" id="acute-triangle">
+                    <figcaption class="acute-triangle-caption">
+                        هل يستطيع اختبار أن يكتشف إن كان مثلث مخفي حاد الزوايا؟ تقول الفرضية الصفرية H₀ إنه ليس كذلك. يأتي القرار أولًا، ثم المثلث.
+                    </figcaption>
+                    <p class="visually-hidden">
+                        اختبار فرضيات في ثلاث خطوات. أولًا يكون مثلث في دائرة مخفيًا، وتسقط 40 نقطة عشوائية قرب المركز. ويبيّن صف من العلامات عن كل نقطة شيئًا واحدًا فقط: هل هي داخل المثلث. ثم يقرر الاختبار: إذا وقعت 26 نقطة أو أكثر في الداخل، تُرفض الفرضية الصفرية. وأخيرًا يظهر المثلث، ويُقارن القرار به. ويعدّ الجدول في الأسفل الحالات الأربع الممكنة. ولكل تجربة مثلث عشوائي جديد.
+                    </p>
+                    <div class="acute-triangle-controls">
+                        <button type="button" class="button-plain acute-triangle-pause" id="acute-triangle-pause" hidden>
+                            <span>إيقاف مؤقت</span>
+                            <span>متابعة</span>
+                        </button>
+                        <button type="button" class="button-plain" id="acute-triangle-restart" hidden>البدء من جديد</button>
+                    </div>
+                    <ol class="acute-triangle-steps" id="acute-triangle-steps">
+                        <li>
+                            <strong>1. البيانات</strong>
+                            <span>
+                                <span data-if="data">المثلث مخفي. عن كل نقطة من النقاط الـ 40 لا يعرف المراقب إلا هذا: في الداخل (أخضر) أو في الخارج.</span>
+                            </span>
+                        </li>
+                        <li>
+                            <strong>2. القرار</strong>
+                            <span>
+                                <span data-if="pending">إذا وقعت 26 نقطة أو أكثر في الداخل، فستُرفض H₀.</span>
+                                <span data-if="rejected">تُرفض H₀ لصالح H₁. يستنتج المراقب: المثلث حاد الزوايا.</span>
+                                <span data-if="kept">لا تُرفض H₀. لم يُثبت المراقب أن المثلث حاد الزوايا.</span>
+                            </span>
+                        </li>
+                        <li>
+                            <strong>3. الواقع</strong>
+                            <span>
+                                <span data-if="wait">يظهر المثلث بعد القرار.</span>
+                                <span data-if="hit">المثلث حاد الزوايا. كان القرار صحيحًا: رُفضت H₀ لصالح H₁.</span>
+                                <span data-if="miss">المثلث حاد الزوايا. هذا خطأ من النوع الثاني: لم تُرفض H₀.</span>
+                                <span data-if="alarm">المثلث ليس حاد الزوايا. هذا خطأ من النوع الأول: رُفضت H₀ لصالح H₁.</span>
+                                <span data-if="pass">المثلث ليس حاد الزوايا. كان القرار صحيحًا: لم تُرفض H₀.</span>
+                            </span>
+                        </li>
+                    </ol>
+                    <div class="acute-triangle-hypotheses" id="acute-triangle-hypotheses">
+                        <dl>
+                            <div><dt><b>H<sub>0</sub></b> <span>الفرضية الصفرية</span> <span class="acute-triangle-verdict"><span data-if="rejected">رُفضت لصالح H₁</span><span data-if="kept">لم تُرفض</span></span></dt><dd>المثلث ليس حاد الزوايا: إنه قائم الزاوية أو منفرج الزاوية.</dd></div>
+                            <div><dt><b>H<sub>1</sub></b> <span>الفرضية البديلة</span> </dt><dd>المثلث حاد الزوايا.</dd></div>
+                        </dl>
+                        <p class="acute-triangle-result"><bdi dir="ltr" id="acute-triangle-result"></bdi></p>
+                    </div>
+                    <canvas class="acute-triangle-canvas" id="acute-triangle-canvas" aria-hidden="true"></canvas>
+                    <table class="acute-triangle-tally" id="acute-triangle-tally">
+                        <caption>القرار والواقع في التجارب حتى الآن</caption>
+                        <thead>
+                            <tr><td></td><th scope="col">رُفضت H₀</th><th scope="col">لم تُرفض H₀</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">حاد الزوايا</th><td data-case="hit"><span>صحيح</span> <strong data-count>0</strong></td><td data-case="miss"><span>خطأ من النوع الثاني</span> <strong data-count>0</strong></td></tr>
+                            <tr><th scope="row">ليس حاد الزوايا</th><td data-case="alarm"><span>خطأ من النوع الأول</span> <strong data-count>0</strong></td><td data-case="pass"><span>صحيح</span> <strong data-count>0</strong></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="acute-triangle-measure">
+                        <div>
+                            <label><span>مقياس من الأعداد الأربعة</span>
+                                <select id="acute-triangle-measure">
+                                    <option value="prevalence">الانتشار</option>
+                                    <option value="accuracy" selected>الصحة الكلية</option>
+                                    <option value="sensitivity">الحساسية</option>
+                                    <option value="specificity">النوعية</option>
+                                    <option value="precision">القيمة التنبؤية الإيجابية</option>
+                                    <option value="negative">القيمة التنبؤية السلبية</option>
+                                    <option value="falsePositive">معدل الإيجابيات الكاذبة</option>
+                                    <option value="falseNegative">معدل السلبيات الكاذبة</option>
+                                    <option value="f1">مقياس F1</option>
+                                    <option value="mcc">ارتباط ماثيوز</option>
+                                </select>
+                            </label>
+                            <p class="acute-triangle-value"><bdi dir="ltr" id="acute-triangle-value"></bdi></p>
+                            <p class="acute-triangle-calculation"><bdi dir="ltr" id="acute-triangle-calculation"></bdi></p>
+                            <p class="acute-triangle-long-run"><span>على المدى الطويل:</span> <bdi dir="ltr" id="acute-triangle-long-run"></bdi></p>
+                            <button type="button" class="button-plain" id="acute-triangle-more">100 تجربة إضافية</button>
+                        </div>
+                        <div class="acute-triangle-plot">
+                            <svg id="acute-triangle-plot" aria-hidden="true"></svg>
+                            <p>التجارب</p>
+                        </div>
+                    </div>
+                </figure>
+
+                <section class="section" id="problem" aria-labelledby="problem-heading">
+                    <h2 id="problem-heading" class="section-title">المسألة</h2>
+                    <div class="section-body prose">
+                        <p>تقع النقاط <math><mi>A</mi></math> و<math><mi>B</mi></math> و<math><mi>C</mi></math> على الدائرة التي نصف قطرها 1 حول نقطة الأصل <span class="keep"><math><mi>O</mi></math>.</span> وهي ثابتة ومجهولة، ولا يُنسب أي احتمال إلى مواقعها. ثم تُسحب <math><mi>n</mi></math> من النقاط العشوائية المستقلة. إحداثيا كل نقطة متغيران طبيعيان مستقلان متوسطهما 0 وانحرافهما المعياري <span class="keep"><math><mi>ε</mi></math>.</span> يعرف المراقب <math><mi>n</mi></math> و<span class="keep"><math><mi>ε</mi></math>،</span> ولا يعرف عن كل نقطة إلا هل تقع داخل المثلث. ليكن <math><mi>M</mi></math> عدد النقاط الداخلية، و<math><mi>α</mi></math> مستوى الدلالة المحدد مسبقًا. الفرضية الصفرية <math><msub><mi>H</mi><mn>0</mn></msub></math> هي أن المثلث قائم الزاوية أو منفرج الزاوية. والفرضية البديلة <math><msub><mi>H</mi><mn>1</mn></msub></math> هي أنه حاد الزوايا.</p>
+                        <p>في الشكل، <math><mrow><mi>n</mi><mo>=</mo><mn>40</mn></mrow></math> و<math><mrow><mi>ε</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>10</mn></mrow></math> و<span class="keep"><math><mrow><mi>α</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>20</mn></mrow></math>.</span> بينما تسقط النقاط، يكون المثلث مخفيًا. تكون كل نقطة رمادية في البداية، ثم تأخذ لون جوابها: أخضر إذا كانت في الداخل، وحلقة فارغة إذا كانت في الخارج. ويبيّن صف العلامات الـ 40 تحت الدائرة الأجوبة وحدها. وهذا الصف هو كل ما يعرفه المراقب، لأن مواضع النقاط رُسمت للقارئ فقط. وبعد النقطة الأخيرة تظهر القيمة p والقرار: تُرفض <math><msub><mi>H</mi><mn>0</mn></msub></math> لصالح <span class="keep"><math><msub><mi>H</mi><mn>1</mn></msub></math>،</span> أو لا تُرفض. وعندئذ فقط يظهر المثلث، باللون الأخضر.</p>
+                        <p>على جهاز مضبوط لتقليل الحركة، يبقى الشكل ساكنًا ويعرض تجربة منتهية.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="probability" aria-labelledby="probability-heading">
+                    <h2 id="probability-heading" class="section-title">احتمال النقطة الداخلية</h2>
+                    <div class="section-body prose">
+                        <p>تقع كل نقطة داخل المثلث <math><mi>T</mi></math> بالاحتمال نفسه <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></math>.</span> لذلك يتبع <math><mi>M</mi></math> التوزيع ذا الحدين بالمعلمتين <math><mi>n</mi></math> و<span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></math>،</span> وهو إحصاءة كافية: لا يضيف ترتيب النقاط شيئًا. يقسم المثلث الدائرة إلى ثلاثة أقواس <math><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>3</mn></msub></mrow></math> مجموعها <span class="keep"><math><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi></mrow></math>.</span> ليكن <math><msub><mi>φ</mi><mn>3</mn></msub></math> أطولها. يكون المثلث حاد الزوايا إذا وفقط إذا كان كل قوس أقصر من نصف دائرة، أي إذا وقعت نقطة الأصل داخله.</p>
+                        <p>ليكن <math><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo></mrow></math> احتمال المثلث الواقع بين نقطة الأصل وطرفي قوس <math><mi>φ</mi></math> لا يتجاوز نصف دائرة. بالإحداثيات القطبية،</p>
+                        <p class="formula"><math display="block"><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>π</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msubsup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><msup><mi>cos</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup><msup><mi>cos</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>u</mi></mrow></mfrac><mo>)</mo></mrow><mo>)</mo></mrow><mi>d</mi><mi>u</mi><mtext>.</mtext></mrow></math></p>
+                        <p>يتركب المثلث <math><mi>T</mi></math> من ثلاثة مثلثات كهذه. وإذا كان منفرج الزاوية، يُطرح أحدها:</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mspace width="0.6em"></mspace><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>3</mn></msub><mo>≤</mo><mi>π</mi><mo stretchy="false">)</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false">(</mo><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>2</mn></msub></mrow><mo stretchy="false">)</mo><mspace width="0.6em"></mspace><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>3</mn></msub><mo>&gt;</mo><mi>π</mi><mo stretchy="false">)</mo><mtext>.</mtext></mrow></math></p>
+                        <p>المشتقة، حيث <math><mi mathvariant="normal">Φ</mi></math> دالة التوزيع للتوزيع الطبيعي المعياري، هي</p>
+                        <p class="formula"><math display="block"><mrow><msup><mi>g</mi><mo lspace="0" rspace="0">′</mo></msup><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>−</mo><mi>a</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>b</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ε</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><msup><mi>cos</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>b</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mrow><mo>(</mo><mi mathvariant="normal">Φ</mi><mrow><mo>(</mo><mfrac><mrow><mi>sin</mi><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mi>ε</mi></mfrac><mo>)</mo></mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>الحد الأول ثابت، والثاني جداء عوامل تتزايد مع <span class="keep"><math><mi>φ</mi></math>.</span> إذن <math><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo></mrow></math> مقعرة تمامًا، و<span class="keep"><math><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></math>.</span> وينتج أن المثلث القائم الزاوية المتساوي الساقين له أكبر احتمال بين المثلثات التي ليست حادة الزوايا:</p>
+                        <p class="formula"><math display="block"><mrow><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mspace width="0.17em"></mspace><mi>g</mi><mo stretchy="false">(</mo><mrow><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo>(</mo><mn>2</mn><mspace width="0.17em"></mspace><mi mathvariant="normal">Φ</mi><mrow><mo>(</mo><mfrac><mn>1</mn><mrow><mi>ε</mi><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>)</mo></mrow><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mtext>.</mtext></mrow></math></p>
+                        <p>تحت <math><msub><mi>H</mi><mn>0</mn></msub></math> تظهر كل قيمة <span class="keep"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>.</span> يقترب المثلث المنفرج الزاوية من <math><msub><mi>q</mi><mn>0</mn></msub></math> بقدر ما نشاء، لكنه لا يبلغها، فلا يتغير شيء إذا اقتصرت <math><msub><mi>H</mi><mn>0</mn></msub></math> على المثلثات المنفرجة الزاوية. وتحت <math><msub><mi>H</mi><mn>1</mn></msub></math> تظهر كل قيمة <span class="keep"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msub><mi>q</mi><mn>1</mn></msub></mrow></math>،</span> حيث تخص <math><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn><mi>g</mi><mo stretchy="false">(</mo><mrow><mn>2</mn><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>3</mn></mrow><mo stretchy="false">)</mo></mrow></math> المثلث المتساوي الأضلاع، و<span class="keep"><math><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&gt;</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>.</span> وتظهر القيم الصغيرة في المثلثات الضيقة الحادة الزوايا. فالفرضيتان تتداخلان في <span class="keep"><math><mi>q</mi></math>،</span> وهذا يحسم كل ما يلي.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="test" aria-labelledby="test-heading">
+                    <h2 id="test-heading" class="section-title">الاختبار</h2>
+                    <div class="section-body prose">
+                        <p>القيمة الكبيرة لـ <math><mi>M</mi></math> تشهد لمثلث حاد الزوايا. يتزايد احتمال قيمة كبيرة لـ <math><mi>M</mi></math> مع <span class="keep"><math><mi>q</mi></math>،</span> فهو تحت <math><msub><mi>H</mi><mn>0</mn></msub></math> أكبر ما يكون عند <span class="keep"><math><msub><mi>q</mi><mn>0</mn></msub></math>.</span> نكتب <math><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub></math> للاحتمالات في هذه الحالة. ليكن <math><mi>k</mi></math> أصغر عدد صحيح يحقق <span class="keep"><math><mrow><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>&gt;</mo><mi>k</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>α</mi></mrow></math>،</span> وليكن</p>
+                        <p class="formula"><math display="block"><mrow><mi>γ</mi><mo>=</mo><mfrac><mrow><mi>α</mi><mo>−</mo><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>&gt;</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <p>يرفض الاختبار العشوائي <math><msub><mi>H</mi><mn>0</mn></msub></math> إذا <span class="keep"><math><mrow><mi>M</mi><mo>&gt;</mo><mi>k</mi></mrow></math>،</span> ويرفضها باحتمال <math><mi>γ</mi></math> إذا <span class="keep"><math><mrow><mi>M</mi><mo>=</mo><mi>k</mi></mrow></math>،</span> ولا يرفضها فيما عدا ذلك. وحجمه يساوي <math><mi>α</mi></math> تمامًا. أما الاختبار غير العشوائي فيرفض <math><msub><mi>H</mi><mn>0</mn></msub></math> إذا حقق العدد المشاهد <math><mi>m</mi></math> الشرط <span class="keep"><math><mrow><mi>m</mi><mo>&gt;</mo><mi>k</mi></mrow></math>.</span> وحجمه لا يتجاوز <span class="keep"><math><mi>α</mi></math>.</span> وإذا <span class="keep"><math><mrow><msup><msub><mi>q</mi><mn>0</mn></msub><mi>n</mi></msup><mo>&gt;</mo><mi>α</mi></mrow></math>،</span> فإن <span class="keep"><math><mrow><mi>k</mi><mo>=</mo><mi>n</mi></mrow></math>،</span> ولا يرفض هذا الاختبار أبدًا.</p>
+                        <p>يستعمل الشكل الاختبار غير العشوائي. وفيه <math><msub><mi>q</mi><mn>0</mn></msub></math> تساوي 0.500، وتُرفض <math><msub><mi>H</mi><mn>0</mn></msub></math> إذا وقعت في الداخل 26 نقطة على الأقل من 40 نقطة. والحجم 0.0403.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pvalue" aria-labelledby="pvalue-heading">
+                    <h2 id="pvalue-heading" class="section-title">القيمة الاحتمالية p</h2>
+                    <div class="section-body prose">
+                        <p>القيمة الاحتمالية p للمشاهدة <math><mrow><mi>M</mi><mo>=</mo><mi>m</mi></mrow></math> هي أكبر احتمال، تحت <span class="keep"><math><msub><mi>H</mi><mn>0</mn></msub></math>،</span> لنتيجة لا تقل عنها:</p>
+                        <p class="formula"><math display="block"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>≥</mo><mi>m</mi><mo stretchy="false">)</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>m</mi></mrow><mi>n</mi></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>j</mi></mfrac><mo>)</mo></mrow><msubsup><mi>q</mi><mn>0</mn><mi>j</mi></msubsup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>q</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>j</mi></mrow></msup><mtext>.</mtext></mrow></math></p>
+                        <p>وعلى وجه الخصوص، <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow></math>.</span> يرفض الاختبار غير العشوائي <math><msub><mi>H</mi><mn>0</mn></msub></math> إذا وفقط إذا <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>α</mi></mrow></math>.</span> ولا يعرض الشكل القيمة p إلا بعد النقطة الأخيرة، لأن عدد النقاط محدد مسبقًا.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reality" aria-labelledby="reality-heading">
+                    <h2 id="reality-heading" class="section-title">القرار والواقع</h2>
+                    <div class="section-body prose">
+                        <p>هناك أربع حالات ممكنة. إذا كانت <math><msub><mi>H</mi><mn>0</mn></msub></math> صحيحة ورُفضت، فهذا خطأ من النوع الأول. ويُبقي الاختبار احتماله عند <math><mi>α</mi></math> أو أقل. وإذا كانت <math><msub><mi>H</mi><mn>0</mn></msub></math> خاطئة ولم تُرفض، فهذا خطأ من النوع الثاني. واحتماله 1 ناقص القوة، وهو يتوقف على المثلث. وفي الحالتين الأخريين يكون القرار صحيحًا. وإذا لم تُرفض <span class="keep"><math><msub><mi>H</mi><mn>0</mn></msub></math>،</span> فهذا لا يثبت أن <math><msub><mi>H</mi><mn>0</mn></msub></math> صحيحة: فقد تكون البيانات أضعف من اللازم فحسب. ويعدّ الجدول تحت الشكل الحالات الأربع منذ فتح الصفحة. ويعيدها زر «البدء من جديد» إلى 0.</p>
+                        <p>تختار القائمة في نهاية الشكل مقياسًا يُحسب من الأعداد الأربعة بعد كل تجربة. ويضيف الزر الذي تحتها 100 تجربة دفعة واحدة، تُجرى بالطريقة نفسها لكنها لا تُعرض. المثلث الحاد الزوايا حالة إيجابية، ورفض <math><msub><mi>H</mi><mn>0</mn></msub></math> نتيجة إيجابية. فالحساسية هي نسبة المثلثات الحادة الزوايا التي تُكتشف، والقيمة التنبؤية الإيجابية هي نسبة حالات الرفض الصحيحة. تتغير القيم الأولى كثيرًا لأنها تستند إلى تجارب قليلة. والخط المتقطع هو القيمة على المدى الطويل، محسوبة من النموذج. وما دام المقام 0، فالمقياس غير معرَّف، وفي الرسم فجوة. لا تتوقف الحساسية والنوعية على مدى تكرار المثلثات الحادة الزوايا، أما الانتشار والصحة الكلية والقيمة التنبؤية الإيجابية ومقياس F1 فتتوقف عليه.</p>
+                        <p>في الشكل، كل مثلث جديد. رؤوسه ثلاث نقاط عشوائية مستقلة، موزعة بانتظام على الدائرة. يكون حاد الزوايا باحتمال 25%، وإلا فهو منفرج الزاوية؛ أما المثلث القائم الزاوية تمامًا فاحتماله 0. لا يستعمل الاختبار ذلك: فمستواه يصح لكل مثلث ليس حاد الزوايا. وفي المتوسط على المثلثات الحادة الزوايا، القوة هي 0.849، أي إن نحو 15% منها لا تُكتشف. ومن بينها المثلثات الضيقة التي تحقق <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>،</span> وهي نحو 3% من المثلثات الحادة الزوايا، ولا ينفع معها أي اختبار. وفي المتوسط على المثلثات المنفرجة الزاوية، تُرفض <math><msub><mi>H</mi><mn>0</mn></msub></math> في نحو 0.03% من التجارب. وهذا أقل بكثير من <span class="keep"><math><mi>α</mi></math>،</span> لأن <math><mi>α</mi></math> حد لأصعب الحالات.</p>
+                        <p>في البحث الحقيقي تغيب الخطوة الثالثة. يبقى المثلث مخفيًا، ولا يرى أحد أي الحالات الأربع قد وقعت. لا يستطيع الاختبار أن يعد بأن القرار صحيح. إنه يحدّ فقط من تكرار رفض <math><msub><mi>H</mi><mn>0</mn></msub></math> وهي صحيحة.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="power" aria-labelledby="power-heading">
+                    <h2 id="power-heading" class="section-title">القوة والأمثلية</h2>
+                    <div class="section-body prose">
+                        <p>تتزايد القوة <math><mrow><mi>β</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow></math> للاختبار العشوائي تمامًا مع <span class="keep"><math><mi>q</mi></math>،</span> و<span class="keep"><math><mrow><mi>β</mi><mo stretchy="false">(</mo><msub><mi>q</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mi>α</mi></mrow></math>.</span> لتوزيعات ذي الحدين نسبة إمكان رتيبة. إذن، بحسب مبرهنة كارلين وروبين (<a href="https://doi.org/10.1007/978-3-030-70578-7" rel="noreferrer">Lehmann and Romano</a>)، هذا الاختبار هو الأقوى بانتظام عند المستوى <math><mi>α</mi></math> ضد جميع المثلثات الحادة الزوايا التي تحقق <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>&gt;</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>.</span></p>
+                        <p>لكل مثلث حاد الزوايا يحقق <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>،</span> يوجد مثلث قائم الزاوية له <math><mi>q</mi></math> نفسها، ومن ثم التوزيع نفسه لـ <span class="keep"><math><mi>M</mi></math>.</span> لا يرفض أي اختبار من المستوى <math><mi>α</mi></math> هناك باحتمال يزيد على <span class="keep"><math><mi>α</mi></math>.</span> وقوة الاختبار أعلاه أقل من <math><mi>α</mi></math> إذا <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>&lt;</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>،</span> فهو متحيز. وضد هذه المثلثات، من الأفضل تجاهل البيانات والرفض باحتمال <span class="keep"><math><mi>α</mi></math>.</span> لذلك لا يوجد اختبار هو الأقوى بانتظام ضد جميع المثلثات الحادة الزوايا.</p>
+                        <p>قوة الاختبار غير المتحيز لا تزيد على <math><mi>α</mi></math> تحت <math><msub><mi>H</mi><mn>0</mn></msub></math> ولا تقل عن <math><mi>α</mi></math> تحت <span class="keep"><math><msub><mi>H</mi><mn>1</mn></msub></math>.</span> وعندما <math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math> يصح الأمران، فتساوي قوته هناك <span class="keep"><math><mi>α</mi></math>.</span> والقوة كثيرة حدود في <span class="keep"><math><mi>q</mi></math>،</span> فهي تساوي <math><mi>α</mi></math> في كل مكان. وعائلة ذي الحدين تامة؛ لذلك يرفض الاختبار، إذا عُلم <span class="keep"><math><mi>M</mi></math>،</span> باحتمال <math><mi>α</mi></math> أيًا كان <span class="keep"><math><mi>M</mi></math>.</span> وهذا الاختبار التافه هو الوحيد غير المتحيز.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reversed" aria-labelledby="reversed-heading">
+                    <h2 id="reversed-heading" class="section-title">عكس الفرضيتين</h2>
+                    <div class="section-body prose">
+                        <p>لتكن الآن الفرضية الصفرية أن المثلث حاد الزوايا، والبديلة أنه منفرج الزاوية. كل قيمة <math><mi>q</mi></math> لمثلث منفرج الزاوية هي أيضًا قيمة لمثلث حاد الزوايا. لذلك لا تزيد قوة أي اختبار من المستوى <math><mi>α</mi></math> على <math><mi>α</mi></math> ضد أي مثلث منفرج الزاوية، والاختبار التافه هو الأقوى بانتظام.</p>
+                        <p>قد يغري المرء أن يرفض إذا كان <math><mi>M</mi></math> صغيرًا. لكن في المثلثات الضيقة الحادة الزوايا <span class="keep"><math><mrow><mi>q</mi><mo>→</mo><mn>0</mn></mrow></math>،</span> وعندئذ يكون <math><mi>M</mi></math> مساويًا 0 باحتمال قريب من 1 بقدر ما نشاء. حجم مثل هذه القاعدة 1، وقيمتها p هي 1 لكل مشاهدة. قد تكون كثرة النقاط الداخلية دليلًا على مثلث حاد الزوايا. أما قلة النقاط الداخلية فليست أبدًا دليلًا على مثلث منفرج الزاوية.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="method" aria-labelledby="method-heading">
+                    <h2 id="method-heading" class="section-title">كيف يُحسب</h2>
+                    <div class="section-body prose">
+                        <p>تُسحب الرؤوس والنقاط بمولّد الأعداد العشوائية التشفيري في المتصفح، الذي يهيّئه نظام التشغيل من ضجيج فيزيائي. ولا يمكن التنبؤ بأي مثلث ولا تكراره. وتُحسب القيمة p من الصيغة أعلاه.</p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>مستضاف على</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">استشارات إحصائية: تصميم التجارب والدراسات الرصدية وتحليلها.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=ar#contact">التواصل</a></li>
+                <li><a href="../terms/index.ar.html">الشروط والأحكام</a></li>
+                <li><a href="#top">العودة إلى الأعلى &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=c0e703048b" defer></script>
+    <script src="../assets/js/i18n.js?v=87ae2ea28e"></script>
+</body>
+</html>

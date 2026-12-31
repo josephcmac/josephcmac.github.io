@@ -74,6 +74,7 @@
     --edge: #6e6e6e;
     /* Red for type and lines, and red as a field with white type on it. */
     --red: #d9001b;
+    --green: #0f7558;
     --red-field: #d9001b;
     --on-red: #ffffff;
 
@@ -115,6 +116,7 @@
     --hairline: #3a3a3a;
     --edge: #8a8a8a;
     --red: #ff5a4d;
+    --green: #51daa7;
 }
 
 /* These scripts come from the system's fonts, and tight letters do not suit them. */
@@ -926,67 +928,555 @@ details[open] > summary .section-indicator::before {
     }
 }
 
-/* --- The figure "Quantum chaos", on the homepage and on the page that explains it --- */
+/* --- The figure "Is the triangle acute?", on the homepage and on the page that explains it --- */
 
 /*
- * A line with the caption and the buttons, and the stadium
- * below them. The wall of the stadium is as wide as the text, and the ring outside it reaches into the margins. So the
- * canvas is 2.14 times as wide as half the stadium, and 1.14 times as high as half of its height: the script has these
- * two numbers too. It takes the colours from here.
+ * The question and the buttons, the three steps, and then one picture: the circle at the left, and at the right the
+ * hypotheses, the p-value and the table that compares. On a phone they stand below each other. The script takes the
+ * colours and the font of the canvas from here.
  */
-.quantum-chaos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem var(--gap);
-    align-items: start;
-    justify-content: space-between;
+.acute-triangle {
+    /* Two colours, each with one meaning: green is the triangle and what is inside it, red is rejection and error. */
+    --tint: #eef2ef;
+    --red-tint: #fcf0f0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem var(--gap);
     padding-block-end: clamp(1.5rem, 1rem + 3vw, 3.5rem);
 }
 
+[data-theme="dark"] .acute-triangle {
+    --tint: #19201c;
+    --red-tint: #2a1816;
+}
+
 /* The script hides the figure where it cannot draw it. The tag of the script does so where the script does not arrive. */
-[data-no-figure] .quantum-chaos,
-.quantum-chaos[hidden] {
+[data-no-figure] .acute-triangle,
+.acute-triangle[hidden] {
     display: none;
 }
 
-.quantum-chaos-caption {
-    flex: 1 1 18rem;
-    max-width: var(--measure);
-    text-wrap: balance;
-    color: var(--ink-soft);
-    font-size: var(--size-note);
+.acute-triangle-caption {
+    max-width: 40rem;
+    text-wrap: pretty;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.4;
 }
 
-.quantum-chaos-controls {
+.acute-triangle-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    align-self: start;
 }
 
-.quantum-chaos-canvas {
+.acute-triangle-canvas {
     display: block;
-    flex: none;
-    width: 107%;
-    margin-inline: -3.5%;
-    aspect-ratio: 2.14 / 1.14;
+    order: 1;
+    width: 100%;
+    aspect-ratio: 1 / 1.09;
+}
+
+.acute-triangle-hypotheses {
+    order: 2;
+}
+
+.acute-triangle-tally {
+    order: 3;
+}
+
+@media (min-width: 48rem) {
+    .acute-triangle {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto auto auto 1fr;
+        column-gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .acute-triangle-controls {
+        justify-self: end;
+    }
+
+    .acute-triangle-steps {
+        grid-column: 1 / -1;
+    }
+
+    .acute-triangle-canvas {
+        grid-area: 3 / 1 / span 2;
+    }
+
+    .acute-triangle-hypotheses {
+        grid-area: 3 / 2;
+    }
+
+    .acute-triangle-tally {
+        grid-area: 4 / 2;
+        align-self: end;
+    }
+}
+
+/*
+ * The three steps: the data, the decision, the reality. The line above a step fills while it lasts. The sentences of
+ * one step take the same place, so that nothing moves. The script says which of them are true now.
+ */
+.acute-triangle-steps {
+    display: grid;
+    gap: 1.25rem var(--gap);
+    list-style: none;
+    font-size: var(--size-note);
+}
+
+.acute-triangle-steps > li {
+    position: relative;
+    padding-block-start: 0.875rem;
+}
+
+.acute-triangle-steps > li::before,
+.acute-triangle-steps > li::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background-color: var(--hairline);
+}
+
+.acute-triangle-steps > li::after {
+    background-color: var(--ink);
+    transform: scaleX(var(--done, 0));
+    transform-origin: left;
+}
+
+[dir="rtl"] .acute-triangle-steps > li::after {
+    transform-origin: right;
+}
+
+.acute-triangle-steps > li > span {
+    display: grid;
+    margin-block-start: 0.25rem;
+}
+
+.acute-triangle-steps [data-if] {
+    grid-area: 1 / 1;
+    text-wrap: pretty;
+    visibility: hidden;
+}
+
+.acute-triangle-steps [data-if="pending"],
+.acute-triangle-steps [data-if="wait"] {
+    color: var(--ink-soft);
+}
+
+.acute-triangle-steps[data-now~="data"] [data-if="data"],
+.acute-triangle-steps[data-now~="pending"] [data-if="pending"],
+.acute-triangle-steps[data-now~="rejected"] [data-if="rejected"],
+.acute-triangle-steps[data-now~="kept"] [data-if="kept"],
+.acute-triangle-steps[data-now~="wait"] [data-if="wait"],
+.acute-triangle-steps[data-now~="hit"] [data-if="hit"],
+.acute-triangle-steps[data-now~="miss"] [data-if="miss"],
+.acute-triangle-steps[data-now~="alarm"] [data-if="alarm"],
+.acute-triangle-steps[data-now~="pass"] [data-if="pass"] {
+    visibility: visible;
+}
+
+@media (min-width: 48rem) {
+    .acute-triangle-steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/*
+ * The hypotheses in large letters. Once the test has decided, a word beside H₀ says how. Then a red line goes through
+ * H₀ if it is rejected, or else a grey one through H₁.
+ */
+.acute-triangle-hypotheses > dl {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.acute-triangle-hypotheses dt {
+    display: grid;
+    grid-template: auto auto / auto 1fr;
+    column-gap: 1rem;
+    align-content: center;
+    font-size: var(--size-note);
+    line-height: 1.35;
+}
+
+.acute-triangle-hypotheses b {
+    position: relative;
+    grid-row: 1 / 3;
+    font-size: clamp(3.5rem, 2.5rem + 3vw, 5.25rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.acute-triangle-hypotheses sub {
+    margin-inline-start: 0.06em;
+    font-size: 0.45em;
+    letter-spacing: 0;
+    line-height: 0;
+    vertical-align: -0.12em;
+}
+
+.acute-triangle-hypotheses b::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 0.055em;
+    background-color: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.acute-triangle-hypotheses dt > span:nth-of-type(1) {
+    align-self: end;
+    color: var(--ink-soft);
+}
+
+.acute-triangle-hypotheses dt > span:only-of-type {
+    grid-row: 1 / 3;
+    align-self: center;
+}
+
+.acute-triangle-hypotheses dd {
+    margin: 0.25rem 0 0;
+    text-wrap: balance;
+    font-size: clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.acute-triangle-verdict {
+    display: grid;
+    align-self: start;
+    font-weight: 600;
+}
+
+.acute-triangle-verdict > [data-if] {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+
+.acute-triangle-verdict > [data-if="rejected"] {
+    color: var(--red);
+}
+
+.acute-triangle-hypotheses[data-now~="rejected"] [data-if="rejected"],
+.acute-triangle-hypotheses[data-now~="kept"] [data-if="kept"] {
+    visibility: visible;
+}
+
+.acute-triangle-hypotheses[data-now~="rejected"] > dl > :first-child b::after,
+.acute-triangle-hypotheses[data-now~="kept"] > dl > :last-child b::after {
+    transform: none;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.acute-triangle-hypotheses[data-now~="rejected"] > dl > :first-child dd,
+.acute-triangle-hypotheses[data-now~="kept"] > dl > :last-child dd {
+    text-decoration: line-through var(--red) 0.07em;
+}
+
+/* This line is grey: H₁ is not refuted, there is only too little evidence for it. */
+.acute-triangle-hypotheses[data-now~="kept"] > dl > :last-child dd {
+    text-decoration-color: var(--edge);
+}
+
+.acute-triangle-hypotheses[data-now~="kept"] > dl > :last-child b::after {
+    background-color: var(--edge);
+}
+
+/* The p-value. Until the decision, dots keep its place. */
+.acute-triangle-result {
+    margin-block-start: clamp(1.25rem, 2.5vw, 2rem);
+    color: var(--ink-soft);
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.acute-triangle-hypotheses:is([data-now~="rejected"], [data-now~="kept"]) .acute-triangle-result {
+    color: var(--ink);
+}
+
+/*
+ * The decisions against the reality: how often each of the four cases has occurred. The two correct cases lie on one
+ * diagonal and the two errors, in pale red, on the other. The present case is filled.
+ */
+.acute-triangle-tally {
+    --number: clamp(2.5rem, 2rem + 1.25vw, 3rem);
+
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-size: var(--size-note);
+    line-height: 1.3;
+    text-align: start;
+}
+
+.acute-triangle-tally caption {
+    padding-block-end: 0.75rem;
+    font-weight: 600;
+    text-align: start;
+}
+
+.acute-triangle-tally th {
+    padding: calc(0.625rem + 2px) 0.25rem 0.625rem 0;
+    color: var(--ink-soft);
+    font-weight: 400;
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: break-word;
+}
+
+[dir="rtl"] .acute-triangle-tally th {
+    padding-inline: 0 0.25rem;
+}
+
+.acute-triangle-tally thead td {
+    width: 6rem;
+}
+
+.acute-triangle-tally thead th {
+    padding: 0 0.75rem 0.375rem;
+    padding-inline-start: calc(0.75rem + 2px);
+    vertical-align: bottom;
+}
+
+.acute-triangle-tally td[data-case] {
+    position: relative;
+    padding: 0.625rem 0.75rem calc(var(--number) + 0.75rem);
+    /* The space between the cells, and none at the edge of the table */
+    border: solid var(--paper);
+    border-width: 2px 0 0;
+    border-inline-start-width: 2px;
+    background-color: var(--tint);
+    vertical-align: top;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+.acute-triangle-tally td:is([data-case="miss"], [data-case="alarm"]) {
+    background-color: var(--red-tint);
+    color: var(--red);
+}
+
+/* The name stands at the start of a cell, and the number at its end: on one line in a row, also below a long name. */
+.acute-triangle-tally [data-count] {
+    position: absolute;
+    inset-block-end: 0.5rem;
+    inset-inline-end: 0.75rem;
+    font-size: var(--number);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+/* A case that has not occurred yet steps back. */
+.acute-triangle-tally :is([data-count=""], [data-count="0"]) {
+    color: var(--edge);
+    font-weight: 400;
+}
+
+.acute-triangle-tally[data-now="hit"] td[data-case="hit"],
+.acute-triangle-tally[data-now="pass"] td[data-case="pass"] {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+.acute-triangle-tally[data-now="miss"] td[data-case="miss"],
+.acute-triangle-tally[data-now="alarm"] td[data-case="alarm"] {
+    background-color: var(--red-field);
+    color: var(--on-red);
+}
+
+/* The new number rises into its place. */
+.acute-triangle-tally:is([data-now="hit"], [data-now="miss"], [data-now="alarm"], [data-now="pass"]) {
+    --counts: acute-triangle-counts 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.acute-triangle-tally[data-now="hit"] [data-case="hit"] > [data-count],
+.acute-triangle-tally[data-now="miss"] [data-case="miss"] > [data-count],
+.acute-triangle-tally[data-now="alarm"] [data-case="alarm"] > [data-count],
+.acute-triangle-tally[data-now="pass"] [data-case="pass"] > [data-count] {
+    animation: var(--counts);
+}
+
+@keyframes acute-triangle-counts {
+    from {
+        opacity: 0;
+        transform: translateY(0.3em);
+    }
+}
+
+@media (max-width: 40rem) {
+    .acute-triangle-tally thead td {
+        width: 5.75rem;
+    }
+
+    .acute-triangle-tally thead th,
+    .acute-triangle-tally td[data-case] {
+        padding-inline: 0.5rem;
+    }
+
+    /* Four digits and more take the room of three. */
+    .acute-triangle-tally [data-count] {
+        inset-inline-end: 0.5rem;
+        font-size: calc(var(--number) * min(1, 3 / var(--digits, 1)));
+    }
+}
+
+/* A measure from the four counts: the menu, the value and its calculation, and beside them the plot. */
+.acute-triangle-measure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem var(--gap);
+    order: 4;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--ink);
+    font-size: var(--size-note);
+}
+
+.acute-triangle-measure label {
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.acute-triangle-measure select {
+    width: 100%;
+    font: inherit;
+    font-weight: 400;
+}
+
+.acute-triangle-value {
+    margin-block-start: 1.25rem;
+    font-size: clamp(2.5rem, 2rem + 1.75vw, 3.5rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+.acute-triangle-calculation {
+    min-height: 2lh;
+    margin-block-start: 0.5rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+.acute-triangle-long-run::before {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    margin-inline-end: 0.5rem;
+    border-block-start: 2px dashed var(--edge);
+    vertical-align: 0.25em;
+}
+
+.acute-triangle-measure .button-plain {
+    margin-block-start: 1.25rem;
+}
+
+/* The plot runs from left to right in every language. */
+.acute-triangle-plot svg {
+    display: block;
+    direction: ltr;
+    width: 100%;
+    height: 17rem;
+    fill: var(--ink-soft);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.acute-triangle-plot :is(.grid, .long-run, .line) {
+    fill: none;
+    stroke: var(--hairline);
+}
+
+.acute-triangle-plot .long-run {
+    stroke: var(--edge);
+    stroke-dasharray: 6 5;
+    stroke-width: 1.5;
+}
+
+.acute-triangle-plot .line {
+    stroke: var(--ink);
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.acute-triangle-plot circle {
+    fill: var(--ink);
+}
+
+.acute-triangle-plot circle:last-child {
+    stroke: var(--paper);
+    stroke-width: 2;
+}
+
+.acute-triangle-plot > p {
+    direction: ltr;
+    color: var(--ink-soft);
+    text-align: right;
+}
+
+@media (min-width: 48rem) {
+    .acute-triangle-measure {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .acute-triangle-plot {
+        grid-column: span 2;
+    }
+}
+
+/* Here the system takes the fills away, so lines take their place. */
+@media (forced-colors: active) {
+    .acute-triangle-tally td[data-case] {
+        border: 1px solid;
+    }
+
+    .acute-triangle-tally[data-now="hit"] [data-case="hit"],
+    .acute-triangle-tally[data-now="miss"] [data-case="miss"],
+    .acute-triangle-tally[data-now="alarm"] [data-case="alarm"],
+    .acute-triangle-tally[data-now="pass"] [data-case="pass"] {
+        outline: 3px solid Highlight;
+        outline-offset: -3px;
+    }
+
+    .acute-triangle-steps > li::before {
+        background-color: GrayText;
+    }
+
+    .acute-triangle-steps > li::after {
+        background-color: CanvasText;
+    }
+
+    .acute-triangle-hypotheses b::after {
+        forced-color-adjust: none;
+    }
 }
 
 /* Its two words take the same place, so that its width stays the same. It shows the word for what it will do. */
-.quantum-chaos-pause:not([hidden]) {
+.acute-triangle-pause:not([hidden]) {
     display: inline-grid;
     place-items: center;
 }
 
-.quantum-chaos-pause > span {
+.acute-triangle-pause > span {
     grid-area: 1 / 1;
 }
 
-.quantum-chaos-pause:not([data-paused]) > :last-child,
-.quantum-chaos-pause[data-paused] > :first-child {
+.acute-triangle-pause:not([data-paused]) > :last-child,
+.acute-triangle-pause[data-paused] > :first-child {
     visibility: hidden;
 }
-
-/* --- The page of an earlier figure, "Detection" --- */
 
 /* --- Homepage: services, each with its evidence --- */
 
@@ -1757,6 +2247,7 @@ details[open] > summary .section-indicator::before {
         --hairline: #bbbbbb;
         --edge: #6e6e6e;
         --red: #d9001b;
+        --green: #0f7558;
         --size-text: 10.5pt;
         --size-note: 9.5pt;
         --size-lead: 12pt;
@@ -1771,7 +2262,7 @@ details[open] > summary .section-indicator::before {
     .site-footer,
     .hero-actions,
     .invitation,
-    .quantum-chaos,
+    .acute-triangle,
     .project-drawing,
     .section-indicator,
     .article-breadcrumb,

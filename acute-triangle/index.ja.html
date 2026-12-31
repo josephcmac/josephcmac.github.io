@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>この三角形は鋭角三角形か | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="ホームページの図が示すもの。円の中の未知の三角形について、その内側に落ちたランダムな点の個数から行う仮説検定。">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/acute-triangle/index.ja.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:title" content="この三角形は鋭角三角形か | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="ホームページの図が示すもの。円の中の未知の三角形について、その内側に落ちたランダムな点の個数から行う仮説検定。">
+    <meta property="og:url" content="https://josephcmac.github.io/acute-triangle/index.ja.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. 統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="この三角形は鋭角三角形か | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="ホームページの図が示すもの。円の中の未知の三角形について、その内側に落ちたランダムな点の個数から行う仮説検定。">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. 統計コンサルティング：実験と観察研究の計画および分析。">
+    <meta name="theme-color" content="#ffffff">
+    <script src="../assets/js/theme.js?v=26e131e7f1"></script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=6136dcaa6b">
+    <noscript><style>.acute-triangle { display: none; }</style></noscript>
+    <script src="../assets/js/acute-triangle.js?v=4aa174d130" defer onerror="document.documentElement.dataset.noFigure = ''"></script>
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/acute-triangle/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/acute-triangle/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/acute-triangle/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/acute-triangle/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/acute-triangle/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/acute-triangle/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/acute-triangle/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/acute-triangle/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/acute-triangle/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/acute-triangle/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/acute-triangle/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=ja" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="メインナビゲーション">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=ja#services">サービス</a></li>
+                        <li><a href="../?lang=ja#experience">経歴</a></li>
+                        <li><a href="../?lang=ja#portfolio">ソフトウェア</a></li>
+                        <li><a href="../?lang=ja#blog">ブログ</a></li>
+                        <li><a href="../?lang=ja#publications">論文</a></li>
+                        <li><a href="../?lang=ja#contact">連絡先</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="サイトの設定">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">テーマ</label>
+                        <select id="theme-select">
+                            <option value="light">ライト</option>
+                            <option value="dark">ダーク</option>
+                            <option value="system" selected>システム</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">言語</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="パンくずリスト">
+                    <a href="../?lang=ja#acute-triangle">&larr; ホームページに戻る</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>この三角形は鋭角三角形か</h1>
+                    <p class="lead">円周上の未知の三点が三角形を作ります。ランダムな点が中心のまわりに落ち、観測者が知るのは、そのうち何個が三角形の内側に落ちたかだけです。これだけで、三角形が鋭角三角形だと示せるでしょうか。</p>
+                    <noscript><p class="text">図には JavaScript が必要です。JavaScript がなければ、このページは文章だけを表示します。</p></noscript>
+                </header>
+
+                <!-- Drawn by ../assets/js/acute-triangle.js. Screen readers get its description, not the canvas. -->
+                <figure class="acute-triangle" id="acute-triangle">
+                    <figcaption class="acute-triangle-caption">
+                        検定は、隠れた三角形が鋭角三角形かどうかを見抜けるでしょうか。帰無仮説 H₀ は、鋭角三角形ではないというものです。まず判定があり、その後に三角形が現れます。
+                    </figcaption>
+                    <p class="visually-hidden">
+                        三つの段階からなる仮説検定。まず、円の中の三角形は隠れていて、40 個のランダムな点が中心の近くに落ちます。印の列は、それぞれの点について、三角形の内側にあるかどうかだけを示します。次に検定が判定します。内側の点が 26 個以上なら、帰無仮説は棄却されます。最後に三角形が現れ、判定と比べられます。下の表は、四つのありうる場合を数えます。実験ごとに新しいランダムな三角形が使われます。
+                    </p>
+                    <div class="acute-triangle-controls">
+                        <button type="button" class="button-plain acute-triangle-pause" id="acute-triangle-pause" hidden>
+                            <span>一時停止</span>
+                            <span>再開</span>
+                        </button>
+                        <button type="button" class="button-plain" id="acute-triangle-restart" hidden>最初から</button>
+                    </div>
+                    <ol class="acute-triangle-steps" id="acute-triangle-steps">
+                        <li>
+                            <strong>1. データ</strong>
+                            <span>
+                                <span data-if="data">三角形は隠れています。40 個の点のそれぞれについて、観測者が知るのは、内側（緑）か外側かだけです。</span>
+                            </span>
+                        </li>
+                        <li>
+                            <strong>2. 判定</strong>
+                            <span>
+                                <span data-if="pending">内側の点が 26 個以上なら、H₀ は棄却されます。</span>
+                                <span data-if="rejected">H₀ は棄却され、H₁ が支持されます。観測者の結論は「三角形は鋭角三角形である」です。</span>
+                                <span data-if="kept">H₀ は棄却されません。観測者は、三角形が鋭角三角形だと示せませんでした。</span>
+                            </span>
+                        </li>
+                        <li>
+                            <strong>3. 現実</strong>
+                            <span>
+                                <span data-if="wait">三角形は判定の後に現れます。</span>
+                                <span data-if="hit">三角形は鋭角三角形です。判定は正しいものでした。H₀ は棄却され、H₁ が支持されました。</span>
+                                <span data-if="miss">三角形は鋭角三角形です。これは第二種の過誤です。H₀ は棄却されませんでした。</span>
+                                <span data-if="alarm">三角形は鋭角三角形ではありません。これは第一種の過誤です。H₀ は棄却され、H₁ が支持されました。</span>
+                                <span data-if="pass">三角形は鋭角三角形ではありません。判定は正しいものでした。H₀ は棄却されませんでした。</span>
+                            </span>
+                        </li>
+                    </ol>
+                    <div class="acute-triangle-hypotheses" id="acute-triangle-hypotheses">
+                        <dl>
+                            <div><dt><b>H<sub>0</sub></b> <span>帰無仮説</span> <span class="acute-triangle-verdict"><span data-if="rejected">H₁ を支持して棄却</span><span data-if="kept">棄却されない</span></span></dt><dd>三角形は鋭角三角形ではない。直角三角形または鈍角三角形である。</dd></div>
+                            <div><dt><b>H<sub>1</sub></b> <span>対立仮説</span> </dt><dd>三角形は鋭角三角形である。</dd></div>
+                        </dl>
+                        <p class="acute-triangle-result"><bdi dir="ltr" id="acute-triangle-result"></bdi></p>
+                    </div>
+                    <canvas class="acute-triangle-canvas" id="acute-triangle-canvas" aria-hidden="true"></canvas>
+                    <table class="acute-triangle-tally" id="acute-triangle-tally">
+                        <caption>これまでの実験での判定と現実</caption>
+                        <thead>
+                            <tr><td></td><th scope="col">H₀ を棄却</th><th scope="col">H₀ を棄却せず</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">鋭角</th><td data-case="hit"><span>正しい</span> <strong data-count>0</strong></td><td data-case="miss"><span>第二種の過誤</span> <strong data-count>0</strong></td></tr>
+                            <tr><th scope="row">鋭角でない</th><td data-case="alarm"><span>第一種の過誤</span> <strong data-count>0</strong></td><td data-case="pass"><span>正しい</span> <strong data-count>0</strong></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="acute-triangle-measure">
+                        <div>
+                            <label><span>四つの度数から求める指標</span>
+                                <select id="acute-triangle-measure">
+                                    <option value="prevalence">有病率（陽性の割合）</option>
+                                    <option value="accuracy" selected>正解率</option>
+                                    <option value="sensitivity">感度（再現率）</option>
+                                    <option value="specificity">特異度</option>
+                                    <option value="precision">適合率</option>
+                                    <option value="negative">陰性的中率</option>
+                                    <option value="falsePositive">偽陽性率</option>
+                                    <option value="falseNegative">偽陰性率</option>
+                                    <option value="f1">F1 スコア</option>
+                                    <option value="mcc">マシューズ相関係数</option>
+                                </select>
+                            </label>
+                            <p class="acute-triangle-value"><bdi dir="ltr" id="acute-triangle-value"></bdi></p>
+                            <p class="acute-triangle-calculation"><bdi dir="ltr" id="acute-triangle-calculation"></bdi></p>
+                            <p class="acute-triangle-long-run"><span>長期的な値：</span> <bdi dir="ltr" id="acute-triangle-long-run"></bdi></p>
+                            <button type="button" class="button-plain" id="acute-triangle-more">実験を 100 回追加</button>
+                        </div>
+                        <div class="acute-triangle-plot">
+                            <svg id="acute-triangle-plot" aria-hidden="true"></svg>
+                            <p>実験の回数</p>
+                        </div>
+                    </div>
+                </figure>
+
+                <section class="section" id="problem" aria-labelledby="problem-heading">
+                    <h2 id="problem-heading" class="section-title">問題</h2>
+                    <div class="section-body prose">
+                        <p>点 <span class="keep"><math><mi>A</mi></math>、</span><span class="keep"><math><mi>B</mi></math>、</span><math><mi>C</mi></math> は、原点 <math><mi>O</mi></math> を中心とする半径 1 の円の上にあります。それらは固定されていて未知であり、その位置に確率は与えられません。次に <math><mi>n</mi></math> 個のランダムな点を独立に取ります。各点の二つの座標は、平均 0、標準偏差 <math><mi>ε</mi></math> の独立な正規変数です。観測者は <math><mi>n</mi></math> と <math><mi>ε</mi></math> を知っていますが、各点については、三角形の内部にあるかどうかだけを知ります。内側の点の個数を <span class="keep"><math><mi>M</mi></math>、</span>前もって決めた有意水準を <math><mi>α</mi></math> とします。帰無仮説 <math><msub><mi>H</mi><mn>0</mn></msub></math> は、三角形が直角三角形または鈍角三角形であることです。対立仮説 <math><msub><mi>H</mi><mn>1</mn></msub></math> は、鋭角三角形であることです。</p>
+                        <p>図では <span class="keep"><math><mrow><mi>n</mi><mo>=</mo><mn>40</mn></mrow></math>、</span><span class="keep"><math><mrow><mi>ε</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>10</mn></mrow></math>、</span><math><mrow><mi>α</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>20</mn></mrow></math> です。点が落ちるあいだ、三角形は隠れています。各点は初めは灰色で、その後、答えの色に変わります。内側なら緑、外側なら中が空の輪です。円の下の 40 個の印の列は、答えだけを示します。点の位置は読者のためだけに描かれているので、観測者が知るのはこの列がすべてです。最後の点の後に p 値と判定が現れます。<math><msub><mi>H</mi><mn>0</mn></msub></math> は棄却されて <math><msub><mi>H</mi><mn>1</mn></msub></math> が支持されるか、棄却されないかのどちらかです。その後に初めて三角形が緑色で現れます。</p>
+                        <p>動きを減らす設定の端末では、図は静止し、終わった実験を示します。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="probability" aria-labelledby="probability-heading">
+                    <h2 id="probability-heading" class="section-title">点が内側に落ちる確率</h2>
+                    <div class="section-body prose">
+                        <p>各点は同じ確率 <math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></math> で三角形 <math><mi>T</mi></math> の内側に落ちます。したがって <math><mi>M</mi></math> はパラメータ <math><mi>n</mi></math> と <math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></math> の二項分布に従い、十分統計量です。点の順序は何も付け加えません。三角形は円周を三つの弧 <math><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>3</mn></msub></mrow></math> に分け、<math><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi></mrow></math> です。<math><msub><mi>φ</mi><mn>3</mn></msub></math> を最も長い弧とします。三角形が鋭角三角形であるのは、どの弧も半円より短いとき、言い換えれば、原点がその内部にあるとき、かつそのときに限ります。</p>
+                        <p>原点と、半円以下の弧 <math><mi>φ</mi></math> の両端が作る三角形の確率を <math><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo></mrow></math> とします。極座標では、</p>
+                        <p class="formula"><math display="block"><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>π</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msubsup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><msup><mi>cos</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup><msup><mi>cos</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>u</mi></mrow></mfrac><mo>)</mo></mrow><mo>)</mo></mrow><mi>d</mi><mi>u</mi><mtext>.</mtext></mrow></math></p>
+                        <p>三角形 <math><mi>T</mi></math> は、このような三角形三つから組み立てられます。鈍角三角形の場合は、そのうち一つを引きます。</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mspace width="0.6em"></mspace><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>3</mn></msub><mo>≤</mo><mi>π</mi><mo stretchy="false">)</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false">(</mo><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>2</mn></msub></mrow><mo stretchy="false">)</mo><mspace width="0.6em"></mspace><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>3</mn></msub><mo>&gt;</mo><mi>π</mi><mo stretchy="false">)</mo><mtext>.</mtext></mrow></math></p>
+                        <p>標準正規分布の分布関数を <math><mi mathvariant="normal">Φ</mi></math> とすると、導関数は</p>
+                        <p class="formula"><math display="block"><mrow><msup><mi>g</mi><mo lspace="0" rspace="0">′</mo></msup><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>−</mo><mi>a</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>b</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ε</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><msup><mi>cos</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>b</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mrow><mo>(</mo><mi mathvariant="normal">Φ</mi><mrow><mo>(</mo><mfrac><mrow><mi>sin</mi><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mi>ε</mi></mfrac><mo>)</mo></mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>第一項は定数で、第二項は <math><mi>φ</mi></math> とともに増える因子の積です。したがって <math><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo></mrow></math> は狭義の凹関数で、<math><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></math> です。このことから、鋭角三角形でない三角形の中では、直角二等辺三角形の確率が最大です。</p>
+                        <p class="formula"><math display="block"><mrow><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mspace width="0.17em"></mspace><mi>g</mi><mo stretchy="false">(</mo><mrow><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo>(</mo><mn>2</mn><mspace width="0.17em"></mspace><mi mathvariant="normal">Φ</mi><mrow><mo>(</mo><mfrac><mn>1</mn><mrow><mi>ε</mi><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>)</mo></mrow><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mtext>.</mtext></mrow></math></p>
+                        <p><math><msub><mi>H</mi><mn>0</mn></msub></math> のもとでは、<math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math> のすべての値が現れます。鈍角三角形は <math><msub><mi>q</mi><mn>0</mn></msub></math> にいくらでも近づきますが、達することはありません。だから <math><msub><mi>H</mi><mn>0</mn></msub></math> が鈍角三角形だけを含むとしても、何も変わりません。<math><msub><mi>H</mi><mn>1</mn></msub></math> のもとでは、<math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msub><mi>q</mi><mn>1</mn></msub></mrow></math> のすべての値が現れます。ここで <math><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn><mi>g</mi><mo stretchy="false">(</mo><mrow><mn>2</mn><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>3</mn></mrow><mo stretchy="false">)</mo></mrow></math> は正三角形の値で、<math><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&gt;</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math> です。小さい値は、細長い鋭角三角形で現れます。つまり二つの仮説は <math><mi>q</mi></math> において重なり、このことが以下のすべてを決めます。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="test" aria-labelledby="test-heading">
+                    <h2 id="test-heading" class="section-title">検定</h2>
+                    <div class="section-body prose">
+                        <p>大きい <math><mi>M</mi></math> は、鋭角三角形を支持します。大きい <math><mi>M</mi></math> の確率は <math><mi>q</mi></math> とともに増えるので、<math><msub><mi>H</mi><mn>0</mn></msub></math> のもとでは <math><msub><mi>q</mi><mn>0</mn></msub></math> で最大です。この場合の確率を <math><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub></math> と書きます。<math><mrow><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>&gt;</mo><mi>k</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>α</mi></mrow></math> を満たす最小の整数を <math><mi>k</mi></math> とし、</p>
+                        <p class="formula"><math display="block"><mrow><mi>γ</mi><mo>=</mo><mfrac><mrow><mi>α</mi><mo>−</mo><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>&gt;</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <p>確率化検定は、<math><mrow><mi>M</mi><mo>&gt;</mo><mi>k</mi></mrow></math> なら <math><msub><mi>H</mi><mn>0</mn></msub></math> を棄却し、<math><mrow><mi>M</mi><mo>=</mo><mi>k</mi></mrow></math> なら確率 <math><mi>γ</mi></math> で棄却し、それ以外では棄却しません。そのサイズはちょうど <math><mi>α</mi></math> です。確率化しない検定は、観測された個数 <math><mi>m</mi></math> が <math><mrow><mi>m</mi><mo>&gt;</mo><mi>k</mi></mrow></math> を満たすとき <math><msub><mi>H</mi><mn>0</mn></msub></math> を棄却します。そのサイズは <math><mi>α</mi></math> 以下です。<math><mrow><msup><msub><mi>q</mi><mn>0</mn></msub><mi>n</mi></msup><mo>&gt;</mo><mi>α</mi></mrow></math> なら <math><mrow><mi>k</mi><mo>=</mo><mi>n</mi></mrow></math> となり、この検定は決して棄却しません。</p>
+                        <p>図は確率化しない検定を使います。そこでは <math><msub><mi>q</mi><mn>0</mn></msub></math> は 0.500 で、40 個の点のうち少なくとも 26 個が内側に落ちると <math><msub><mi>H</mi><mn>0</mn></msub></math> が棄却されます。サイズは 0.0403 です。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pvalue" aria-labelledby="pvalue-heading">
+                    <h2 id="pvalue-heading" class="section-title">p 値</h2>
+                    <div class="section-body prose">
+                        <p>観測 <math><mrow><mi>M</mi><mo>=</mo><mi>m</mi></mrow></math> の p 値は、<math><msub><mi>H</mi><mn>0</mn></msub></math> のもとで、それ以上に大きい結果が得られる確率の最大値です。</p>
+                        <p class="formula"><math display="block"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>≥</mo><mi>m</mi><mo stretchy="false">)</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>m</mi></mrow><mi>n</mi></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>j</mi></mfrac><mo>)</mo></mrow><msubsup><mi>q</mi><mn>0</mn><mi>j</mi></msubsup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>q</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>j</mi></mrow></msup><mtext>.</mtext></mrow></math></p>
+                        <p>特に <math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow></math> です。確率化しない検定が <math><msub><mi>H</mi><mn>0</mn></msub></math> を棄却するのは、<math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>α</mi></mrow></math> のとき、かつそのときに限ります。点の個数は前もって決まっているので、図は最後の点の後にだけ p 値を示します。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reality" aria-labelledby="reality-heading">
+                    <h2 id="reality-heading" class="section-title">判定と現実</h2>
+                    <div class="section-body prose">
+                        <p>四つの場合がありえます。<math><msub><mi>H</mi><mn>0</mn></msub></math> が真で棄却されれば、それは第一種の過誤です。検定はその確率を <math><mi>α</mi></math> 以下に保ちます。<math><msub><mi>H</mi><mn>0</mn></msub></math> が偽で棄却されなければ、それは第二種の過誤です。その確率は 1 から検出力を引いたもので、三角形によって変わります。残りの二つの場合、判定は正しいものです。<math><msub><mi>H</mi><mn>0</mn></msub></math> が棄却されなくても、<math><msub><mi>H</mi><mn>0</mn></msub></math> が真だと示されたわけではありません。データが弱すぎるだけかもしれません。図の下の表は、ページを開いてからの四つの場合を数えます。「最初から」ボタンで 0 に戻ります。</p>
+                        <p>図の最後のメニューで指標を選ぶと、実験のたびに四つの度数から計算されます。その下のボタンは、一度に 100 回の実験を加えます。同じ方法で行われますが、表示はされません。鋭角三角形が陽性の場合で、<math><msub><mi>H</mi><mn>0</mn></msub></math> の棄却が陽性の結果です。したがって、感度は鋭角三角形のうち見つかったものの割合で、適合率は棄却のうち正しいものの割合です。最初の値は、少ない実験に基づくので大きく変わります。破線は、モデルから計算した長期的な値です。分母が 0 のあいだ、指標は定義されず、グラフは途切れます。感度と特異度は、三角形が鋭角三角形になる頻度によりませんが、陽性の割合、正解率、適合率、F1 スコアはそれによって変わります。</p>
+                        <p>図では、三角形は毎回新しいものです。その頂点は、円周上に一様に分布する三つの独立なランダムな点です。鋭角三角形になる確率は 25% で、それ以外は鈍角三角形です。ちょうど直角三角形になる確率は 0 です。検定はこのことを使いません。その水準は、鋭角三角形でないどの三角形に対しても成り立ちます。鋭角三角形についての平均では、検出力は 0.849 なので、そのおよそ 15% は見逃されます。その中には <math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math> を満たす細長いものがあり、鋭角三角形の約 3% を占め、どの検定も役に立ちません。鈍角三角形についての平均では、<math><msub><mi>H</mi><mn>0</mn></msub></math> はおよそ 0.03% の実験で棄却されます。これは <math><mi>α</mi></math> よりずっと小さい値です。<math><mi>α</mi></math> は最も難しい場合の上限だからです。</p>
+                        <p>実際の研究には第三の段階がありません。三角形は隠れたままで、四つの場合のどれが起こったのかは誰にも見えません。検定は、判定が正しいことを約束できません。真の <math><msub><mi>H</mi><mn>0</mn></msub></math> が棄却される頻度を抑えるだけです。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="power" aria-labelledby="power-heading">
+                    <h2 id="power-heading" class="section-title">検出力と最適性</h2>
+                    <div class="section-body prose">
+                        <p>確率化検定の検出力 <math><mrow><mi>β</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow></math> は <math><mi>q</mi></math> とともに狭義に増加し、<math><mrow><mi>β</mi><mo stretchy="false">(</mo><msub><mi>q</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mi>α</mi></mrow></math> です。二項分布族は単調尤度比をもちます。したがって、Karlin と Rubin の定理（<a href="https://doi.org/10.1007/978-3-030-70578-7" rel="noreferrer">Lehmann と Romano</a>）により、この検定は、<math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>&gt;</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math> を満たすすべての鋭角三角形に対して、水準 <math><mi>α</mi></math> の一様最強力検定です。</p>
+                        <p><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math> を満たす鋭角三角形に対しては、同じ <math><mi>q</mi></math> をもつ直角三角形があり、<math><mi>M</mi></math> の分布も同じです。水準 <math><mi>α</mi></math> のどの検定も、そこで <math><mi>α</mi></math> を超える確率で棄却することはありません。上の検定の検出力は、<math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>&lt;</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math> のとき <math><mi>α</mi></math> より小さいので、この検定は不偏ではありません。これらの三角形に対しては、データを無視して確率 <math><mi>α</mi></math> で棄却するほうがましです。したがって、すべての鋭角三角形に対する一様最強力検定は存在しません。</p>
+                        <p>不偏検定の検出力は、<math><msub><mi>H</mi><mn>0</mn></msub></math> のもとで <math><mi>α</mi></math> 以下、<math><msub><mi>H</mi><mn>1</mn></msub></math> のもとで <math><mi>α</mi></math> 以上です。<math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math> では両方が成り立つので、検出力はそこで <math><mi>α</mi></math> に等しくなります。検出力は <math><mi>q</mi></math> の多項式なので、いたるところで <math><mi>α</mi></math> に等しくなります。二項分布族は完備なので、<math><mi>M</mi></math> を与えたとき、<math><mi>M</mi></math> が何であっても検定は確率 <math><mi>α</mi></math> で棄却します。この自明な検定が、ただ一つの不偏検定です。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reversed" aria-labelledby="reversed-heading">
+                    <h2 id="reversed-heading" class="section-title">仮説を入れ替える</h2>
+                    <div class="section-body prose">
+                        <p>今度は、帰無仮説を三角形が鋭角三角形であること、対立仮説を鈍角三角形であることとします。鈍角三角形の <math><mi>q</mi></math> の値はどれも、ある鋭角三角形の値でもあります。したがって、水準 <math><mi>α</mi></math> のどの検定も、どの鈍角三角形に対しても <math><mi>α</mi></math> を超える検出力をもたず、自明な検定が一様最強力検定です。</p>
+                        <p><math><mi>M</mi></math> が小さいときに棄却したくなります。しかし細長い鋭角三角形では <math><mrow><mi>q</mi><mo>→</mo><mn>0</mn></mrow></math> となり、そのとき <math><mi>M</mi></math> が 0 である確率はいくらでも 1 に近づきます。このような規則のサイズは 1 で、その p 値はどの観測でも 1 です。内側の点が多いことは、鋭角三角形の証拠になりえます。内側の点が少ないことは、決して鈍角三角形の証拠になりません。</p>
+                    </div>
+                </section>
+
+                <section class="section" id="method" aria-labelledby="method-heading">
+                    <h2 id="method-heading" class="section-title">計算のしかた</h2>
+                    <div class="section-body prose">
+                        <p>頂点と点は、ブラウザーの暗号用乱数生成器を使って取られます。その種は、オペレーティングシステムが物理的な雑音から作ります。どの三角形も予測したり繰り返したりできません。p 値は上の式から計算されます。</p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>ホスティング先：</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">統計コンサルティング：実験と観察研究の計画および分析。</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=ja#contact">連絡先</a></li>
+                <li><a href="../terms/index.ja.html">利用規約</a></li>
+                <li><a href="#top">ページの先頭へ &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=c0e703048b" defer></script>
+    <script src="../assets/js/i18n.js?v=87ae2ea28e"></script>
+</body>
+</html>

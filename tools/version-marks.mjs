@@ -37,8 +37,6 @@ function mark(file) {
 
 /** An address of this site in a <link> or <script> tag that ends in .css or .js, with or without a mark. */
 const ADDRESS = /(<(?:link|script)\b[^>]*?\s(?:href|src)=")(?![a-z]+:|\/\/)([^"?#]+\.(?:css|js))(?:\?v=[0-9a-f]*)?(?=")/g;
-/** Scripts may also name a file that they load later. */
-const DEFERRED_ADDRESS = /(<script\b[^>]*?\sdata-states=")(?![a-z]+:|\/\/)([^"?#]+\.js)(?:\?v=[0-9a-f]*)?(?=")/g;
 
 const all = pages(root);
 const changed = [];
@@ -48,7 +46,7 @@ for (const page of all) {
         const file = address.startsWith('/') ? join(root, address) : resolve(dirname(page), address);
         return `${start}${address}?v=${mark(file)}`;
     };
-    const after = before.replace(ADDRESS, updateMark).replace(DEFERRED_ADDRESS, updateMark);
+    const after = before.replace(ADDRESS, updateMark);
     if (after !== before) {
         changed.push(relative(root, page));
         if (!check) {

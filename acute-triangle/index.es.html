@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>¿Es acutángulo el triángulo? | José Manuel Rodríguez Caballero</title>
+    <meta name="description" content="Lo que muestra la figura de la página de inicio: un contraste de hipótesis sobre un triángulo desconocido en un círculo, a partir del número de puntos aleatorios que caen dentro de él.">
+    <meta name="author" content="José Manuel Rodríguez Caballero">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://josephcmac.github.io/acute-triangle/index.es.html">
+    <link rel="icon" href="../assets/images/favicon.png" type="image/png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="José Manuel Rodríguez Caballero">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="¿Es acutángulo el triángulo? | José Manuel Rodríguez Caballero">
+    <meta property="og:description" content="Lo que muestra la figura de la página de inicio: un contraste de hipótesis sobre un triángulo desconocido en un círculo, a partir del número de puntos aleatorios que caen dentro de él.">
+    <meta property="og:url" content="https://josephcmac.github.io/acute-triangle/index.es.html">
+    <meta property="og:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="José Manuel Rodríguez Caballero. Consultoría estadística: diseño y análisis de experimentos y de estudios observacionales.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="¿Es acutángulo el triángulo? | José Manuel Rodríguez Caballero">
+    <meta name="twitter:description" content="Lo que muestra la figura de la página de inicio: un contraste de hipótesis sobre un triángulo desconocido en un círculo, a partir del número de puntos aleatorios que caen dentro de él.">
+    <meta name="twitter:image" content="https://josephcmac.github.io/assets/images/og-image.png">
+    <meta name="twitter:image:alt" content="José Manuel Rodríguez Caballero. Consultoría estadística: diseño y análisis de experimentos y de estudios observacionales.">
+    <meta name="theme-color" content="#ffffff">
+    <script src="../assets/js/theme.js?v=26e131e7f1"></script>
+
+    <link rel="preload" href="../assets/fonts/headline-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/style.css?v=6136dcaa6b">
+    <noscript><style>.acute-triangle { display: none; }</style></noscript>
+    <script src="../assets/js/acute-triangle.js?v=4aa174d130" defer onerror="document.documentElement.dataset.noFigure = ''"></script>
+    <link rel="alternate" hreflang="en-GB" href="https://josephcmac.github.io/acute-triangle/">
+    <link rel="alternate" hreflang="pt-PT" href="https://josephcmac.github.io/acute-triangle/index.pt.html">
+    <link rel="alternate" hreflang="fr-FR" href="https://josephcmac.github.io/acute-triangle/index.fr.html">
+    <link rel="alternate" hreflang="es-ES" href="https://josephcmac.github.io/acute-triangle/index.es.html">
+    <link rel="alternate" hreflang="it-IT" href="https://josephcmac.github.io/acute-triangle/index.it.html">
+    <link rel="alternate" hreflang="de-DE" href="https://josephcmac.github.io/acute-triangle/index.de.html">
+    <link rel="alternate" hreflang="he-IL" href="https://josephcmac.github.io/acute-triangle/index.he.html">
+    <link rel="alternate" hreflang="ar" href="https://josephcmac.github.io/acute-triangle/index.ar.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://josephcmac.github.io/acute-triangle/index.zh.html">
+    <link rel="alternate" hreflang="ja-JP" href="https://josephcmac.github.io/acute-triangle/index.ja.html">
+    <link rel="alternate" hreflang="x-default" href="https://josephcmac.github.io/acute-triangle/">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <div class="page-wrapper" id="top">
+        <header class="site-header">
+            <div class="site-bar">
+                <a href="../?lang=es" class="nav-brand">José Caballero</a>
+                <nav class="site-nav" aria-label="Navegación principal">
+                    <ul class="nav-links" role="list">
+                        <li><a href="../?lang=es#services">Servicios</a></li>
+                        <li><a href="../?lang=es#experience">Experiencia</a></li>
+                        <li><a href="../?lang=es#portfolio">Software</a></li>
+                        <li><a href="../?lang=es#blog">Blog</a></li>
+                        <li><a href="../?lang=es#publications">Publicaciones</a></li>
+                        <li><a href="../?lang=es#contact">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-settings" role="group" aria-label="Ajustes del sitio">
+                    <div class="setting is-pending" id="theme-picker">
+                        <label for="theme-select">Tema</label>
+                        <select id="theme-select">
+                            <option value="light">Claro</option>
+                            <option value="dark">Oscuro</option>
+                            <option value="system" selected>Sistema</option>
+                        </select>
+                    </div>
+                    <div class="setting is-pending" id="language-picker">
+                        <label for="language-select">Idioma</label>
+                        <select id="language-select">
+                            <option value="en-GB" lang="en-GB">English (UK)</option>
+                            <option value="pt-PT" lang="pt-PT">Português</option>
+                            <option value="fr-FR" lang="fr-FR">Français</option>
+                            <option value="es-ES" lang="es-ES">Español</option>
+                            <option value="it-IT" lang="it-IT">Italiano</option>
+                            <option value="de-DE" lang="de-DE">Deutsch</option>
+                            <option value="he-IL" lang="he-IL">עברית</option>
+                            <option value="ar" lang="ar">العربية</option>
+                            <option value="zh-CN" lang="zh-CN">简体中文</option>
+                            <option value="ja-JP" lang="ja-JP">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" class="content-container" tabindex="-1">
+            <article>
+                <nav class="article-breadcrumb" aria-label="Ruta de navegación">
+                    <a href="../?lang=es#acute-triangle">&larr; Volver a la página de inicio</a>
+                </nav>
+
+                <header class="article-header">
+                    <h1>¿Es acutángulo el triángulo?</h1>
+                    <p class="lead">Tres puntos desconocidos de una circunferencia forman un triángulo. Caen puntos aleatorios alrededor del centro, y un observador solo se entera de cuántos caen dentro del triángulo. ¿Basta esto para mostrar que el triángulo es acutángulo?</p>
+                    <noscript><p class="text">La figura necesita JavaScript. Sin JavaScript, esta página solo muestra su texto.</p></noscript>
+                </header>
+
+                <!-- Drawn by ../assets/js/acute-triangle.js. Screen readers get its description, not the canvas. -->
+                <figure class="acute-triangle" id="acute-triangle">
+                    <figcaption class="acute-triangle-caption">
+                        ¿Puede un contraste averiguar si un triángulo oculto es acutángulo? La hipótesis nula H₀ dice que no lo es. Primero viene la decisión, y después el triángulo.
+                    </figcaption>
+                    <p class="visually-hidden">
+                        Un contraste de hipótesis en tres pasos. Primero, un triángulo en una circunferencia está oculto, y 40 puntos aleatorios caen cerca del centro. Una fila de marcas muestra, para cada punto, solo si está dentro del triángulo. Después el contraste decide: con 26 puntos interiores o más, se rechaza la hipótesis nula. Por último aparece el triángulo, y la decisión se compara con él. La tabla de debajo cuenta los cuatro casos posibles. Cada experimento tiene un nuevo triángulo aleatorio.
+                    </p>
+                    <div class="acute-triangle-controls">
+                        <button type="button" class="button-plain acute-triangle-pause" id="acute-triangle-pause" hidden>
+                            <span>Pausar</span>
+                            <span>Reanudar</span>
+                        </button>
+                        <button type="button" class="button-plain" id="acute-triangle-restart" hidden>Reiniciar</button>
+                    </div>
+                    <ol class="acute-triangle-steps" id="acute-triangle-steps">
+                        <li>
+                            <strong>1. Los datos</strong>
+                            <span>
+                                <span data-if="data">El triángulo está oculto. De cada uno de los 40 puntos, el observador solo se entera de esto: dentro (verde) o fuera.</span>
+                            </span>
+                        </li>
+                        <li>
+                            <strong>2. La decisión</strong>
+                            <span>
+                                <span data-if="pending">Si 26 puntos o más están dentro, se rechazará H₀.</span>
+                                <span data-if="rejected">Se rechaza H₀ en favor de H₁. El observador concluye: el triángulo es acutángulo.</span>
+                                <span data-if="kept">No se rechaza H₀. El observador no ha mostrado que el triángulo sea acutángulo.</span>
+                            </span>
+                        </li>
+                        <li>
+                            <strong>3. La realidad</strong>
+                            <span>
+                                <span data-if="wait">El triángulo aparece después de la decisión.</span>
+                                <span data-if="hit">El triángulo es acutángulo. La decisión fue correcta: se rechazó H₀ en favor de H₁.</span>
+                                <span data-if="miss">El triángulo es acutángulo. Es un error de tipo II: no se rechazó H₀.</span>
+                                <span data-if="alarm">El triángulo no es acutángulo. Es un error de tipo I: se rechazó H₀ en favor de H₁.</span>
+                                <span data-if="pass">El triángulo no es acutángulo. La decisión fue correcta: no se rechazó H₀.</span>
+                            </span>
+                        </li>
+                    </ol>
+                    <div class="acute-triangle-hypotheses" id="acute-triangle-hypotheses">
+                        <dl>
+                            <div><dt><b>H<sub>0</sub></b> <span>Hipótesis nula</span> <span class="acute-triangle-verdict"><span data-if="rejected">Rechazada en favor de H₁</span><span data-if="kept">No rechazada</span></span></dt><dd>El triángulo no es acutángulo: es rectángulo u obtusángulo.</dd></div>
+                            <div><dt><b>H<sub>1</sub></b> <span>Hipótesis alternativa</span> </dt><dd>El triángulo es acutángulo.</dd></div>
+                        </dl>
+                        <p class="acute-triangle-result"><bdi dir="ltr" id="acute-triangle-result"></bdi></p>
+                    </div>
+                    <canvas class="acute-triangle-canvas" id="acute-triangle-canvas" aria-hidden="true"></canvas>
+                    <table class="acute-triangle-tally" id="acute-triangle-tally">
+                        <caption>Decisión y realidad en los experimentos hasta ahora</caption>
+                        <thead>
+                            <tr><td></td><th scope="col">H₀ rechazada</th><th scope="col">H₀ no rechazada</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Acutángulo</th><td data-case="hit"><span>Correcta</span> <strong data-count>0</strong></td><td data-case="miss"><span>Error de tipo II</span> <strong data-count>0</strong></td></tr>
+                            <tr><th scope="row">No acutángulo</th><td data-case="alarm"><span>Error de tipo I</span> <strong data-count>0</strong></td><td data-case="pass"><span>Correcta</span> <strong data-count>0</strong></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="acute-triangle-measure">
+                        <div>
+                            <label><span>Una medida a partir de los cuatro recuentos</span>
+                                <select id="acute-triangle-measure">
+                                    <option value="prevalence">Prevalencia</option>
+                                    <option value="accuracy" selected>Exactitud</option>
+                                    <option value="sensitivity">Sensibilidad</option>
+                                    <option value="specificity">Especificidad</option>
+                                    <option value="precision">Precisión</option>
+                                    <option value="negative">Valor predictivo negativo</option>
+                                    <option value="falsePositive">Tasa de falsos positivos</option>
+                                    <option value="falseNegative">Tasa de falsos negativos</option>
+                                    <option value="f1">Valor F1</option>
+                                    <option value="mcc">Correlación de Matthews</option>
+                                </select>
+                            </label>
+                            <p class="acute-triangle-value"><bdi dir="ltr" id="acute-triangle-value"></bdi></p>
+                            <p class="acute-triangle-calculation"><bdi dir="ltr" id="acute-triangle-calculation"></bdi></p>
+                            <p class="acute-triangle-long-run"><span>A largo plazo:</span> <bdi dir="ltr" id="acute-triangle-long-run"></bdi></p>
+                            <button type="button" class="button-plain" id="acute-triangle-more">+100 experimentos</button>
+                        </div>
+                        <div class="acute-triangle-plot">
+                            <svg id="acute-triangle-plot" aria-hidden="true"></svg>
+                            <p>Experimentos</p>
+                        </div>
+                    </div>
+                </figure>
+
+                <section class="section" id="problem" aria-labelledby="problem-heading">
+                    <h2 id="problem-heading" class="section-title">El problema</h2>
+                    <div class="section-body prose">
+                        <p>Los puntos <span class="keep"><math><mi>A</mi></math>,</span> <math><mi>B</mi></math> y <math><mi>C</mi></math> están en la circunferencia de radio 1 alrededor del origen <span class="keep"><math><mi>O</mi></math>.</span> Son fijos y desconocidos, y no se asigna ninguna probabilidad a sus posiciones. Después se extraen <math><mi>n</mi></math> puntos aleatorios independientes. Las dos coordenadas de cada punto son variables normales independientes con media 0 y desviación típica <span class="keep"><math><mi>ε</mi></math>.</span> El observador conoce <math><mi>n</mi></math> y <span class="keep"><math><mi>ε</mi></math>,</span> y de cada punto solo se entera de si está en el interior del triángulo. Sea <math><mi>M</mi></math> el número de puntos interiores, y <math><mi>α</mi></math> el nivel de significación, fijado de antemano. La hipótesis nula <math><msub><mi>H</mi><mn>0</mn></msub></math> es que el triángulo es rectángulo u obtusángulo. La alternativa <math><msub><mi>H</mi><mn>1</mn></msub></math> es que es acutángulo.</p>
+                        <p>En la figura, <span class="keep"><math><mrow><mi>n</mi><mo>=</mo><mn>40</mn></mrow></math>,</span> <math><mrow><mi>ε</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>10</mn></mrow></math> y <span class="keep"><math><mrow><mi>α</mi><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>20</mn></mrow></math>.</span> Mientras caen los puntos, el triángulo está oculto. Cada punto es gris al principio y después toma el color de su respuesta: verde si está dentro, un anillo vacío si está fuera. La fila de 40 marcas bajo la circunferencia muestra solo las respuestas. Esta fila es todo lo que sabe el observador, porque las posiciones de los puntos están dibujadas solo para el lector. Después del último punto aparecen el valor p y la decisión: <math><msub><mi>H</mi><mn>0</mn></msub></math> se rechaza en favor de <span class="keep"><math><msub><mi>H</mi><mn>1</mn></msub></math>,</span> o no se rechaza. Solo entonces aparece el triángulo, en verde.</p>
+                        <p>En un dispositivo configurado para reducir el movimiento, la figura se queda quieta y muestra un experimento terminado.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="probability" aria-labelledby="probability-heading">
+                    <h2 id="probability-heading" class="section-title">La probabilidad de un punto interior</h2>
+                    <div class="section-body prose">
+                        <p>Cada punto cae dentro del triángulo <math><mi>T</mi></math> con la misma probabilidad <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></math>.</span> Por eso <math><mi>M</mi></math> tiene la distribución binomial de parámetros <math><mi>n</mi></math> y <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></math>,</span> y es un estadístico suficiente: el orden de los puntos no añade nada. El triángulo divide la circunferencia en tres arcos <math><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>φ</mi><mn>3</mn></msub></mrow></math> con <span class="keep"><math><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi></mrow></math>.</span> Sea <math><msub><mi>φ</mi><mn>3</mn></msub></math> el más largo. El triángulo es acutángulo exactamente si cada arco es menor que media circunferencia, es decir, si el origen está en su interior.</p>
+                        <p>Sea <math><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo></mrow></math> la probabilidad del triángulo entre el origen y los dos extremos de un arco <math><mi>φ</mi></math> que no supera media circunferencia. En coordenadas polares,</p>
+                        <p class="formula"><math display="block"><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>π</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msubsup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><msup><mi>cos</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup><msup><mi>cos</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><mi>u</mi></mrow></mfrac><mo>)</mo></mrow><mo>)</mo></mrow><mi>d</mi><mi>u</mi><mtext>.</mtext></mrow></math></p>
+                        <p>El triángulo <math><mi>T</mi></math> se compone de tres triángulos de este tipo. Si es obtusángulo, uno de ellos se resta:</p>
+                        <p class="formula"><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mspace width="0.6em"></mspace><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>3</mn></msub><mo>≤</mo><mi>π</mi><mo stretchy="false">)</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false">(</mo><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>φ</mi><mn>2</mn></msub></mrow><mo stretchy="false">)</mo><mspace width="0.6em"></mspace><mo stretchy="false">(</mo><msub><mi>φ</mi><mn>3</mn></msub><mo>&gt;</mo><mi>π</mi><mo stretchy="false">)</mo><mtext>.</mtext></mrow></math></p>
+                        <p>La derivada es, siendo <math><mi mathvariant="normal">Φ</mi></math> la función de distribución de la normal estándar,</p>
+                        <p class="formula"><math display="block"><mrow><msup><mi>g</mi><mo lspace="0" rspace="0">′</mo></msup><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>−</mo><mi>a</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mi>b</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ε</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mspace width="0.17em"></mspace><mi>exp</mi><mrow><mo>(</mo><mo form="prefix">−</mo><mfrac><mrow><msup><mi>cos</mi><mn>2</mn></msup><mspace width="0.17em"></mspace><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>b</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo><mspace width="0.17em"></mspace><mrow><mo>(</mo><mi mathvariant="normal">Φ</mi><mrow><mo>(</mo><mfrac><mrow><mi>sin</mi><mo stretchy="false">(</mo><mrow><mi>φ</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mi>ε</mi></mfrac><mo>)</mo></mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mtext>.</mtext></mrow></math></p>
+                        <p>El primer término es constante, y el segundo es un producto de factores que crecen con <span class="keep"><math><mi>φ</mi></math>.</span> Por tanto, <math><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo></mrow></math> es estrictamente cóncava, y <span class="keep"><math><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></math>.</span> De ahí se sigue que, entre los triángulos que no son acutángulos, el triángulo rectángulo isósceles tiene la mayor probabilidad:</p>
+                        <p class="formula"><math display="block"><mrow><msub><mi>q</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mspace width="0.17em"></mspace><mi>g</mi><mo stretchy="false">(</mo><mrow><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo>(</mo><mn>2</mn><mspace width="0.17em"></mspace><mi mathvariant="normal">Φ</mi><mrow><mo>(</mo><mfrac><mn>1</mn><mrow><mi>ε</mi><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>)</mo></mrow><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mtext>.</mtext></mrow></math></p>
+                        <p>Bajo <math><msub><mi>H</mi><mn>0</mn></msub></math> se dan todos los valores <span class="keep"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>.</span> Un triángulo obtusángulo se acerca a <math><msub><mi>q</mi><mn>0</mn></msub></math> tanto como se quiera, pero no lo alcanza, de modo que nada cambia si <math><msub><mi>H</mi><mn>0</mn></msub></math> contiene solo los triángulos obtusángulos. Bajo <math><msub><mi>H</mi><mn>1</mn></msub></math> se dan todos los valores <span class="keep"><math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msub><mi>q</mi><mn>1</mn></msub></mrow></math>,</span> donde <math><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn><mi>g</mi><mo stretchy="false">(</mo><mrow><mn>2</mn><mi>π</mi><mo lspace="0" rspace="0">/</mo><mn>3</mn></mrow><mo stretchy="false">)</mo></mrow></math> corresponde al triángulo equilátero, y <span class="keep"><math><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&gt;</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>.</span> Los valores pequeños se dan en triángulos acutángulos estrechos. Así que las dos hipótesis se solapan en <span class="keep"><math><mi>q</mi></math>,</span> y esto decide todo lo que sigue.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="test" aria-labelledby="test-heading">
+                    <h2 id="test-heading" class="section-title">El contraste</h2>
+                    <div class="section-body prose">
+                        <p>Un <math><mi>M</mi></math> grande habla a favor de un triángulo acutángulo. La probabilidad de un <math><mi>M</mi></math> grande crece con <span class="keep"><math><mi>q</mi></math>,</span> así que bajo <math><msub><mi>H</mi><mn>0</mn></msub></math> es máxima en <span class="keep"><math><msub><mi>q</mi><mn>0</mn></msub></math>.</span> Escribimos <math><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub></math> para las probabilidades en este caso. Sea <math><mi>k</mi></math> el menor número entero con <span class="keep"><math><mrow><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>&gt;</mo><mi>k</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>α</mi></mrow></math>,</span> y</p>
+                        <p class="formula"><math display="block"><mrow><mi>γ</mi><mo>=</mo><mfrac><mrow><mi>α</mi><mo>−</mo><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>&gt;</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mfrac><mtext>.</mtext></mrow></math></p>
+                        <p>El contraste aleatorizado rechaza <math><msub><mi>H</mi><mn>0</mn></msub></math> si <span class="keep"><math><mrow><mi>M</mi><mo>&gt;</mo><mi>k</mi></mrow></math>,</span> la rechaza con probabilidad <math><mi>γ</mi></math> si <span class="keep"><math><mrow><mi>M</mi><mo>=</mo><mi>k</mi></mrow></math>,</span> y no la rechaza en los demás casos. Su tamaño es exactamente <span class="keep"><math><mi>α</mi></math>.</span> El contraste sin aleatorización rechaza <math><msub><mi>H</mi><mn>0</mn></msub></math> si el número observado <math><mi>m</mi></math> cumple <span class="keep"><math><mrow><mi>m</mi><mo>&gt;</mo><mi>k</mi></mrow></math>.</span> Su tamaño es como máximo <span class="keep"><math><mi>α</mi></math>.</span> Si <span class="keep"><math><mrow><msup><msub><mi>q</mi><mn>0</mn></msub><mi>n</mi></msup><mo>&gt;</mo><mi>α</mi></mrow></math>,</span> entonces <span class="keep"><math><mrow><mi>k</mi><mo>=</mo><mi>n</mi></mrow></math>,</span> y este contraste nunca rechaza.</p>
+                        <p>La figura usa el contraste sin aleatorización. En ella, <math><msub><mi>q</mi><mn>0</mn></msub></math> es 0,500, y se rechaza <math><msub><mi>H</mi><mn>0</mn></msub></math> si al menos 26 de los 40 puntos caen dentro. El tamaño es 0,0403.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="pvalue" aria-labelledby="pvalue-heading">
+                    <h2 id="pvalue-heading" class="section-title">El valor p</h2>
+                    <div class="section-body prose">
+                        <p>El valor p de la observación <math><mrow><mi>M</mi><mo>=</mo><mi>m</mi></mrow></math> es la mayor probabilidad, bajo <span class="keep"><math><msub><mi>H</mi><mn>0</mn></msub></math>,</span> de un resultado al menos igual de grande:</p>
+                        <p class="formula"><math display="block"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>P</mi><msub><mi>q</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>M</mi><mo>≥</mo><mi>m</mi><mo stretchy="false">)</mo><mtext>,</mtext></mrow></math><math display="block"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>m</mi></mrow><mi>n</mi></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>j</mi></mfrac><mo>)</mo></mrow><msubsup><mi>q</mi><mn>0</mn><mi>j</mi></msubsup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>q</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>j</mi></mrow></msup><mtext>.</mtext></mrow></math></p>
+                        <p>En particular, <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow></math>.</span> El contraste sin aleatorización rechaza <math><msub><mi>H</mi><mn>0</mn></msub></math> exactamente si <span class="keep"><math><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>α</mi></mrow></math>.</span> La figura muestra el valor p solo después del último punto, porque el número de puntos está fijado de antemano.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reality" aria-labelledby="reality-heading">
+                    <h2 id="reality-heading" class="section-title">Decisión y realidad</h2>
+                    <div class="section-body prose">
+                        <p>Hay cuatro casos posibles. Si <math><msub><mi>H</mi><mn>0</mn></msub></math> es verdadera y se rechaza, es un error de tipo I. El contraste mantiene su probabilidad en <math><mi>α</mi></math> o por debajo. Si <math><msub><mi>H</mi><mn>0</mn></msub></math> es falsa y no se rechaza, es un error de tipo II. Su probabilidad es 1 menos la potencia, y depende del triángulo. En los otros dos casos la decisión es correcta. Si no se rechaza <span class="keep"><math><msub><mi>H</mi><mn>0</mn></msub></math>,</span> eso no muestra que <math><msub><mi>H</mi><mn>0</mn></msub></math> sea verdadera: puede que los datos solo sean demasiado débiles. La tabla bajo la figura cuenta los cuatro casos desde que se abrió la página. El botón Reiniciar los vuelve a poner a 0.</p>
+                        <p>El menú al final de la figura elige una medida, que se calcula a partir de los cuatro recuentos después de cada experimento. El botón de debajo añade 100 experimentos a la vez, que se realizan del mismo modo pero no se muestran. Un triángulo acutángulo es un caso positivo, y un rechazo de <math><msub><mi>H</mi><mn>0</mn></msub></math> es un resultado positivo. Así, la sensibilidad es la parte de los triángulos acutángulos que se detecta, y la precisión es la parte de los rechazos que es correcta. Los primeros valores cambian mucho, porque se basan en pocos experimentos. La línea discontinua es el valor a largo plazo, calculado a partir del modelo. Mientras un denominador es 0, la medida no está definida, y el gráfico tiene un hueco. La sensibilidad y la especificidad no dependen de la frecuencia con que un triángulo es acutángulo, pero la prevalencia, la exactitud, la precisión y el valor F1 sí.</p>
+                        <p>En la figura, cada triángulo es nuevo. Sus vértices son tres puntos aleatorios independientes, uniformes en la circunferencia. Es acutángulo con una probabilidad del 25 %, y en los demás casos obtusángulo; un triángulo exactamente rectángulo tiene probabilidad 0. El contraste no usa esto: su nivel vale para todo triángulo que no es acutángulo. En promedio sobre los triángulos acutángulos, la potencia es 0,849, así que cerca del 15 % de ellos no se detectan. Entre ellos están los estrechos con <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>,</span> cerca del 3 % de los triángulos acutángulos, para los que ningún contraste sirve. En promedio sobre los obtusángulos, <math><msub><mi>H</mi><mn>0</mn></msub></math> se rechaza en cerca del 0,03 % de los experimentos. Es mucho menos que <span class="keep"><math><mi>α</mi></math>,</span> porque <math><mi>α</mi></math> es un límite para el caso más difícil.</p>
+                        <p>En la investigación real falta el tercer paso. El triángulo sigue oculto, y nadie ve cuál de los cuatro casos ha ocurrido. Un contraste no puede prometer que una decisión sea correcta. Solo limita la frecuencia con que se rechaza una <math><msub><mi>H</mi><mn>0</mn></msub></math> verdadera.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="power" aria-labelledby="power-heading">
+                    <h2 id="power-heading" class="section-title">Potencia y optimalidad</h2>
+                    <div class="section-body prose">
+                        <p>La potencia <math><mrow><mi>β</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow></math> del contraste aleatorizado crece estrictamente con <span class="keep"><math><mi>q</mi></math>,</span> y <span class="keep"><math><mrow><mi>β</mi><mo stretchy="false">(</mo><msub><mi>q</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mi>α</mi></mrow></math>.</span> Las distribuciones binomiales tienen razón de verosimilitudes monótona. Por tanto, según el teorema de Karlin y Rubin (<a href="https://doi.org/10.1007/978-3-030-70578-7" rel="noreferrer">Lehmann y Romano</a>), este contraste es uniformemente más potente al nivel <math><mi>α</mi></math> contra todos los triángulos acutángulos con <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>&gt;</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>.</span></p>
+                        <p>Para un triángulo acutángulo con <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>,</span> hay un triángulo rectángulo con el mismo <span class="keep"><math><mi>q</mi></math>,</span> y por tanto con la misma distribución de <span class="keep"><math><mi>M</mi></math>.</span> Ningún contraste de nivel <math><mi>α</mi></math> rechaza ahí con una probabilidad superior a <span class="keep"><math><mi>α</mi></math>.</span> El contraste anterior tiene una potencia menor que <math><mi>α</mi></math> si <span class="keep"><math><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>&lt;</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math>,</span> luego es sesgado. Contra estos triángulos es mejor ignorar los datos y rechazar con probabilidad <span class="keep"><math><mi>α</mi></math>.</span> Por consiguiente, ningún contraste es uniformemente más potente contra todos los triángulos acutángulos.</p>
+                        <p>Un contraste insesgado tiene una potencia de como máximo <math><mi>α</mi></math> bajo <math><msub><mi>H</mi><mn>0</mn></msub></math> y de al menos <math><mi>α</mi></math> bajo <span class="keep"><math><msub><mi>H</mi><mn>1</mn></msub></math>.</span> Para <math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msub><mi>q</mi><mn>0</mn></msub></mrow></math> se cumplen ambas cosas, luego su potencia es ahí igual a <span class="keep"><math><mi>α</mi></math>.</span> La potencia es un polinomio en <span class="keep"><math><mi>q</mi></math>,</span> así que es igual a <math><mi>α</mi></math> en todas partes. La familia binomial es completa; por eso, dado <span class="keep"><math><mi>M</mi></math>,</span> el contraste rechaza con probabilidad <span class="keep"><math><mi>α</mi></math>,</span> sea cual sea <span class="keep"><math><mi>M</mi></math>.</span> Este contraste trivial es el único insesgado.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="reversed" aria-labelledby="reversed-heading">
+                    <h2 id="reversed-heading" class="section-title">Las hipótesis invertidas</h2>
+                    <div class="section-body prose">
+                        <p>Sea ahora la hipótesis nula que el triángulo es acutángulo, y la alternativa que es obtusángulo. Todo valor de <math><mi>q</mi></math> de un triángulo obtusángulo es también el de uno acutángulo. Por eso ningún contraste de nivel <math><mi>α</mi></math> tiene una potencia superior a <math><mi>α</mi></math> contra ningún triángulo obtusángulo, y el contraste trivial es uniformemente más potente.</p>
+                        <p>Es tentador rechazar si <math><mi>M</mi></math> es pequeño. Pero para triángulos acutángulos estrechos <span class="keep"><math><mrow><mi>q</mi><mo>→</mo><mn>0</mn></mrow></math>,</span> y entonces <math><mi>M</mi></math> es 0 con una probabilidad tan cercana a 1 como se quiera. Una regla así tiene tamaño 1, y su valor p es 1 para toda observación. Muchos puntos interiores pueden ser evidencia a favor de un triángulo acutángulo. Pocos puntos interiores nunca son evidencia a favor de uno obtusángulo.</p>
+                    </div>
+                </section>
+
+                <section class="section" id="method" aria-labelledby="method-heading">
+                    <h2 id="method-heading" class="section-title">Cómo se calcula</h2>
+                    <div class="section-body prose">
+                        <p>Los vértices y los puntos se extraen con el generador criptográfico de números aleatorios del navegador, que el sistema operativo inicializa a partir de ruido físico. Ningún triángulo se puede predecir ni repetir. El valor p se calcula a partir de la fórmula anterior.</p>
+                    </div>
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <p class="footer-name">&copy; 2026 José Manuel Rodríguez Caballero <small><span>Alojado en</span> <a href="https://josephcmac.github.io/">josephcmac.github.io</a></small></p>
+            <p class="footer-offer">Consultoría estadística: diseño y análisis de experimentos y de estudios observacionales.</p>
+            <ul class="footer-links" role="list">
+                <li><a href="../?lang=es#contact">Contacto</a></li>
+                <li><a href="../terms/index.es.html">Términos y condiciones</a></li>
+                <li><a href="#top">Volver arriba &uarr;</a></li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sections.js?v=c0e703048b" defer></script>
+    <script src="../assets/js/i18n.js?v=87ae2ea28e"></script>
+</body>
+</html>
