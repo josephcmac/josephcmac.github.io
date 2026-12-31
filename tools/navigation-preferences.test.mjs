@@ -36,7 +36,7 @@ function openPage(href, { storage, blocked = false, language = 'en-GB', home = f
         'theme-select': theme, 'theme-picker': picker,
         'language-select': new Element(), 'language-picker': picker
     };
-    const media = { matches: false, addEventListener(type, handler) { this.change = handler; } };
+    const media = { matches: false, addEventListener(_type, handler) { this.change = handler; } };
     const location = {
         get href() { return address.href; },
         get search() { return address.search; },

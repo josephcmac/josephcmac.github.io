@@ -85,7 +85,7 @@
     function translate(language) {
         page.lang = language;
         page.dir = ['he-IL', 'ar'].includes(language) ? 'rtl' : 'ltr';
-        visitTexts((key, read, write) => write(messages[language][key]));
+        visitTexts((key, _read, write) => write(messages[language][key]));
     }
 
     // --- Every other page: one file for each language ---
