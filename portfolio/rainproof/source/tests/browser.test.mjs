@@ -15,6 +15,11 @@ import { barePage, realEngine, site, start } from "./site-server.mjs";
 const here = fileURLToPath(new URL("..", import.meta.url));
 const shots = process.env.RAINPROOF_SHOTS ?? join(tmpdir(), "rainproof-test-output/");
 const json = (path) => JSON.parse(readFileSync(join(here, path), "utf8"));
+// The examples are in the original repository, next to this one. Where it is missing, the tests that read them are skipped.
+const missingExample = ["examples/ana.json", "examples/alike/course.json", "examples/alike/sign.json"].find(
+  (path) => !existsSync(join(original, path)),
+);
+const skipExamples = missingExample && `the example ${join(original, missingExample)} is missing`;
 const example = json("interface/example.json");
 const locales = { pt: "pt-PT", fr: "fr-FR", es: "es-ES", it: "it-IT", de: "de-DE", he: "he-IL", ar: "ar", zh: "zh-CN", ja: "ja-JP" };
 const words = Object.fromEntries(Object.keys(locales).map((name) => [name, json(`interface/text.${name}.json`)]));
@@ -1279,7 +1284,7 @@ describe("Ana's tree, from an empty screen", () => {
   });
 });
 
-describe("choices that look alike", () => {
+describe("choices that look alike", { skip: skipExamples }, () => {
   const example = (name) => JSON.parse(readFileSync(join(original, `examples/alike/${name}.json`), "utf8"));
   let context;
   let page;
@@ -1536,7 +1541,7 @@ describe("choices that look alike", () => {
   });
 });
 
-describe("everyone can use the page", () => {
+describe("everyone can use the page", { skip: skipExamples }, () => {
   const heading = (page, name) =>
     page.locator(".verdict").getByRole("heading", { name, exact: true }).waitFor();
   /** Opens the page with Ana's example. */
@@ -2228,7 +2233,7 @@ describe("plans without a server", () => {
     await chooser.setFiles({ name, mimeType: "application/json", buffer: Buffer.from(text) });
   };
 
-  test("a copy of a plan is a file that opens again, as do the original's", async () => {
+  test("a copy of a plan is a file that opens again, as do the original's", { skip: skipExamples }, async () => {
     const on = await fresh();
     await openExample(on);
     await on.getByLabel("Name of the plan").fill("Ana to copy");
