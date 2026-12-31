@@ -162,5 +162,5 @@
         return level === 'strategic' ? chooseStrategicMove(state, rng, timeLimit) : chooseTacticalMove(state, rng);
     }
 
-    return { LEVELS, TIME_LIMIT, chooseMove, chooseRandomMove, chooseTacticalMove, chooseStrategicMove };
+    return { LEVELS, TIME_LIMIT, chooseMove, chooseTacticalMove, chooseStrategicMove };
 });

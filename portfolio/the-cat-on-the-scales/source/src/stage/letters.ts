@@ -91,13 +91,6 @@ export function logo(l: Layer, cx: number, y: number, [long, short]: readonly [s
   letters(l, short, x2, y + 19, 4, GOLD);
 }
 
-/** The title on one line, for the share card. */
-export function logoLine(l: Layer, cx: number, y: number, [long, short]: readonly [string, string]): void {
-  const first = lettersWidth(long, 2, NARROW), gap = 11, cat = lettersWidth(short, 2);
-  const x = Math.round(cx - (first + gap + cat) / 2);
-  letters(l, long, x, y, 2, GOLD, NARROW); letters(l, short, x + first + gap, y, 2, GOLD);
-}
-
 interface Glaze { fill: number; light: number; dark: number; line: number; letter: number }
 export const RED_GLAZE: Glaze = { fill: C.red, light: C.redL, dark: C.redD, line: C.goldB, letter: C.white };
 export const GREEN_GLAZE: Glaze = { fill: C.green, light: C.greenL, dark: C.greenD, line: C.goldB, letter: C.white };

@@ -49,7 +49,7 @@ const Rules = (() => {
         do cards = irregular(random);
         while (cards.every((milk, i) => milk === order[i]));
         // Red saucers that mean nothing go to two cups of each kind, whichever order is in use
-        const pick = (kind, list) => shuffle(list.map((milk, i) => i).filter((i) => list[i] === kind), random).slice(0, 2);
+        const pick = (kind, list) => shuffle(list.flatMap((milk, i) => milk === kind ? [i] : []), random).slice(0, 2);
         const blind = (list) => { const red = [...pick(true, list), ...pick(false, list)]; return list.map((_, i) => red.includes(i)); };
         return { leaks, things, order, cards, blind: blind(order), blindCards: blind(cards) };
     }
@@ -65,7 +65,6 @@ const Rules = (() => {
         const high = isLeak(deal, 'pianist') && !changed.includes('pianist') ? [...order] : null;
         return { order, steam, red: [...red], high };
     }
-    const judgeButler = (deal, changed) => openLeaks(deal, changed).length === 0;
     /** She drinks eight cups. With a leak she knows; without one she picks four of them blindly. */
     function eveningButler(deal, changed, random) {
         const { order } = cupsFor(deal, changed);
@@ -97,6 +96,6 @@ const Rules = (() => {
         const truth = `${gifted ? 'gift' : 'bluff'}${passes ? 'Pass' : 'Fail'}`;
         return { gifted, milk, named, r, m, passes, truth, right: gifted === passes };
     }
-    return { LEAKS, HARMLESS, CHANGES, CUPS, LIMITS, generator, shuffle, dealButler, openLeaks, cupsFor, judgeButler, eveningButler, planBar, eveningBar };
+    return { HARMLESS, CHANGES, CUPS, LIMITS, generator, shuffle, dealButler, cupsFor, eveningButler, planBar, eveningBar };
 })();
 if (typeof module !== 'undefined') module.exports = Rules;

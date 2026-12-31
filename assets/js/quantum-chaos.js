@@ -227,13 +227,14 @@
             this.grid = grid;
             this.re = Array.from({ length: 4 }, () => new Float32Array(COLUMNS * ROWS));
             this.im = Array.from({ length: 4 }, () => new Float32Array(COLUMNS * ROWS));
+            this.real = new Float32Array(PLACES.length);
+            this.imaginary = new Float32Array(PLACES.length);
         }
 
         /** Sets the wave function that begins with the coefficients re + i im to the time t. */
         set(re, im, t) {
             const count = PLACES.length;
-            const real = new Float32Array(count);
-            const imaginary = new Float32Array(count);
+            const { real, imaginary } = this;
             for (let kind = 0, n = 0; kind < 4; kind += 1) {
                 real.fill(0);
                 imaginary.fill(0);
@@ -315,8 +316,8 @@
                 const up = (rows - 1 - j) * width + columns - 1;
                 const down = (height - rows + j) * width + columns - 1;
                 for (let i = 0, z = j * columns; i < columns; i += 1, z += 1) {
-                    const [evenRe, oddRe, evenIm, oddIm] = [a[z] + b[z], c[z] + d[z], e[z] + f[z], g[z] + h[z]];
-                    const [lowEvenRe, lowOddRe, lowEvenIm, lowOddIm] = [a[z] - b[z], c[z] - d[z], e[z] - f[z], g[z] - h[z]];
+                    const evenRe = a[z] + b[z], oddRe = c[z] + d[z], evenIm = e[z] + f[z], oddIm = g[z] + h[z];
+                    const lowEvenRe = a[z] - b[z], lowOddRe = c[z] - d[z], lowEvenIm = e[z] - f[z], lowOddIm = g[z] - h[z];
                     density[up + i] = (evenRe + oddRe) ** 2 + (evenIm + oddIm) ** 2;
                     density[up - i] = (evenRe - oddRe) ** 2 + (evenIm - oddIm) ** 2;
                     density[down + i] = (lowEvenRe + lowOddRe) ** 2 + (lowEvenIm + lowOddIm) ** 2;
@@ -485,6 +486,8 @@
     const RUN = 36;
     const REST = 1.5;
     const FADE = 1.2;
+    /** The calculation is much more expensive than the browser's animation callback. */
+    const FRAME_INTERVAL = 1000 / 30;
     /** The moment that a still picture shows. */
     const STILL = 0.55 * END;
     /** Half the width and half the height of the canvas, in the unit of the stadium. The style sheet has them too. */
@@ -519,6 +522,9 @@
         started = false;
         frame = null;
         lastTime = 0;
+        lastDraw = 0;
+        drawnSeconds = 0;
+        colours = null;
         previous = null;
         /** The experiment that is shown, and the one that is ready to follow it: { seed, direction, re, im, clicks }. */
         current = null;
@@ -655,8 +661,11 @@
             this.lastTime = now;
             if (this.seconds >= RUN + REST && this.next) {
                 this.show();
-            } else {
+            } else if (now - this.lastDraw >= FRAME_INTERVAL - 0.5 &&
+                (this.seconds < RUN || this.drawnSeconds < RUN)) {
                 this.draw();
+                const intervals = Math.max(1, Math.floor((now - this.lastDraw + 0.5) / FRAME_INTERVAL));
+                this.lastDraw += intervals * FRAME_INTERVAL;
             }
             this.frame = this.runs ? window.requestAnimationFrame(this.onFrame) : null;
         };
@@ -668,6 +677,7 @@
             if (this.runs && this.frame === null) {
                 this.started = true;
                 this.lastTime = performance.now();
+                this.lastDraw = this.lastTime - FRAME_INTERVAL;
                 this.frame = window.requestAnimationFrame(this.onFrame);
             } else if (!this.runs && this.frame !== null) {
                 window.cancelAnimationFrame(this.frame);
@@ -700,6 +710,7 @@
         /** Draws after a change after which the previous picture does not fit any more. */
         redraw() {
             this.previous = null;
+            this.colours = null;
             this.draw();
         }
 
@@ -756,8 +767,12 @@
             if (!this.picture) {
                 return; // The canvas has no size yet.
             }
-            const style = window.getComputedStyle(canvas);
-            const [paper, ink, red] = ['--paper', '--ink', '--red'].map((name) => style.getPropertyValue(name).trim());
+            this.drawnSeconds = this.seconds;
+            if (!this.colours) {
+                const style = window.getComputedStyle(canvas);
+                this.colours = ['--paper', '--ink', '--red'].map((name) => style.getPropertyValue(name).trim());
+            }
+            const [paper, ink, red] = this.colours;
             const scale = canvas.width / (2 * ACROSS);
             const pixel = ratio / scale;
             context.setTransform(1, 0, 0, 1, 0, 0);
@@ -853,6 +868,76 @@
         }
     }
 
+    /** Run the same experiment in short steps when a browser cannot start a worker, including on file URLs. */
+    function localLaboratory() {
+        const listeners = [];
+        let laboratory;
+        let generation = 0;
+        const send = (data) => listeners.forEach((listener) => listener({ data }));
+        return {
+            addEventListener(type, listener) {
+                if (type === 'message') listeners.push(listener);
+            },
+            postMessage(data) {
+                if (data.file) {
+                    laboratory = new Laboratory(data.file);
+                    setTimeout(() => send({ k: laboratory.k, kinds: laboratory.kinds, grid: laboratory.grid }));
+                    return;
+                }
+                const current = ++generation;
+                const work = laboratory.experiment(data.seed);
+                const step = () => {
+                    if (current !== generation) return;
+                    const { value, done } = work.next();
+                    if (done) return;
+                    send({ seed: data.seed, ...value });
+                    setTimeout(step);
+                };
+                setTimeout(step);
+            },
+        };
+    }
+
+    /** Keep the figure usable if worker construction or loading fails. */
+    function laboratoryConnection() {
+        const listeners = [];
+        let worker;
+        let local = false;
+        let file;
+        const forward = ({ data }) => listeners.forEach((listener) => listener({ data }));
+        const fallback = () => {
+            if (local) return;
+            local = true;
+            worker?.terminate();
+            worker = localLaboratory();
+            worker.addEventListener('message', forward);
+            if (file) worker.postMessage({ file });
+            // The figure asks for an experiment when it receives the grid.
+        };
+        try {
+            if (location.protocol === 'file:' || typeof Worker !== 'function') {
+                fallback();
+            } else {
+                worker = new Worker(figureScript.src);
+                worker.addEventListener('message', forward);
+                worker.addEventListener('error', fallback);
+            }
+        } catch {
+            fallback();
+        }
+        return {
+            addEventListener(type, listener) {
+                if (type === 'message') listeners.push(listener);
+            },
+            postMessage(data) {
+                if (data.file) file = data.file;
+                worker.postMessage(data);
+            },
+        };
+    }
+
+    // Capture this while the script is running. Observer callbacks have no currentScript.
+    const figureScript = document.currentScript;
     const figure = document.getElementById('quantum-chaos');
     const canvas = document.getElementById('quantum-chaos-canvas');
     const pause = document.getElementById('quantum-chaos-pause');
@@ -863,16 +948,40 @@
             figure.hidden = true;
         }
     };
-    if (!context || !pause || !repeat || !globalThis.stadiumStates) {
+    if (!context || !pause || !repeat || !figureScript?.dataset.states) {
         hide();
         return;
     }
-    try {
-        const worker = new Worker(document.currentScript.src);
-        // Without its worker the figure would stay empty.
-        worker.addEventListener('error', hide);
-        new Figure(canvas, context, pause, repeat, worker);
-    } catch {
-        hide();
+    function start() {
+        const mount = () => {
+            try {
+                if (!globalThis.stadiumStates) throw new Error('Missing states');
+                new Figure(canvas, context, pause, repeat, laboratoryConnection());
+            } catch {
+                hide();
+            }
+        };
+        if (globalThis.stadiumStates) {
+            mount();
+            return;
+        }
+        const states = document.createElement('script');
+        states.src = figureScript.dataset.states;
+        states.onload = mount;
+        states.onerror = hide;
+        document.head.append(states);
+    }
+
+    // Fetch the states and start the worker only when the figure is near the viewport.
+    if (typeof IntersectionObserver === 'function') {
+        const nearby = new IntersectionObserver((entries) => {
+            if (entries.some(({ isIntersecting }) => isIntersecting)) {
+                nearby.disconnect();
+                start();
+            }
+        }, { rootMargin: '400px' });
+        nearby.observe(canvas);
+    } else {
+        start();
     }
 })();

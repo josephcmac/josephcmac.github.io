@@ -15,6 +15,7 @@ const read = (document) => readSaved([], parseDocument(JSON.stringify(document))
 const mine = (document) => ({ ok: true, answer: rangeAnswer(read(document)) });
 
 const ana = () => {
+  if (missing) return JSON.parse(readFileSync(new URL("../interface/example.json", import.meta.url), "utf8"));
   const file = JSON.parse(readFileSync(join(root, "examples/ana.json"), "utf8"));
   return file.plan ?? file;
 };
@@ -93,7 +94,7 @@ test("answers that are close", { skip: missing }, async () => {
 
 test("the quicker way says no more than the search", () => {
   const documents = [2, 3].map((option) => ({ plan: ana(), picks: [{ choice: 1, option }], ranges: dollars }));
-  for (const document of missing ? [] : documents) {
+  for (const document of documents) {
     const saved = read(document);
     const settled = settledOf(saved);
     const full = surely(lookAtAll(saved.plan, saved.ranges, settled));

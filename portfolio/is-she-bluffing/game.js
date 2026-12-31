@@ -511,7 +511,7 @@ const Game = (() => {
     addEventListener('hashchange', follow);
 
     return {
-        progress, go, goDaily, toEnd, home, record, learn, unlock, tell, offerTell, dailyDone, result, announce, focus, header, celebrate, clearShower,
+        progress, go, toEnd, home, record, learn, unlock, tell, offerTell, dailyDone, result, announce, focus, header, celebrate, clearShower,
         test: { plan: (plan) => Commission.decide(plan), commission: (index) => Commission.load(index) },
         busy: () => isTravelling,
         state() {

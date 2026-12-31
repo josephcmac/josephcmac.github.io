@@ -3,7 +3,7 @@ const Commission = (() => {
     const T = TEXT.commission;
     const W = TEXT.charm.wishes;
     const E = TEXT.end;
-    const { get, fill, random, calm, wait } = UI;
+    const { get, fill, random } = UI;
     const HARMFUL = ['again', 'cold', 'swap', 'maid', 'tell', 'almost'];
     const LETTER_FACTS = { whole: 'whole', strong: 'unlike', palate: 'tired', ladies: 'ladies', fooled: 'limits', deaf: 'limits', kitchen: 'limits', strict: 'limits' };
     const ARRIVE_AT = { evenings: [1, 2, 3, 4], pots: Engine.POTS, server: ['pourer', 'witness', 'stranger'], making: ['apart', 'mixed'], spill: ['hers', 'kitchen', 'spares', 'wrong'] };
@@ -357,7 +357,7 @@ const Commission = (() => {
         const ref = { evenings, pots, cups, draw, bar, server: 'stranger', making: 'mixed', spill: reference[5], grants: Engine.right(world) };
         return fill(T.would, { evenings, pots, cups, draw: T.draws[draw][0], bar, n: evenings * pots * cups, cost: Engine.cost(world, ref) });
     }
-    function lostParts(faults, judged, sealed) {
+    function lostParts(faults, sealed) {
         const first = faults.slice(0, 3).map((id) => { const [name, why] = faultText(id); return `<div class="fault" data-fault="${id}"><h3>${name}</h3><p>${why}</p></div>`; }).join('');
         const rest = faults.length - 3;
         const said = Engine.calculator(world, sealed);
@@ -389,7 +389,7 @@ const Commission = (() => {
         if (mode === 'daily') {
             const entry = { won: isWon, faults: faults.length };
             Game.dailyDone(daily, entry);
-            html = dailyHtml(entry, isWon ? `<p>${numbers}</p>` : lostParts(faults, judged, sealed));
+            html = dailyHtml(entry, isWon ? `<p>${numbers}</p>` : lostParts(faults, sealed));
         } else if (kind === 'called') {
             helped = true;
             if (last) Game.record(5, 'called');
@@ -398,7 +398,7 @@ const Commission = (() => {
             if (last) Game.record(5, helped ? 'called' : 'won');
             html = `<h2 tabindex="-1">${T.won[number]}</h2><p class="said echo">${speech}</p><p>${numbers}</p>${last ? `<p>${T.wonMore}</p>` : ''}<div class="actions"><button type="button" id="next" class="solid">${last ? T.finish : T.next}</button></div>`;
         } else {
-            html = `<h2 tabindex="-1">${T.lost}</h2><p class="said echo">${speech}</p>${lostParts(faults, judged, sealed)}
+            html = `<h2 tabindex="-1">${T.lost}</h2><p class="said echo">${speech}</p>${lostParts(faults, sealed)}
                 <div class="actions"><button type="button" id="again" class="solid">${T.again}</button><button type="button" class="ask-help">${TEXT.title.call}</button></div>`;
         }
         box.innerHTML = html;

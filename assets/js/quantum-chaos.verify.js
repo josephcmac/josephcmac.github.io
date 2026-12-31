@@ -308,8 +308,11 @@ const pages = () => LANGUAGES.map((language) => {
 });
 const articleOf = (html) => html.match(/<article>[\s\S]*<\/article>/)[0];
 const wordsOf = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;|[\u00a0\u2009\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
-const SCRIPTS = (root) => new RegExp(`<script src="${root}assets/js/quantum-chaos\\.states\\.js\\?v=\\w+" defer></script>\\s*`
-    + `<script src="${root}assets/js/quantum-chaos\\.js\\?v=\\w+" defer onerror="document\\.documentElement\\.dataset\\.noFigure = ''"></script>`);
+const SCRIPTS = (root) => new RegExp(
+    `<script src="${root}assets/js/quantum-chaos\\.js\\?v=\\w+" `
+    + `data-states="${root}assets/js/quantum-chaos\\.states\\.js\\?v=\\w+" defer `
+    + `onerror="document\\.documentElement\\.dataset\\.noFigure = ''"></script>`
+);
 
 test('The numbers of the explanation are those of the model', () => {
     const [{ html }] = pages();

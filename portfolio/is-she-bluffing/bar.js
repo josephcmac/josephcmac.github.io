@@ -1,7 +1,7 @@
 // Night 2: how many cups, and how many must she find? Two dials, a brass calculator, one evening and then a thousand.
 const Bar = (() => {
     const T = TEXT.bar;
-    const { get, fill, random, calm, wait } = UI;
+    const { get, fill, random } = UI;
     let room = null;
     let n = Rules.CUPS.min;
     let k = n / 2;

@@ -50,5 +50,5 @@
         change: (isStanding) => [[0, 'marimba', isStanding ? 12 : 0, 0.14]],
     };
 
-    return { SCALE, STRIDE, BASSES, STEP, phrase, cues };
+    return { SCALE, BASSES, STEP, phrase, cues };
 });

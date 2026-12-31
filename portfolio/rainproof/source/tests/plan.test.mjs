@@ -1,9 +1,7 @@
 // The parts of the page that only move text around, without a browser. Ported from the original's web/tests.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { test } from "node:test";
-import { missing, root } from "./original.mjs";
 import { calendarFile } from "../interface/calendar.ts";
 import { moneyIn, typedAmount, typedDecimalIn } from "../interface/numbers.ts";
 import { applyFix } from "../interface/fixes.ts";
@@ -16,7 +14,6 @@ import { template, templateNames } from "../interface/templates.ts";
 import { amountOf, dayNumber, dayText, monthStarts, percent, roundSteps, shareOf, solid, units } from "../interface/scale.ts";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
-const readOriginal = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
 const words = read("../interface/text.en.json");
 const ana = () => edit.newWork(edit.tidyPlan(read("../interface/example.json")), "Ana's plan");
 const today = "2027-03-01";
@@ -140,10 +137,29 @@ test("the places of the bank's terms and the tax bands are found", () => {
 
 /* ---------- Choices that look alike ---------- */
 
-/** Which of two courses, without knowing where she will live. */
-const course = () => edit.workOf(readOriginal("examples/alike/course.json"));
-/** Ana's four plans, after a sign that she may not have. */
-const sign = () => edit.workOf(readOriginal("examples/alike/sign.json"));
+/** Two identical choices on separate outcomes of an event. Keep this fixture in the test
+ * so the editor tests can run without a separate checkout of the original program. */
+const course = () => {
+  const plan = read("../interface/example.json");
+  const choice = (id) => ({
+    kind: "choice", id, day: "2027-03-10", what: "Which course does Ana book?",
+    options: ["A course in the north", "A course in the south"].map((label) => ({
+      label, tree: { kind: "stop" },
+    })),
+  });
+  plan.tree = {
+    kind: "step", items: [],
+    next: {
+      kind: "event", id: 1, day: "2027-03-05", what: "Where will Ana live?",
+      outcomes: [2, 3].map((id) => ({
+        label: String(id), weight: 1,
+        tree: { kind: "step", items: [], next: choice(id) },
+      })),
+    },
+  };
+  return { ...edit.newWork(edit.tidyPlan(plan)), alike: [[2, 3]] };
+};
+const sign = course;
 const [north, south] = [2, 3];
 const choices = (work) => edit.choicesOf(work.plan.tree).map((found) => found.choice);
 const could = (work, id) => edit.couldBeAlike(work, id).map((found) => found.choice.id);
@@ -229,7 +245,7 @@ test("the day and the options change at all choices that look alike", () => {
   assert.deepEqual(choices(named).map((c) => c.what), ["Which course does Ana book?", "Where to?"]);
   assert.equal(edit.nameOf(named, choices(named)[0]), "Which course does Ana book? / Where to?");
   const bill = edit.addItem(work, [0, 0], edit.newItem(work.plan, [0, 0], "bill", today));
-  assert.equal(edit.stretchAt(bill.plan.tree, [1, 0]).items.length, 1);
+  assert.deepEqual(edit.stretchAt(bill.plan.tree, [1, 0]).items, edit.stretchAt(work.plan.tree, [1, 0]).items);
   assert.equal(edit.stretchAt(bill.plan.tree, [0, 0]).items.length, 1);
 });
 

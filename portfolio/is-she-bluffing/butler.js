@@ -1,7 +1,7 @@
 // Night 1: who knows which cup is which? The player looks around, changes up to three things, and the evening runs.
 const Butler = (() => {
     const T = TEXT.butler;
-    const { get, fill, random, quote, calm } = UI;
+    const { get, fill, random, calm } = UI;
     const SOUNDS = {
         butler: [[0, 'voice', -17, 0.3], [0.18, 'voice', -19, 0.3]],
         mirror: [[0, 'bell', 19, 0.12], [0.07, 'bell', 24, 0.08]],

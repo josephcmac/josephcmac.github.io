@@ -2,7 +2,7 @@
 const Charm = (() => {
     const T = TEXT.charm;
     const B = TEXT.bar;
-    const { get, fill, random, calm, wait } = UI;
+    const { get, fill, random, calm } = UI;
     const HARMFUL = ['again', 'cold', 'swap', 'maid', 'tell', 'almost'];
     const HARMLESS = ['rinse', 'compare', 'window', 'slow'];
     const CUPS = 18;

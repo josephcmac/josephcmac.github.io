@@ -10,7 +10,7 @@ import { chromium } from "playwright-core";
 import { answer } from "../engine/answer.ts";
 import { tidyPlan } from "../interface/plan.ts";
 import { root as original } from "./original.mjs";
-import { barePage, noEngine, realEngine, site, start } from "./site-server.mjs";
+import { barePage, realEngine, site, start } from "./site-server.mjs";
 
 const here = fileURLToPath(new URL("..", import.meta.url));
 const shots = process.env.RAINPROOF_SHOTS ?? join(tmpdir(), "rainproof-test-output/");
@@ -138,7 +138,7 @@ after(async () => {
 });
 
 describe("Ana's tree, from an empty screen", () => {
-  async function open(options = {}, day = "2027-03-01") {
+  async function open(day = "2027-03-01") {
     const opened = await shared.newPage();
     opened.setDefaultTimeout(5000);
     await opened.clock.setFixedTime(new Date(`${day}T10:00:00`));
@@ -1144,7 +1144,7 @@ describe("Ana's tree, from an empty screen", () => {
   onceBuilt("a month later, Ana says what happened and goes on", async () => {
     await choose("Freelance work, with her aunt's help");
     await saved();
-    const later = await open({}, "2027-04-20");
+    const later = await open("2027-04-20");
     await later.locator(".plans").getByText("Ana, first window").first().click();
     await heading(safe, later);
     await visit("This month", later);
@@ -1166,7 +1166,7 @@ describe("Ana's tree, from an empty screen", () => {
   });
 
   onceBuilt("a number that is half a year old asks to be looked at", async () => {
-    const later = await open({}, "2027-09-20");
+    const later = await open("2027-09-20");
     await later.getByRole("button", { name: /^Ana's plan The example/ }).click();
     await later.getByText("7 numbers are more than 6 months old. Are they still true?").waitFor();
     await later.locator(".aged").getByRole("button", { name: "Go there" }).click();
@@ -1540,7 +1540,7 @@ describe("everyone can use the page", () => {
   const heading = (page, name) =>
     page.locator(".verdict").getByRole("heading", { name, exact: true }).waitFor();
   /** Opens the page with Ana's example. */
-  async function open(options = {}, seeded = false) {
+  async function open(options = {}) {
     const context = await newContext(options);
     const page = await context.newPage();
     page.on("close", () => void context.close());

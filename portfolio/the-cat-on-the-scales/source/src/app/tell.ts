@@ -80,4 +80,3 @@ export function teller(t: Messages, locale: string, pick = picker()) {
     tip: ({ read, act, mood }: Tip): string => together(read && fill(t.tips[read], { mood: t.moodWords[mood] }), t.tips[act]),
   };
 }
-export type Teller = ReturnType<typeof teller>;

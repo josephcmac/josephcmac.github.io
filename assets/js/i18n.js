@@ -14,6 +14,7 @@
     const LANGUAGES = ['en-GB', 'pt-PT', 'fr-FR', 'es-ES', 'it-IT', 'de-DE', 'he-IL', 'ar', 'zh-CN', 'ja-JP'];
     const page = document.documentElement;
     const messages = window.homepageMessages;
+    const siteRoot = new URL('../../', document.currentScript.src);
 
     /** The language of the site for a language tag. Only the language counts, not the country: pt-BR gets pt-PT. */
     function known(tag) {
@@ -32,16 +33,18 @@
     function saveChoice(language) {
         try {
             window.localStorage.setItem(STORAGE_KEY, language);
+            return true;
         } catch {
-            // The links still carry the choice to the next page.
+            // The address and links can still carry the choice.
+            return false;
         }
     }
 
-    /** The language in the address, which is then removed from there. */
+    /** Remove the language from the address only when it has been saved. */
     function takeLinked() {
         const address = new URL(window.location.href);
         const linked = known(address.searchParams.get('lang'));
-        if (linked) {
+        if (linked && saveChoice(linked)) {
             address.searchParams.delete('lang');
             try {
                 window.history.replaceState(window.history.state, '', address);
@@ -91,8 +94,10 @@
     function versionIn(language) {
         const version = document.querySelector(`link[rel="alternate"][hreflang="${language}"]`);
         const address = nameIndex(new URL(version.href.split('/').pop() || './', window.location.href));
+        address.search = window.location.search;
         // Without this, two versions could send the visitor to each other for ever where storage is blocked.
         address.searchParams.set('lang', language);
+        address.searchParams.set('theme', page.dataset.themeChoice);
         address.hash = window.location.hash;
         return address.href;
     }
@@ -100,15 +105,20 @@
     // --- Both ---
 
     const linked = takeLinked();
-    if (linked) {
-        saveChoice(linked);
+    // A translated file is also an explicit language choice when opened directly.
+    const inAddress = !messages && page.lang !== 'en-GB' ? known(page.lang) : undefined;
+    if (!linked && inAddress) {
+        saveChoice(inAddress);
     }
-    const wanted = linked ?? readChoice() ?? navigator.languages.map(known).find(Boolean) ?? 'en-GB';
+    const wanted = linked ?? inAddress ?? readChoice() ?? navigator.languages.map(known).find(Boolean) ?? 'en-GB';
 
     if (messages) {
         messages['en-GB'] = {};
         visitTexts((key, read) => { messages['en-GB'][key] = read(); });
-        translate(wanted);
+        // The HTML already contains English. Avoid rewriting the entire homepage on an English visit.
+        if (wanted !== 'en-GB') {
+            translate(wanted);
+        }
     } else if (wanted !== page.lang) {
         window.location.replace(versionIn(wanted));
         return;
@@ -118,16 +128,25 @@
     select.value = page.lang;
     document.getElementById('language-picker').classList.remove('is-pending');
     select.addEventListener('change', () => {
-        saveChoice(select.value);
+        const saved = saveChoice(select.value);
         if (messages) {
             translate(select.value);
+            if (!saved) {
+                const address = new URL(window.location.href);
+                address.searchParams.set('lang', select.value);
+                try {
+                    window.history.replaceState(window.history.state, '', address);
+                } catch {
+                    // The links still carry the choice.
+                }
+            }
         } else {
             window.location.assign(versionIn(select.value));
         }
     });
 
-    // Storage can be blocked, or separate for each file on the disk. So the links to other pages of the site carry the
-    // language too. They get it just before they are used, because a translation can bring new links.
+    // Storage can be blocked or separate for each file on the disk. Links carry both choices so they survive
+    // navigation anyway. Read the current choices when the link is used, including links added by translations.
     function carryLanguage(event) {
         const link = event.target instanceof Element ? event.target.closest('a[href]:not([download])') : null;
         if (!link) {
@@ -135,10 +154,15 @@
         }
         const address = new URL(link.href);
         const isPage = address.protocol === window.location.protocol && address.host === window.location.host &&
+            (address.protocol !== 'file:' || address.pathname.startsWith(siteRoot.pathname)) &&
             /(\/|\.html)$/.test(address.pathname);
-        const isPlaceHere = address.hash !== '' && address.pathname === window.location.pathname;
+        const isPlaceHere = address.hash !== '' && address.pathname === window.location.pathname &&
+            address.search === window.location.search;
         if (isPage && !isPlaceHere) {
             nameIndex(address).searchParams.set('lang', page.lang);
+            if (page.dataset.themeChoice) {
+                address.searchParams.set('theme', page.dataset.themeChoice);
+            }
             link.href = address.href;
         }
     }

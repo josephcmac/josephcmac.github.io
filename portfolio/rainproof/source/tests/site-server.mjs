@@ -9,7 +9,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { missing, startOriginal } from "./original.mjs";
+import { startOriginal } from "./original.mjs";
 
 export const site = fileURLToPath(new URL("../../../../", import.meta.url));
 const page = join(site, "portfolio/rainproof");
@@ -21,8 +21,6 @@ export const realEngine =
   existsSync(join(page, "engine.js")) &&
   existsSync(join(source, "engine/answer.ts")) &&
   /\bproof\b/.test(readFileSync(join(source, "engine/answer.ts"), "utf8"));
-/** Why the page cannot be tested here, or `false`. */
-export const noEngine = realEngine ? false : missing;
 
 const kinds = {
   ".html": "text/html; charset=utf-8",

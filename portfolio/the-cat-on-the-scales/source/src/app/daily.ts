@@ -9,8 +9,6 @@ export function seedFrom(text: string): number {
   return h >>> 0;
 }
 
-export const seedOfTheDay = (): number => seedFrom(`${bazaarDay()}/usta`);
-
 export interface Duel { piece: string; seed: number; firstOfTheDay: boolean; price: number }
 
 /** Everything a friend needs sits after the #, which browsers never send to the server. */

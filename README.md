@@ -16,12 +16,9 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `assets/js/sections.js` | Sections and explanations that open and close: it opens the one that a link leads to, and all of them for printing |
 | `assets/js/blog.js` | On the three entries of the blog: the filters of the directories. It also shows the top of a long table when the Tab key reaches it |
 | `assets/js/quantum-chaos.js` | The figure "Quantum chaos", on the homepage and on `quantum-chaos/`: a quantum particle in a stadium, where classical motion is chaotic, and exact Bayesian inference about the direction in which it started. The states of the stadium are in `quantum-chaos.states.js`, a file that is calculated and not edited. Test it with `node assets/js/quantum-chaos.verify.js`, which also checks the numbers of its page, and compares the ten versions of the page with each other and with the homepage |
-| `assets/js/detection.js` | An earlier figure, "Detection", now only on `detection/`: a quantum particle in a disc whose edge is an idealised detector, and exact Bayesian inference from the clicks of the detector. Test it with `node assets/js/detection.verify.js`, which also calculates again the numbers that its page takes from the model, and compares the ten versions of the page with each other |
 | `assets/js/sound.js` | The sound of the three games Sperner's Curse, Tucker's Curse and Bus Stop Game: calculated tones, no recordings. The `sound.js` of each game makes its music from the position of the game, so no melody is stored. Test all of it with `node assets/js/sound.verify.js` |
 | `assets/fonts/`, `assets/images/` | Fonts with their licences, icon, portrait and the picture for social sharing |
 | `blog/` | Scientific blog entries and their detail pages |
-| `blog/lectures/` | The 46 lecture pages of Statistics in the Age of AI, in English only |
-| `tools/build-lecture-pages.py` | No longer in use: it made the lecture pages from Markdown files that have been removed |
 | `portfolio/` | Software development portfolio: one folder for each project |
 | `portfolio/rainproof/` | Rainproof, a planner for money and decisions, with its sources in `source/` (Apache-2.0) |
 | `portfolio/sperners-curse/` | Sperner's Curse, a browser game; the texts that its program shows are in `strings.js`. It has the same option with fog as Tucker's Curse, with its own `fog.js`. Test it with `node portfolio/sperners-curse/verify.js` |
@@ -30,17 +27,12 @@ It is a static site: plain HTML, CSS and JavaScript. GitHub Pages serves the fil
 | `portfolio/the-cat-on-the-scales/` | The Cat on the Scales, a haggling game about hidden moods, with its sources in `source/`; the texts that its program shows are in `source/src/words/`. To make and test it, see [Portfolio](#portfolio) |
 | `portfolio/is-she-bluffing/` | Is She Bluffing?, a game in five nights about the design of experiments, after Fisher's lady tasting tea. `rules.js`, `chances.js` and `engine.js` judge the plans, `commissions.js` holds the commissions of the last night, and each night has a file of its own. All words are in `text.*.js`, one file for each language, with the same keys. The game fills the whole window and has its own `style.css`. Test it with `node portfolio/is-she-bluffing/verify.js`, which also checks the numbers in the texts and compares the ten languages with each other |
 | `quantum-chaos/` | The page that explains the figure of the homepage, in every language, in the notation of the nLab. The homepage has the figure and a link to this page. When you change a number or a formula here, change it in all versions: the test of the figure compares them |
-| `detection/` | The page of an earlier figure of the homepage, in every language: the model, in what sense it is quantum mechanics, and how it is calculated. When you change a number or a formula here, change it in all versions: the test of the figure compares them |
 | `services/` | The full text of the services, in every language. The homepage has the short version: when you change one, check the other, and the structured data in `index.html`. The page begins with a table that leads from the reader's situation to a service, so every service is a `<section>` with an `id` that is the same in all languages; when you add or rename one, change that table, the links on the homepage and the structured data. It promises only what the owner does, and names evidence only where there is some. The services for experiments and for observational studies also explain how to design such a study, and the service of formal verification how it works, each in eight parts that open and close. Every part is a `<details class="explanation">` whose `id` is the same in all languages, and three buttons on the homepage lead there. `SortDates.lean` is the proof that the explanations of formal verification show and offer for download. Check it with `lean services/SortDates.lean`; when you change it, change the program on the ten pages too |
 | `terms/` | Terms and conditions of the site and its programs, in every language. When you change them, change all versions and the date at the top |
 | `sitemap.xml`, `robots.txt` | Search engine files |
 | `tools/version-marks.mjs` | Updates the version marks in the pages (see [Version marks](#version-marks)) |
 
 Outside Rainproof and The Cat on the Scales, every script is plain JavaScript, and the pages load it as it is.
-
-## Lecture pages
-
-The course index, `blog/statistics-in-the-age-of-ai.html`, lists six parts and 46 lectures. The lecture pages in `blog/lectures/` are plain HTML, in English only: edit them directly. A page that contains only `TODO` is still to be written. When a lecture is ready, remove "In construction" from its page and "(in construction)" from its line in the course index.
 
 ## Version marks
 

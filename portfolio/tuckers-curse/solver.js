@@ -263,5 +263,5 @@
         }
     }
 
-    return { Solver, ALL_LABELS, bitOf, labelOf, safeLabels, now };
+    return { Solver, bitOf, labelOf, safeLabels, now };
 });

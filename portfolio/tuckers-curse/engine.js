@@ -141,7 +141,6 @@
         reservedLabel,
         getLegalLabels,
         isLegalMove,
-        completedEdges,
         isLosingMove,
         getLegalMoves,
         getSafeMoves,

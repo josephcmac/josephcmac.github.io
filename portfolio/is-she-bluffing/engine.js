@@ -294,6 +294,6 @@ const Engine = (() => {
         }
         return out;
     }
-    return { NIGHT3, judgePots, judgeCharm, faults, source, choose, add, tail, guesses, RUNS, gifted, REQUESTS, strength, cost, audit, EVENINGS, POTS, shapes, right, calculator };
+    return { NIGHT3, judgePots, judgeCharm, faults, source, choose, add, tail, guesses, RUNS, gifted, REQUESTS, strength, cost, audit, POTS, shapes, right, calculator };
 })();
 if (typeof module !== 'undefined') module.exports = Engine;

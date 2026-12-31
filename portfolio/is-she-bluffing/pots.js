@@ -2,7 +2,7 @@
 const Pots = (() => {
     const T = TEXT.pots;
     const B = TEXT.bar;
-    const { get, fill, random, calm } = UI;
+    const { get, fill, random } = UI;
     const SPREADS = ['whole', 'all', 'pot'];
     const NOISE = Engine.NIGHT3.potNoise;
     let room = null;

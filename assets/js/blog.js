@@ -22,12 +22,14 @@
         // The number of rows that are shown, and of all rows, for one table after the other
         const counts = [];
         for (const { rows, emptyRow } of tables) {
-            const shown = rows.filter(matches);
+            let shown = 0;
             for (const row of rows) {
-                row.hidden = !shown.includes(row);
+                const visible = matches(row);
+                if (visible) shown += 1;
+                if (row.hidden === visible) row.hidden = !visible;
             }
-            emptyRow.hidden = shown.length > 0;
-            counts.push(shown.length, rows.length);
+            emptyRow.hidden = shown > 0;
+            counts.push(shown, rows.length);
         }
         reset.disabled = selects.every(({ value }) => value === 'all');
         const text = summary.dataset.text.replace(/\{(\d)\}/g, (_, place) => counts[place]);

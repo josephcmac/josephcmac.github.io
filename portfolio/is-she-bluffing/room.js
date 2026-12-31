@@ -211,5 +211,5 @@ const Room = (() => {
         const step = Math.min(76, 560 / Math.max(1, per - 1));
         return Array.from({ length: n }, (_, i) => [600 + ((i % per) - (per - 1) / 2) * step, two ? (i < per ? 527 : 572) : CUP_Y, { steam: !two || i < per }]);
     }
-    return { build, row, rows, drop, cup, CUP_X, CUP_Y, SPOTS };
+    return { build, row, rows, drop, cup, CUP_X, CUP_Y };
 })();
